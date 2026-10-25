@@ -1,12 +1,12 @@
 # Dört yeni kahraman ekleme hedefi — 2026-10-25
 
-Durum: Planlandı; uygulama başlamadı. Sohbetin mevcut 40 kahraman inceleme hedefi duraklatılmış durumda olduğundan bu hedef proje içinde sıraya kaydedildi; uygulamanın etkin hedefi olarak oluşturulamadı.
+Durum: ETKİN — sahip 2026-10-25 tarihinde hedefin başlatılmasını ve ilk kahramanın Necrophos olmasını açıkça istedi. Sohbette dört yeni kahraman için etkin hedef oluşturuldu. İlk iş birimi Necrophos kaynak araştırması ve entegrasyonudur; henüz oyun kadrosuna eklenmiş veya motor içinde doğrulanmış değildir.
 
 ## Amaç ve kapsam
 
 Mevcut 40 kahramanı koruyarak kadroya toplam dört yeni kahraman eklemek ve kadroyu 44 kahramana çıkarmak. Önceden planlanan Necrophos bu dört kahramanın ilkidir; ayrıca beşinci bir ekleme sayılmaz.
 
-1. Necromancer: Önceki sahip kararındaki Dota Necrophos (`npc_dota_hero_necrolyte`) olarak ele alınacak.
+1. Necrophos (`npc_dota_hero_necrolyte`): Sahip tarafından ilk kahraman olarak kesinleştirildi; kaynak incelemesi başladı.
 2. İkinci yeni kahraman: Henüz belirlenmedi.
 3. Üçüncü yeni kahraman: Henüz belirlenmedi.
 4. Dördüncü yeni kahraman: Henüz belirlenmedi.
