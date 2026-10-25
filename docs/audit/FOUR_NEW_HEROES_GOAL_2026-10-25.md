@@ -13,6 +13,12 @@ Mevcut 40 kahramanı koruyarak kadroya toplam dört yeni kahraman eklemek ve kad
 
 Kalan üç kahraman, mevcut kadroda bulunmayan seçeneklerden rol dağılımı ve oynanış çeşitliliği değerlendirilerek önerilecek. Seçimleri kesinleşmeden bu yuvalar için uygulama yapılmayacak. Bu hedef, önceki 41 kahramana genişleme planını toplam 44 kahraman olarak genişletir.
 
+## Etkin ilerleme — 2026-10-25
+
+- Necrophos için kurulu build6967 / SourceRevision11168076 native hero/ability dosyası arşivlendi. [Kahraman dosyası](../heroes/necrolyte/ABILITIES.md) Q/W/E/R/D sınıflandırmasını ve entegrasyon bağımlılıklarını kaydeder. Oyun entegrasyonu ve motor kabulü henüz yapılmadı.
+- Sahip diğer üç kahraman için aday önerilmesini istedi. Öneriler: Sand King (Tank; alan kontrolü), Dawnbreaker (Fighter; yakın dövüş ve takım desteği), Oracle (Support; kurtarma ve iyileştirme). Üçü de mevcut40 kadrosunda yok; bu roller Enfos önerisidir. Seçim onayı henüz yok; üretim kayıtları eklenmeyecek.
+- Mevcut Lich değişiklikleri ve diğer katkıcı dosyaları korunur. Sahip kontrollü Dota testi ertelenmiş kalır. Önceki yerel çalışma sınırına uygun olarak uzaktan push veya yayın yapılmaz.
+
 ## Uygulama ve kabul
 
 - Her kahraman için ilgili geliştirme, araştırma ve çalışma zamanı doğrulama kurallarını oku; ayrı kahraman dosyaları ve Q/W/E/R/Enfos pasifi için kanıta dayalı KEEP / TUNE / PVE-CONVERT / REPLACE kararlarını kaydet.

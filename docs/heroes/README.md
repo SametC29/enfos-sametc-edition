@@ -49,6 +49,13 @@ Her skill görevinde ilgili kahramanın **AGENTS.md** ve **ABILITIES.md** dosyal
 | Vengeful Spirit | Support | [AGENTS.md](vengefulspirit/AGENTS.md) | [ABILITIES.md](vengefulspirit/ABILITIES.md) |
 | Lich | Support | [AGENTS.md](lich/AGENTS.md) | [ABILITIES.md](lich/ABILITIES.md) |
 
+## Kadro genişlemesi — kaynak araştırması
+
+Sahip tarafından ilk yeni kahraman olarak seçilen [Necrophos](necrolyte/ABILITIES.md)
+([çalışma kuralları](necrolyte/AGENTS.md)) henüz üretim kadrosunda değildir.
+Dört ekleme hedefi mevcut40 kahramanı koruyarak44'e genişler; yalnız üretime
+eklenen kahramanlar yukarıdaki generated inventory kontrollerine dahil edilir.
+
 ## Bakım
 
 `node tools/hero_reference_docs.mjs --check`: kapsam, güncel inventory ve kabul alanlarını doğrular; runtime doğrulamaz.

@@ -1,3 +1,14 @@
+## 2026-10-25 owner starts four-hero expansion
+
+The active owner goal preserves the existing40 heroes and adds four, starting
+with Necrophos (`npc_dota_hero_necrolyte`). This supersedes the earlier41 total
+for this local expansion; Necrophos is one of the four, not an additional fifth.
+The other three selections remain open. Owner requested candidate suggestions:
+Sand King/Tank, Dawnbreaker/Fighter and Oracle/Support are proposals, not approved
+roster additions. [Goal and current source progress](audit/FOUR_NEW_HEROES_GOAL_2026-10-25.md).
+Owner-controlled engine testing and no-publication/no-remote-push boundaries
+remain in effect. Source records do not certify playable integration.
+
 ## 2026-09-30 owner decision — remove talent tree and persistent progression (supersedes earlier decisions below)
 - Remove native/custom talent trees and all custom bonus talent slots for every hero. Keep Ability10–Ability17, Ability19 and Ability25 hidden. Do not award talent-gate ability points. The match level 2–50 budget of 49 points funds 49 paid Enfos skill ranks; the fifth passive first rank remains free.
 - Remove account profiles, account XP, Legacy, Hero Mastery, permanent passive trees, unlocks, persistent rewards, profile storage and their HUD/localization. Keep match-local hero levels, kills/XP, Gold/Lumber, Boons, difficulty selection and match rewards that do not persist.
