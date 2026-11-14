@@ -215,3 +215,20 @@ Online architectural reference: [ModDota scripting introduction](https://moddota
 4. Cast Scythe on an ordinary wave creep and a Boss at known missing health. Verify target legality, delayed damage, stun, immunity and no permanent regeneration from Scythe kills. Verify Ghost Shroud restoration, incoming magic damage, dispel and Sadist stack expiry. Repeat across death and reconnect. Capture actual particles, sounds, any gameplay mismatch and VConsole warnings with the tested commit and build.
 
 The Health snapshot is read-only and PvE gameplay acceptance remains pending. The local console log inspected predates the Necrophos implementation.
+
+The local Steam addon junction points to this workspace's `game` directory and `game/maps/enfos_test.vpk` is present. The owner can load either map from Workshop Tools VConsole:
+
+```text
+dota_launch_custom_game enfos_sametc enfos
+dota_launch_custom_game enfos_sametc enfos_test
+```
+
+Run the commands in separate sessions. Use normal `enfos` for the level 1 snapshot, pre-upgrade cases, and the Scepter-to-Blessing purchase. `enfos_test` prepares level 10, Scepter and Shard automatically, so use it for post-upgrade comparisons. For the rank 10 and full-budget checks, gain XP normally or use the following local Tools VConsole command after the arena logs `hero_ready`. It targets solo player slot 0 on `enfos_test`, grants the missing XP through the match progression API, and leaves skill points to be spent through the HUD:
+
+```text
+script local h=PlayerResource:GetSelectedHeroEntity(0); if IsInToolsMode() and GetMapName()=="enfos_test" and h and not h:IsNull() and h:GetUnitName()=="npc_dota_hero_necrolyte" then local xp=require("heroes/match_levels"):BuildXPThresholds()[50]-h:GetCurrentXP(); if xp>0 then h:AddExperience(xp,DOTA_ModifyXP_Unspecified,false,true) end end
+```
+
+Take a Health snapshot with Q still at rank 1 before spending the remaining points, then again at Q rank 10. With all five skills at rank 10 the point counter should reach zero. The arena is single-player. Use a separate normal local lobby for teammate targeting and reconnect checks.
+
+The Boss base modifier gives 60% stacking status resistance and caps reflected damage above 150. It provides no Scythe-specific damage limit. For the Scythe test, record target max HP, HP just before the delayed impact, magic resistance, and HP immediately after impact. The authored raw damage is missing health × the current 0.45–0.90 rank coefficient. Measure the stun separately because native application of status resistance remains pending.

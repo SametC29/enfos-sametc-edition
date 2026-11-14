@@ -1,12 +1,12 @@
 # Dört yeni kahraman ekleme hedefi — 2026-10-25
 
-Durum: ETKİN — sahip 2026-10-25 tarihinde hedefin başlatılmasını ve ilk kahramanın Necrophos olmasını açıkça istedi. Sohbette dört yeni kahraman için etkin hedef oluşturuldu. İlk iş birimi Necrophos kaynak araştırması ve entegrasyonudur; henüz oyun kadrosuna eklenmiş veya motor içinde doğrulanmış değildir.
+Durum: ETKİN. Necrophos kaynakta 41. kahraman olarak eklendi. Necrophos’un Dota içi doğrulaması ile diğer üç kahramanın seçimi bekliyor.
 
 ## Amaç ve kapsam
 
 Mevcut 40 kahramanı koruyarak kadroya toplam dört yeni kahraman eklemek ve kadroyu 44 kahramana çıkarmak. Önceden planlanan Necrophos bu dört kahramanın ilkidir; ayrıca beşinci bir ekleme sayılmaz.
 
-1. Necrophos (`npc_dota_hero_necrolyte`): Sahip tarafından ilk kahraman olarak kesinleştirildi; kaynak incelemesi başladı.
+1. Necrophos (`npc_dota_hero_necrolyte`): Mage. Kadro, yetenekler, yerelleştirme ve Aghanim bağlantıları kaynakta hazır. [Oyun içi kabul adımları](../heroes/necrolyte/ABILITIES.md#owner-dota-acceptance).
 2. İkinci yeni kahraman: Henüz belirlenmedi.
 3. Üçüncü yeni kahraman: Henüz belirlenmedi.
 4. Dördüncü yeni kahraman: Henüz belirlenmedi.
@@ -17,7 +17,7 @@ Kalan üç kahraman, mevcut kadroda bulunmayan seçeneklerden rol dağılımı v
 
 - Necrophos seçim listesine ve sunucu kadrosuna Mage olarak eklendi. Kadro 41 kahraman ve 205 ana yetenek içeriyor. Beş yetenek, kahraman adı, Shard ve Scepter açıklamaları dört dilde kayıtlı. Death Seeker bağlantısında edinme, kaybetme, rütbe okuma ve tekrar edinme otomatik testte doğrulandı. Dota içi kabul açık.
 
-- Necrophos için kurulu build6967 / SourceRevision11168076 native hero/ability dosyası arşivlendi. [Kahraman dosyası](../heroes/necrolyte/ABILITIES.md) Q/W/E/R/D sınıflandırmasını ve entegrasyon bağımlılıklarını kaydeder. Oyun entegrasyonu ve motor kabulü henüz yapılmadı.
+- Necrophos için kurulu build6967 / SourceRevision11168076 native hero/ability dosyası arşivlendi. Build6975 / SourceRevision11236380 ile kaynak eşleşmesi doğrulandı. [Kahraman dosyası](../heroes/necrolyte/ABILITIES.md) Q/W/E/R/D sınıflandırmasını, biten kaynak entegrasyonunu ve açık motor kontrollerini kaydeder.
 - Sahip diğer üç kahraman için aday önerilmesini istedi. Öneriler: Sand King (Tank; alan kontrolü), Dawnbreaker (Fighter; yakın dövüş ve takım desteği), Oracle (Support; kurtarma ve iyileştirme). Üçü de mevcut40 kadrosunda yok; bu roller Enfos önerisidir. Seçim onayı henüz yok; üretim kayıtları eklenmeyecek.
 - Mevcut Lich değişiklikleri ve diğer katkıcı dosyaları korunur. Sahip kontrollü Dota testi ertelenmiş kalır. Önceki yerel çalışma sınırına uygun olarak uzaktan push veya yayın yapılmaz.
 
