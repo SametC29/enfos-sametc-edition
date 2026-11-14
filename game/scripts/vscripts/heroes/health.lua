@@ -188,6 +188,28 @@ function Health.Report(hero,id)
             end
             local m=hero:FindModifierByName('modifier_enfos_tide_wave_catch')
             print('[HERO_HEALTH] wave_catch_stacks='..tostring(m and not m:IsNull() and m:GetStackCount() or 'missing'))
+        elseif entry.id=='npc_dota_hero_necrolyte' then
+            for _, name in ipairs({'necrolyte_death_seeker','necrolyte_death_pulse','necrolyte_sadist'}) do
+                local ability=hero:FindAbilityByName(name)
+                local present=ability and not ability:IsNull()
+                print('[HERO_HEALTH] ability='..name..' rank='..tostring(present and ability:GetLevel() or 'missing'))
+                if present then
+                    print(string.format('[HERO_HEALTH] native_ability_state=%s hidden=%s active=%s',
+                        name,tostring(ability:IsHidden()),tostring(ability:IsActivated())))
+                end
+            end
+            local provider=hero:FindAbilityByName('necrolyte_death_pulse')
+            local pulse=hero:FindAbilityByName('enfos_necro_death_pulse')
+            if provider and not provider:IsNull() and provider:GetLevel()>0
+                and pulse and not pulse:IsNull() and pulse:GetLevel()>0 then
+                print(string.format('[HERO_HEALTH] necro_pulse_special=%s necro_pulse_getter=%s necro_q_damage=%s necro_pulse_heal=%s necro_q_heal=%s',
+                    tostring(provider:GetSpecialValueFor('AbilityDamage')),tostring(provider:GetAbilityDamage()),
+                    tostring(pulse:GetAbilityDamage()),tostring(provider:GetSpecialValueFor('heal')),tostring(pulse:GetSpecialValueFor('heal'))))
+            end
+            local aura=hero:FindAbilityByName('enfos_necro_heartstopper_aura')
+            if aura and not aura:IsNull() and aura:GetLevel()>0 then
+                print('[HERO_HEALTH] necro_aura_regen_coefficient='..tostring(aura:GetSpecialValueFor('heal_regen_to_damage')))
+            end
         elseif entry.id=='npc_dota_hero_bristleback' then
             for _,name in ipairs({'bristleback_viscous_nasal_goo','bristleback_quill_spray',
                 'bristleback_bristleback','enfos_bb_native_hairball'}) do

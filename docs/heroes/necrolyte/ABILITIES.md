@@ -198,7 +198,7 @@ Online architectural reference: [ModDota scripting introduction](https://moddota
 | --- | --- | --- |
 | Native IDs and KV | FILE_VERIFIED | Build6967 snapshot, seven native definitions; does not prove C++ internals. |
 | Implementation / ten ranks / paid points | PENDING | All five definitions authored. Selection and engine rank verification remain. |
-| Normal-creep and Boss targeting / damage | PENDING | Native R excludes BASIC; minimal conversion and bounded Boss interactions need verification. |
+| Normal-creep and Boss targeting / damage | PENDING | The Enfos R alias declares HERO and BASIC. Verify that the native cast accepts the creep and measure the stun and damage against Bosses. |
 | Shard / Scepter / Blessing | PENDING | Mock validates Shard acquisition/loss, rank-dependent bridge queries and no duplicate provider; native casts and upgrade behavior require gameplay evidence. |
 | VFX / SFX / animation / precache | PENDING | Model and bank existence only; actual casting/cold start/audio/CPs untested. |
 | Lifecycle / Break / dispel / death | PENDING | Native metadata recorded; no engine pass. |
@@ -206,3 +206,12 @@ Online architectural reference: [ModDota scripting introduction](https://moddota
 | Selection / multiplayer / reconnect | PENDING | Must preserve authoritative ownership and avoid duplicate passives/providers. |
 | Performance / regression | PENDING | No new production thinkers or scans; implementation still required. |
 | Dota / VConsole | PENDING | Owner testing deferred; game not launched or controlled. |
+
+## Owner Dota acceptance
+
+1. Cold start the addon after updating the local source. In a normal match select Necrophos and confirm level 1, zero spendable points, Sadist at rank 1, Q/W/E/R at rank 0 and no selectable talent or extra native Sadist. Verify rank gates and confirm all five spells can reach rank 10 by hero level 50.
+2. In `enfos_test`, use the existing **Health** button after changing ranks or upgrades. In the snapshot, `native_ability_state` lists Death Seeker and the native Pulse provider when present, and the `necro_pulse_*` line compares the native damage getter and special lookup with Enfos Q. With no Shard, Death Seeker should be hidden and inactive. With Shard and learned Q it should be visible and active, while the provider stays hidden and inactive. Check rank 1 and 10. The expected Enfos Q inputs are 100/70 and 550/238 damage/heal respectively before modifiers. Record actual Death Seeker impact damage/healing on controlled targets to identify which value the engine uses. An overridden query alone cannot prove an impact used it.
+3. With trained Heartstopper Aura, compare `necro_aura_regen_coefficient` at baseline, with Scepter, and after buying Ascended Aghanim’s Blessing through the shop in a normal match. The configured values are 0, 50 and 50. Both existing Blessing purchase paths request the native consumed Scepter modifier. Record observed aura pulses at a fixed health regeneration rate to verify that the upgrade persists when the inventory slot is freed.
+4. Cast Scythe on an ordinary wave creep and a Boss at known missing health. Verify target legality, delayed damage, stun, immunity and no permanent regeneration from Scythe kills. Verify Ghost Shroud restoration, incoming magic damage, dispel and Sadist stack expiry. Repeat across death and reconnect. Capture actual particles, sounds, any gameplay mismatch and VConsole warnings with the tested commit and build.
+
+The Health snapshot is read-only and PvE gameplay acceptance remains pending. The local console log inspected predates the Necrophos implementation.

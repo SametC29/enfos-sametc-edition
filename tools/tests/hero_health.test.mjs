@@ -43,6 +43,32 @@ selected=nil;assert(not Health.OnSpawn(h));selected=h
 h.GetPlayerID=function()return -1 end;assert(not Health.OnSpawn(h));h.GetPlayerID=function()return 0 end
 h.GetUnitName=function()return 'unknown_unit' end;assert(not Health.OnSpawn(h));assert(#lines==0)
 `));
+test('Necrophos Health distinguishes the native damage getter from the special override',()=>lua(`
+local entry
+for _,row in ipairs(require('heroes/roster'))do if row.id=='npc_dota_hero_necrolyte' then entry=row end end
+local h=hero(entry)
+local function spell(rank,damage,values,hidden,active)
+ return {
+  IsNull=function()return false end,GetLevel=function()return rank end,
+  GetAbilityDamage=function()return damage end,
+  GetSpecialValueFor=function(_,key)return assert(values[key])end,
+  IsHidden=function()return hidden end,IsActivated=function()return active end,
+ }
+end
+local spells={
+ necrolyte_death_seeker=spell(1,0,{},false,true),
+ necrolyte_death_pulse=spell(4,280,{AbilityDamage=550,heal=238},true,false),
+ enfos_necro_death_pulse=spell(10,550,{heal=238}),
+ enfos_necro_heartstopper_aura=spell(1,0,{heal_regen_to_damage=50}),
+}
+h.FindAbilityByName=function(_,name)return spells[name]end
+assert(Health.Report(h,0))
+local report=table.concat(lines,'|')
+assert(report:find('native_ability_state=necrolyte_death_seeker hidden=false active=true',1,true))
+assert(report:find('ability=necrolyte_sadist rank=missing',1,true))
+assert(report:find('necro_pulse_special=550 necro_pulse_getter=280 necro_q_damage=550 necro_pulse_heal=238 necro_q_heal=238',1,true))
+assert(report:find('necro_aura_regen_coefficient=50',1,true))
+`));
 test('automatic diagnostic hook runs after the existing free passive and starting point initialization',()=>{
 const s=fs.readFileSync('game/scripts/vscripts/enfos_sametc.lua','utf8');
 const hook=s.indexOf('require("heroes/health").OnSpawn(spawnedUnit)');
