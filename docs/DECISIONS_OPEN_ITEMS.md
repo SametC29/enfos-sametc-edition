@@ -3,9 +3,9 @@
 The active owner goal preserves the existing40 heroes and adds four, starting
 with Necrophos (`npc_dota_hero_necrolyte`). This supersedes the earlier41 total
 for this local expansion; Necrophos is one of the four, not an additional fifth.
-The other three selections remain open. Owner requested candidate suggestions:
-Sand King/Tank, Dawnbreaker/Fighter and Oracle/Support are proposals, not approved
-roster additions. [Goal and current source progress](audit/FOUR_NEW_HEROES_GOAL_2026-10-25.md).
+The owner approved the remaining three additions in order: Sand King/Tank,
+Dawnbreaker/Fighter and Oracle/Support.
+[Goal and current source progress](audit/FOUR_NEW_HEROES_GOAL_2026-10-25.md).
 Owner-controlled engine testing and no-publication/no-remote-push boundaries
 remain in effect. Source records do not certify playable integration.
 

@@ -1,6 +1,18 @@
 {
   "Language": "Russian",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike": "Подземный удар",
+    "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike_Description": "Герой зарывается и движется к выбранной точке, нанося урон и оглушая врагов на пути.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_sand_storm": "Песчаная буря",
+    "DOTA_Tooltip_Ability_enfos_sand_king_sand_storm_Description": "Создаёт бурю, которая наносит врагам внутри {{sand_storm_damage}} магического урона в секунду.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_scorpion_strike": "Удар жалом",
+    "DOTA_Tooltip_Ability_enfos_sand_king_scorpion_strike_Description": "Бьёт хвостом по области, нанося дополнительный урон атаки и замедляя врагов. В центре урон выше.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter": "Эпицентр",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter_Description": "После подготовки выпускает расширяющиеся волны, которые наносят урон и замедляют ближайших врагов.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_caustic_finale": "Ядовитый финал",
+    "DOTA_Tooltip_Ability_enfos_sand_king_caustic_finale_Description": "Атаки отравляют врагов. Враги, погибшие под действием яда, взрываются и наносят ближайшим врагам {{caustic_finale_damage_flat}} магического урона.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter_shard_description": "Эпицентр периодически выпускает малую волну.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter_scepter_description": "Волны эпицентра вызывают дополнительные удары.",
     "DOTA_Tooltip_Ability_enfos_necro_death_pulse_shard_description": "Открывает способность «Искатель смерти». Герой перемещается к цели в виде призрака, ненадолго делает её бесплотной и выпускает импульс смерти по прибытии.",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_scepter_description": "Аура остановки сердца наносит дополнительный урон в секунду в размере 50% восстановления здоровья героя.",
     "npc_dota_hero_necrolyte": "Necrophos",

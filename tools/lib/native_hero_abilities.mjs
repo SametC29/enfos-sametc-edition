@@ -9,6 +9,11 @@
 // Storm source: docs/audit/STORM_SPIRIT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 // Dragon Knight source: docs/audit/DRAGON_KNIGHT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 export const nativeHeroAbilities = new Map([
+  ['enfos_sand_king_burrowstrike', 'sandking_burrowstrike'],
+  ['enfos_sand_king_sand_storm', 'sandking_sand_storm'],
+  ['enfos_sand_king_scorpion_strike', 'sandking_scorpion_strike'],
+  ['enfos_sand_king_epicenter', 'sandking_epicenter'],
+  ['enfos_sand_king_caustic_finale', 'sandking_caustic_finale'],
   ['enfos_necro_death_pulse', 'necrolyte_death_pulse'],
   ['enfos_necro_ghost_shroud', 'necrolyte_ghost_shroud'],
   ['enfos_necro_heartstopper_aura', 'necrolyte_heartstopper_aura'],

@@ -1,6 +1,18 @@
 {
   "Language": "Turkish",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike": "Yeraltı Darbesi",
+    "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike_Description": "Hedef noktaya doğru yer altından ilerler. Yolundaki düşmanlara hasar verir ve onları sersemletir.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_sand_storm": "Kum Fırtınası",
+    "DOTA_Tooltip_Ability_enfos_sand_king_sand_storm_Description": "İçindeki düşmanlara saniyede {{sand_storm_damage}} büyü hasarı veren bir kum fırtınası oluşturur.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_scorpion_strike": "İğne Darbesi",
+    "DOTA_Tooltip_Ability_enfos_sand_king_scorpion_strike_Description": "Kuyruğuyla bir alana vurur, ek saldırı hasarı verir ve düşmanları yavaşlatır. Merkeze yakın düşmanlar daha fazla hasar alır.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter": "Deprem Merkezi",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter_Description": "Hazırlandıktan sonra genişleyen sarsıntılar yayar. Yakındaki düşmanlara hasar verir ve onları yavaşlatır.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_caustic_finale": "Yakıcı Son",
+    "DOTA_Tooltip_Ability_enfos_sand_king_caustic_finale_Description": "Saldırılar düşmanları zehirler. Zehirliyken ölen düşmanlar patlayarak yakındaki düşmanlara {{caustic_finale_damage_flat}} büyü hasarı verir.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter_shard_description": "Deprem Merkezi düzenli aralıklarla daha küçük bir sarsıntı yayar.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter_scepter_description": "Deprem Merkezi sarsıntıları ek darbeler tetikler.",
     "DOTA_Tooltip_Ability_enfos_necro_death_pulse_shard_description": "Death Seeker yeteneğini açar. Hayalet olarak hedefe ulaşır, hedefi kısa süreliğine hayalet formuna sokar ve vardığında Ölüm Dalgası yayar.",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_scepter_description": "Kalp Durduran Aura saniyede Necrophos’un can yenilenmesinin %50’si kadar ek hasar verir.",
     "npc_dota_hero_necrolyte": "Necrophos",

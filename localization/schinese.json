@@ -1,6 +1,18 @@
 {
   "Language": "SChinese",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike": "掘地穿刺",
+    "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike_Description": "钻地冲向目标地点，对路径上的敌人造成伤害并使其眩晕。",
+    "DOTA_Tooltip_Ability_enfos_sand_king_sand_storm": "沙尘暴",
+    "DOTA_Tooltip_Ability_enfos_sand_king_sand_storm_Description": "制造沙尘暴，每秒对其中的敌人造成{{sand_storm_damage}}点魔法伤害。",
+    "DOTA_Tooltip_Ability_enfos_sand_king_scorpion_strike": "毒刺",
+    "DOTA_Tooltip_Ability_enfos_sand_king_scorpion_strike_Description": "用尾刺攻击一片区域，造成额外攻击伤害并使敌人减速。靠近中心的敌人受到更多伤害。",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter": "地震",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter_Description": "蓄力后释放逐渐扩大的震波，对附近敌人造成伤害并使其减速。",
+    "DOTA_Tooltip_Ability_enfos_sand_king_caustic_finale": "腐尸毒",
+    "DOTA_Tooltip_Ability_enfos_sand_king_caustic_finale_Description": "攻击使敌人中毒。中毒敌人死亡时爆炸，对附近敌人造成{{caustic_finale_damage_flat}}点魔法伤害。",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter_shard_description": "地震会周期性释放较小的震波。",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter_scepter_description": "地震的震波会引发额外打击。",
     "DOTA_Tooltip_Ability_enfos_necro_death_pulse_shard_description": "获得死亡搜寻技能。化身幽魂飞向目标，使其短暂进入虚无状态，并在抵达时释放死亡脉冲。",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_scepter_description": "竭心光环每秒附加相当于瘟疫法师生命恢复50%的伤害。",
     "npc_dota_hero_necrolyte": "瘟疫法师",

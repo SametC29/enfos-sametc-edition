@@ -1,6 +1,18 @@
 {
   "Language": "English",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike": "Burrowstrike",
+    "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike_Description": "Burrows toward the target point, damaging and stunning enemies along the path.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_sand_storm": "Sand Storm",
+    "DOTA_Tooltip_Ability_enfos_sand_king_sand_storm_Description": "Creates a sandstorm that deals {{sand_storm_damage}} magical damage per second to enemies inside it.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_scorpion_strike": "Stinger",
+    "DOTA_Tooltip_Ability_enfos_sand_king_scorpion_strike_Description": "Strikes an area with its tail, dealing bonus attack damage and slowing enemies. Enemies near the center take more damage.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter": "Epicenter",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter_Description": "After a windup, releases expanding pulses that damage and slow nearby enemies.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_caustic_finale": "Caustic Finale",
+    "DOTA_Tooltip_Ability_enfos_sand_king_caustic_finale_Description": "Attacks poison enemies. If they die while poisoned, they explode for {{caustic_finale_damage_flat}} magical damage to nearby enemies.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter_shard_description": "Epicenter periodically releases a smaller pulse.",
+    "DOTA_Tooltip_Ability_enfos_sand_king_epicenter_scepter_description": "Epicenter pulses trigger additional strikes.",
     "DOTA_Tooltip_Ability_enfos_necro_death_pulse_shard_description": "Grants Death Seeker. Travel to a target as a ghost, briefly turn it ethereal and release a Death Pulse on arrival.",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_scepter_description": "Heartstopper Aura adds damage equal to 50% of Necrophos’s health regeneration per second.",
     "npc_dota_hero_necrolyte": "Necrophos",
