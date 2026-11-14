@@ -9,6 +9,12 @@
 // Storm source: docs/audit/STORM_SPIRIT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 // Dragon Knight source: docs/audit/DRAGON_KNIGHT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 export const nativeHeroAbilities = new Map([
+  ['enfos_oracle_fortunes_end', 'oracle_fortunes_end'],
+  ['enfos_oracle_fates_edict', 'oracle_fates_edict'],
+  ['enfos_oracle_purifying_flames', 'oracle_purifying_flames'],
+  ['enfos_oracle_false_promise', 'oracle_false_promise'],
+  ['enfos_oracle_clairvoyant_cure', 'oracle_clairvoyant_cure'],
+  ['enfos_oracle_diviners_deck', 'oracle_diviners_deck'],
   ['enfos_dawnbreaker_fire_wreath', 'dawnbreaker_fire_wreath'],
   ['enfos_dawnbreaker_celestial_hammer', 'dawnbreaker_celestial_hammer'],
   ['enfos_dawnbreaker_luminosity', 'dawnbreaker_luminosity'],
