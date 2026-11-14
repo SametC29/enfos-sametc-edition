@@ -1466,4 +1466,31 @@
 		"Ability25" "generic_hidden"
 	}
 
+	"npc_dota_hero_necrolyte"
+	{
+		"override_hero" "npc_dota_hero_necrolyte"
+		"HeroID" "36"
+		"Role" "Mage"
+		"AttributePrimary" "DOTA_ATTRIBUTE_INTELLECT"
+		"Ability1" "enfos_necro_death_pulse"
+		"Ability2" "enfos_necro_ghost_shroud"
+		"Ability3" "enfos_necro_heartstopper_aura"
+		"Ability4" "enfos_necro_reapers_scythe"
+		"Ability5" "enfos_necro_sadist"
+		"Ability6" "generic_hidden"
+		"Ability7" "generic_hidden"
+		"Ability8" "generic_hidden"
+		"Ability9" "generic_hidden"
+		"Ability10" "generic_hidden"
+		"Ability11" "generic_hidden"
+		"Ability12" "generic_hidden"
+		"Ability13" "generic_hidden"
+		"Ability14" "generic_hidden"
+		"Ability15" "generic_hidden"
+		"Ability16" "generic_hidden"
+		"Ability17" "generic_hidden"
+		"Ability19" "generic_hidden"
+		"Ability25" "generic_hidden"
+	}
+
 }

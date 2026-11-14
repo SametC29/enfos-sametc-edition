@@ -396,7 +396,7 @@ require('abilities/pve_kits')
 local roster = require('heroes/roster')
 
 print('======================================================================')
-print('MOCK LUA EXECUTION TEST (NOT AN ENGINE PLAYTEST) FOR ALL 40 HEROES / 200 ABILITIES')
+print('MOCK LUA EXECUTION TEST FOR THE HERO ROSTER (NOT AN ENGINE PLAYTEST)')
 print('======================================================================\n')
 
 local tested_abilities = 0
@@ -511,7 +511,7 @@ for _, hero_info in ipairs(roster) do
     end
 end
 
-print(string.format('Inventoried Abilities: %d / %d | Lua Passed: %d | Native Pending Owner: %d | Failed: %d\n', tested_abilities, 200, passed_abilities, native_pending, #failed_abilities))
+print(string.format('Inventoried Abilities: %d | Lua Passed: %d | Native Pending Owner: %d | Failed: %d\n', tested_abilities, passed_abilities, native_pending, #failed_abilities))
 
 if #failed_abilities > 0 then
     print('FAILED ABILITIES:')

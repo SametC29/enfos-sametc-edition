@@ -2,9 +2,9 @@
 
 Her skill görevinde ilgili kahramanın **AGENTS.md** ve **ABILITIES.md** dosyalarını, ardından [ortak teknik rehberin](../HERO_ABILITY_REFERENCE.md) ilgili bölümünü oku. Root AGENTS.md bu okuma yükümlülüğünü paylaşılan Lua/KV/precache/localization değişiklikleri için de açıkça uygular.
 
-40 kahraman / 200 skill için envanter ve ayrı kabul kayıtları hazır. Native yuvalar kurulu Valve kaynağından çıkarıldı; her özel skill eşlemesi ve çalışma kanıtı ilgili dossier'de tutulur. PENDING oyun içi kayıtlar bilinçlidir: kaynak dosyası, VPK varlığı ve mock test, oyunda doğru çalışma iddiası değildir.
+41 kahraman / 205 skill için envanter ve ayrı kabul kayıtları hazır. Native yuvalar kurulu Valve kaynağından çıkarıldı; her özel skill eşlemesi ve çalışma kanıtı ilgili dossier'de tutulur. PENDING oyun içi kayıtlar bilinçlidir: kaynak dosyası, VPK varlığı ve mock test, oyunda doğru çalışma iddiası değildir.
 
-İlerleme hedefi için ortak seviye-50 XP/başlangıç sistemi ve 40 kahramanın tümünde beş yuvaya ait KV rütbe kapıları uygulandı. Q/W/E/pasif 1. seviyede açılır ve her seviyede rütbe kazanır; R 5. seviyede açılır ve her beş seviyede rütbe kazanır. Oyuncu puanı/HUD ve beceri davranışlarının Dota motorundaki kabulü canlı test bekler.
+İlerleme hedefi için ortak seviye-50 XP/başlangıç sistemi ve 41 kahramanın tümünde beş yuvaya ait KV rütbe kapıları uygulandı. Q/W/E/pasif 1. seviyede açılır ve her seviyede rütbe kazanır; R 5. seviyede açılır ve her beş seviyede rütbe kazanır. Oyuncu puanı/HUD ve beceri davranışlarının Dota motorundaki kabulü canlı test bekler.
 
 | Kahraman | Proje rolü | Çalışma talimatı | Skill referansı ve kabul kayıtları |
 | --- | --- | --- | --- |
@@ -48,13 +48,7 @@ Her skill görevinde ilgili kahramanın **AGENTS.md** ve **ABILITIES.md** dosyal
 | Jakiro | Support | [AGENTS.md](jakiro/AGENTS.md) | [ABILITIES.md](jakiro/ABILITIES.md) |
 | Vengeful Spirit | Support | [AGENTS.md](vengefulspirit/AGENTS.md) | [ABILITIES.md](vengefulspirit/ABILITIES.md) |
 | Lich | Support | [AGENTS.md](lich/AGENTS.md) | [ABILITIES.md](lich/ABILITIES.md) |
-
-## Kadro genişlemesi — kaynak araştırması
-
-Sahip tarafından ilk yeni kahraman olarak seçilen [Necrophos](necrolyte/ABILITIES.md)
-([çalışma kuralları](necrolyte/AGENTS.md)) henüz üretim kadrosunda değildir.
-Dört ekleme hedefi mevcut40 kahramanı koruyarak44'e genişler; yalnız üretime
-eklenen kahramanlar yukarıdaki generated inventory kontrollerine dahil edilir.
+| Necrophos | Mage | [AGENTS.md](necrolyte/AGENTS.md) | [ABILITIES.md](necrolyte/ABILITIES.md) |
 
 ## Bakım
 

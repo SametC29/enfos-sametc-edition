@@ -4385,6 +4385,117 @@
           "hasParticle": false
         }
       ]
+    },
+    {
+      "id": "npc_dota_hero_necrolyte",
+      "role": "Mage",
+      "abilities": [
+        {
+          "slot": 1,
+          "id": "enfos_necro_death_pulse",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "necrolyte_death_pulse",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "area_of_effect": "500",
+            "heal": "70 90 110 130 148 166 184 202 220 238",
+            "projectile_speed": "400",
+            "AbilityCooldown": "8 7 6 5 5 5 4.75 4.75 4.5 4.5"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 2,
+          "id": "enfos_necro_ghost_shroud",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "necrolyte_ghost_shroud",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "duration": "3 3.5 4 4.5 4.5 4.6 4.7 4.8 4.9 5",
+            "heal_bonus": "45 55 65 75 77 79 81 83 85 87",
+            "enemies_negative_heal_bonus_as_pct_of_self": "0",
+            "movement_speed": "16 19 22 25 26 27 28 29 30 31",
+            "movement_transfer": "0",
+            "slow_aoe": "700",
+            "bonus_damage": "-20",
+            "AbilityCooldown": "28 24 20 16 16 15.5 15 14.5 14 13.5"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 3,
+          "id": "enfos_necro_heartstopper_aura",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_AURA",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "necrolyte_heartstopper_aura",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "aura_radius": "700",
+            "aura_damage": "0.8 1.1 1.4 1.6 1.75 1.9 2.0 2.1 2.2 2.3",
+            "heal_reduction_pct": "0",
+            "heal_regen_to_damage": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        },
+        {
+          "slot": 4,
+          "id": "enfos_necro_reapers_scythe",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "necrolyte_reapers_scythe",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "damage_per_health": "0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90",
+            "stun_duration": "1.5",
+            "hp_per_kill": "0",
+            "mana_per_kill": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 5,
+          "id": "enfos_necro_sadist",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "necrolyte_sadist",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "regen": "1.0 1.2 1.4 1.6 1.8 2.0 2.2 2.4 2.6 2.8",
+            "bonus_aoe": "0",
+            "bonus_spell_amp": "0",
+            "hero_multiplier": "4",
+            "regen_duration": "4"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        }
+      ]
     }
   ]
 }

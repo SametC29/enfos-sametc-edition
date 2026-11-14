@@ -75,11 +75,11 @@ for(const [id,hero] of Object.entries(heroes).filter(([,h])=>h.Role)){
   }
   rows.push({id,role:hero.Role,abilities:kit});
 }
-if(rows.length!==40 || rows.flatMap(h=>h.abilities).length!==200) throw new Error('Expected 40 heroes and 200 abilities');
+if(rows.length!==41 || rows.flatMap(h=>h.abilities).length!==205) throw new Error('Expected 41 heroes and 205 abilities');
 if(/GetAverageTrueAttackDamage\s*\(\s*\)/.test(source)) throw new Error('Unsafe zero-argument attack damage query');
 const report={scope:'Structural inventory and follow-up candidates; see rank-matrix tests for mocked runtime coverage. Unreferenced fields may be legacy aliases or native metadata, not necessarily bugs.',heroes:rows};
 const json=JSON.stringify(report,null,2)+'\n';
 const file='docs/audit/HERO_ABILITY_CONTRACTS.json';
 if(process.argv.includes('--write'))fs.writeFileSync(file,json);
 else if(fs.readFileSync(file,'utf8')!==json)throw new Error('Stale hero inventory: node tools/audit_heroes_deep.mjs --write');
-console.log(`PASS 40 heroes / 200 ability entrypoints; ${rows.flatMap(h=>h.abilities).filter(a=>a.unreferencedSpecials.length).length} abilities retain unreferenced-field review candidates (not certified bugs); ${rows.flatMap(h=>h.abilities).filter(a=>a.legacyLuaSpecials.length).length} abilities have Lua-read values only in legacy AbilitySpecial rows (static warning, verify in engine).`);
+console.log(`PASS ${rows.length} heroes / ${rows.flatMap(h=>h.abilities).length} ability entrypoints; ${rows.flatMap(h=>h.abilities).filter(a=>a.unreferencedSpecials.length).length} abilities retain unreferenced-field review candidates (not certified bugs); ${rows.flatMap(h=>h.abilities).filter(a=>a.legacyLuaSpecials.length).length} abilities have Lua-read values only in legacy AbilitySpecial rows (static warning, verify in engine).`);

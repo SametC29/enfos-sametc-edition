@@ -10,6 +10,7 @@ const heroes = parseKV(fs.readFileSync('game/scripts/npc/npc_heroes_custom.txt',
 const abilities = parseKV(fs.readFileSync('game/scripts/npc/npc_abilities_custom.txt', 'utf8')).DOTAAbilities;
 const names = JSON.parse(fs.readFileSync('localization/english.json', 'utf8')).Tokens;
 const snapshot = JSON.parse(fs.readFileSync('docs/audit/HERO_REFERENCE_SOURCE_SNAPSHOT.json', 'utf8'));
+const necrophos = JSON.parse(fs.readFileSync('docs/audit/NECROPHOS_NATIVE_SOURCE_2026-10-25.json', 'utf8'));
 const contracts = JSON.parse(fs.readFileSync('docs/audit/HERO_ABILITY_CONTRACTS.json', 'utf8'));
 const rows = Object.entries(heroes).filter(([, h]) => h.Role);
 const start = '<!-- BEGIN GENERATED INVENTORY -->', end = '<!-- END GENERATED INVENTORY -->';
@@ -18,7 +19,9 @@ const root = 'docs/heroes';
 const evidenceAreas = ['Gameplay', 'Targeting', 'Ranks', 'VFX', 'SFX', 'Animation', 'Modifiers', 'Precache', 'Cleanup', 'Boss', 'Upgrades', 'Localization', 'Performance', 'Reconnect', 'VConsole'];
 
 function inventory(id, hero) {
-  const native = snapshot.heroes.find(h => h.id === id);
+  const isNecrophos = id === 'npc_dota_hero_necrolyte';
+  const native = isNecrophos ? necrophos : snapshot.heroes.find(h => h.id === id);
+  const build = isNecrophos ? necrophos.build : snapshot.build;
   if (!native) throw new Error(`Missing native source record: ${id}`);
   const table = [start, '## Current inventory (generated; not certification)', '',
     `Hero: \`${id}\`; role: ${hero.Role}. Progression target: hero level 50 / all five abilities 10 total ranks; the KV rank inventory below and runtime unlock acceptance are tracked separately.`, '',
@@ -34,8 +37,8 @@ function inventory(id, hero) {
   table.push('', `Source: [hero KV](../../../game/scripts/npc/npc_heroes_custom.txt), [ability KV](../../../game/scripts/npc/npc_abilities_custom.txt), ${luaLinks}, [structural contracts](../../audit/HERO_ABILITY_CONTRACTS.json).`, '',
     '### Installed native source (not a custom-slot mapping)', '',
     `Source: \`${native.source}\`; status: ${native.status}; SHA256: \`${native.sha256 ?? 'PENDING'}\`.`,
-    `Installed build: ClientVersion=${snapshot.build.ClientVersion}; SourceRevision=${snapshot.build.SourceRevision}; ${snapshot.build.VersionDate}. Snapshot observation UTC: ${snapshot.observedAt}.`,
-    'Archive provenance: [source snapshot](../../audit/HERO_REFERENCE_SOURCE_SNAPSHOT.json). Re-read installed resources after a patch.', '',
+    `Installed build: ClientVersion=${build.ClientVersion}; SourceRevision=${build.SourceRevision}; ${build.VersionDate}. Snapshot observation UTC: ${isNecrophos ? necrophos.observedDate : snapshot.observedAt}.`,
+    `Archive provenance: [source snapshot](../../audit/${isNecrophos ? 'NECROPHOS_NATIVE_SOURCE_2026-10-25.json' : 'HERO_REFERENCE_SOURCE_SNAPSHOT.json'}). Re-read installed resources after a patch.`, '',
     '| Native field | Observed value |', '| --- | --- |');
   for (const [key, value] of Object.entries(native.fields ?? {})) table.push(`| ${key} | \`${cell(value)}\` |`);
   table.push('', '### Per-ability review leads', '');

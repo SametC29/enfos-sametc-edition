@@ -1,6 +1,8 @@
 {
   "Language": "SChinese",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_scepter_description": "竭心光环每秒附加相当于瘟疫法师生命恢复50%的伤害。",
+    "npc_dota_hero_necrolyte": "瘟疫法师",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura": "竭心光环",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_Description": "附近敌人每秒损失其最大生命值的{{aura_damage|percent}}。神杖根据瘟疫法师的生命恢复提供额外伤害。",
     "DOTA_Tooltip_Ability_enfos_necro_reapers_scythe": "死神镰刀",

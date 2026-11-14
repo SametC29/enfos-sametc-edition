@@ -1,6 +1,8 @@
 {
   "Language": "Turkish",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_scepter_description": "Kalp Durduran Aura saniyede Necrophos’un can yenilenmesinin %50’si kadar ek hasar verir.",
+    "npc_dota_hero_necrolyte": "Necrophos",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura": "Kalp Durduran Aura",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_Description": "Yakındaki düşmanlar saniyede azami canlarının {{aura_damage|percent}} kadarını kaybeder. Scepter, Necrophos’un can yenilenmesine bağlı ek hasar verir.",
     "DOTA_Tooltip_Ability_enfos_necro_reapers_scythe": "Azrail’in Tırpanı",

@@ -89,8 +89,8 @@ test('silencer wave creep uses a model path confirmed in the installed base-game
 });
 test('every hero exposes correct ultimate/evolution contracts and migrated Enfos passives stay distinct from Dota innates',()=>{
   const heroes=read('npc_heroes_custom.txt').DOTAHeroes,abilities=read('npc_abilities_custom.txt').DOTAAbilities;
-  const separatedEnfosPassives=new Set(['npc_dota_hero_sven','npc_dota_hero_juggernaut','npc_dota_hero_axe','npc_dota_hero_bristleback','npc_dota_hero_centaur','npc_dota_hero_crystal_maiden','npc_dota_hero_dazzle','npc_dota_hero_drow_ranger','npc_dota_hero_legion_commander','npc_dota_hero_lina','npc_dota_hero_omniknight','npc_dota_hero_phantom_assassin','npc_dota_hero_sniper','npc_dota_hero_skeleton_king','npc_dota_hero_tidehunter','npc_dota_hero_zuus','npc_dota_hero_witch_doctor','npc_dota_hero_dragon_knight','npc_dota_hero_pudge','npc_dota_hero_slark','npc_dota_hero_ursa','npc_dota_hero_monkey_king','npc_dota_hero_troll_warlord','npc_dota_hero_chaos_knight','npc_dota_hero_antimage','npc_dota_hero_faceless_void','npc_dota_hero_medusa','npc_dota_hero_terrorblade','npc_dota_hero_storm_spirit','npc_dota_hero_leshrac','npc_dota_hero_invoker','npc_dota_hero_puck','npc_dota_hero_lion','npc_dota_hero_jakiro','npc_dota_hero_vengefulspirit','npc_dota_hero_lich','npc_dota_hero_luna','npc_dota_hero_nevermore','npc_dota_hero_shadow_shaman','npc_dota_hero_abyssal_underlord']);
-  assert.equal(Object.keys(heroes).length,40);
+  const separatedEnfosPassives=new Set(['npc_dota_hero_sven','npc_dota_hero_juggernaut','npc_dota_hero_axe','npc_dota_hero_bristleback','npc_dota_hero_centaur','npc_dota_hero_crystal_maiden','npc_dota_hero_dazzle','npc_dota_hero_drow_ranger','npc_dota_hero_legion_commander','npc_dota_hero_lina','npc_dota_hero_omniknight','npc_dota_hero_phantom_assassin','npc_dota_hero_sniper','npc_dota_hero_skeleton_king','npc_dota_hero_tidehunter','npc_dota_hero_zuus','npc_dota_hero_witch_doctor','npc_dota_hero_dragon_knight','npc_dota_hero_pudge','npc_dota_hero_slark','npc_dota_hero_ursa','npc_dota_hero_monkey_king','npc_dota_hero_troll_warlord','npc_dota_hero_chaos_knight','npc_dota_hero_antimage','npc_dota_hero_faceless_void','npc_dota_hero_medusa','npc_dota_hero_terrorblade','npc_dota_hero_storm_spirit','npc_dota_hero_leshrac','npc_dota_hero_invoker','npc_dota_hero_puck','npc_dota_hero_lion','npc_dota_hero_jakiro','npc_dota_hero_vengefulspirit','npc_dota_hero_lich','npc_dota_hero_luna','npc_dota_hero_nevermore','npc_dota_hero_shadow_shaman','npc_dota_hero_abyssal_underlord','npc_dota_hero_necrolyte']);
+  assert.equal(Object.keys(heroes).length,41);
   assert.equal(separatedEnfosPassives.size,Object.keys(heroes).length,'every roster hero needs an Enfos passive separate from Dota innate metadata');
   for(const [id,h] of Object.entries(heroes)){
     for(const slot of ['Ability1','Ability2','Ability3','Ability4','Ability5'])assert.equal(abilities[h[slot]].MaxLevel,'10',`${id} ${slot} must expose ten total ranks`);
@@ -119,7 +119,7 @@ test('every hero exposes correct ultimate/evolution contracts and migrated Enfos
     assert.equal(abilities[h.Ability5].Innate,undefined,id+': Enfos passive must not be marked as Dota innate');
     assert.ok(abilities[h.Ability5].AbilityBehavior?.includes('DOTA_ABILITY_BEHAVIOR_PASSIVE'),id+': fifth Enfos ability must be passive');
     assert.equal(abilities[h.Ability4].AbilityType,'DOTA_ABILITY_TYPE_ULTIMATE',id);
-    const scepterAbility=['npc_dota_hero_slark','npc_dota_hero_antimage','npc_dota_hero_storm_spirit'].includes(id)?h.Ability2:id==='npc_dota_hero_tidehunter'?h.Ability1:['npc_dota_hero_lich','npc_dota_hero_vengefulspirit','npc_dota_hero_bristleback'].includes(id)?h.Ability3:h.Ability4;
+    const scepterAbility=['npc_dota_hero_slark','npc_dota_hero_antimage','npc_dota_hero_storm_spirit'].includes(id)?h.Ability2:id==='npc_dota_hero_tidehunter'?h.Ability1:['npc_dota_hero_lich','npc_dota_hero_vengefulspirit','npc_dota_hero_bristleback','npc_dota_hero_necrolyte'].includes(id)?h.Ability3:h.Ability4;
     assert.equal(abilities[scepterAbility].HasScepterUpgrade,'1',id);
     if(id==='npc_dota_hero_antimage'){assert.equal(abilities[h.Ability1].HasScepterUpgrade,'1');assert.equal(abilities[h.Ability4].HasScepterUpgrade,undefined);assert.equal(abilities[h.Ability5].HasShardUpgrade,undefined);}
     if(id==='npc_dota_hero_tidehunter') assert.equal(abilities[h.Ability4].HasScepterUpgrade,undefined,'Ravage must not advertise the removed generic Scepter');
@@ -134,6 +134,9 @@ test('every hero exposes correct ultimate/evolution contracts and migrated Enfos
     if(id==='npc_dota_hero_dragon_knight'){
       assert.equal(abilities[h.Ability4].HasShardUpgrade,'1','Native Fireball upgrade belongs to Dragon Form');
       assert.equal(abilities[h.Ability5].HasShardUpgrade,undefined,'Wyrm Vigor must not advertise removed Tank Shard');
+    }else if(id==='npc_dota_hero_necrolyte'){
+      assert.equal(h.Ability6,'generic_hidden','Death Seeker stays hidden until its Death Pulse provider is integrated');
+      assert.equal(abilities[h.Ability5].HasShardUpgrade,undefined,'Sadist must not advertise a generic Shard');
     }else assert.equal(abilities[shardAbility].HasShardUpgrade,'1',id);
     if(id==='npc_dota_hero_vengefulspirit'){
       assert.equal(abilities[h.Ability5].HasShardUpgrade,undefined,'Retribution must not advertise unrelated healing');
@@ -166,7 +169,7 @@ test('every hero exposes correct ultimate/evolution contracts and migrated Enfos
     for(const lang of ['turkish','english','russian','schinese']){
       const tokens=JSON.parse(fs.readFileSync('localization/'+lang+'.json','utf8')).Tokens;
       assert.ok(tokens['DOTA_Tooltip_Ability_'+scepterAbility+'_scepter_description']);
-      assert.ok(tokens['DOTA_Tooltip_Ability_'+shardAbility+'_shard_description']);
+      if (id !== 'npc_dota_hero_necrolyte') assert.ok(tokens['DOTA_Tooltip_Ability_'+shardAbility+'_shard_description']);
     }
   }
   assert.equal(Object.keys(abilities).filter(id=>id.startsWith('special_bonus_enfos_')).length,0,'removed talent abilities must not remain in KV');

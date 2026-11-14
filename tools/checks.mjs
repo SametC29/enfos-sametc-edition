@@ -326,7 +326,7 @@ check('hero kit behavior regressions', () => {
   console.log(result.stdout);
   if (result.status !== 0 || result.stderr || !result.stdout.includes('hero kit regression tests passed')) throw new Error('Hero kit regression tests failed: ' + result.stderr);
 });
-check('all 200 abilities and owned modifiers mock execution (not engine acceptance)', () => {
+check('all roster abilities and owned modifiers mock execution (not engine acceptance)', () => {
   const result = spawnSync(process.execPath, ['tools/test_real_abilities.mjs'], { encoding: 'utf8' });
   console.log(result.stdout);
   if (result.status !== 0 || result.stderr || !result.stdout.includes('Ability/modifier smoke checks passed; engine behavior not certified.')) {
@@ -409,7 +409,11 @@ check('Lua ability entrypoints and authoritative hero references', () => {
   }
   const counts={};
   for (const h of Object.values(roster)) counts[h.Role]=(counts[h.Role]||0)+1;
-  if (Object.keys(roster).length!==40 || Object.values(counts).some(n=>n!==8)) throw new Error('Expected 8 heroes per role');
+  const expected = { Tank: 8, Fighter: 8, Carry: 8, Mage: 9, Support: 8 };
+  if (Object.keys(counts).length !== Object.keys(expected).length ||
+      Object.entries(expected).some(([role, count]) => counts[role] !== count)) {
+    throw new Error('Expected 41 heroes, including 9 Mages');
+  }
   for (const [id,a] of Object.entries(abilities)) if (a.BaseClass==='ability_lua') {
     const source=fs.readFileSync('game/scripts/vscripts/'+a.ScriptFile+'.lua','utf8');
     if (!source.includes(id+'=class({})')) throw new Error('Missing Lua entrypoint '+id);

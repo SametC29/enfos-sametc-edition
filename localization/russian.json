@@ -1,6 +1,8 @@
 {
   "Language": "Russian",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_scepter_description": "Аура остановки сердца наносит дополнительный урон в секунду в размере 50% восстановления здоровья героя.",
+    "npc_dota_hero_necrolyte": "Necrophos",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura": "Аура остановки сердца",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_Description": "Ближайшие враги теряют {{aura_damage|percent}} максимального здоровья в секунду. Скипетр добавляет урон, зависящий от восстановления здоровья Necrophos.",
     "DOTA_Tooltip_Ability_enfos_necro_reapers_scythe": "Коса жнеца",

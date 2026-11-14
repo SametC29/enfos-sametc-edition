@@ -1,6 +1,8 @@
 {
   "Language": "English",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_scepter_description": "Heartstopper Aura adds damage equal to 50% of Necrophos’s health regeneration per second.",
+    "npc_dota_hero_necrolyte": "Necrophos",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura": "Heartstopper Aura",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_Description": "Nearby enemies lose {{aura_damage|percent}} of their maximum health per second. Scepter adds damage based on Necrophos’s health regeneration.",
     "DOTA_Tooltip_Ability_enfos_necro_reapers_scythe": "Reaper’s Scythe",

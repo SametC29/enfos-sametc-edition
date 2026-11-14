@@ -266,7 +266,8 @@ end
 modifier_enfos_scepter_upgrade = class({})
 local function uses_necrophos_scepter(modifier)
     local hero = modifier.GetParent and modifier:GetParent()
-    return hero and hero.FindAbilityByName and hero:FindAbilityByName("enfos_necro_heartstopper_aura") ~= nil
+    return hero and hero.GetUnitName and hero:GetUnitName() == "npc_dota_hero_necrolyte"
+        and hero.FindAbilityByName and hero:FindAbilityByName("enfos_necro_heartstopper_aura") ~= nil
 end
 function modifier_enfos_scepter_upgrade:IsHidden()
     if uses_necrophos_scepter(self) then return true end

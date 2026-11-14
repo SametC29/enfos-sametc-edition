@@ -45,4 +45,5 @@
 	"npc_dota_hero_jakiro"		"1"
 	"npc_dota_hero_vengefulspirit"		"1"
 	"npc_dota_hero_lich"		"1"
+	"npc_dota_hero_necrolyte"	"1"
 }

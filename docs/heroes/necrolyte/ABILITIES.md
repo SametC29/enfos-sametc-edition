@@ -1,6 +1,155 @@
 # Necrophos — first expansion hero
 
-Status: PARTIAL SOURCE IMPLEMENTATION. All five ten-rank definitions are present. The Shard provider and roster integration remain open. Proposed Enfos role: Mage, with sustained magic damage, self-sustain and a missing-health finisher.
+Status: IMPLEMENTED BUT NOT ENGINE-VERIFIED for the base kit and roster. Necrophos is registered as a Mage with five ten-rank abilities. The Shard provider remains open.
+
+<!-- BEGIN GENERATED INVENTORY -->
+## Current inventory (generated; not certification)
+
+Hero: `npc_dota_hero_necrolyte`; role: Mage. Progression target: hero level 50 / all five abilities 10 total ranks; the KV rank inventory below and runtime unlock acceptance are tracked separately.
+
+| Slot | Stable ability ID | Current explicit MaxLevel | Behavior | Script | Icon (not native counterpart proof) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `enfos_necro_death_pulse` | 10 | DOTA_ABILITY_BEHAVIOR_NO_TARGET | NOT_EXPLICIT | necrolyte_death_pulse |
+| 2 | `enfos_necro_ghost_shroud` | 10 | DOTA_ABILITY_BEHAVIOR_NO_TARGET \| DOTA_ABILITY_BEHAVIOR_IMMEDIATE | NOT_EXPLICIT | necrolyte_ghost_shroud |
+| 3 | `enfos_necro_heartstopper_aura` | 10 | DOTA_ABILITY_BEHAVIOR_PASSIVE \| DOTA_ABILITY_BEHAVIOR_AURA | NOT_EXPLICIT | necrolyte_heartstopper_aura |
+| 4 | `enfos_necro_reapers_scythe` | 10 | DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | NOT_EXPLICIT | necrolyte_reapers_scythe |
+| 5 | `enfos_necro_sadist` | 10 | DOTA_ABILITY_BEHAVIOR_PASSIVE | NOT_EXPLICIT | necrolyte_sadist |
+
+Source: [hero KV](../../../game/scripts/npc/npc_heroes_custom.txt), [ability KV](../../../game/scripts/npc/npc_abilities_custom.txt), native mechanics (no Lua ability wrappers), [structural contracts](../../audit/HERO_ABILITY_CONTRACTS.json).
+
+### Installed native source (not a custom-slot mapping)
+
+Source: `scripts/npc/heroes/npc_dota_hero_necrolyte.txt`; status: FILE_VERIFIED_NOT_ENGINE_VERIFIED; SHA256: `b905095b209dcb1cead2ac8480fe66c57920571dc1b91e4e01df0e7fa34fa31b`.
+Installed build: ClientVersion=6967; SourceRevision=11168076; Oct 24 2026. Snapshot observation UTC: 2026-10-25.
+Archive provenance: [source snapshot](../../audit/NECROPHOS_NATIVE_SOURCE_2026-10-25.json). Re-read installed resources after a patch.
+
+| Native field | Observed value |
+| --- | --- |
+
+### Per-ability review leads
+
+- `enfos_necro_death_pulse`: cast/impact/modifier contract and lifetime.
+- `enfos_necro_ghost_shroud`: cast/impact/modifier contract and lifetime.
+- `enfos_necro_heartstopper_aura`: intrinsic modifier, Break/illusion behavior, live rank refresh.
+- `enfos_necro_reapers_scythe`: target flags, immunity, spell block/reflect if applicable, target loss; ultimate unlock curve, Scepter/Blessing and boss burst.
+- `enfos_necro_sadist`: Enfos passive free starting rank, native innate separation, respawn/point budget; intrinsic modifier, Break/illusion behavior, live rank refresh.
+
+<!-- END GENERATED INVENTORY -->
+
+## Slot 1: `enfos_necro_death_pulse`
+
+Classification: TUNE
+
+| Area | Status | Evidence / next proof |
+| --- | --- | --- |
+| Gameplay | PENDING | Test damage and healing projectile impacts on grouped creeps and allies. |
+| Targeting | PENDING | Test valid targets and immunity against the native cast rules. |
+| Ranks | PENDING | Check the first and tenth ranks and the paid point budget in Dota. |
+| VFX | PENDING | Observe native effects on cast and impact. |
+| SFX | PENDING | Listen for native audio, including repeated casts. |
+| Animation | PENDING | Verify native model presentation in Dota. |
+| Modifiers | PENDING | Inspect native state and interactions in the Tools arena. |
+| Precache | PENDING | Check first use after a clean launch for missing resources. |
+| Cleanup | PENDING | Check death and repeated use for lingering effects. |
+| Boss | PENDING | Measure the relevant effect against a Boss. |
+| Upgrades | PENDING | Check the kit before and after Shard, Scepter and Blessing. |
+| Localization | PENDING | Inspect native HUD rendering in each supported locale. |
+| Performance | PENDING | Observe performance in a dense wave. |
+| Reconnect | PENDING | Check rank, item and modifier state after reconnect. |
+| VConsole | PENDING | Review owner runtime logs for errors. |
+
+
+## Slot 2: `enfos_necro_ghost_shroud`
+
+Classification: TUNE
+
+| Area | Status | Evidence / next proof |
+| --- | --- | --- |
+| Gameplay | PENDING | Test ethereal state, dispel and restoration amplification. |
+| Targeting | PENDING | Test valid targets and immunity against the native cast rules. |
+| Ranks | PENDING | Check the first and tenth ranks and the paid point budget in Dota. |
+| VFX | PENDING | Observe native effects on cast and impact. |
+| SFX | PENDING | Listen for native audio, including repeated casts. |
+| Animation | PENDING | Verify native model presentation in Dota. |
+| Modifiers | PENDING | Inspect native state and interactions in the Tools arena. |
+| Precache | PENDING | Check first use after a clean launch for missing resources. |
+| Cleanup | PENDING | Check death and repeated use for lingering effects. |
+| Boss | PENDING | Measure the relevant effect against a Boss. |
+| Upgrades | PENDING | Check the kit before and after Shard, Scepter and Blessing. |
+| Localization | PENDING | Inspect native HUD rendering in each supported locale. |
+| Performance | PENDING | Observe performance in a dense wave. |
+| Reconnect | PENDING | Check rank, item and modifier state after reconnect. |
+| VConsole | PENDING | Review owner runtime logs for errors. |
+
+
+## Slot 3: `enfos_necro_heartstopper_aura`
+
+Classification: TUNE
+
+| Area | Status | Evidence / next proof |
+| --- | --- | --- |
+| Gameplay | PENDING | Measure sustained normal-creep and Boss damage with and without Scepter. |
+| Targeting | PENDING | Test valid targets and immunity against the native cast rules. |
+| Ranks | PENDING | Check the first and tenth ranks and the paid point budget in Dota. |
+| VFX | PENDING | Observe native effects on cast and impact. |
+| SFX | PENDING | Listen for native audio, including repeated casts. |
+| Animation | PENDING | Verify native model presentation in Dota. |
+| Modifiers | PENDING | Inspect native state and interactions in the Tools arena. |
+| Precache | PENDING | Check first use after a clean launch for missing resources. |
+| Cleanup | PENDING | Check death and repeated use for lingering effects. |
+| Boss | PENDING | Measure the relevant effect against a Boss. |
+| Upgrades | PENDING | Check the kit before and after Shard, Scepter and Blessing. |
+| Localization | PENDING | Inspect native HUD rendering in each supported locale. |
+| Performance | PENDING | Observe performance in a dense wave. |
+| Reconnect | PENDING | Check rank, item and modifier state after reconnect. |
+| VConsole | PENDING | Review owner runtime logs for errors. |
+
+
+## Slot 4: `enfos_necro_reapers_scythe`
+
+Classification: PVE-CONVERT
+
+| Area | Status | Evidence / next proof |
+| --- | --- | --- |
+| Gameplay | PENDING | Test normal-creep targeting and delayed Boss damage. |
+| Targeting | PENDING | Test valid targets and immunity against the native cast rules. |
+| Ranks | PENDING | Check the first and tenth ranks and the paid point budget in Dota. |
+| VFX | PENDING | Observe native effects on cast and impact. |
+| SFX | PENDING | Listen for native audio, including repeated casts. |
+| Animation | PENDING | Verify native model presentation in Dota. |
+| Modifiers | PENDING | Inspect native state and interactions in the Tools arena. |
+| Precache | PENDING | Check first use after a clean launch for missing resources. |
+| Cleanup | PENDING | Check death and repeated use for lingering effects. |
+| Boss | PENDING | Measure the relevant effect against a Boss. |
+| Upgrades | PENDING | Check the kit before and after Shard, Scepter and Blessing. |
+| Localization | PENDING | Inspect native HUD rendering in each supported locale. |
+| Performance | PENDING | Observe performance in a dense wave. |
+| Reconnect | PENDING | Check rank, item and modifier state after reconnect. |
+| VConsole | PENDING | Review owner runtime logs for errors. |
+
+
+## Slot 5: `enfos_necro_sadist`
+
+Classification: TUNE
+
+| Area | Status | Evidence / next proof |
+| --- | --- | --- |
+| Gameplay | PENDING | Confirm kill stacks, expiration and starting rank without spending a point. |
+| Targeting | PENDING | Test valid targets and immunity against the native cast rules. |
+| Ranks | PENDING | Check the first and tenth ranks and the paid point budget in Dota. |
+| VFX | PENDING | Observe native effects on cast and impact. |
+| SFX | PENDING | Listen for native audio, including repeated casts. |
+| Animation | PENDING | Verify native model presentation in Dota. |
+| Modifiers | PENDING | Inspect native state and interactions in the Tools arena. |
+| Precache | PENDING | Check first use after a clean launch for missing resources. |
+| Cleanup | PENDING | Check death and repeated use for lingering effects. |
+| Boss | PENDING | Measure the relevant effect against a Boss. |
+| Upgrades | PENDING | Check the kit before and after Shard, Scepter and Blessing. |
+| Localization | PENDING | Inspect native HUD rendering in each supported locale. |
+| Performance | PENDING | Observe performance in a dense wave. |
+| Reconnect | PENDING | Check rank, item and modifier state after reconnect. |
+| VConsole | PENDING | Review owner runtime logs for errors. |
+
 
 ## Verified source and limitations
 
@@ -33,8 +182,8 @@ R uses a native alias with HERO and BASIC as target types. The authored missing-
 - Q/Shard Death Seeker links to exact `necrolyte_death_pulse`; native name lookup under aliases must use the existing reviewed provider pattern if required. Do not assume icon or BaseClass aliases satisfy exact-name links.
 - E Scepter `heal_regen_to_damage` adds50; native owns this interaction. Generic Mage/ultimate upgrades must not silently stack as a substitute for native Scepter/Shard.
 - Sadist innate flags are NOT_LEARNABLE/HIDDEN/FORCE_NO_INNATE_UI. D must expose ten paid/free ranks without receiving a second automatic innate or consuming its free starting point. Native rank and hero-level scaling need an explicit curve.
-- Selection whitelist, custom hero KV, generated server roster, UI and count/role gates currently describe40 heroes. Necrophos integration requires41 (Mage9, other roles8) as the first incremental roster, then44 after three selections. Preserve exact validation rather than disable it.
-- Dossier inventory/source snapshot/contracts and four-language names/tooltips must be extended with the actual implementation. This discovery dossier deliberately has no generated production inventory.
+- Selection whitelist, hero KV, generated server roster and exact roster checks now include Necrophos as the ninth Mage and 41st hero. The other roles each have eight members. The final three additions bring the roster to 44.
+- The generated inventory, structural contract, hero name and five skill descriptions now cover the implemented base kit. In-game selection and UI acceptance remain pending.
 
 ## Reference review / provenance
 
