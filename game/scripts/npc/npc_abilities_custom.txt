@@ -6333,4 +6333,83 @@
 			"AbilityCooldown" "28 24 20 16 16 15.5 15 14.5 14 13.5"
 		}
 	}
+
+	"enfos_necro_heartstopper_aura"
+	{
+		"BaseClass" "necrolyte_heartstopper_aura"
+		"AbilityTextureName" "necrolyte_heartstopper_aura"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_AURA"
+		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_YES"
+		"SpellDispellableType" "SPELL_DISPELLABLE_NO"
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_3"
+		"IsBreakable" "1"
+		"HasScepterUpgrade" "1"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+		"AbilityValues"
+		{
+			"aura_radius" { "value" "700" "affected_by_aoe_increase" "1" }
+			"aura_damage"
+			{
+				"value" "0.8 1.1 1.4 1.6 1.75 1.9 2.0 2.1 2.2 2.3"
+				"DamageTypeTooltip" "DAMAGE_TYPE_NONE"
+				"CalculateSpellDamageTooltip" "0"
+				"display_type" "kMagicalDamagePercentage"
+			}
+			"heal_reduction_pct" "0"
+			"heal_regen_to_damage" { "value" "0" "special_bonus_scepter" "+50" }
+		}
+	}
+
+	"enfos_necro_reapers_scythe"
+	{
+		"BaseClass" "necrolyte_reapers_scythe"
+		"AbilityTextureName" "necrolyte_reapers_scythe"
+		"AbilityType" "DOTA_ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType" "SPELL_DISPELLABLE_NO"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"FightRecapLevel" "2"
+		"AbilitySound" "Hero_Necrolyte.ReapersScythe.Target"
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_4"
+		"AbilityCastPoint" "0.45"
+		"AbilityCastRange" "600"
+		"AbilityCooldown" "100 95 90 85 80 75 70 65 60 55"
+		"AbilityManaCost" "250 275 300 325 350 375 400 425 450 475"
+		"MaxLevel" "10"
+		"RequiredLevel" "5"
+		"LevelsBetweenUpgrades" "5"
+		"AbilityValues"
+		{
+			"damage_per_health" "0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90"
+			"stun_duration" "1.5"
+			"hp_per_kill" "0"
+			"mana_per_kill" "0"
+		}
+	}
+
+	"enfos_necro_sadist"
+	{
+		"BaseClass" "necrolyte_sadist"
+		"AbilityTextureName" "necrolyte_sadist"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"IsBreakable" "1"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+		"AbilityValues"
+		{
+			"regen" "1.0 1.2 1.4 1.6 1.8 2.0 2.2 2.4 2.6 2.8"
+			"bonus_aoe" "0"
+			"bonus_spell_amp" "0"
+			"hero_multiplier" "4"
+			"regen_duration" "4"
+		}
+	}
 }

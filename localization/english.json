@@ -1,6 +1,12 @@
 {
   "Language": "English",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura": "Heartstopper Aura",
+    "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_Description": "Nearby enemies lose {{aura_damage|percent}} of their maximum health per second. Scepter adds damage based on Necrophos’s health regeneration.",
+    "DOTA_Tooltip_Ability_enfos_necro_reapers_scythe": "Reaper’s Scythe",
+    "DOTA_Tooltip_Ability_enfos_necro_reapers_scythe_Description": "Stuns an enemy, then deals magical damage equal to {{damage_per_health}} times its missing health.",
+    "DOTA_Tooltip_Ability_enfos_necro_sadist": "Sadist",
+    "DOTA_Tooltip_Ability_enfos_necro_sadist_Description": "Killing enemies temporarily grants stacking health and mana regeneration.",
     "DOTA_Tooltip_Ability_enfos_necro_death_pulse": "Death Pulse",
     "DOTA_Tooltip_Ability_enfos_necro_death_pulse_Description": "Fires projectiles that deal {{AbilityDamage}} magical damage to nearby enemies and heal allies for {{heal}} health.",
     "DOTA_Tooltip_Ability_enfos_necro_ghost_shroud": "Ghost Shroud",

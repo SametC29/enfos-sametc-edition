@@ -1,6 +1,12 @@
 {
   "Language": "Russian",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura": "Аура остановки сердца",
+    "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_Description": "Ближайшие враги теряют {{aura_damage|percent}} максимального здоровья в секунду. Скипетр добавляет урон, зависящий от восстановления здоровья Necrophos.",
+    "DOTA_Tooltip_Ability_enfos_necro_reapers_scythe": "Коса жнеца",
+    "DOTA_Tooltip_Ability_enfos_necro_reapers_scythe_Description": "Оглушает врага, затем наносит магический урон в размере {{damage_per_health}} от его недостающего здоровья.",
+    "DOTA_Tooltip_Ability_enfos_necro_sadist": "Садист",
+    "DOTA_Tooltip_Ability_enfos_necro_sadist_Description": "Убийства врагов временно дают суммируемое восстановление здоровья и маны.",
     "DOTA_Tooltip_Ability_enfos_necro_death_pulse": "Импульс смерти",
     "DOTA_Tooltip_Ability_enfos_necro_death_pulse_Description": "Выпускает снаряды, которые наносят ближайшим врагам {{AbilityDamage}} магического урона и восстанавливают союзникам {{heal}} здоровья.",
     "DOTA_Tooltip_Ability_enfos_necro_ghost_shroud": "Призрачный покров",

@@ -264,7 +264,12 @@ end
 
 -- Scepter Major Upgrade Modifier
 modifier_enfos_scepter_upgrade = class({})
+local function uses_necrophos_scepter(modifier)
+    local hero = modifier.GetParent and modifier:GetParent()
+    return hero and hero.FindAbilityByName and hero:FindAbilityByName("enfos_necro_heartstopper_aura") ~= nil
+end
 function modifier_enfos_scepter_upgrade:IsHidden()
+    if uses_necrophos_scepter(self) then return true end
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return true end
     if require('abilities/heroes/storm_spirit/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return true end
     local parent = self.GetParent and self:GetParent()
@@ -288,6 +293,7 @@ function modifier_enfos_scepter_upgrade:DeclareFunctions()
 	}
 end
 function modifier_enfos_scepter_upgrade:GetModifierSpellAmplify_Percentage(event)
+    if uses_necrophos_scepter(self) then return 0 end
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/storm_spirit/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/ursa/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return 0 end
@@ -307,6 +313,7 @@ function modifier_enfos_scepter_upgrade:GetModifierSpellAmplify_Percentage(event
 	return a and a.GetAbilityType and a:GetAbilityType()==DOTA_ABILITY_TYPE_ULTIMATE and 40 or 0
 end
 function modifier_enfos_scepter_upgrade:GetModifierPercentageCooldown(event)
+    if uses_necrophos_scepter(self) then return 0 end
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/storm_spirit/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/ursa/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return 0 end

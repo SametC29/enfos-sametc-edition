@@ -1,6 +1,6 @@
 # Necrophos — first expansion hero
 
-Status: PARTIAL SOURCE IMPLEMENTATION. Death Pulse and Ghost Shroud have ten-rank definitions. Necrophos becomes selectable after the complete kit and roster integration land. Proposed Enfos role: Mage, with sustained magic damage, self-sustain and a missing-health finisher.
+Status: PARTIAL SOURCE IMPLEMENTATION. All five ten-rank definitions are present. The Shard provider and roster integration remain open. Proposed Enfos role: Mage, with sustained magic damage, self-sustain and a missing-health finisher.
 
 ## Verified source and limitations
 
@@ -24,6 +24,10 @@ Q and W use native BaseClass aliases with authored ranks 5–10. Q keeps radius 
 
 Native R base damage_per_health0.7/0.8/0.9, stun1.5, cooldown100, hp_per_kill/mana_per_kill1/2/3. Native reward accumulation must not become an unchecked creep-farming multiplier. Normal creeps and Bosses need explicit expected outcomes; no Elite framework will be added.
 
+E keeps the native aura at radius 700 and reaches its native maximum of 2.3% at rank 10, with lower intermediate values. Its Scepter uses the native 50% regeneration coefficient and the generic Enfos ultimate bonuses are suppressed for heroes that own this alias. Boss health loss and Scepter damage with stacked regeneration remain playtest gates.
+
+R uses a native alias with HERO and BASIC as target types. The authored missing-health coefficient reaches the native maximum of 0.9, with two zeroed per-kill regeneration values to prevent indefinite farming. Verify in the engine that the native cast filter accepts BASIC, damage triggers after the stun and Boss controls apply. D uses one exposed native alias with the passive flag and no explicit Innate flag. It has a four-second regeneration duration and 1.0–2.8 regeneration per stack, plus the native hero multiplier. Verify the engine honors the exposed behavior and awards only the Enfos free rank. All three abilities have four locale entries. Curves are provisional.
+
 ## Dependencies to resolve before enabling
 
 - Q/Shard Death Seeker links to exact `necrolyte_death_pulse`; native name lookup under aliases must use the existing reviewed provider pattern if required. Do not assume icon or BaseClass aliases satisfy exact-name links.
@@ -43,12 +47,12 @@ Online architectural reference: [ModDota scripting introduction](https://moddota
 | Area | Status | Evidence / next proof |
 | --- | --- | --- |
 | Native IDs and KV | FILE_VERIFIED | Build6967 snapshot, seven native definitions; does not prove C++ internals. |
-| Implementation / ten ranks / paid points | PENDING | Q/W definitions authored. E/R/D and selection integration remain. |
+| Implementation / ten ranks / paid points | PENDING | All five definitions authored. Selection and engine rank verification remain. |
 | Normal-creep and Boss targeting / damage | PENDING | Native R excludes BASIC; minimal conversion and bounded Boss interactions need verification. |
 | Shard / Scepter / Blessing | PENDING | Native definitions located; exact-name dependencies unresolved. |
 | VFX / SFX / animation / precache | PENDING | Model and bank existence only; actual casting/cold start/audio/CPs untested. |
 | Lifecycle / Break / dispel / death | PENDING | Native metadata recorded; no engine pass. |
-| Localization EN/TR/RU/zh-CN | PENDING | Q/W generated in all four locales. E/R/D remain. |
+| Localization EN/TR/RU/zh-CN | PENDING | Five skill names and descriptions generated in all four locales. Hero and Shard integration remain. |
 | Selection / multiplayer / reconnect | PENDING | Must preserve authoritative ownership and avoid duplicate passives/providers. |
 | Performance / regression | PENDING | No new production thinkers or scans; implementation still required. |
 | Dota / VConsole | PENDING | Owner testing deferred; game not launched or controlled. |

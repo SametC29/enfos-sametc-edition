@@ -1,6 +1,12 @@
 {
   "Language": "SChinese",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura": "竭心光环",
+    "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_Description": "附近敌人每秒损失其最大生命值的{{aura_damage|percent}}。神杖根据瘟疫法师的生命恢复提供额外伤害。",
+    "DOTA_Tooltip_Ability_enfos_necro_reapers_scythe": "死神镰刀",
+    "DOTA_Tooltip_Ability_enfos_necro_reapers_scythe_Description": "眩晕一名敌人，随后造成其已损失生命值{{damage_per_health}}倍的魔法伤害。",
+    "DOTA_Tooltip_Ability_enfos_necro_sadist": "施虐之心",
+    "DOTA_Tooltip_Ability_enfos_necro_sadist_Description": "击杀敌人会暂时获得可叠加的生命和魔法恢复。",
     "DOTA_Tooltip_Ability_enfos_necro_death_pulse": "死亡脉冲",
     "DOTA_Tooltip_Ability_enfos_necro_death_pulse_Description": "发出弹道，对附近敌人造成{{AbilityDamage}}点魔法伤害，并为友军恢复{{heal}}点生命值。",
     "DOTA_Tooltip_Ability_enfos_necro_ghost_shroud": "幽魂护罩",

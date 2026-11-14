@@ -11,6 +11,9 @@
 export const nativeHeroAbilities = new Map([
   ['enfos_necro_death_pulse', 'necrolyte_death_pulse'],
   ['enfos_necro_ghost_shroud', 'necrolyte_ghost_shroud'],
+  ['enfos_necro_heartstopper_aura', 'necrolyte_heartstopper_aura'],
+  ['enfos_necro_reapers_scythe', 'necrolyte_reapers_scythe'],
+  ['enfos_necro_sadist', 'necrolyte_sadist'],
   ['enfos_luna_moon_glaives', 'luna_moon_glaive'],
   ['enfos_luna_lunar_orbit', 'luna_lunar_orbit'],
   ['enfos_luna_lucent_beam', 'luna_lucent_beam'],
