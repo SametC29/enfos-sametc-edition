@@ -1,6 +1,7 @@
 {
   "Language": "Turkish",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_death_pulse_shard_description": "Death Seeker yeteneğini açar. Hayalet olarak hedefe ulaşır, hedefi kısa süreliğine hayalet formuna sokar ve vardığında Ölüm Dalgası yayar.",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_scepter_description": "Kalp Durduran Aura saniyede Necrophos’un can yenilenmesinin %50’si kadar ek hasar verir.",
     "npc_dota_hero_necrolyte": "Necrophos",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura": "Kalp Durduran Aura",

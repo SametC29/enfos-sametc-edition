@@ -1477,7 +1477,7 @@
 		"Ability3" "enfos_necro_heartstopper_aura"
 		"Ability4" "enfos_necro_reapers_scythe"
 		"Ability5" "enfos_necro_sadist"
-		"Ability6" "generic_hidden"
+		"Ability6" "necrolyte_death_seeker"
 		"Ability7" "generic_hidden"
 		"Ability8" "generic_hidden"
 		"Ability9" "generic_hidden"

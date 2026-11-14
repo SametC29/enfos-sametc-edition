@@ -135,7 +135,8 @@ test('every hero exposes correct ultimate/evolution contracts and migrated Enfos
       assert.equal(abilities[h.Ability4].HasShardUpgrade,'1','Native Fireball upgrade belongs to Dragon Form');
       assert.equal(abilities[h.Ability5].HasShardUpgrade,undefined,'Wyrm Vigor must not advertise removed Tank Shard');
     }else if(id==='npc_dota_hero_necrolyte'){
-      assert.equal(h.Ability6,'generic_hidden','Death Seeker stays hidden until its Death Pulse provider is integrated');
+      assert.equal(h.Ability6,'necrolyte_death_seeker');
+      assert.equal(abilities[h.Ability1].HasShardUpgrade,'1');
       assert.equal(abilities[h.Ability5].HasShardUpgrade,undefined,'Sadist must not advertise a generic Shard');
     }else assert.equal(abilities[shardAbility].HasShardUpgrade,'1',id);
     if(id==='npc_dota_hero_vengefulspirit'){
@@ -169,7 +170,8 @@ test('every hero exposes correct ultimate/evolution contracts and migrated Enfos
     for(const lang of ['turkish','english','russian','schinese']){
       const tokens=JSON.parse(fs.readFileSync('localization/'+lang+'.json','utf8')).Tokens;
       assert.ok(tokens['DOTA_Tooltip_Ability_'+scepterAbility+'_scepter_description']);
-      if (id !== 'npc_dota_hero_necrolyte') assert.ok(tokens['DOTA_Tooltip_Ability_'+shardAbility+'_shard_description']);
+      const shardTooltip = id === 'npc_dota_hero_necrolyte' ? h.Ability1 : shardAbility;
+      assert.ok(tokens['DOTA_Tooltip_Ability_'+shardTooltip+'_shard_description']);
     }
   }
   assert.equal(Object.keys(abilities).filter(id=>id.startsWith('special_bonus_enfos_')).length,0,'removed talent abilities must not remain in KV');

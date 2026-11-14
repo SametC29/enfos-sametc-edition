@@ -15,7 +15,7 @@ Kalan üç kahraman, mevcut kadroda bulunmayan seçeneklerden rol dağılımı v
 
 ## Etkin ilerleme — 2026-10-25
 
-- Necrophos seçim listesine ve sunucu kadrosuna Mage olarak eklendi. Kadro 41 kahraman ve 205 ana yetenek içeriyor. Beş yetenek ve kahraman adı dört dilde kayıtlı. Shard bağlantısı ile Dota içi kabul açık.
+- Necrophos seçim listesine ve sunucu kadrosuna Mage olarak eklendi. Kadro 41 kahraman ve 205 ana yetenek içeriyor. Beş yetenek, kahraman adı, Shard ve Scepter açıklamaları dört dilde kayıtlı. Death Seeker bağlantısında edinme, kaybetme, rütbe okuma ve tekrar edinme otomatik testte doğrulandı. Dota içi kabul açık.
 
 - Necrophos için kurulu build6967 / SourceRevision11168076 native hero/ability dosyası arşivlendi. [Kahraman dosyası](../heroes/necrolyte/ABILITIES.md) Q/W/E/R/D sınıflandırmasını ve entegrasyon bağımlılıklarını kaydeder. Oyun entegrasyonu ve motor kabulü henüz yapılmadı.
 - Sahip diğer üç kahraman için aday önerilmesini istedi. Öneriler: Sand King (Tank; alan kontrolü), Dawnbreaker (Fighter; yakın dövüş ve takım desteği), Oracle (Support; kurtarma ve iyileştirme). Üçü de mevcut40 kadrosunda yok; bu roller Enfos önerisidir. Seçim onayı henüz yok; üretim kayıtları eklenmeyecek.

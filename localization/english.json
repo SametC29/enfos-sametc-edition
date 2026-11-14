@@ -1,6 +1,7 @@
 {
   "Language": "English",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_death_pulse_shard_description": "Grants Death Seeker. Travel to a target as a ghost, briefly turn it ethereal and release a Death Pulse on arrival.",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_scepter_description": "Heartstopper Aura adds damage equal to 50% of Necrophos’s health regeneration per second.",
     "npc_dota_hero_necrolyte": "Necrophos",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura": "Heartstopper Aura",

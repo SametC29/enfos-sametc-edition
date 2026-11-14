@@ -1,6 +1,7 @@
 {
   "Language": "SChinese",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_death_pulse_shard_description": "获得死亡搜寻技能。化身幽魂飞向目标，使其短暂进入虚无状态，并在抵达时释放死亡脉冲。",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_scepter_description": "竭心光环每秒附加相当于瘟疫法师生命恢复50%的伤害。",
     "npc_dota_hero_necrolyte": "瘟疫法师",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura": "竭心光环",

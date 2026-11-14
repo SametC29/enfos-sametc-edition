@@ -1,6 +1,6 @@
 # Necrophos — first expansion hero
 
-Status: IMPLEMENTED BUT NOT ENGINE-VERIFIED for the base kit and roster. Necrophos is registered as a Mage with five ten-rank abilities. The Shard provider remains open.
+Status: IMPLEMENTED BUT NOT ENGINE-VERIFIED. Necrophos is registered as a Mage with five ten-rank abilities and native Death Seeker as his Shard ability.
 
 <!-- BEGIN GENERATED INVENTORY -->
 ## Current inventory (generated; not certification)
@@ -179,7 +179,8 @@ R uses a native alias with HERO and BASIC as target types. The authored missing-
 
 ## Dependencies to resolve before enabling
 
-- Q/Shard Death Seeker links to exact `necrolyte_death_pulse`; native name lookup under aliases must use the existing reviewed provider pattern if required. Do not assume icon or BaseClass aliases satisfy exact-name links.
+- Death Seeker is KEEP. Installed KV grants the native ability with Shard and points its subability to the exact `necrolyte_death_pulse` name. The native ability occupies slot 6. The existing Aghanim manager reconciles visibility and activation after obtaining or losing Shard and while the selected hero is alive. It requires trained Q, adds a hidden, inactive native Pulse provider when needed, and reuses it and its modifier on subsequent reconciliations. The native provider rank is capped at four. The modifier routes supported Pulse special queries to the current Enfos Q rank.
+- Native Death Seeker still owns targeting, travel, ethereal behavior, presentation and cleanup. Build 6975 API documentation lists `GetAbilityDamage` as server-only, so the bridge handles that key on the server. Exact C++ queries (especially whether Death Seeker reads damage through the override), actual activation and projectile values require Dota testing. In the Tools arena, compare Q rank 1 and 10 for both hostile and friendly targets, check root/death/target loss, and verify only one visible Q and one Shard ability after respawn. Check that normal Necrophos and any native Boss remain isolated.
 - E Scepter `heal_regen_to_damage` adds50; native owns this interaction. Generic Mage/ultimate upgrades must not silently stack as a substitute for native Scepter/Shard.
 - Sadist innate flags are NOT_LEARNABLE/HIDDEN/FORCE_NO_INNATE_UI. D must expose ten paid/free ranks without receiving a second automatic innate or consuming its free starting point. Native rank and hero-level scaling need an explicit curve.
 - Selection whitelist, hero KV, generated server roster and exact roster checks now include Necrophos as the ninth Mage and 41st hero. The other roles each have eight members. The final three additions bring the roster to 44.
@@ -198,10 +199,10 @@ Online architectural reference: [ModDota scripting introduction](https://moddota
 | Native IDs and KV | FILE_VERIFIED | Build6967 snapshot, seven native definitions; does not prove C++ internals. |
 | Implementation / ten ranks / paid points | PENDING | All five definitions authored. Selection and engine rank verification remain. |
 | Normal-creep and Boss targeting / damage | PENDING | Native R excludes BASIC; minimal conversion and bounded Boss interactions need verification. |
-| Shard / Scepter / Blessing | PENDING | Native definitions located; exact-name dependencies unresolved. |
+| Shard / Scepter / Blessing | PENDING | Mock validates Shard acquisition/loss, rank-dependent bridge queries and no duplicate provider; native casts and upgrade behavior require gameplay evidence. |
 | VFX / SFX / animation / precache | PENDING | Model and bank existence only; actual casting/cold start/audio/CPs untested. |
 | Lifecycle / Break / dispel / death | PENDING | Native metadata recorded; no engine pass. |
-| Localization EN/TR/RU/zh-CN | PENDING | Five skill names and descriptions generated in all four locales. Hero and Shard integration remain. |
+| Localization EN/TR/RU/zh-CN | PENDING | Hero, five skills and upgrade descriptions are generated in all four languages. HUD rendering requires Dota. |
 | Selection / multiplayer / reconnect | PENDING | Must preserve authoritative ownership and avoid duplicate passives/providers. |
 | Performance / regression | PENDING | No new production thinkers or scans; implementation still required. |
 | Dota / VConsole | PENDING | Owner testing deferred; game not launched or controlled. |

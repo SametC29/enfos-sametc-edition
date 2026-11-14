@@ -7,6 +7,7 @@
 
 local Log = require("lib/log")
 local HeroTrace = require("lib/hero_trace")
+local NecrophosShard = require("abilities/heroes/necrolyte/shard")
 
 if LinkLuaModifier then
 	LinkLuaModifier("modifier_enfos_scepter_upgrade", "heroes/aghanim_manager", LUA_MODIFIER_MOTION_NONE)
@@ -121,6 +122,7 @@ function AghanimManager:HasShard(hero)
 	if not hero or (hero.IsNull and hero:IsNull()) then return false end
 
 	if hero.HasModifier then
+		if NecrophosShard.OwnsKit(hero) and hero:HasModifier("modifier_item_aghanims_shard_permanent_buff") then return true end
 		-- Installed native localization identifies this permanent Shard buff.
 		if require('tools/hero_test_room'):IsEnabled() and hero:HasModifier('modifier_item_aghanims_shard_permanent_buff') then return true end
 		-- Introduce the compatibility branch only for the hero under review.
@@ -146,6 +148,7 @@ function AghanimManager:UpdateHeroAghanimState(hero, role)
 	local hasScepter = self:HasScepter(hero)
 	local hasShard = self:HasShard(hero)
 	local assignedRole = role or (hero.GetUnitName and self:DetectHeroRole(hero:GetUnitName())) or "Tank"
+	if NecrophosShard.OwnsKit(hero) then NecrophosShard.Reconcile(hero, hasShard) end
 	if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(hero) then
 		require('abilities/heroes/dragon_knight/integration').ReconcileFireball(hero,hasShard)
 	end
@@ -339,6 +342,7 @@ function modifier_enfos_shard_upgrade:IsHidden()
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(self.GetParent and self:GetParent()) then return true end
     local parent = self.GetParent and self:GetParent()
     local name = parent and parent.GetUnitName and parent:GetUnitName()
+    if NecrophosShard.OwnsKit(parent) then return true end
     return name == "npc_dota_hero_lion" or name == "npc_dota_hero_jakiro" or name == "npc_dota_hero_lich" or name == "npc_dota_hero_sven" or name == "npc_dota_hero_shadow_shaman" or name == "npc_dota_hero_tidehunter"
         or require('abilities/heroes/luna/integration').UsesNativeShard(parent)
         or require('abilities/heroes/antimage/ownership').UsesNativeShard(parent)
@@ -390,6 +394,7 @@ function modifier_enfos_shard_upgrade:GetModifierMoveSpeedBonus_Percentage()
 end
 
 function modifier_enfos_shard_upgrade:GetModifierSpellAmplify_Percentage()
+    if NecrophosShard.OwnsKit(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/storm_spirit/ownership').UsesNativeShard(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/nevermore/ownership').IsEnfos(self.GetParent and self:GetParent()) then return 0 end
 	if self.role == "Mage" then return 15 end

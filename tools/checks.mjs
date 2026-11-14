@@ -243,6 +243,7 @@ check('hero / ability / localization references', () => {
   for (const hero of Object.keys(whitelist)) if (!heroes[hero]) throw new Error(`Unknown hero ${hero}`);
   const nativeTide = JSON.parse(fs.readFileSync('docs/audit/TIDEHUNTER_NATIVE_SOURCE_2026-10-04.json', 'utf8')).abilities;
   const nativeMaul = JSON.parse(fs.readFileSync('docs/audit/URSA_NATIVE_SOURCE_2026-10-04.json','utf8')).abilities.ursa_maul;
+  const deathSeeker = JSON.parse(fs.readFileSync('docs/audit/NECROPHOS_NATIVE_SOURCE_2026-10-25.json','utf8')).abilities.necrolyte_death_seeker;
   for (const [heroId, hero] of Object.entries(heroes)) {
     for (const [key, ability] of Object.entries(hero)) {
       const verifiedCatch = heroId === 'npc_dota_hero_tidehunter' && key === 'Ability7'
@@ -253,7 +254,12 @@ check('hero / ability / localization references', () => {
         && ability === 'ursa_maul'
         && nativeMaul.MaxLevel === '1' && nativeMaul.Innate === '1'
         && nativeMaul.AbilityBehavior.includes('DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE');
-      if (/^Ability\d+$/.test(key) && ability !== 'generic_hidden' && !abilities[ability] && !verifiedCatch && !verifiedMaul) throw new Error(`Unknown ability ${ability}`);
+      const verifiedDeathSeeker = heroId === 'npc_dota_hero_necrolyte' && key === 'Ability6'
+        && ability === 'necrolyte_death_seeker' && deathSeeker.MaxLevel === '1'
+        && deathSeeker.IsGrantedByShard === '1' && deathSeeker.SubAbilityNames === 'necrolyte_death_pulse'
+        && deathSeeker.AbilityBehavior.includes('DOTA_ABILITY_BEHAVIOR_HIDDEN');
+      if (/^Ability\d+$/.test(key) && ability !== 'generic_hidden' && !abilities[ability]
+          && !verifiedCatch && !verifiedMaul && !verifiedDeathSeeker) throw new Error(`Unknown ability ${ability}`);
     }
   }
   for (const lang of languages) {
@@ -287,6 +293,10 @@ check('production and local Tools map allowlist', () => {
 check('isolated hero test room', () => {
   const result=spawnSync(process.execPath,['--test','tools/tests/hero_test_room.test.mjs','tools/tests/tidehunter_shard_guard.test.mjs'],{encoding:'utf8'});
   if(result.status!==0)throw new Error(result.stderr||result.stdout);
+});
+check('Necrophos Shard lifecycle and Death Pulse provider', () => {
+  const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs'], { encoding: 'utf8' });
+  if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('installed map/theme matches recorded playable version', () => {
   const result = spawnSync(process.execPath, ['tools/check_map.mjs'], {encoding:'utf8'});

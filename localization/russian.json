@@ -1,6 +1,7 @@
 {
   "Language": "Russian",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_death_pulse_shard_description": "Открывает способность «Искатель смерти». Герой перемещается к цели в виде призрака, ненадолго делает её бесплотной и выпускает импульс смерти по прибытии.",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura_scepter_description": "Аура остановки сердца наносит дополнительный урон в секунду в размере 50% восстановления здоровья героя.",
     "npc_dota_hero_necrolyte": "Necrophos",
     "DOTA_Tooltip_Ability_enfos_necro_heartstopper_aura": "Аура остановки сердца",
