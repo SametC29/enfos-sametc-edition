@@ -9,6 +9,11 @@
 // Storm source: docs/audit/STORM_SPIRIT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 // Dragon Knight source: docs/audit/DRAGON_KNIGHT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 export const nativeHeroAbilities = new Map([
+  ['enfos_dawnbreaker_fire_wreath', 'dawnbreaker_fire_wreath'],
+  ['enfos_dawnbreaker_celestial_hammer', 'dawnbreaker_celestial_hammer'],
+  ['enfos_dawnbreaker_luminosity', 'dawnbreaker_luminosity'],
+  ['enfos_dawnbreaker_solar_guardian', 'dawnbreaker_solar_guardian'],
+  ['enfos_dawnbreaker_break_of_dawn', 'dawnbreaker_break_of_dawn'],
   ['enfos_sand_king_burrowstrike', 'sandking_burrowstrike'],
   ['enfos_sand_king_sand_storm', 'sandking_sand_storm'],
   ['enfos_sand_king_scorpion_strike', 'sandking_scorpion_strike'],
