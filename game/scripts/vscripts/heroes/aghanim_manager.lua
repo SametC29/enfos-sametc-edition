@@ -9,6 +9,12 @@ local Log = require("lib/log")
 local HeroTrace = require("lib/hero_trace")
 local NecrophosShard = require("abilities/heroes/necrolyte/shard")
 
+local function uses_sand_king_epicenter(hero)
+	local epicenter = hero and hero.GetUnitName and hero:GetUnitName() == "npc_dota_hero_sand_king"
+		and hero.FindAbilityByName and hero:FindAbilityByName("enfos_sand_king_epicenter")
+	return epicenter and (not epicenter.IsNull or not epicenter:IsNull())
+end
+
 if LinkLuaModifier then
 	LinkLuaModifier("modifier_enfos_scepter_upgrade", "heroes/aghanim_manager", LUA_MODIFIER_MOTION_NONE)
 	LinkLuaModifier("modifier_enfos_shard_upgrade", "heroes/aghanim_manager", LUA_MODIFIER_MOTION_NONE)
@@ -273,6 +279,7 @@ local function uses_necrophos_scepter(modifier)
         and hero.FindAbilityByName and hero:FindAbilityByName("enfos_necro_heartstopper_aura") ~= nil
 end
 function modifier_enfos_scepter_upgrade:IsHidden()
+    if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return true end
     if uses_necrophos_scepter(self) then return true end
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return true end
     if require('abilities/heroes/storm_spirit/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return true end
@@ -297,6 +304,7 @@ function modifier_enfos_scepter_upgrade:DeclareFunctions()
 	}
 end
 function modifier_enfos_scepter_upgrade:GetModifierSpellAmplify_Percentage(event)
+    if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return 0 end
     if uses_necrophos_scepter(self) then return 0 end
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/storm_spirit/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return 0 end
@@ -317,6 +325,7 @@ function modifier_enfos_scepter_upgrade:GetModifierSpellAmplify_Percentage(event
 	return a and a.GetAbilityType and a:GetAbilityType()==DOTA_ABILITY_TYPE_ULTIMATE and 40 or 0
 end
 function modifier_enfos_scepter_upgrade:GetModifierPercentageCooldown(event)
+    if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return 0 end
     if uses_necrophos_scepter(self) then return 0 end
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/storm_spirit/ownership').UsesNativeScepter(self.GetParent and self:GetParent()) then return 0 end
@@ -339,6 +348,7 @@ end
 -- Shard Role Upgrade Modifier
 modifier_enfos_shard_upgrade = class({})
 function modifier_enfos_shard_upgrade:IsHidden()
+    if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return true end
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(self.GetParent and self:GetParent()) then return true end
     local parent = self.GetParent and self:GetParent()
     local name = parent and parent.GetUnitName and parent:GetUnitName()
@@ -374,6 +384,7 @@ function modifier_enfos_shard_upgrade:DeclareFunctions()
 end
 
 function modifier_enfos_shard_upgrade:GetModifierHealthBonus()
+    if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(self.GetParent and self:GetParent()) then return 0 end
     if self.GetParent and self:GetParent().GetUnitName and self:GetParent():GetUnitName()=="npc_dota_hero_tidehunter" then return 0 end
     if self.GetParent and self:GetParent().GetUnitName and self:GetParent():GetUnitName()=="npc_dota_hero_sven" then return 0 end
@@ -410,6 +421,7 @@ function modifier_enfos_shard_upgrade:GetModifierHealAmplify_PercentageSource()
 end
 
 function modifier_enfos_shard_upgrade:OnTakeDamage(keys)
+    if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return end
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(self.GetParent and self:GetParent()) then return end
     if self.GetParent and self:GetParent().GetUnitName and self:GetParent():GetUnitName()=="npc_dota_hero_tidehunter" then return end
     if self.GetParent and self:GetParent().GetUnitName and self:GetParent():GetUnitName()=="npc_dota_hero_sven" then return end

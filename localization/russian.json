@@ -1,6 +1,7 @@
 {
   "Language": "Russian",
   "Tokens": {
+    "npc_dota_hero_sand_king": "Sand King",
     "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike": "Подземный удар",
     "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike_Description": "Герой зарывается и движется к выбранной точке, нанося урон и оглушая врагов на пути.",
     "DOTA_Tooltip_Ability_enfos_sand_king_sand_storm": "Песчаная буря",

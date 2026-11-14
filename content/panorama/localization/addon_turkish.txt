@@ -3419,6 +3419,7 @@
 		"npc_dota_hero_phantom_assassin_hype" "Taşıyıcı (Carry) rolünün ölümcül suikastçısı. Boğucu hançerleri, ani gölge atılımları, savuşturma kabiliyeti ve tek vuruşta devasa kritik patlamalarıyla dalgaları biçer."
 		"npc_dota_hero_puck" "Puck"
 		"npc_dota_hero_pudge" "Pudge"
+		"npc_dota_hero_sand_king" "Sand King"
 		"npc_dota_hero_shadow_shaman" "Shadow Shaman"
 		"npc_dota_hero_shadow_shaman_hype" "Destek (Support) rolünün yılan terbiyecisi. Çarpıcı eter şoku, hedefleri tavuğa çeviren büyüsü, prangaları ve devasa yılan totemleriyle yaratıkları darmadağın eder."
 		"npc_dota_hero_skeleton_king" "Wraith King"

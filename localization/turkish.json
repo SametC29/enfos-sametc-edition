@@ -1,6 +1,7 @@
 {
   "Language": "Turkish",
   "Tokens": {
+    "npc_dota_hero_sand_king": "Sand King",
     "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike": "Yeraltı Darbesi",
     "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike_Description": "Hedef noktaya doğru yer altından ilerler. Yolundaki düşmanlara hasar verir ve onları sersemletir.",
     "DOTA_Tooltip_Ability_enfos_sand_king_sand_storm": "Kum Fırtınası",

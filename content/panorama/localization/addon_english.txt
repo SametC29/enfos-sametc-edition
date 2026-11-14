@@ -3423,6 +3423,7 @@
 		"npc_dota_hero_phantom_assassin_hype" "Deadly assassin of the Carry role. He mows down waves with his suffocating daggers, sudden shadow dashes, parrying ability, and massive one-hit critical blasts."
 		"npc_dota_hero_puck" "Puck"
 		"npc_dota_hero_pudge" "Pudge"
+		"npc_dota_hero_sand_king" "Sand King"
 		"npc_dota_hero_shadow_shaman" "Shadow Shaman"
 		"npc_dota_hero_shadow_shaman_hype" "Snake tamer of the Support role. He shatters creatures with his stunning aether shock, magic that turns targets into chickens, shackles, and giant snake totems."
 		"npc_dota_hero_skeleton_king" "Wraith King"

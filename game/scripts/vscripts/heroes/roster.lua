@@ -41,4 +41,5 @@ return {
   { id="npc_dota_hero_vengefulspirit", name="Vengeful Spirit", role="Support", primary="DOTA_ATTRIBUTE_AGILITY", abilities={"enfos_vs_magic_missile","enfos_vs_wave_of_terror","enfos_vs_vengeance_aura","enfos_vs_nether_swap","enfos_vs_retribution"} },
   { id="npc_dota_hero_lich", name="Lich", role="Support", primary="DOTA_ATTRIBUTE_INTELLECT", abilities={"enfos_lich_frost_blast","enfos_lich_frost_shield","enfos_lich_sinister_gaze","enfos_lich_chain_frost","enfos_lich_ice_aura"} },
   { id="npc_dota_hero_necrolyte", name="Necrophos", role="Mage", primary="DOTA_ATTRIBUTE_INTELLECT", abilities={"enfos_necro_death_pulse","enfos_necro_ghost_shroud","enfos_necro_heartstopper_aura","enfos_necro_reapers_scythe","enfos_necro_sadist"} },
+  { id="npc_dota_hero_sand_king", name="Sand King", role="Tank", primary="DOTA_ATTRIBUTE_ALL", abilities={"enfos_sand_king_burrowstrike","enfos_sand_king_sand_storm","enfos_sand_king_scorpion_strike","enfos_sand_king_epicenter","enfos_sand_king_caustic_finale"} },
 }

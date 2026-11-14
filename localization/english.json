@@ -1,6 +1,7 @@
 {
   "Language": "English",
   "Tokens": {
+    "npc_dota_hero_sand_king": "Sand King",
     "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike": "Burrowstrike",
     "DOTA_Tooltip_Ability_enfos_sand_king_burrowstrike_Description": "Burrows toward the target point, damaging and stunning enemies along the path.",
     "DOTA_Tooltip_Ability_enfos_sand_king_sand_storm": "Sand Storm",

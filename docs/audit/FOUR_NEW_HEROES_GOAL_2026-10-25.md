@@ -1,6 +1,6 @@
 # Dört yeni kahraman ekleme hedefi — 2026-10-25
 
-Durum: ETKİN. Necrophos kaynakta 41. kahraman olarak eklendi. Sahip kalan üç kahramanı onayladı. Sand King’in kaynak çalışması sürüyor ve Necrophos’un Dota içi doğrulaması bekliyor.
+Durum: ETKİN. Necrophos ve Sand King kaynakta kadroya eklendi. Kadro 42 kahramanda. Sıradaki kahraman Dawnbreaker. Necrophos ve Sand King’in Dota içi doğrulaması bekliyor.
 
 ## Amaç ve kapsam
 
@@ -19,6 +19,7 @@ Dört kahraman sırayla eklenir. Son kadro 9 Tank, 9 Fighter, 8 Carry, 9 Mage ve
 
 - Necrophos için kurulu build6967 / SourceRevision11168076 native hero/ability dosyası arşivlendi. Build6975 / SourceRevision11236380 ile kaynak eşleşmesi doğrulandı. [Kahraman dosyası](../heroes/necrolyte/ABILITIES.md) Q/W/E/R/D sınıflandırmasını, biten kaynak entegrasyonunu ve açık motor kontrollerini kaydeder.
 - Sahip Sand King, Dawnbreaker ve Oracle önerisini onayladı. Sand King’in kurulu build6975 kaynak dosyası arşivlendi ve beş Enfos yuvası sınıflandırıldı.
+- Sand King dokuzuncu Tank olarak seçim listesine ve sunucu kadrosuna eklendi. Epicenter, Shard ve Scepter yükseltmelerini üstleniyor. Burrowstrike ve Epicenter’ın diğer yeteneklerle bağlantısı Dota’da sınanacak.
 - Mevcut Lich değişiklikleri ve diğer katkıcı dosyaları korunur. Sahip kontrollü Dota testi ertelenmiş kalır. Önceki yerel çalışma sınırına uygun olarak uzaktan push veya yayın yapılmaz.
 
 ## Uygulama ve kabul

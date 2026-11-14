@@ -4496,6 +4496,129 @@
           "hasParticle": false
         }
       ]
+    },
+    {
+      "id": "npc_dota_hero_sand_king",
+      "role": "Tank",
+      "abilities": [
+        {
+          "slot": 1,
+          "id": "enfos_sand_king_burrowstrike",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES | DOTA_ABILITY_BEHAVIOR_ALT_CASTABLE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "sandking_burrowstrike",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCooldown": "14 13 12 11 11 10.75 10.5 10.25 10 10",
+            "AbilityCastRange": "550 625 700 775 775 800 800 825 825 850",
+            "burrow_width": "150",
+            "burrow_duration": "1.2 1.4 1.6 1.8 1.8 1.8 1.8 1.8 1.8 1.8",
+            "burrow_speed": "2000",
+            "burrow_anim_time": "0.52"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 2,
+          "id": "enfos_sand_king_sand_storm",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "sandking_sand_storm",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "damage_tick_rate": "0.2",
+            "AbilityDuration": "16 20 24 28 28 28 28 28 28 28",
+            "sand_storm_radius": "475 550 625 700 700 700 700 700 700 700",
+            "sand_storm_damage": "30 50 70 90 98 106 114 122 130 138",
+            "fade_delay": "0.7",
+            "blind_pct": "0",
+            "blind_debuff_duration": "0",
+            "sand_storm_slow": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 3,
+          "id": "enfos_sand_king_scorpion_strike",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_AOE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "sandking_scorpion_strike",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "radius": "230 250 270 290 300 310 320 330 340 350",
+            "inner_radius": "125",
+            "inner_radius_bonus_damage_pct": "40",
+            "inner_radius_procs_caustic": "0",
+            "attack_damage": "50 75 100 125 140 155 170 185 200 215",
+            "debuff_duration": "5",
+            "strike_slow": "10 12 14 16 17 18 19 20 21 22",
+            "caustic_damage_pct": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 4,
+          "id": "enfos_sand_king_epicenter",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "sandking_epicenter",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCooldown": "120 110 100 98 96 94 92 90 88 86",
+            "epicenter_pulses": "12 16 20 20 20 20 20 20 20 20",
+            "epicenter_damage": "60 70 80 86 92 98 104 110 116 122",
+            "epicenter_radius_base": "450",
+            "epicenter_radius_increment": "13",
+            "epicenter_slow": "-30 -40 -50 -50 -50 -50 -50 -50 -50 -50",
+            "epicenter_slow_as": "-30 -40 -50 -50 -50 -50 -50 -50 -50 -50",
+            "proc_passively": "0",
+            "shard_radius": "0",
+            "shard_interval": "3.0",
+            "linger_duration": "3.0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 5,
+          "id": "enfos_sand_king_caustic_finale",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "sandking_caustic_finale",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "caustic_finale_radius": "400",
+            "caustic_finale_damage_flat": "30 45 60 75 90 105 120 135 150 165",
+            "caustic_finale_damage_pct": "0",
+            "caustic_finale_duration": "4.5"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        }
+      ]
     }
   ]
 }

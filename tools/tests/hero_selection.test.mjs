@@ -55,10 +55,10 @@ test('Tools selection reopens the roster after lock and routes the next pick thr
   assert.equal(s.sent.at(-1).data.hero_name,'npc_dota_hero_slark');
 });
 
-test('production roster shows 41 readable native names and five abilities per selection', () => {
+test('production roster shows 42 readable native names and five abilities per selection', () => {
   const s=screen();
   const cards=[...s.panels.values()].filter(p=>p.id.startsWith('Card_'));
-  assert.equal(cards.length,41);
+  assert.equal(cards.length,42);
   for (const card of cards) assert.ok(card.children[1].text && !card.children[1].text.startsWith('npc_dota_'));
   s.panels.get('Card_npc_dota_hero_dazzle').handlers.onactivate();
   assert.equal(s.panels.get('ShowcaseHeroTitle').text,'Dazzle');

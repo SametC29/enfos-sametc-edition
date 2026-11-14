@@ -419,10 +419,10 @@ check('Lua ability entrypoints and authoritative hero references', () => {
   }
   const counts={};
   for (const h of Object.values(roster)) counts[h.Role]=(counts[h.Role]||0)+1;
-  const expected = { Tank: 8, Fighter: 8, Carry: 8, Mage: 9, Support: 8 };
+  const expected = { Tank: 9, Fighter: 8, Carry: 8, Mage: 9, Support: 8 };
   if (Object.keys(counts).length !== Object.keys(expected).length ||
       Object.entries(expected).some(([role, count]) => counts[role] !== count)) {
-    throw new Error('Expected 41 heroes, including 9 Mages');
+    throw new Error('Expected 42 heroes, including 9 Tanks and 9 Mages');
   }
   for (const [id,a] of Object.entries(abilities)) if (a.BaseClass==='ability_lua') {
     const source=fs.readFileSync('game/scripts/vscripts/'+a.ScriptFile+'.lua','utf8');

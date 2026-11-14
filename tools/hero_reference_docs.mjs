@@ -20,8 +20,20 @@ const evidenceAreas = ['Gameplay', 'Targeting', 'Ranks', 'VFX', 'SFX', 'Animatio
 
 function inventory(id, hero) {
   const isNecrophos = id === 'npc_dota_hero_necrolyte';
-  const native = isNecrophos ? necrophos : snapshot.heroes.find(h => h.id === id);
-  const build = isNecrophos ? necrophos.build : snapshot.build;
+  const isSandKing = id === 'npc_dota_hero_sand_king';
+  const sandKing = {
+    source: 'scripts/npc/heroes/npc_dota_hero_sand_king.txt',
+    status: 'FILE_VERIFIED_NOT_ENGINE_VERIFIED',
+    sha256: '37cd5c1c1f8b9ef331e3ead4a28cc06ea25c3a9d9bdb42564edbf56f04b2fd2b',
+    fields: { HeroID: '16', AttributePrimary: 'DOTA_ATTRIBUTE_ALL', Ability1: 'sandking_burrowstrike',
+      Ability2: 'sandking_sand_storm', Ability3: 'sandking_scorpion_strike',
+      Ability4: 'sandking_caustic_finale', Ability6: 'sandking_epicenter' },
+  };
+  const native = isSandKing ? sandKing : isNecrophos ? necrophos : snapshot.heroes.find(h => h.id === id);
+  const build = isSandKing ? { ClientVersion: 6975, SourceRevision: 11236380, VersionDate: 'Nov 12 2026' }
+    : isNecrophos ? necrophos.build : snapshot.build;
+  const provenance = isSandKing ? 'sources/sand_king_native_hero_6975.txt'
+    : isNecrophos ? 'NECROPHOS_NATIVE_SOURCE_2026-10-25.json' : 'HERO_REFERENCE_SOURCE_SNAPSHOT.json';
   if (!native) throw new Error(`Missing native source record: ${id}`);
   const table = [start, '## Current inventory (generated; not certification)', '',
     `Hero: \`${id}\`; role: ${hero.Role}. Progression target: hero level 50 / all five abilities 10 total ranks; the KV rank inventory below and runtime unlock acceptance are tracked separately.`, '',
@@ -37,8 +49,8 @@ function inventory(id, hero) {
   table.push('', `Source: [hero KV](../../../game/scripts/npc/npc_heroes_custom.txt), [ability KV](../../../game/scripts/npc/npc_abilities_custom.txt), ${luaLinks}, [structural contracts](../../audit/HERO_ABILITY_CONTRACTS.json).`, '',
     '### Installed native source (not a custom-slot mapping)', '',
     `Source: \`${native.source}\`; status: ${native.status}; SHA256: \`${native.sha256 ?? 'PENDING'}\`.`,
-    `Installed build: ClientVersion=${build.ClientVersion}; SourceRevision=${build.SourceRevision}; ${build.VersionDate}. Snapshot observation UTC: ${isNecrophos ? necrophos.observedDate : snapshot.observedAt}.`,
-    `Archive provenance: [source snapshot](../../audit/${isNecrophos ? 'NECROPHOS_NATIVE_SOURCE_2026-10-25.json' : 'HERO_REFERENCE_SOURCE_SNAPSHOT.json'}). Re-read installed resources after a patch.`, '',
+    `Installed build: ClientVersion=${build.ClientVersion}; SourceRevision=${build.SourceRevision}; ${build.VersionDate}. Snapshot observation UTC: ${isSandKing ? '2026-11-14' : isNecrophos ? necrophos.observedDate : snapshot.observedAt}.`,
+    `Archive provenance: [source snapshot](../../audit/${provenance}). Re-read installed resources after a patch.`, '',
     '| Native field | Observed value |', '| --- | --- |');
   for (const [key, value] of Object.entries(native.fields ?? {})) table.push(`| ${key} | \`${cell(value)}\` |`);
   table.push('', '### Per-ability review leads', '');

@@ -3423,6 +3423,7 @@
 		"npc_dota_hero_phantom_assassin_hype" "致命刺客的进位角色。他用令人窒息的匕首、突然的暗影冲刺、格挡能力和巨大的一击致命爆炸斩破波涛。"
 		"npc_dota_hero_puck" "Puck"
 		"npc_dota_hero_pudge" "Pudge"
+		"npc_dota_hero_sand_king" "沙王"
 		"npc_dota_hero_shadow_shaman" "Shadow Shaman"
 		"npc_dota_hero_shadow_shaman_hype" "辅助角色的驯蛇师。她用令人惊叹的以太冲击粉碎生物，该法术将目标变成鸡、枷锁和巨蛇图腾。"
 		"npc_dota_hero_skeleton_king" "Wraith King"

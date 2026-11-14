@@ -3423,6 +3423,7 @@
 		"npc_dota_hero_phantom_assassin_hype" "Смертоносный убийца в роли Керри. Он прорезает волны своими удушающими кинжалами, внезапными теневыми рывками, способностью парирования и мощными критическими выстрелами с одного удара."
 		"npc_dota_hero_puck" "Puck"
 		"npc_dota_hero_pudge" "Pudge"
+		"npc_dota_hero_sand_king" "Sand King"
 		"npc_dota_hero_shadow_shaman" "Shadow Shaman"
 		"npc_dota_hero_shadow_shaman_hype" "Укротитель змей в роли поддержки. Она разбивает существ своим ошеломляющим эфирным шоком, заклинанием, превращающим цели в цыплят, кандалы и тотемы гигантских змей."
 		"npc_dota_hero_skeleton_king" "Wraith King"
