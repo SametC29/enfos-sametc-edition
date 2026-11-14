@@ -1,6 +1,10 @@
 {
   "Language": "Turkish",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_death_pulse": "Ölüm Dalgası",
+    "DOTA_Tooltip_Ability_enfos_necro_death_pulse_Description": "Yakındaki düşmanlara {{AbilityDamage}} büyü hasarı veren ve müttefikleri {{heal}} can iyileştiren mermiler gönderir.",
+    "DOTA_Tooltip_Ability_enfos_necro_ghost_shroud": "Hayalet Örtüsü",
+    "DOTA_Tooltip_Ability_enfos_necro_ghost_shroud_Description": "{{duration}} saniyeliğine hayalet formuna girer. Can ve mana yenilenmesi {{heal_bonus|percent}} artar, yakındaki düşmanlar {{movement_speed|percent}} yavaşlar. Bu formda daha fazla büyü hasarı alır.",
     "npc_dota_custom_fountain": "Yenilenme Çeşmesi",
     "enfos_sametc_addon_title": "Enfos Team Survival — SametC Sürümü",
     "enfos_sametc_addon_description": "Enfo's esintili, modern bir PvEvP hayatta kalma özel oyunu.",

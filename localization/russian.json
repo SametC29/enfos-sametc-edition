@@ -1,6 +1,10 @@
 {
   "Language": "Russian",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_death_pulse": "Импульс смерти",
+    "DOTA_Tooltip_Ability_enfos_necro_death_pulse_Description": "Выпускает снаряды, которые наносят ближайшим врагам {{AbilityDamage}} магического урона и восстанавливают союзникам {{heal}} здоровья.",
+    "DOTA_Tooltip_Ability_enfos_necro_ghost_shroud": "Призрачный покров",
+    "DOTA_Tooltip_Ability_enfos_necro_ghost_shroud_Description": "Становится бесплотным на {{duration}} сек. Восстановление усиливается на {{heal_bonus|percent}}, а ближайшие враги замедляются на {{movement_speed|percent}}. В этой форме получает больше магического урона.",
     "DOTA_Tooltip_Ability_enfos_jakiro_macropyre_Description": "Создаёт огненный путь длиной {{length}} и радиусом {{path_radius}} на {{duration}} сек. Враги получают {{damage_per_sec}} + 70% интеллекта магического урона в секунду. Неразвеиваемое горение длится {{linger_duration}} сек. после последнего наложения областью. Направление, урон и улучшения определяются при применении; огонь сохраняется после смерти Джакиро. Без Scepter не проходит сквозь невосприимчивость к эффектам. С Scepter длительность увеличивается на {{scepter_duration_bonus}} сек., урон становится чистым и проходит сквозь невосприимчивость к эффектам. С Scepter две ледяные стены замедляют пересекающих края врагов на {{ice_edge_movement_slow}}%; эффект длится {{ice_edge_linger_duration}} сек. после последнего наложения краем.",
     "npc_dota_custom_fountain": "Фонтан восстановления",
     "enfos_sametc_addon_title": "Enfos Team Survival — Издание SametC",

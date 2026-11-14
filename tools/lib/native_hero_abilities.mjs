@@ -9,6 +9,8 @@
 // Storm source: docs/audit/STORM_SPIRIT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 // Dragon Knight source: docs/audit/DRAGON_KNIGHT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 export const nativeHeroAbilities = new Map([
+  ['enfos_necro_death_pulse', 'necrolyte_death_pulse'],
+  ['enfos_necro_ghost_shroud', 'necrolyte_ghost_shroud'],
   ['enfos_luna_moon_glaives', 'luna_moon_glaive'],
   ['enfos_luna_lunar_orbit', 'luna_lunar_orbit'],
   ['enfos_luna_lucent_beam', 'luna_lucent_beam'],

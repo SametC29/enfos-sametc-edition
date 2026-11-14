@@ -1,6 +1,6 @@
 # Necrophos — first expansion hero
 
-Status: SOURCE RESEARCH; not yet selectable or implemented. Owner priority: first of four additions, existing roster preserved. Proposed role Mage: sustained magic damage, self-sustain and missing-health finisher; this role assignment is a local implementation proposal, not a claim of Valve role equivalence.
+Status: PARTIAL SOURCE IMPLEMENTATION. Death Pulse and Ghost Shroud have ten-rank definitions. Necrophos becomes selectable after the complete kit and roster integration land. Proposed Enfos role: Mage, with sustained magic damage, self-sustain and a missing-health finisher.
 
 ## Verified source and limitations
 
@@ -20,7 +20,9 @@ Native model `models/heroes/necrolyte/necrolyte.vmdl_c` and sound bank `soundeve
 | R `enfos_necro_reapers_scythe` | `necrolyte_reapers_scythe` | PVE-CONVERT: installed target type is HERO only, excluding ordinary hostile waves. | First evaluate minimal native HERO+BASIC target override. Preserve delayed missing-health magical damage and stun; do not introduce unconditional creature kills. Native C++ target checks, reward attribution and Boss rules require separate evidence. |
 | D `enfos_necro_sadist` | `necrolyte_sadist` | TUNE: kill-driven temporary regeneration supports the identity. | One native regeneration owner, ten learnable ranks, free initial rank. Hidden innate currently uses regen3.8 + hero_levelup0.2, hero_multiplier4, duration8; do not add a second copied regen system. |
 
-No production ability change has been made by this classification record. Rank10 numbers are not yet authored; native values are evidence rather than accepted Enfos balance. Native R base damage_per_health0.7/0.8/0.9, stun1.5, cooldown100, hp_per_kill/mana_per_kill1/2/3. Native reward accumulation must not become an unchecked creep-farming multiplier. Normal creeps and Bosses need explicit expected outcomes; no Elite framework will be added.
+Q and W use native BaseClass aliases with authored ranks 5–10. Q keeps radius 500 and projectile speed 400, reaching 550 damage and 238 healing at rank 10. W keeps the native ethereal tradeoff and reaches 5 seconds, 87% restoration amplification and 31% enemy slow at rank 10. Balance is provisional. Startup precaches the installed Necrophos particle folder and sound bank. Q/W tooltips are available in all four locales. The VPK hero source was re-read on November 14 from installed build 6975, revision 11236380. It matches the archived source after newline normalization. Native cast, targeting, SFX and resource load remain pending owner Dota testing.
+
+Native R base damage_per_health0.7/0.8/0.9, stun1.5, cooldown100, hp_per_kill/mana_per_kill1/2/3. Native reward accumulation must not become an unchecked creep-farming multiplier. Normal creeps and Bosses need explicit expected outcomes; no Elite framework will be added.
 
 ## Dependencies to resolve before enabling
 
@@ -41,12 +43,12 @@ Online architectural reference: [ModDota scripting introduction](https://moddota
 | Area | Status | Evidence / next proof |
 | --- | --- | --- |
 | Native IDs and KV | FILE_VERIFIED | Build6967 snapshot, seven native definitions; does not prove C++ internals. |
-| Implementation / ten ranks / paid points | PENDING | No production definitions or runtime changes yet. |
+| Implementation / ten ranks / paid points | PENDING | Q/W definitions authored. E/R/D and selection integration remain. |
 | Normal-creep and Boss targeting / damage | PENDING | Native R excludes BASIC; minimal conversion and bounded Boss interactions need verification. |
 | Shard / Scepter / Blessing | PENDING | Native definitions located; exact-name dependencies unresolved. |
 | VFX / SFX / animation / precache | PENDING | Model and bank existence only; actual casting/cold start/audio/CPs untested. |
 | Lifecycle / Break / dispel / death | PENDING | Native metadata recorded; no engine pass. |
-| Localization EN/TR/RU/zh-CN | PENDING | Required with production implementation. |
+| Localization EN/TR/RU/zh-CN | PENDING | Q/W generated in all four locales. E/R/D remain. |
 | Selection / multiplayer / reconnect | PENDING | Must preserve authoritative ownership and avoid duplicate passives/providers. |
 | Performance / regression | PENDING | No new production thinkers or scans; implementation still required. |
 | Dota / VConsole | PENDING | Owner testing deferred; game not launched or controlled. |

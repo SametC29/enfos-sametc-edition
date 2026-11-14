@@ -1,6 +1,10 @@
 {
   "Language": "SChinese",
   "Tokens": {
+    "DOTA_Tooltip_Ability_enfos_necro_death_pulse": "死亡脉冲",
+    "DOTA_Tooltip_Ability_enfos_necro_death_pulse_Description": "发出弹道，对附近敌人造成{{AbilityDamage}}点魔法伤害，并为友军恢复{{heal}}点生命值。",
+    "DOTA_Tooltip_Ability_enfos_necro_ghost_shroud": "幽魂护罩",
+    "DOTA_Tooltip_Ability_enfos_necro_ghost_shroud_Description": "进入虚无状态，持续{{duration}}秒，恢复效果提高{{heal_bonus|percent}}，附近敌人减速{{movement_speed|percent}}。虚无期间受到更多魔法伤害。",
     "DOTA_Tooltip_Ability_enfos_jakiro_macropyre_Description": "创造长度为{{length}}、半径为{{path_radius}}的火焰路径，持续{{duration}}秒。敌人每秒受到{{damage_per_sec}} + 智力的70%的魔法伤害。不可驱散的燃烧在区域最后一次施加后持续{{linger_duration}}秒。方向、伤害和升级在施法时确定，杰奇洛死亡后已有火焰仍然存在。没有神杖时不无视减益免疫；拥有神杖时持续时间增加{{scepter_duration_bonus}}秒，造成无视减益免疫的纯粹伤害。 拥有神杖时，两道冰墙使穿过边缘的敌人减速{{ice_edge_movement_slow}}%，减速在边缘最后一次施加后持续{{ice_edge_linger_duration}}秒。",
     "npc_dota_custom_fountain": "恢复泉水",
     "enfos_sametc_addon_title": "恩佛斯团队生存 — SametC版",

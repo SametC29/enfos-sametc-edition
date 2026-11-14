@@ -6279,4 +6279,58 @@
 			"slow_duration" "0.5"
 		}
 	}
+
+	// Necrophos: native cast and projectile/effect ownership, tuned for ten ranks.
+	"enfos_necro_death_pulse"
+	{
+		"BaseClass" "necrolyte_death_pulse"
+		"AbilityTextureName" "necrolyte_death_pulse"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType" "SPELL_IMMUNITY_ALLIES_YES_ENEMIES_NO"
+		"FightRecapLevel" "1"
+		"AbilitySound" "Hero_Necrolyte.DeathPulse"
+		"AbilityCastRange" "0"
+		"AbilityCastPoint" "0"
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_1"
+		"AbilityDamage" "100 160 220 280 325 370 415 460 505 550"
+		"AbilityManaCost" "115 130 145 160 170 180 190 200 210 220"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+		"AbilityValues"
+		{
+			"area_of_effect" { "value" "500" "affected_by_aoe_increase" "1" }
+			"heal" "70 90 110 130 148 166 184 202 220 238"
+			"projectile_speed" "400"
+			"AbilityCooldown" "8 7 6 5 5 5 4.75 4.75 4.5 4.5"
+		}
+	}
+
+	"enfos_necro_ghost_shroud"
+	{
+		"BaseClass" "necrolyte_ghost_shroud"
+		"AbilityTextureName" "necrolyte_ghost_shroud"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilitySound" "Hero_Necrolyte.SpiritForm.Cast"
+		"SpellDispellableType" "SPELL_DISPELLABLE_YES"
+		"AbilityCastPoint" "0"
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_2"
+		"AbilityManaCost" "75"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+		"AbilityValues"
+		{
+			"duration" "3 3.5 4 4.5 4.5 4.6 4.7 4.8 4.9 5"
+			"heal_bonus" { "value" "45 55 65 75 77 79 81 83 85 87" "display_type" "kBuffPercentage" }
+			"enemies_negative_heal_bonus_as_pct_of_self" "0"
+			"movement_speed" { "value" "16 19 22 25 26 27 28 29 30 31" "display_type" "kBuffPercentage" }
+			"movement_transfer" "0"
+			"slow_aoe" { "value" "700" "affected_by_aoe_increase" "1" }
+			"bonus_damage" { "value" "-20" "DamageTypeTooltip" "DAMAGE_TYPE_NONE" "display_type" "kDebuffPercentage" }
+			"AbilityCooldown" "28 24 20 16 16 15.5 15 14.5 14 13.5"
+		}
+	}
 }
