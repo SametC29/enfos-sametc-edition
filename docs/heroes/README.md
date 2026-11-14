@@ -2,9 +2,9 @@
 
 Her skill görevinde ilgili kahramanın **AGENTS.md** ve **ABILITIES.md** dosyalarını, ardından [ortak teknik rehberin](../HERO_ABILITY_REFERENCE.md) ilgili bölümünü oku. Root AGENTS.md bu okuma yükümlülüğünü paylaşılan Lua/KV/precache/localization değişiklikleri için de açıkça uygular.
 
-42 kahraman / 210 skill için envanter ve ayrı kabul kayıtları hazır. Native yuvalar kurulu Valve kaynağından çıkarıldı; her özel skill eşlemesi ve çalışma kanıtı ilgili dossier'de tutulur. PENDING oyun içi kayıtlar bilinçlidir: kaynak dosyası, VPK varlığı ve mock test, oyunda doğru çalışma iddiası değildir.
+43 kahraman / 215 skill için envanter ve ayrı kabul kayıtları hazır. Native yuvalar kurulu Valve kaynağından çıkarıldı; her özel skill eşlemesi ve çalışma kanıtı ilgili dossier'de tutulur. PENDING oyun içi kayıtlar bilinçlidir: kaynak dosyası, VPK varlığı ve mock test, oyunda doğru çalışma iddiası değildir.
 
-İlerleme hedefi için ortak seviye-50 XP/başlangıç sistemi ve 42 kahramanın tümünde beş yuvaya ait KV rütbe kapıları uygulandı. Q/W/E/pasif 1. seviyede açılır ve her seviyede rütbe kazanır; R 5. seviyede açılır ve her beş seviyede rütbe kazanır. Oyuncu puanı/HUD ve beceri davranışlarının Dota motorundaki kabulü canlı test bekler.
+İlerleme hedefi için ortak seviye-50 XP/başlangıç sistemi ve 43 kahramanın tümünde beş yuvaya ait KV rütbe kapıları uygulandı. Q/W/E/pasif 1. seviyede açılır ve her seviyede rütbe kazanır; R 5. seviyede açılır ve her beş seviyede rütbe kazanır. Oyuncu puanı/HUD ve beceri davranışlarının Dota motorundaki kabulü canlı test bekler.
 
 | Kahraman | Proje rolü | Çalışma talimatı | Skill referansı ve kabul kayıtları |
 | --- | --- | --- | --- |
@@ -50,6 +50,7 @@ Her skill görevinde ilgili kahramanın **AGENTS.md** ve **ABILITIES.md** dosyal
 | Lich | Support | [AGENTS.md](lich/AGENTS.md) | [ABILITIES.md](lich/ABILITIES.md) |
 | Necrophos | Mage | [AGENTS.md](necrolyte/AGENTS.md) | [ABILITIES.md](necrolyte/ABILITIES.md) |
 | Sand King | Tank | [AGENTS.md](sand_king/AGENTS.md) | [ABILITIES.md](sand_king/ABILITIES.md) |
+| Dawnbreaker | Fighter | [AGENTS.md](dawnbreaker/AGENTS.md) | [ABILITIES.md](dawnbreaker/ABILITIES.md) |
 
 ## Bakım
 

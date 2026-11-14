@@ -1,6 +1,9 @@
 {
   "Language": "Russian",
   "Tokens": {
+    "npc_dota_hero_dawnbreaker": "Dawnbreaker",
+    "DOTA_Tooltip_Ability_enfos_dawnbreaker_land": "Приземление",
+    "DOTA_Tooltip_Ability_enfos_dawnbreaker_land_Description": "Позволяет приземлиться раньше во время «Солнечного стража».",
     "DOTA_Tooltip_Ability_enfos_dawnbreaker_fire_wreath": "Звездолом",
     "DOTA_Tooltip_Ability_enfos_dawnbreaker_fire_wreath_Description": "Трижды взмахивает молотом, нанося дополнительный урон каждой атакой. Последний удар оглушает врагов.",
     "DOTA_Tooltip_Ability_enfos_dawnbreaker_celestial_hammer": "Небесный молот",

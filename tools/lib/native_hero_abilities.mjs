@@ -13,6 +13,7 @@ export const nativeHeroAbilities = new Map([
   ['enfos_dawnbreaker_celestial_hammer', 'dawnbreaker_celestial_hammer'],
   ['enfos_dawnbreaker_luminosity', 'dawnbreaker_luminosity'],
   ['enfos_dawnbreaker_solar_guardian', 'dawnbreaker_solar_guardian'],
+  ['enfos_dawnbreaker_land', 'dawnbreaker_land'],
   ['enfos_dawnbreaker_break_of_dawn', 'dawnbreaker_break_of_dawn'],
   ['enfos_sand_king_burrowstrike', 'sandking_burrowstrike'],
   ['enfos_sand_king_sand_storm', 'sandking_sand_storm'],

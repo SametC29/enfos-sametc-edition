@@ -1,6 +1,9 @@
 {
   "Language": "SChinese",
   "Tokens": {
+    "npc_dota_hero_dawnbreaker": "破晓辰星",
+    "DOTA_Tooltip_Ability_enfos_dawnbreaker_land": "降落",
+    "DOTA_Tooltip_Ability_enfos_dawnbreaker_land_Description": "在天光现世期间提前降落。",
     "DOTA_Tooltip_Ability_enfos_dawnbreaker_fire_wreath": "破晓之锤",
     "DOTA_Tooltip_Ability_enfos_dawnbreaker_fire_wreath_Description": "挥锤三次，每击造成额外伤害。最后一击眩晕敌人。",
     "DOTA_Tooltip_Ability_enfos_dawnbreaker_celestial_hammer": "上界重锤",

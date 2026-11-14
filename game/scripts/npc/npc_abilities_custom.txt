@@ -6798,14 +6798,14 @@
 	{
 		"BaseClass" "dawnbreaker_solar_guardian"
 		"AbilityTextureName" "dawnbreaker_solar_guardian"
-		"AbilityType" "ABILITY_TYPE_ULTIMATE"
+		"AbilityType" "DOTA_ABILITY_TYPE_ULTIMATE"
 		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
 		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
 		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO"
 		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
 		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_YES"
 		"FightRecapLevel" "1"
-		"LinkedAbility" "dawnbreaker_land"
+		"LinkedAbility" "enfos_dawnbreaker_land"
 		"HasScepterUpgrade" "1"
 		"AbilityCastRange" "0"
 		"AbilityCastPoint" "0.1"
@@ -6882,5 +6882,16 @@
 		}
 		"RequiredLevel" "1"
 		"LevelsBetweenUpgrades" "1"
+	}
+
+	"enfos_dawnbreaker_land"
+	{
+		"BaseClass" "dawnbreaker_land"
+		"AbilityTextureName" "dawnbreaker_land"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_UNRESTRICTED | DOTA_ABILITY_BEHAVIOR_IGNORE_PSEUDO_QUEUE | DOTA_ABILITY_BEHAVIOR_IGNORE_SILENCE"
+		"LinkedAbility" "enfos_dawnbreaker_solar_guardian"
+		"MaxLevel" "1"
+		"AbilityCastPoint" "0"
+		"AbilityCooldown" "2"
 	}
 }

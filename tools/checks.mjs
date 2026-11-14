@@ -244,6 +244,8 @@ check('hero / ability / localization references', () => {
   const nativeTide = JSON.parse(fs.readFileSync('docs/audit/TIDEHUNTER_NATIVE_SOURCE_2026-10-04.json', 'utf8')).abilities;
   const nativeMaul = JSON.parse(fs.readFileSync('docs/audit/URSA_NATIVE_SOURCE_2026-10-04.json','utf8')).abilities.ursa_maul;
   const deathSeeker = JSON.parse(fs.readFileSync('docs/audit/NECROPHOS_NATIVE_SOURCE_2026-10-25.json','utf8')).abilities.necrolyte_death_seeker;
+  const dawnNative = fs.readFileSync('docs/audit/sources/dawnbreaker_native_hero_6975.txt','utf8');
+  const nativeConverge = dawnNative.match(/"dawnbreaker_converge"\s*\{([^}]*)\}/)?.[1] ?? '';
   for (const [heroId, hero] of Object.entries(heroes)) {
     for (const [key, ability] of Object.entries(hero)) {
       const verifiedCatch = heroId === 'npc_dota_hero_tidehunter' && key === 'Ability7'
@@ -258,8 +260,11 @@ check('hero / ability / localization references', () => {
         && ability === 'necrolyte_death_seeker' && deathSeeker.MaxLevel === '1'
         && deathSeeker.IsGrantedByShard === '1' && deathSeeker.SubAbilityNames === 'necrolyte_death_pulse'
         && deathSeeker.AbilityBehavior.includes('DOTA_ABILITY_BEHAVIOR_HIDDEN');
+      const verifiedConverge = heroId === 'npc_dota_hero_dawnbreaker' && key === 'Ability6'
+        && ability === 'dawnbreaker_converge' && nativeConverge.includes('DOTA_ABILITY_BEHAVIOR_HIDDEN')
+        && nativeConverge.includes('DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE');
       if (/^Ability\d+$/.test(key) && ability !== 'generic_hidden' && !abilities[ability]
-          && !verifiedCatch && !verifiedMaul && !verifiedDeathSeeker) throw new Error(`Unknown ability ${ability}`);
+          && !verifiedCatch && !verifiedMaul && !verifiedDeathSeeker && !verifiedConverge) throw new Error(`Unknown ability ${ability}`);
     }
   }
   for (const lang of languages) {
@@ -419,10 +424,10 @@ check('Lua ability entrypoints and authoritative hero references', () => {
   }
   const counts={};
   for (const h of Object.values(roster)) counts[h.Role]=(counts[h.Role]||0)+1;
-  const expected = { Tank: 9, Fighter: 8, Carry: 8, Mage: 9, Support: 8 };
+  const expected = { Tank: 9, Fighter: 9, Carry: 8, Mage: 9, Support: 8 };
   if (Object.keys(counts).length !== Object.keys(expected).length ||
       Object.entries(expected).some(([role, count]) => counts[role] !== count)) {
-    throw new Error('Expected 42 heroes, including 9 Tanks and 9 Mages');
+    throw new Error('Expected 43 heroes, including 9 Tanks, Fighters and Mages');
   }
   for (const [id,a] of Object.entries(abilities)) if (a.BaseClass==='ability_lua') {
     const source=fs.readFileSync('game/scripts/vscripts/'+a.ScriptFile+'.lua','utf8');

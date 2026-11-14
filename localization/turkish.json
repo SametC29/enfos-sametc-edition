@@ -1,6 +1,9 @@
 {
   "Language": "Turkish",
   "Tokens": {
+    "npc_dota_hero_dawnbreaker": "Dawnbreaker",
+    "DOTA_Tooltip_Ability_enfos_dawnbreaker_land": "İniş",
+    "DOTA_Tooltip_Ability_enfos_dawnbreaker_land_Description": "Güneş Muhafızı sırasında erken in.",
     "DOTA_Tooltip_Ability_enfos_dawnbreaker_fire_wreath": "Yıldızkıran",
     "DOTA_Tooltip_Ability_enfos_dawnbreaker_fire_wreath_Description": "Çekicini üç kez savurur ve her vuruşa ek hasar katar. Son darbe düşmanları sersemletir.",
     "DOTA_Tooltip_Ability_enfos_dawnbreaker_celestial_hammer": "Göksel Çekiç",

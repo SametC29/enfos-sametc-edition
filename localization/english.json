@@ -1,6 +1,9 @@
 {
   "Language": "English",
   "Tokens": {
+    "npc_dota_hero_dawnbreaker": "Dawnbreaker",
+    "DOTA_Tooltip_Ability_enfos_dawnbreaker_land": "Land",
+    "DOTA_Tooltip_Ability_enfos_dawnbreaker_land_Description": "Land early during Solar Guardian.",
     "DOTA_Tooltip_Ability_enfos_dawnbreaker_fire_wreath": "Starbreaker",
     "DOTA_Tooltip_Ability_enfos_dawnbreaker_fire_wreath_Description": "Swings her hammer three times, adding damage to each attack. The final slam stuns enemies.",
     "DOTA_Tooltip_Ability_enfos_dawnbreaker_celestial_hammer": "Celestial Hammer",

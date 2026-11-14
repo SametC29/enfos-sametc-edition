@@ -1520,4 +1520,31 @@
 		"Ability25" "generic_hidden"
 	}
 
+	"npc_dota_hero_dawnbreaker"
+	{
+		"override_hero" "npc_dota_hero_dawnbreaker"
+		"HeroID" "135"
+		"Role" "Fighter"
+		"AttributePrimary" "DOTA_ATTRIBUTE_STRENGTH"
+		"Ability1" "enfos_dawnbreaker_fire_wreath"
+		"Ability2" "enfos_dawnbreaker_celestial_hammer"
+		"Ability3" "enfos_dawnbreaker_luminosity"
+		"Ability4" "enfos_dawnbreaker_solar_guardian"
+		"Ability5" "enfos_dawnbreaker_break_of_dawn"
+		"Ability6" "dawnbreaker_converge"
+		"Ability7" "enfos_dawnbreaker_land"
+		"Ability8" "generic_hidden"
+		"Ability9" "generic_hidden"
+		"Ability10" "generic_hidden"
+		"Ability11" "generic_hidden"
+		"Ability12" "generic_hidden"
+		"Ability13" "generic_hidden"
+		"Ability14" "generic_hidden"
+		"Ability15" "generic_hidden"
+		"Ability16" "generic_hidden"
+		"Ability17" "generic_hidden"
+		"Ability19" "generic_hidden"
+		"Ability25" "generic_hidden"
+	}
+
 }

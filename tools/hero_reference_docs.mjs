@@ -21,6 +21,15 @@ const evidenceAreas = ['Gameplay', 'Targeting', 'Ranks', 'VFX', 'SFX', 'Animatio
 function inventory(id, hero) {
   const isNecrophos = id === 'npc_dota_hero_necrolyte';
   const isSandKing = id === 'npc_dota_hero_sand_king';
+  const isDawnbreaker = id === 'npc_dota_hero_dawnbreaker';
+  const dawnbreaker = {
+    source: 'scripts/npc/heroes/npc_dota_hero_dawnbreaker.txt',
+    status: 'FILE_VERIFIED_NOT_ENGINE_VERIFIED',
+    sha256: '25e9db7e1e0dec7712ff626b1cc884f68c5ced8a7e7fb5278375c5b6284af138',
+    fields: { HeroID: '135', Ability1: 'dawnbreaker_fire_wreath', Ability2: 'dawnbreaker_celestial_hammer',
+      Ability3: 'dawnbreaker_luminosity', Ability4: 'dawnbreaker_converge', Ability5: 'dawnbreaker_break_of_dawn',
+      Ability6: 'dawnbreaker_solar_guardian', Ability7: 'dawnbreaker_land' },
+  };
   const sandKing = {
     source: 'scripts/npc/heroes/npc_dota_hero_sand_king.txt',
     status: 'FILE_VERIFIED_NOT_ENGINE_VERIFIED',
@@ -29,10 +38,10 @@ function inventory(id, hero) {
       Ability2: 'sandking_sand_storm', Ability3: 'sandking_scorpion_strike',
       Ability4: 'sandking_caustic_finale', Ability6: 'sandking_epicenter' },
   };
-  const native = isSandKing ? sandKing : isNecrophos ? necrophos : snapshot.heroes.find(h => h.id === id);
-  const build = isSandKing ? { ClientVersion: 6975, SourceRevision: 11236380, VersionDate: 'Nov 12 2026' }
+  const native = isDawnbreaker ? dawnbreaker : isSandKing ? sandKing : isNecrophos ? necrophos : snapshot.heroes.find(h => h.id === id);
+  const build = isSandKing || isDawnbreaker ? { ClientVersion: 6975, SourceRevision: 11236380, VersionDate: 'Nov 12 2026' }
     : isNecrophos ? necrophos.build : snapshot.build;
-  const provenance = isSandKing ? 'sources/sand_king_native_hero_6975.txt'
+  const provenance = isDawnbreaker ? 'sources/dawnbreaker_native_hero_6975.txt' : isSandKing ? 'sources/sand_king_native_hero_6975.txt'
     : isNecrophos ? 'NECROPHOS_NATIVE_SOURCE_2026-10-25.json' : 'HERO_REFERENCE_SOURCE_SNAPSHOT.json';
   if (!native) throw new Error(`Missing native source record: ${id}`);
   const table = [start, '## Current inventory (generated; not certification)', '',
@@ -49,7 +58,7 @@ function inventory(id, hero) {
   table.push('', `Source: [hero KV](../../../game/scripts/npc/npc_heroes_custom.txt), [ability KV](../../../game/scripts/npc/npc_abilities_custom.txt), ${luaLinks}, [structural contracts](../../audit/HERO_ABILITY_CONTRACTS.json).`, '',
     '### Installed native source (not a custom-slot mapping)', '',
     `Source: \`${native.source}\`; status: ${native.status}; SHA256: \`${native.sha256 ?? 'PENDING'}\`.`,
-    `Installed build: ClientVersion=${build.ClientVersion}; SourceRevision=${build.SourceRevision}; ${build.VersionDate}. Snapshot observation UTC: ${isSandKing ? '2026-11-14' : isNecrophos ? necrophos.observedDate : snapshot.observedAt}.`,
+    `Installed build: ClientVersion=${build.ClientVersion}; SourceRevision=${build.SourceRevision}; ${isDawnbreaker ? build.VersionDate + '. See dossier for source observation' : build.VersionDate + '. Snapshot observation UTC: ' + (isSandKing ? '2026-11-14' : isNecrophos ? necrophos.observedDate : snapshot.observedAt)}.`,
     `Archive provenance: [source snapshot](../../audit/${provenance}). Re-read installed resources after a patch.`, '',
     '| Native field | Observed value |', '| --- | --- |');
   for (const [key, value] of Object.entries(native.fields ?? {})) table.push(`| ${key} | \`${cell(value)}\` |`);

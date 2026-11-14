@@ -4619,6 +4619,153 @@
           "hasParticle": false
         }
       ]
+    },
+    {
+      "id": "npc_dota_hero_dawnbreaker",
+      "role": "Fighter",
+      "abilities": [
+        {
+          "slot": 1,
+          "id": "enfos_dawnbreaker_fire_wreath",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_CAN_SELF_CAST | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_MOVEMENT",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "dawnbreaker_fire_wreath",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCooldown": "17 15 13 11 11 11 10.75 10.5 10.25 10",
+            "duration": "1.1",
+            "swipe_radius": "300",
+            "swipe_damage": "25 40 55 70 80 90 100 110 120 130",
+            "smash_radius": "300",
+            "smash_damage": "25 40 55 70 85 100 115 130 145 160",
+            "movement_speed": "215",
+            "total_attacks": "3",
+            "smash_stun_duration": "0.6 0.8 1.0 1.2 1.2 1.2 1.2 1.2 1.2 1.2",
+            "sweep_stun_duration": "0.12",
+            "self_stun_duration": "0.2",
+            "swipe_slow": "-100",
+            "smash_distance_from_hero": "120",
+            "animation_rate": "0",
+            "turn_rate": "90",
+            "shard_cast_point": "0.1",
+            "shard_movement_penalty": "0",
+            "movespeed_bonus_radius": "0",
+            "movespeed_bonus_self_max": "0",
+            "movespeed_bonus_ally_max": "0",
+            "movespeed_bonus_duration": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        },
+        {
+          "slot": 2,
+          "id": "enfos_dawnbreaker_celestial_hammer",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_POINT",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "dawnbreaker_celestial_hammer",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "hammer_damage": "50 80 110 140 160 180 200 220 240 260",
+            "projectile_radius": "200",
+            "projectile_speed": "1600",
+            "flare_debuff_duration": "2.5 3 3.5 4 4 4 4 4 4 4",
+            "flare_radius": "200",
+            "move_slow": "24 28 32 36 36 36 37 38 39 40",
+            "targets_allies": "0",
+            "burn_damage": "20 30 40 50 55 60 65 70 75 80",
+            "burn_interval": "0.5",
+            "pause_duration": "2",
+            "hammer_aoe_radius": "200",
+            "travel_speed_pct": "100",
+            "return_anim_distance_threshold": "300",
+            "range": "700 900 1100 1300 1300 1300 1300 1300 1300 1300",
+            "hammer_solar_guardian_radius": "0",
+            "hammer_solar_guardian_effectiveness_pct": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        },
+        {
+          "slot": 3,
+          "id": "enfos_dawnbreaker_luminosity",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "dawnbreaker_luminosity",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "attack_count": "3",
+            "heal_radius": "650",
+            "heal_pct": "35 40 45 50 52 54 56 58 60 62",
+            "heal_from_creeps": "40",
+            "bonus_damage": "125 150 175 200 205 210 215 220 225 230",
+            "proc_cooldown": "0.00",
+            "allied_healing_pct": "50",
+            "cooldown_reduction": "0",
+            "triggered_by_celestial_hammer": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        },
+        {
+          "slot": 4,
+          "id": "enfos_dawnbreaker_solar_guardian",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_CHANNELLED",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "dawnbreaker_solar_guardian",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCooldown": "110 100 90 88 86 84 82 80 78 76",
+            "base_heal": "45 70 95 110 125 140 155 170 185 200",
+            "radius": "500",
+            "base_damage": "30 50 70 80 90 100 110 120 130 140",
+            "pulse_interval": "0.5",
+            "land_damage": "130 160 190 215 240 265 290 315 340 365",
+            "land_stun_duration": "1.2 1.4 1.6 1.6 1.6 1.6 1.6 1.6 1.6 1.6",
+            "max_offset_distance": "350",
+            "airtime_scepter_movement_speed": "200",
+            "airtime_duration": "0.8",
+            "daytime_duration": "6"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        },
+        {
+          "slot": 5,
+          "id": "enfos_dawnbreaker_break_of_dawn",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "dawnbreaker_break_of_dawn",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "day_threshold": "0.006",
+            "max_dmg_pct": "8 10 12 14 16 18 20 22 24 26",
+            "max_vision_pct": "20",
+            "heal_amp": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        }
+      ]
     }
   ]
 }
