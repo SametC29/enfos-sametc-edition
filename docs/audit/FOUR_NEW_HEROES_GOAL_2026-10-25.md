@@ -37,6 +37,8 @@ Tamamlanma: Dört kahramanın entegrasyonu ve gerekli kontrolleri tamamlanmış,
 
 `0966c0e` kaynak adayı için `npm run check` 44 kahraman ve 220 ana yetenek bildirdi, sıfır hatayla tamamlandı. Ayrı KV karşılaştırması, genişleme öncesi `ce3ea26` sürümündeki 40 kahraman tanımının korunduğunu ve seçim listesinin 44 kahramanla bire bir eşleştiğini doğruladı.
 
+`ed78a44` commit’inden çıkarılan temiz kopyada, yerel derlenmiş haritalar ve Git geçmişi sağlanınca tam kontrol paketi yine sıfır hatayla tamamlandı. Bu çalıştırma kaydedilmemiş Lich değişikliklerini içermiyordu. Git arşivi tek başına bu yerel test bağımlılıklarını içermiyor.
+
 | Oturum | Oyun içinde doğrulanacak | Durum |
 | --- | --- | --- |
 | Normal `enfos` | Dört kahramanı ayrı ayrı seç. Seviye 1, sıfır harcanabilir puan, ücretsiz ilk pasif, gizli yetenek ağacı. İlk dalgada temel yetenekleri dene. | Bekliyor |
