@@ -32,3 +32,15 @@ Dört kahraman sırayla eklenir. Son kadro 9 Tank, 9 Fighter, 8 Carry, 9 Mage ve
 - Doğrulanan her mantıksal iş birimini proje Git kurallarına göre kaydet. Workshop yayını için yeni açık sahip talebi gerekir; bu hedef yayın izni içermez.
 
 Tamamlanma: Dört kahramanın entegrasyonu ve gerekli kontrolleri tamamlanmış, gerçek Dota testlerinin sonuçları ve kalan kabul durumları açıkça kaydedilmiş olmalı. Yalnızca plan veya otomatik test geçişi kahramanların oyun içinde doğrulandığı anlamına gelmez.
+
+## 44 kişilik yerel kadro için kabul kaydı
+
+`0966c0e` kaynak adayı için `npm run check` 44 kahraman ve 220 ana yetenek bildirdi, sıfır hatayla tamamlandı. Ayrı KV karşılaştırması, genişleme öncesi `ce3ea26` sürümündeki 40 kahraman tanımının korunduğunu ve seçim listesinin 44 kahramanla bire bir eşleştiğini doğruladı.
+
+| Oturum | Oyun içinde doğrulanacak | Durum |
+| --- | --- | --- |
+| Normal `enfos` | Dört kahramanı ayrı ayrı seç. Seviye 1, sıfır harcanabilir puan, ücretsiz ilk pasif, gizli yetenek ağacı. İlk dalgada temel yetenekleri dene. | Bekliyor |
+| `enfos_test` | İlk ve son rütbelerde Necrophos’un Scythe ve Death Seeker’ı, Sand King’in Caustic Finale ve Epicenter bağlantıları, Dawnbreaker’ın Converge/Land geçişleri ve tek oyunculu Solar Guardian, Oracle’ın False Promise ve Rain/Deck davranışı. | Bekliyor |
+| Normal `enfos` eşli oturum | Müttefik hedeflemesi, rakip arenaya geçiş kısıtı, ölüm ve yeniden bağlanma, satın alma sonrası Shard/Scepter/Blessing durumunun korunması. | Bekliyor |
+
+Oturum başına kahraman, sürüm/commit, Dota build’i, hedef, yetenek rütbesi ve gözlenen sonuç kaydedilir. VConsole ve görüntü/ses kanıtları ilgili kahraman dosyasına işlenir. `enfos_test` yükseltmeleri otomatik verdiği için satın alma öncesi karşılaştırma normal `enfos` oturumunda yapılır.
