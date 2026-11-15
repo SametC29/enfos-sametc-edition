@@ -11,3 +11,10 @@ Scope covered VScript and NPC definitions, wave and Boss contracts, map integrit
 Post-fix `npm run check` completed with zero failed checks. The VPK scan found 599 distinct resolvable references across 149 Lua and KV files, including the generated hero sound-bank precache list and spell icons. It checks asset existence. Visual behavior, audio playback and C++ ability internals require Dota testing.
 
 Next owner Dota check: confirm the two troll projectiles are visible, Dawnbreaker D has an icon, and an acquired Blessing frees the inventory slot while retaining the native Scepter upgrade after death and reconnect. The local VConsole log predates these changes.
+
+## Legacy gameplay follow-up
+
+- Dire defeat used an extra player-slot scan limited to 0–9. Wave setup already selects defending teams across the supported player range. A mocked defender in slot 12 reproduced a match remaining active at zero Dire Life. Both teams now use the same zero-Life termination rule, including when a defender has disconnected.
+- Wave reward accounting removed whole XP before checking for the selected hero. A mocked missing selection reproduced the loss. Earned XP now stays in the existing per-match carry until the server can resolve the selected hero. The normal hero update delivers pending XP even if no more creeps die. The regression verifies delayed delivery exactly once.
+
+Both reproductions failed before the fixes and pass afterward. Confirm defeat and XP recovery with a live reconnect in a local Dota lobby.

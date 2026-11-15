@@ -42,12 +42,21 @@ end
 
 function Rewards:Credit(id, gold, xp)
     local g = (self.goldCarry[id] or 0)+gold
-    local x = (self.xpCarry[id] or 0)+xp
-    local gi, xi = math.floor(g+0.000001), math.floor(x+0.000001)
-    self.goldCarry[id], self.xpCarry[id] = g-gi, x-xi
+    local gi = math.floor(g+0.000001)
+    self.goldCarry[id] = g-gi
+    self.xpCarry[id] = (self.xpCarry[id] or 0)+xp
     if gi>0 then PlayerResource:ModifyGold(id,gi,true,DOTA_ModifyGold_CreepKill) end
+    self:FlushXP(id)
+end
+
+function Rewards:FlushXP(id)
+    local pending = self.xpCarry[id] or 0
+    local amount = math.floor(pending+0.000001)
+    if amount<=0 then return end
     local hero = PlayerResource:GetSelectedHeroEntity(id)
-    if hero and not hero:IsNull() and xi>0 then hero:AddExperience(xi,DOTA_ModifyXP_CreepKill,false,true) end
+    if not hero or hero:IsNull() then return end
+    self.xpCarry[id] = pending-amount
+    hero:AddExperience(amount,DOTA_ModifyXP_CreepKill,false,true)
 end
 
 function Rewards:OnKill(unit, killer)

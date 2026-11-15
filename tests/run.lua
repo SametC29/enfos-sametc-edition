@@ -298,6 +298,25 @@ end)
 -- =========================================================================
 LoadKeyValues = LoadKeyValues or function() return {} end
 local Rewards = require("waves/rewards")
+test("wave XP earned without a selected hero is delivered once after selection returns", function()
+    local previousHero = PlayerResource.heroes[0]
+    PlayerResource.heroes[0] = nil
+    Rewards:Init()
+    Rewards:Credit(0, 0, 3.5)
+    Rewards:Credit(0, 0, 2.5)
+    local delivered = 0
+    PlayerResource.heroes[0] = {
+        IsNull = function() return false end,
+        AddExperience = function(_, amount) delivered = delivered + amount end,
+    }
+    local held = Rewards.xpCarry[0]
+    Rewards:FlushXP(0)
+    Rewards:FlushXP(0)
+    PlayerResource.heroes[0] = previousHero
+    assert(held == 6, "whole XP must remain pending while no selected hero exists")
+    assert(delivered == 6 and Rewards.xpCarry[0] == 0, "pending XP must be delivered exactly once")
+end)
+
 test("rewards distribute shared gold and award killer bonus, leak gives zero", function()
     Rewards:Init()
     local goldGiven = {}
