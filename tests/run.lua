@@ -257,6 +257,17 @@ test("life core starts at 100 life for both teams and deducts on leaks", functio
     assert(GameRules.winner == 3) -- When Radiant (2) reaches 0, Dire (3) wins
 end)
 
+test("Dire reaching zero ends the match even when its player slot is above nine", function()
+    local oldValid, oldTeam = PlayerResource.IsValidPlayerID, PlayerResource.GetTeam
+    PlayerResource.IsValidPlayerID = function(_, id) return id == 12 end
+    PlayerResource.GetTeam = function() return 3 end
+    LifeCore:Init(nil)
+    GameRules.winner = nil
+    LifeCore:ApplyDamage(3, 100, "test_defeat", "boss")
+    PlayerResource.IsValidPlayerID, PlayerResource.GetTeam = oldValid, oldTeam
+    assert(LifeCore:GetLife(3) == 0 and LifeCore.isGameOver and GameRules.winner == 2)
+end)
+
 -- =========================================================================
 -- Spawn Plan & Threat Budget Tests (20 creeps per player on Wave 1)
 -- =========================================================================

@@ -162,21 +162,11 @@ function LifeCore:CheckGameOver()
 		Log:Warn("life_core", "MATCH END: Radiant eliminated! Dire wins.")
 		GameRules:SetGameWinner(DOTA_TEAM_BADGUYS or 3)
 	elseif badLife <= 0 then
-		-- In single-team Co-op, Badguys life can be ignored or initialized to 100
-		-- Check if there are active badguys players
-		local hasBadguysPlayers = false
-		for p = 0, 9 do
-			if PlayerResource:IsValidPlayerID(p) and PlayerResource:GetTeam(p) == (DOTA_TEAM_BADGUYS or 3) then
-				hasBadguysPlayers = true
-				break
-			end
-		end
-
-		if hasBadguysPlayers then
-			self.isGameOver = true
-			Log:Warn("life_core", "MATCH END: Dire eliminated! Radiant wins.")
-			GameRules:SetGameWinner(DOTA_TEAM_GOODGUYS or 2)
-		end
+		-- Waves already decide which teams receive hostiles. Resolve zero Life
+		-- symmetrically, even if a defender disconnected during the wave.
+		self.isGameOver = true
+		Log:Warn("life_core", "MATCH END: Dire eliminated! Radiant wins.")
+		GameRules:SetGameWinner(DOTA_TEAM_GOODGUYS or 2)
 	end
 end
 
