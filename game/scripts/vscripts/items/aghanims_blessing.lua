@@ -14,11 +14,7 @@ function item_ascended_aghanims_blessing:OnSpellStart()
 	local caster = self:GetCaster()
 	if not caster or caster:IsNull() or not caster:IsRealHero() then return end
 
-	-- Apply consumed modifiers
-	if caster.AddNewModifier then
-		caster:AddNewModifier(caster, nil, "modifier_item_ascended_aghanims_blessing_consumed", {})
-		caster:AddNewModifier(caster, nil, "modifier_item_ultimate_scepter_consumed", {})
-	end
+	if not AghanimManager:ApplyBlessing(caster) then return end
 
 	-- Sound & particles
 	caster:EmitSound("DOTA_Item.Refresher.Activate")

@@ -122,6 +122,27 @@ function AghanimManager:Init()
 	end
 end
 
+-- Both Blessing entry points must install the permanent state before consuming anything.
+function AghanimManager:ApplyBlessing(hero)
+	if not hero or not hero.HasModifier or not hero.AddNewModifier or not hero.RemoveModifierByName then
+		return false
+	end
+	local added = {}
+	for _, name in ipairs({"modifier_item_ascended_aghanims_blessing_consumed", "modifier_item_ultimate_scepter_consumed"}) do
+		if not hero:HasModifier(name) then
+			added[#added + 1] = name
+			local ok = pcall(hero.AddNewModifier, hero, hero, nil, name, {})
+			if not ok or not hero:HasModifier(name) then
+				for _, created in ipairs(added) do
+					if hero:HasModifier(created) then hero:RemoveModifierByName(created) end
+				end
+				return false
+			end
+		end
+	end
+	return true
+end
+
 function AghanimManager:HasScepter(hero)
 	if not hero or (hero.IsNull and hero:IsNull()) then return false end
 

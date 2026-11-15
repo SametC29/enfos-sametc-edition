@@ -1457,7 +1457,11 @@ test("ascended shop converts scepter to aghanims blessing and frees slot", funct
             return it
         end,
         HasModifier = function(self, mod) return self.modifiers[mod] == true end,
-        AddNewModifier = function(self, caster, ability, modName, data) self.modifiers[modName] = true end,
+        AddNewModifier = function(self, caster, ability, modName)
+            if self.rejectNativeBlessing and modName == "modifier_item_ultimate_scepter_consumed" then return end
+            self.modifiers[modName] = true
+        end,
+        RemoveModifierByName = function(self, modName) self.modifiers[modName] = nil end,
         EmitSound = function() end,
     }
     PlayerResource.heroes[0] = hero
@@ -1469,6 +1473,13 @@ test("ascended shop converts scepter to aghanims blessing and frees slot", funct
 
     local canBlessing = AscendedShop:CanUpgrade(0, "item_ascended_aghanims_blessing")
     assert(canBlessing == true, "Hero with scepter and 40 lumber can upgrade to blessing")
+
+    hero.rejectNativeBlessing = true
+    local failed, failureReason = AscendedShop:PurchaseUpgrade(0, "item_ascended_aghanims_blessing")
+    assert(not failed and failureReason == "item_creation_failed")
+    assert(hero.items[0] == scepterItem and EconomyManager:GetLumber(0) == 40)
+    assert(not hero:HasModifier("modifier_item_ascended_aghanims_blessing_consumed"))
+    hero.rejectNativeBlessing = false
 
     local ok, reason, newItem = AscendedShop:PurchaseUpgrade(0, "item_ascended_aghanims_blessing")
     assert(ok == true, "PurchaseUpgrade for blessing must succeed")

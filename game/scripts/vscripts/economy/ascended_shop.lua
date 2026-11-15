@@ -185,13 +185,12 @@ function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
 
 	-- Special handling for Aghanim's Blessing: immediately consume to free slot
 	if ascendedId == "item_ascended_aghanims_blessing" then
-		if hero.AddNewModifier then
-			hero:AddNewModifier(hero, nil, "modifier_item_ascended_aghanims_blessing_consumed", {})
-			hero:AddNewModifier(hero, nil, "modifier_item_ultimate_scepter_consumed", {})
+		local AghanimManager = require("heroes/aghanim_manager")
+		if not AghanimManager:ApplyBlessing(hero) then
+			return false, "item_creation_failed"
 		end
 		hero:RemoveItem(baseItem)
 		self.economyManager:ModifyLumber(playerId,-entry.lumber,"ascended_upgrade_"..ascendedId)
-		local AghanimManager = require("heroes/aghanim_manager")
 		local heroName = hero.GetUnitName and hero:GetUnitName() or ""
 		local role = hero.heroRole or AghanimManager:DetectHeroRole(heroName)
 		AghanimManager:UpdateHeroAghanimState(hero, role)
