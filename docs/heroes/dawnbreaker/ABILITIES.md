@@ -27,7 +27,7 @@ Hero: `npc_dota_hero_dawnbreaker`; role: Fighter. Progression target: hero level
 | 2 | `enfos_dawnbreaker_celestial_hammer` | 10 | DOTA_ABILITY_BEHAVIOR_POINT | NOT_EXPLICIT | dawnbreaker_celestial_hammer |
 | 3 | `enfos_dawnbreaker_luminosity` | 10 | DOTA_ABILITY_BEHAVIOR_PASSIVE | NOT_EXPLICIT | dawnbreaker_luminosity |
 | 4 | `enfos_dawnbreaker_solar_guardian` | 10 | DOTA_ABILITY_BEHAVIOR_POINT \| DOTA_ABILITY_BEHAVIOR_CHANNELLED | NOT_EXPLICIT | dawnbreaker_solar_guardian |
-| 5 | `enfos_dawnbreaker_break_of_dawn` | 10 | DOTA_ABILITY_BEHAVIOR_PASSIVE | NOT_EXPLICIT | dawnbreaker_break_of_dawn |
+| 5 | `enfos_dawnbreaker_break_of_dawn` | 10 | DOTA_ABILITY_BEHAVIOR_PASSIVE | NOT_EXPLICIT | keeper_of_the_light_blinding_light |
 
 Source: [hero KV](../../../game/scripts/npc/npc_heroes_custom.txt), [ability KV](../../../game/scripts/npc/npc_abilities_custom.txt), native mechanics (no Lua ability wrappers), [structural contracts](../../audit/HERO_ABILITY_CONTRACTS.json).
 
@@ -149,6 +149,8 @@ Classification: TUNE
 ## Slot 5: `enfos_dawnbreaker_break_of_dawn`
 
 Classification: TUNE
+
+Build 6975 has no `dawnbreaker_break_of_dawn` spell texture in the installed VPK. The Enfos passive now uses the VPK-verified Blinding Light icon as distinct light-themed art. HUD rendering remains pending.
 
 | Area | Status | Evidence / next proof |
 | --- | --- | --- |

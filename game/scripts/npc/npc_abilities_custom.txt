@@ -6857,7 +6857,7 @@
 	"enfos_dawnbreaker_break_of_dawn"
 	{
 		"BaseClass" "dawnbreaker_break_of_dawn"
-		"AbilityTextureName" "dawnbreaker_break_of_dawn"
+		"AbilityTextureName" "keeper_of_the_light_blinding_light"
 		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"MaxLevel" "10"
 		"HasScepterUpgrade" "1"
