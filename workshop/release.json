@@ -1,9 +1,9 @@
 {
   "appid": "570",
   "publishedfileid": "3809160125",
-  "version": "1.0.19",
-  "title": "Enfos Team Survival - SametC Edition V1.0.19",
-  "changenote": "V1.0.19 adds Necrophos, Sand King, Dawnbreaker and Oracle, expanding the roster to 44. All four have ten-rank skills and localized tooltips. Automated checks passed. Live gameplay and balance testing are pending.",
+  "version": "1.0.20",
+  "title": "Enfos Team Survival - SametC Edition V1.0.20",
+  "changenote": "V1.0.20 fixes Dire defeat resolution, preserves pending wave XP when hero selection is temporarily unavailable, protects the Scepter and Lumber on a failed Blessing purchase, and tightens Necrophos and Oracle upgrade activation. Restores missing troll projectiles and Dawnbreaker's passive icon. Includes the 44-hero roster.",
   "visibility": "0",
   "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3809160125"
 }
