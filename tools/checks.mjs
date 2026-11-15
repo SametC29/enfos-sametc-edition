@@ -304,8 +304,8 @@ check('isolated hero test room', () => {
   const result=spawnSync(process.execPath,['--test','tools/tests/hero_test_room.test.mjs','tools/tests/tidehunter_shard_guard.test.mjs'],{encoding:'utf8'});
   if(result.status!==0)throw new Error(result.stderr||result.stdout);
 });
-check('Necrophos Shard lifecycle and Death Pulse provider', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs'], { encoding: 'utf8' });
+check('Necrophos and Oracle upgrade ownership and lifecycle', () => {
+  const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs'], { encoding: 'utf8' });
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('installed map/theme matches recorded playable version', () => {

@@ -17,6 +17,7 @@ function hero:IsNull() return false end
 function hero:IsRealHero() return true end
 function hero:IsIllusion() return self.illusion==true end
 function hero:HasModifier(id) return self.shard and id=='modifier_item_aghanims_shard_permanent_buff' end
+function hero:HasItemInInventory(id) return self.storedShard and id=='item_aghanims_shard' end
 function hero:FindAbilityByName(id) return self.abilities[id] end
 function hero:FindModifierByName() return self.bridge end
 function hero:AddNewModifier(_,ability,id)
@@ -54,8 +55,10 @@ function pulse:GetSpecialValueFor(key)
 end
 local seeker=hero:AddAbility('necrolyte_death_seeker')
 local function update() Aghanim:UpdateHeroAghanimState(hero,'Mage') end
+hero.storedShard=true
 update()
 assert(seeker.hidden and not seeker.active and hero.adds==2)
+assert(not Aghanim:HasShard(hero),'storing an unconsumed Shard cannot unlock Death Seeker')
 hero.shard=true
 update()
 assert(seeker.hidden and not seeker.active and not hero.bridge,'requires a trained Q')

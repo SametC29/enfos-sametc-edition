@@ -159,6 +159,8 @@ function AghanimManager:HasScepter(hero)
 		end
 	end
 
+	-- Oracle's native card effects depend on an active Scepter, not a stored item.
+	if owns_oracle_kit(hero) and hero.HasScepter then return false end
 	if hero.HasItemInInventory and hero:HasItemInInventory("item_ultimate_scepter") then
 		return true
 	end
@@ -183,6 +185,8 @@ function AghanimManager:HasShard(hero)
 		end
 	end
 
+	-- These two heroes reveal extra castable abilities. Require consumed Shard state.
+	if NecrophosShard.OwnsKit(hero) or owns_oracle_kit(hero) then return false end
 	if hero.HasItemInInventory and hero:HasItemInInventory("item_aghanims_shard") then
 		return true
 	end

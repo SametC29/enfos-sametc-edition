@@ -14,6 +14,8 @@ Fourth owner-approved expansion hero. Support, focused on dispels, magic protect
 
 The Workshop reference corpus listed World of Dota 2880603428 with a custom False Promise implementation. No external code or assets were reused. Engine behavior, VFX/SFX, dense-wave performance, death and reconnect remain pending.
 
+The server requires a consumed Shard modifier before enabling Rain and checks native active Scepter or consumed Blessing for Deck. The regression simulates stored items, native activation, Blessing conversion and upgrade removal. The engine still has to prove actual card and rain effects.
+
 Oracle is the 44th hero in the selection list. The existing Aghanim manager reconciles slot 6 Rain of Destiny with Shard and slot 7 Diviner’s Deck with Scepter or Blessing. Generic Support Shard heal amplification and generic Scepter ultimate bonuses are suppressed for the Enfos kit. The five ten-rank definitions and the one-rank Deck alias have four-language descriptions. R retains a ten-second duration cap and 63-second minimum base cooldown. D reaches 7.5% heal amplification at rank 10. Check actual native card activation and rotation on all five cards, zero extra gold on a controlled wave kill, and Rain/Deck recovery after respawn and reconnect. The existing wave gold service remains the only authored reward path.
 
 <!-- BEGIN GENERATED INVENTORY -->
