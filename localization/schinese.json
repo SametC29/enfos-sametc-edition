@@ -1,6 +1,7 @@
 {
   "Language": "SChinese",
   "Tokens": {
+    "npc_dota_hero_oracle": "神谕者",
     "DOTA_Tooltip_Ability_enfos_oracle_fortunes_end": "气运之末",
     "DOTA_Tooltip_Ability_enfos_oracle_fortunes_end_Description": "引导并发出弹道，驱散敌人身上的增益并将其缠绕。",
     "DOTA_Tooltip_Ability_enfos_oracle_fates_edict": "命运敕令",

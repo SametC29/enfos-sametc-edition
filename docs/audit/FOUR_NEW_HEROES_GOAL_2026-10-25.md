@@ -1,6 +1,6 @@
 # Dört yeni kahraman ekleme hedefi — 2026-10-25
 
-Durum: ETKİN. Necrophos, Sand King ve Dawnbreaker kaynakta kadroya eklendi. Kadro 43 kahramanda. Sıradaki kahraman Oracle. Eklenen kahramanların Dota içi doğrulaması bekliyor.
+Durum: ETKİN. Necrophos, Sand King, Dawnbreaker ve Oracle kaynakta kadroya eklendi. Kadro 44 kahramanda. Dört kahramanın Dota içi doğrulaması bekliyor.
 
 ## Amaç ve kapsam
 
@@ -9,7 +9,7 @@ Mevcut 40 kahramanı koruyarak kadroya toplam dört yeni kahraman eklemek ve kad
 1. Necrophos (`npc_dota_hero_necrolyte`): Mage. Kadro, yetenekler, yerelleştirme ve Aghanim bağlantıları kaynakta hazır. [Oyun içi kabul adımları](../heroes/necrolyte/ABILITIES.md#owner-dota-acceptance).
 2. Sand King (`npc_dota_hero_sand_king`): Tank. [Yetenek dosyası](../heroes/sand_king/ABILITIES.md).
 3. Dawnbreaker (`npc_dota_hero_dawnbreaker`): Fighter. Seçim kaydı, beş ana yetenek ve iki yardımcı yetenek kaynakta hazır. [Yetenek dosyası](../heroes/dawnbreaker/ABILITIES.md).
-4. Oracle (`npc_dota_hero_oracle`): Support. Beş yetenek ve Diviner’s Deck tanımlandı. [Yetenek dosyası](../heroes/oracle/ABILITIES.md).
+4. Oracle (`npc_dota_hero_oracle`): Support. Seçim kaydı, beş ana yetenek, Rain of Destiny ve Diviner’s Deck kaynakta hazır. [Yetenek dosyası](../heroes/oracle/ABILITIES.md).
 
 Dört kahraman sırayla eklenir. Son kadro 9 Tank, 9 Fighter, 8 Carry, 9 Mage ve 9 Support içerir.
 

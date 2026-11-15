@@ -3502,6 +3502,7 @@
 		"npc_dota_hero_nevermore_hype" "Soul hunter of the Mage role. He destroys the lane with his consecutive shadow explosions, his dark aura strengthened by the souls he has collected, and his huge soul wail."
 		"npc_dota_hero_omniknight" "Omniknight"
 		"npc_dota_hero_omniknight_hype" "The protective shield of the Support role. She saves armies with her purification that heals with pure damage, magic resistance, and her guardian angel that grants the team physical damage immunity."
+		"npc_dota_hero_oracle" "Oracle"
 		"npc_dota_hero_phantom_assassin" "Phantom Assassin"
 		"npc_dota_hero_phantom_assassin_hype" "Deadly assassin of the Carry role. He mows down waves with his suffocating daggers, sudden shadow dashes, parrying ability, and massive one-hit critical blasts."
 		"npc_dota_hero_puck" "Puck"

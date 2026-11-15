@@ -1547,4 +1547,31 @@
 		"Ability25" "generic_hidden"
 	}
 
+	"npc_dota_hero_oracle"
+	{
+		"override_hero" "npc_dota_hero_oracle"
+		"HeroID" "111"
+		"Role" "Support"
+		"AttributePrimary" "DOTA_ATTRIBUTE_INTELLECT"
+		"Ability1" "enfos_oracle_fortunes_end"
+		"Ability2" "enfos_oracle_fates_edict"
+		"Ability3" "enfos_oracle_purifying_flames"
+		"Ability4" "enfos_oracle_false_promise"
+		"Ability5" "enfos_oracle_clairvoyant_cure"
+		"Ability6" "oracle_rain_of_destiny"
+		"Ability7" "enfos_oracle_diviners_deck"
+		"Ability8" "generic_hidden"
+		"Ability9" "generic_hidden"
+		"Ability10" "generic_hidden"
+		"Ability11" "generic_hidden"
+		"Ability12" "generic_hidden"
+		"Ability13" "generic_hidden"
+		"Ability14" "generic_hidden"
+		"Ability15" "generic_hidden"
+		"Ability16" "generic_hidden"
+		"Ability17" "generic_hidden"
+		"Ability19" "generic_hidden"
+		"Ability25" "generic_hidden"
+	}
+
 }

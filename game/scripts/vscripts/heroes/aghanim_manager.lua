@@ -21,6 +21,21 @@ local function uses_dawnbreaker_upgrade(hero, name)
 	return ability and (not ability.IsNull or not ability:IsNull())
 end
 
+local function owns_oracle_kit(hero)
+	local promise = hero and hero.GetUnitName and hero:GetUnitName() == "npc_dota_hero_oracle"
+		and hero.FindAbilityByName and hero:FindAbilityByName("enfos_oracle_false_promise")
+	return promise and (not promise.IsNull or not promise:IsNull())
+end
+
+local function reconcile_oracle_upgrade(hero, name, enabled)
+	local ability = hero:FindAbilityByName(name)
+	if not ability or ability:IsNull() then return end
+	local level = enabled and 1 or 0
+	if ability:GetLevel() ~= level then ability:SetLevel(level) end
+	if ability:IsHidden() == enabled then ability:SetHidden(not enabled) end
+	if ability:IsActivated() ~= enabled then ability:SetActivated(enabled) end
+end
+
 if LinkLuaModifier then
 	LinkLuaModifier("modifier_enfos_scepter_upgrade", "heroes/aghanim_manager", LUA_MODIFIER_MOTION_NONE)
 	LinkLuaModifier("modifier_enfos_shard_upgrade", "heroes/aghanim_manager", LUA_MODIFIER_MOTION_NONE)
@@ -135,6 +150,7 @@ function AghanimManager:HasShard(hero)
 
 	if hero.HasModifier then
 		if NecrophosShard.OwnsKit(hero) and hero:HasModifier("modifier_item_aghanims_shard_permanent_buff") then return true end
+		if owns_oracle_kit(hero) and hero:HasModifier("modifier_item_aghanims_shard_permanent_buff") then return true end
 		-- Installed native localization identifies this permanent Shard buff.
 		if require('tools/hero_test_room'):IsEnabled() and hero:HasModifier('modifier_item_aghanims_shard_permanent_buff') then return true end
 		-- Introduce the compatibility branch only for the hero under review.
@@ -161,6 +177,10 @@ function AghanimManager:UpdateHeroAghanimState(hero, role)
 	local hasShard = self:HasShard(hero)
 	local assignedRole = role or (hero.GetUnitName and self:DetectHeroRole(hero:GetUnitName())) or "Tank"
 	if NecrophosShard.OwnsKit(hero) then NecrophosShard.Reconcile(hero, hasShard) end
+	if owns_oracle_kit(hero) and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
+		reconcile_oracle_upgrade(hero, "oracle_rain_of_destiny", hasShard)
+		reconcile_oracle_upgrade(hero, "enfos_oracle_diviners_deck", hasScepter)
+	end
 	if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(hero) then
 		require('abilities/heroes/dragon_knight/integration').ReconcileFireball(hero,hasShard)
 	end
@@ -285,6 +305,7 @@ local function uses_necrophos_scepter(modifier)
         and hero.FindAbilityByName and hero:FindAbilityByName("enfos_necro_heartstopper_aura") ~= nil
 end
 function modifier_enfos_scepter_upgrade:IsHidden()
+    if owns_oracle_kit(self.GetParent and self:GetParent()) then return true end
     if uses_dawnbreaker_upgrade(self.GetParent and self:GetParent(), "enfos_dawnbreaker_solar_guardian") then return true end
     if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return true end
     if uses_necrophos_scepter(self) then return true end
@@ -311,6 +332,7 @@ function modifier_enfos_scepter_upgrade:DeclareFunctions()
 	}
 end
 function modifier_enfos_scepter_upgrade:GetModifierSpellAmplify_Percentage(event)
+    if owns_oracle_kit(self.GetParent and self:GetParent()) then return 0 end
     if uses_dawnbreaker_upgrade(self.GetParent and self:GetParent(), "enfos_dawnbreaker_solar_guardian") then return 0 end
     if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return 0 end
     if uses_necrophos_scepter(self) then return 0 end
@@ -333,6 +355,7 @@ function modifier_enfos_scepter_upgrade:GetModifierSpellAmplify_Percentage(event
 	return a and a.GetAbilityType and a:GetAbilityType()==DOTA_ABILITY_TYPE_ULTIMATE and 40 or 0
 end
 function modifier_enfos_scepter_upgrade:GetModifierPercentageCooldown(event)
+    if owns_oracle_kit(self.GetParent and self:GetParent()) then return 0 end
     if uses_dawnbreaker_upgrade(self.GetParent and self:GetParent(), "enfos_dawnbreaker_solar_guardian") then return 0 end
     if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return 0 end
     if uses_necrophos_scepter(self) then return 0 end
@@ -357,6 +380,7 @@ end
 -- Shard Role Upgrade Modifier
 modifier_enfos_shard_upgrade = class({})
 function modifier_enfos_shard_upgrade:IsHidden()
+    if owns_oracle_kit(self.GetParent and self:GetParent()) then return true end
     if uses_dawnbreaker_upgrade(self.GetParent and self:GetParent(), "enfos_dawnbreaker_fire_wreath") then return true end
     if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return true end
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(self.GetParent and self:GetParent()) then return true end
@@ -424,6 +448,7 @@ function modifier_enfos_shard_upgrade:GetModifierSpellAmplify_Percentage()
 end
 
 function modifier_enfos_shard_upgrade:GetModifierHealAmplify_PercentageSource()
+    if owns_oracle_kit(self.GetParent and self:GetParent()) then return 0 end
 	local parent = self.GetParent and self:GetParent()
 	if parent and parent.GetUnitName and (parent:GetUnitName() == "npc_dota_hero_lion" or parent:GetUnitName() == "npc_dota_hero_jakiro" or parent:GetUnitName() == "npc_dota_hero_lich" or parent:GetUnitName() == "npc_dota_hero_vengefulspirit") then return 0 end
 	if parent and parent.GetUnitName and parent:GetUnitName() == "npc_dota_hero_shadow_shaman" then return 0 end

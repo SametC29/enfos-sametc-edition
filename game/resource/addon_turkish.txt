@@ -3498,6 +3498,7 @@
 		"npc_dota_hero_nevermore_hype" "Büyücü (Mage) rolünün ruh avcısı. Art arda patlayan gölge patlamaları, topladığı ruhlarla güçlenen karanlık aurası ve devasa ruh ağıtıyla kulvarı yerle bir eder."
 		"npc_dota_hero_omniknight" "Omniknight"
 		"npc_dota_hero_omniknight_hype" "Destek (Support) rolünün koruyucu kalkanı. Saf hasarla iyileştiren arınması, büyü direnci ve takıma fiziksel hasar dokunulmazlığı veren koruyucu meleğiyle orduları kurtarır."
+		"npc_dota_hero_oracle" "Oracle"
 		"npc_dota_hero_phantom_assassin" "Phantom Assassin"
 		"npc_dota_hero_phantom_assassin_hype" "Taşıyıcı (Carry) rolünün ölümcül suikastçısı. Boğucu hançerleri, ani gölge atılımları, savuşturma kabiliyeti ve tek vuruşta devasa kritik patlamalarıyla dalgaları biçer."
 		"npc_dota_hero_puck" "Puck"

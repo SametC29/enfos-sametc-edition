@@ -43,4 +43,5 @@ return {
   { id="npc_dota_hero_necrolyte", name="Necrophos", role="Mage", primary="DOTA_ATTRIBUTE_INTELLECT", abilities={"enfos_necro_death_pulse","enfos_necro_ghost_shroud","enfos_necro_heartstopper_aura","enfos_necro_reapers_scythe","enfos_necro_sadist"} },
   { id="npc_dota_hero_sand_king", name="Sand King", role="Tank", primary="DOTA_ATTRIBUTE_ALL", abilities={"enfos_sand_king_burrowstrike","enfos_sand_king_sand_storm","enfos_sand_king_scorpion_strike","enfos_sand_king_epicenter","enfos_sand_king_caustic_finale"} },
   { id="npc_dota_hero_dawnbreaker", name="Dawnbreaker", role="Fighter", primary="DOTA_ATTRIBUTE_STRENGTH", abilities={"enfos_dawnbreaker_fire_wreath","enfos_dawnbreaker_celestial_hammer","enfos_dawnbreaker_luminosity","enfos_dawnbreaker_solar_guardian","enfos_dawnbreaker_break_of_dawn"} },
+  { id="npc_dota_hero_oracle", name="Oracle", role="Support", primary="DOTA_ATTRIBUTE_INTELLECT", abilities={"enfos_oracle_fortunes_end","enfos_oracle_fates_edict","enfos_oracle_purifying_flames","enfos_oracle_false_promise","enfos_oracle_clairvoyant_cure"} },
 }

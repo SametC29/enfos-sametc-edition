@@ -29,6 +29,11 @@ Long-term product target:
 - balance through telemetry plus playtest,
 - keep normal runs understandable and close to 30 minutes.
 
+The owner-approved roster expansion adds Necrophos, Sand King, Dawnbreaker and
+Oracle to the original 40. The local roster has 44 heroes: nine each in Tank,
+Fighter, Mage and Support, and eight Carry. The four additions await Dota
+playtesting. [Expansion progress](audit/FOUR_NEW_HEROES_GOAL_2026-10-25.md).
+
 ## 2. Modes
 
 ### Standard PvEvP

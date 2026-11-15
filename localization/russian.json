@@ -1,6 +1,7 @@
 {
   "Language": "Russian",
   "Tokens": {
+    "npc_dota_hero_oracle": "Oracle",
     "DOTA_Tooltip_Ability_enfos_oracle_fortunes_end": "Конец удачи",
     "DOTA_Tooltip_Ability_enfos_oracle_fortunes_end_Description": "Выпускает заряженный снаряд, который рассеивает эффекты и обездвиживает врагов.",
     "DOTA_Tooltip_Ability_enfos_oracle_fates_edict": "Указ судьбы",

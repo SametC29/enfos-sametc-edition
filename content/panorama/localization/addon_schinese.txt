@@ -3502,6 +3502,7 @@
 		"npc_dota_hero_nevermore_hype" "法师角色的灵魂猎手。他用连续的暗影爆炸摧毁了车道，他收集的灵魂增强了他的黑暗光环，还有他巨大的灵魂哀嚎。"
 		"npc_dota_hero_omniknight" "Omniknight"
 		"npc_dota_hero_omniknight_hype" "支撑作用的防护罩。她通过纯伤害治愈的净化、魔法抗性以及赋予团队免疫物理伤害的守护天使来拯救军队。"
+		"npc_dota_hero_oracle" "神谕者"
 		"npc_dota_hero_phantom_assassin" "Phantom Assassin"
 		"npc_dota_hero_phantom_assassin_hype" "致命刺客的进位角色。他用令人窒息的匕首、突然的暗影冲刺、格挡能力和巨大的一击致命爆炸斩破波涛。"
 		"npc_dota_hero_puck" "Puck"

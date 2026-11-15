@@ -1,6 +1,7 @@
 {
   "Language": "Turkish",
   "Tokens": {
+    "npc_dota_hero_oracle": "Oracle",
     "DOTA_Tooltip_Ability_enfos_oracle_fortunes_end": "Talihin Sonu",
     "DOTA_Tooltip_Ability_enfos_oracle_fortunes_end_Description": "Kanal açarak düşmanların güçlendirmelerini kaldıran ve onları sabitleyen bir mermi gönderir.",
     "DOTA_Tooltip_Ability_enfos_oracle_fates_edict": "Kaderin Buyruğu",

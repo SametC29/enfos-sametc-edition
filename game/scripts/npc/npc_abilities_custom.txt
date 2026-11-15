@@ -7065,7 +7065,7 @@
 	{
 		"BaseClass" "oracle_diviners_deck"
 		"AbilityTextureName" "oracle_diviners_deck"
-		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
 		"HasScepterUpgrade" "1"
 		"MaxLevel" "1"
 		"SpellDispellableType" "SPELL_DISPELLABLE_NO"

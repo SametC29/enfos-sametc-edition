@@ -4766,6 +4766,114 @@
           "hasParticle": false
         }
       ]
+    },
+    {
+      "id": "npc_dota_hero_oracle",
+      "role": "Support",
+      "abilities": [
+        {
+          "slot": 1,
+          "id": "enfos_oracle_fortunes_end",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_CHANNELLED | DOTA_ABILITY_BEHAVIOR_DONT_CANCEL_CHANNEL",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "oracle_fortunes_end",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "channel_time": "2.5",
+            "damage": "100 160 220 280 310 340 370 400 430 460",
+            "bolt_speed": "1200",
+            "minimum_purge_duration": "0.75",
+            "maximum_purge_duration": "2.75",
+            "radius": "350",
+            "damage_per_buff": "0",
+            "heal_per_debuff": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 2,
+          "id": "enfos_oracle_fates_edict",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "oracle_fates_edict",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "duration": "3.5 4 4.5 5 5 5 5 5 5 5",
+            "magic_damage_resistance_pct_tooltip": "100"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 3,
+          "id": "enfos_oracle_purifying_flames",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "oracle_purifying_flames",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "damage": "90 180 270 360 395 430 465 500 535 570",
+            "heal_per_second": "15 25 35 45 50 55 60 65 70 75",
+            "total_heal_tooltip": "150 250 350 450 500 550 600 650 700 750",
+            "duration": "10",
+            "tick_rate": "0.1",
+            "damage_modifier": "1",
+            "AbilityCooldown": "2.5"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 4,
+          "id": "enfos_oracle_false_promise",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "oracle_false_promise",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "duration": "7 8.5 10 10 10 10 10 10 10 10",
+            "radius": "400",
+            "AbilityCooldown": "110 85 70 69 68 67 66 65 64 63",
+            "heal_amp_pct": "100"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 5,
+          "id": "enfos_oracle_clairvoyant_cure",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "oracle_clairvoyant_cure",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "heal_amplification": "0.75 1.5 2.25 3 3.75 4.5 5.25 6 6.75 7.5"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        }
+      ]
     }
   ]
 }
