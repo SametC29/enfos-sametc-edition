@@ -1,9 +1,9 @@
 {
   "appid": "570",
   "publishedfileid": "3809160125",
-  "version": "1.0.18",
-  "title": "Enfos Team Survival - SametC Edition V1.0.18",
-  "changenote": "V1.0.18 - Future Reinforcements now spawn in a five-unit ring with more space between allies, addressing the crowded formation suspected in stationary-unit reports. In-game movement confirmation pending. Retains the wave 37 Rally crash quarantine, 50% normal-creep health increase, faster opening levels and multiplayer team selection fix.",
+  "version": "1.0.19",
+  "title": "Enfos Team Survival - SametC Edition V1.0.19",
+  "changenote": "V1.0.19 adds Necrophos, Sand King, Dawnbreaker and Oracle, expanding the roster to 44. All four have ten-rank skills and localized tooltips. Automated checks passed. Live gameplay and balance testing are pending.",
   "visibility": "0",
   "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3809160125"
 }
