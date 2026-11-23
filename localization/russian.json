@@ -2138,6 +2138,21 @@
     "DOTA_Tooltip_Ability_enfos_qop_succubus": "Суккуб",
     "DOTA_Tooltip_Ability_enfos_qop_succubus_Description": "Даёт вампиризм заклинаний от {{spell_lifesteal}}% вдали до {{spell_lifesteal_close}}% в пределах {{close_radius}}. Минимум действует на расстоянии {{max_radius}} и дальше. Вампиризм заклинаний также работает с чистым уроном.",
     "DOTA_Tooltip_Ability_enfos_qop_shadow_strike_scepter_description": "Теневой удар действует по области. Когда эффект заканчивается на вражеском герое или применяется повторно, тот выпускает Крик боли.",
-    "DOTA_Tooltip_Ability_enfos_qop_blink_shard_description": "Скачок наносит урон и накладывает безмолвие на врагов в начальной и конечной точках."
+    "DOTA_Tooltip_Ability_enfos_qop_blink_shard_description": "Скачок наносит урон и накладывает безмолвие на врагов в начальной и конечной точках.",
+    "npc_dota_hero_disruptor": "Дизраптор",
+    "DOTA_Tooltip_Ability_enfos_disruptor_thunder_strike": "Удар грома",
+    "DOTA_Tooltip_Ability_enfos_disruptor_thunder_strike_Description": "Поражает цель {{strikes}} молниями. Каждый удар наносит урон ближайшим врагам, кратко замедляет их передвижение и атаки и раскрывает цель.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_glimpse": "Возврат",
+    "DOTA_Tooltip_Ability_enfos_disruptor_glimpse_Description": "Возвращает вражеского героя или существо к прежней позиции. Наносит ограниченный сверху урон от расстояния возврата. Мгновенно уничтожает иллюзии.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field": "Кинетическое поле",
+    "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field_Description": "После задержки создаёт круговой барьер, через который враги не могут пройти. Невосприимчивые к отрицательным эффектам существа могут проходить.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_static_storm": "Статический шторм",
+    "DOTA_Tooltip_Ability_enfos_disruptor_static_storm_Description": "Создаёт шторм, накладывающий безмолвие и наносящий нарастающий магический урон в течение действия.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_electromagnetic_repulsion": "Электромагнитное отталкивание",
+    "DOTA_Tooltip_Ability_enfos_disruptor_electromagnetic_repulsion_Description": "Получение {{damage_threshold}} урона от ближайших источников вызывает импульс. Он наносит ближайшим врагам урон с множителем интеллекта Дизраптора {{damage_per_int}} и отталкивает их. Счётчик урона сбрасывается через {{damage_reset_interval}} сек.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_static_storm_scepter_description": "Статический шторм также запрещает врагам использовать предметы.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field_shard_description": "Касание Кинетического поля вызывает Электромагнитное отталкивание с ослабленным толчком. Даёт Кинетическую ограду.",
+    "DOTA_Tooltip_Ability_disruptor_kinetic_fence": "Кинетическая ограда",
+    "DOTA_Tooltip_Ability_disruptor_kinetic_fence_Description": "После короткой задержки создаёт прямой барьер. Касающиеся враги получают Электромагнитное отталкивание с ослабленным толчком."
   }
 }

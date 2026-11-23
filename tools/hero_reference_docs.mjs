@@ -22,6 +22,7 @@ for (const [id, filename] of [
   ['npc_dota_hero_magnataur', 'MAGNUS_NATIVE_SOURCE_2026-11-23.json'],
   ['npc_dota_hero_bloodseeker', 'BLOODSEEKER_NATIVE_SOURCE_2026-11-23.json'],
   ['npc_dota_hero_queenofpain', 'QUEEN_OF_PAIN_NATIVE_SOURCE_2026-11-23.json'],
+  ['npc_dota_hero_disruptor', 'DISRUPTOR_NATIVE_SOURCE_2026-11-23.json'],
 ]) {
   const record = JSON.parse(fs.readFileSync('docs/audit/' + filename, 'utf8'));
   expansionSources.set(id, {filename, record});

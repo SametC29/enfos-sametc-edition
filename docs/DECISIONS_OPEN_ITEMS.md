@@ -23,6 +23,9 @@ Queen of Pain is source-integrated as hero53. Current Succubus and Scream cost
 remain native, with Q Scepter/W Shard. Succubus lacks a dedicated spell icon in
 build6989, so the paid D uses verified native lifesteal icon fallback. Focused/
 full checks pass; native aliases, actual lifesteal/reflection and icons stay pending.
+Disruptor is source-integrated as hero54. Current Shard belongs to Kinetic Field/
+Fence, not the stale Thunder Strike tooltip. Native Glimpse history on BASIC
+targets and Field/Fence/D alias linkage remain owner gates. Focused/full checks pass.
 
 ## 2026-11-23 match summary, measured balance, then four more heroes
 

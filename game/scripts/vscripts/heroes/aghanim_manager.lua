@@ -37,6 +37,7 @@ local native_expansion_kits = {
     npc_dota_hero_magnataur = "enfos_magnus_reverse_polarity",
     npc_dota_hero_bloodseeker = "enfos_bs_rupture",
     npc_dota_hero_queenofpain = "enfos_qop_sonic_wave",
+    npc_dota_hero_disruptor = "enfos_disruptor_static_storm",
 }
 
 local function owns_native_expansion_kit(hero)
@@ -234,6 +235,9 @@ function AghanimManager:UpdateHeroAghanimState(hero, role)
 	end
 	if owns_native_expansion_kit(hero) and hero:GetUnitName() == "npc_dota_hero_magnataur" and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
 		reconcile_native_upgrade(hero, "magnataur_horn_toss", hasScepter)
+	end
+	if owns_native_expansion_kit(hero) and hero:GetUnitName() == "npc_dota_hero_disruptor" and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
+		reconcile_native_upgrade(hero, "disruptor_kinetic_fence", hasShard)
 	end
 	if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(hero) then
 		require('abilities/heroes/dragon_knight/integration').ReconcileFireball(hero,hasShard)

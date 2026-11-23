@@ -2135,6 +2135,21 @@
     "DOTA_Tooltip_Ability_enfos_qop_succubus": "Sukkubus",
     "DOTA_Tooltip_Ability_enfos_qop_succubus_Description": "Uzaktan %{{spell_lifesteal}}, {{close_radius}} birim içinde %{{spell_lifesteal_close}} büyü can çalması verir. En düşük değer {{max_radius}} birim ve ötesinde uygulanır. Büyü can çalması saf hasarda da çalışır.",
     "DOTA_Tooltip_Ability_enfos_qop_shadow_strike_scepter_description": "Gölge Darbesi bir alanı etkiler. Bir düşman kahramanda sona erdiğinde veya yeniden uygulandığında o kahramandan Acı Çığlığı yayılır.",
-    "DOTA_Tooltip_Ability_enfos_qop_blink_shard_description": "Sıçrama hem başlangıç hem varış konumundaki düşmanlara hasar verir ve onları susturur."
+    "DOTA_Tooltip_Ability_enfos_qop_blink_shard_description": "Sıçrama hem başlangıç hem varış konumundaki düşmanlara hasar verir ve onları susturur.",
+    "npc_dota_hero_disruptor": "Disruptor",
+    "DOTA_Tooltip_Ability_enfos_disruptor_thunder_strike": "Yıldırım Saldırısı",
+    "DOTA_Tooltip_Ability_enfos_disruptor_thunder_strike_Description": "Hedefe {{strikes}} yıldırım indirir. Her yıldırım yakındaki düşmanlara hasar verir, hareket ve saldırılarını kısa süreliğine yavaşlatır ve hedefi görünür tutar.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_glimpse": "Geri Çağırma",
+    "DOTA_Tooltip_Ability_enfos_disruptor_glimpse_Description": "Düşman kahramanı veya yaratığı önceki konumuna döndürür. Dönüş mesafesine bağlı, üst sınırı olan hasar verir. İllüzyonları anında yok eder.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field": "Kinetik Alan",
+    "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field_Description": "Oluşma gecikmesinden sonra düşmanların geçemeyeceği dairesel bir bariyer kurar. Zayıflatma bağışıklığı olan birimler geçebilir.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_static_storm": "Statik Fırtına",
+    "DOTA_Tooltip_Ability_enfos_disruptor_static_storm_Description": "Düşmanları susturan ve süresi boyunca giderek artan büyü hasarı veren bir fırtına oluşturur.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_electromagnetic_repulsion": "Elektromanyetik İtme",
+    "DOTA_Tooltip_Ability_enfos_disruptor_electromagnetic_repulsion_Description": "Yakındaki kaynaklardan {{damage_threshold}} hasar almak bir darbe tetikler. Yakındaki düşmanlara Disruptor’ın zekâsının {{damage_per_int}} katı hasar verir ve onları geri iter. Hasar sayacı {{damage_reset_interval}} saniye sonra sıfırlanır.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_static_storm_scepter_description": "Statik Fırtına düşmanların eşya kullanmasını da engeller.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field_shard_description": "Kinetik Alan’a dokunan düşmanlara azaltılmış itmeyle Elektromanyetik İtme uygulanır. Kinetik Çit yeteneğini kazandırır.",
+    "DOTA_Tooltip_Ability_disruptor_kinetic_fence": "Kinetik Çit",
+    "DOTA_Tooltip_Ability_disruptor_kinetic_fence_Description": "Kısa gecikmeden sonra düz bir kinetik bariyer kurar. Dokunan düşmanlara azaltılmış itmeyle Elektromanyetik İtme uygulanır."
   }
 }

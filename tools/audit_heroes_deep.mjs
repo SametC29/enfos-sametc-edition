@@ -75,7 +75,7 @@ for(const [id,hero] of Object.entries(heroes).filter(([,h])=>h.Role)){
   }
   rows.push({id,role:hero.Role,abilities:kit});
 }
-if(rows.length!==53 || rows.flatMap(h=>h.abilities).length!==265) throw new Error('Expected 53 heroes and 265 abilities');
+if(rows.length!==54 || rows.flatMap(h=>h.abilities).length!==270) throw new Error('Expected 54 heroes and 270 abilities');
 if(/GetAverageTrueAttackDamage\s*\(\s*\)/.test(source)) throw new Error('Unsafe zero-argument attack damage query');
 const report={scope:'Structural inventory and follow-up candidates; see rank-matrix tests for mocked runtime coverage. Unreferenced fields may be legacy aliases or native metadata, not necessarily bugs.',heroes:rows};
 const json=JSON.stringify(report,null,2)+'\n';

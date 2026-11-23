@@ -19,14 +19,14 @@ KV roster and their native hero files were found in installed build6989.
 | 3 | Magnus | `npc_dota_hero_magnataur` | Tank | Source integrated, automated checks passed, owner runtime pending |
 | 4 | Bloodseeker | `npc_dota_hero_bloodseeker` | Fighter | Source integrated, automated checks passed, owner runtime pending |
 | 5 | Queen of Pain | `npc_dota_hero_queenofpain` | Mage | Source integrated, automated checks passed, owner runtime pending |
-| 6 | Disruptor | `npc_dota_hero_disruptor` | Support | Queued |
+| 6 | Disruptor | `npc_dota_hero_disruptor` | Support | Source integrated, automated checks passed, owner runtime pending |
 | 7 | Spectre | `npc_dota_hero_spectre` | Carry | Queued |
 | 8 | Winter Wyvern | `npc_dota_hero_winter_wyvern` | Support | Queued |
 
 Final planned role totals:11 Tank,11 Fighter,11 Carry,11 Mage,12 Support.
 Native attribute identity is preserved independently of the Enfos class.
 
-Current source milestone53:11 each Tank/Fighter/Mage,10 Carry,10 Support.
+Current source milestone54:10 Carry,11 each Tank/Fighter/Mage/Support.
 Death Prophet has five native ten-rank aliases, native Shard/Scepter ownership,
 four-language presentation and verified resource precache. Its three focused
 regressions and full `npm run check` pass with zero failed checks. Native C++
@@ -46,6 +46,10 @@ Queen of Pain adds the53rd source hero with current Succubus, native Scream's
 nonlethal hero reflection, Q Scepter/W Shard and a verified lifesteal icon fallback.
 Focused and full checks pass with zero failures. Three additions remain:
 Disruptor, Spectre and Winter Wyvern. Actual engine acceptance stays pending.
+Disruptor adds the54th source hero with current Field/Fence Shard, native Storm
+item mute and ten-rank Repulsion. Glimpse adds BASIC targeting metadata with
+actual creep history explicitly pending. Focused/full checks pass with zero
+failures. Spectre and Winter Wyvern remain; actual Dota acceptance is deferred.
 
 ## Acceptance
 

@@ -2138,6 +2138,21 @@
     "DOTA_Tooltip_Ability_enfos_qop_succubus": "魅惑魔女",
     "DOTA_Tooltip_Ability_enfos_qop_succubus_Description": "获得随距离变化的技能吸血，从远处的{{spell_lifesteal}}%提高到{{close_radius}}范围内的{{spell_lifesteal_close}}%。{{max_radius}}距离及更远处为最低值。技能吸血也对纯粹伤害生效。",
     "DOTA_Tooltip_Ability_enfos_qop_shadow_strike_scepter_description": "暗影突袭变为范围技能。效果在敌方英雄身上结束或被重新施加时，该英雄会释放痛苦尖叫。",
-    "DOTA_Tooltip_Ability_enfos_qop_blink_shard_description": "闪烁在起点和终点对敌人造成伤害与沉默。"
+    "DOTA_Tooltip_Ability_enfos_qop_blink_shard_description": "闪烁在起点和终点对敌人造成伤害与沉默。",
+    "npc_dota_hero_disruptor": "干扰者",
+    "DOTA_Tooltip_Ability_enfos_disruptor_thunder_strike": "雷霆之击",
+    "DOTA_Tooltip_Ability_enfos_disruptor_thunder_strike_Description": "以{{strikes}}道闪电打击目标。每次打击伤害附近敌人，短暂降低其移动和攻击速度，并提供目标视野。",
+    "DOTA_Tooltip_Ability_enfos_disruptor_glimpse": "恶念瞥视",
+    "DOTA_Tooltip_Ability_enfos_disruptor_glimpse_Description": "将敌方英雄或生物送回之前的位置。根据返回距离造成伤害，伤害有上限。立即摧毁幻象。",
+    "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field": "动能力场",
+    "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field_Description": "在形成延迟后创造一道敌人无法穿过的圆形屏障。负面效果免疫单位可以通过。",
+    "DOTA_Tooltip_Ability_enfos_disruptor_static_storm": "静态风暴",
+    "DOTA_Tooltip_Ability_enfos_disruptor_static_storm_Description": "创造一片沉默敌人的风暴，并在持续期间造成逐渐增强的魔法伤害。",
+    "DOTA_Tooltip_Ability_enfos_disruptor_electromagnetic_repulsion": "电磁排斥",
+    "DOTA_Tooltip_Ability_enfos_disruptor_electromagnetic_repulsion_Description": "从附近来源受到{{damage_threshold}}点伤害时触发脉冲，对附近敌人造成相当于干扰者智力{{damage_per_int}}倍的伤害并将其推开。伤害计数在{{damage_reset_interval}}秒后重置。",
+    "DOTA_Tooltip_Ability_enfos_disruptor_static_storm_scepter_description": "静态风暴还会阻止敌人使用物品。",
+    "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field_shard_description": "触碰动能力场的敌人受到击退效果减弱的电磁排斥。获得动力围栏。",
+    "DOTA_Tooltip_Ability_disruptor_kinetic_fence": "动力围栏",
+    "DOTA_Tooltip_Ability_disruptor_kinetic_fence_Description": "短暂延迟后创造一道直线屏障。触碰的敌人受到击退效果减弱的电磁排斥。"
   }
 }

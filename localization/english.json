@@ -2138,6 +2138,21 @@
     "DOTA_Tooltip_Ability_enfos_qop_succubus": "Succubus",
     "DOTA_Tooltip_Ability_enfos_qop_succubus_Description": "Grants spell lifesteal from {{spell_lifesteal}}% at long distance to {{spell_lifesteal_close}}% within {{close_radius}} units. Minimum lifesteal applies at {{max_radius}} units or farther. Spell lifesteal also applies to pure damage.",
     "DOTA_Tooltip_Ability_enfos_qop_shadow_strike_scepter_description": "Shadow Strike affects an area. When it ends or is reapplied to an enemy hero, that hero releases a Scream of Pain.",
-    "DOTA_Tooltip_Ability_enfos_qop_blink_shard_description": "Blink damages and silences enemies at both the starting and ending locations."
+    "DOTA_Tooltip_Ability_enfos_qop_blink_shard_description": "Blink damages and silences enemies at both the starting and ending locations.",
+    "npc_dota_hero_disruptor": "Disruptor",
+    "DOTA_Tooltip_Ability_enfos_disruptor_thunder_strike": "Thunder Strike",
+    "DOTA_Tooltip_Ability_enfos_disruptor_thunder_strike_Description": "Strikes the target with {{strikes}} bolts of lightning. Each bolt damages nearby enemies, briefly slows their movement and attacks, and reveals the target.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_glimpse": "Glimpse",
+    "DOTA_Tooltip_Ability_enfos_disruptor_glimpse_Description": "Returns an enemy hero or creature to its earlier position. Deals damage based on the distance returned, up to a maximum. Instantly destroys illusions.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field": "Kinetic Field",
+    "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field_Description": "After a formation delay, creates a circular barrier that enemies cannot cross. Debuff-immune units can pass through it.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_static_storm": "Static Storm",
+    "DOTA_Tooltip_Ability_enfos_disruptor_static_storm_Description": "Creates a storm that silences enemies and deals increasing magical damage over its duration.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_electromagnetic_repulsion": "Electromagnetic Repulsion",
+    "DOTA_Tooltip_Ability_enfos_disruptor_electromagnetic_repulsion_Description": "Taking {{damage_threshold}} damage from nearby sources triggers a pulse that damages nearby enemies for {{damage_per_int}} times Disruptor’s Intelligence and pushes them away. The damage counter resets after {{damage_reset_interval}} seconds.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_static_storm_scepter_description": "Static Storm also prevents enemies from using items.",
+    "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field_shard_description": "Kinetic Field strikes touching enemies with Electromagnetic Repulsion at reduced knockback. Grants Kinetic Fence.",
+    "DOTA_Tooltip_Ability_disruptor_kinetic_fence": "Kinetic Fence",
+    "DOTA_Tooltip_Ability_disruptor_kinetic_fence_Description": "After a short delay, creates a straight kinetic barrier. Enemies touching it are struck by Electromagnetic Repulsion with reduced knockback."
   }
 }

@@ -1,8 +1,8 @@
 # Disruptor
 
-Sixth planned addition in the owner-requested48-to56 expansion. Native hero87,
-Intelligence, Enfos Support. Current source roster53. Classification precedes
-gameplay changes. Source integration and owner Dota acceptance are pending.
+Sixth source addition in the owner-requested48-to56 expansion. Native hero87,
+Intelligence, Enfos Support. Classification preceded gameplay changes. Source
+roster is now54. Actual owner Dota acceptance remains pending.
 
 Primary evidence: [build6989 snapshot](../../audit/DISRUPTOR_NATIVE_SOURCE_2026-11-23.json)
 and [native archive](../../audit/sources/disruptor_native_hero_6989.txt), read
@@ -48,7 +48,112 @@ search found WORLD OF DOTA custom Repulsion KV. Exact version/license was not
 established; no code/custom assets imported or native behavior inferred.
 
 <!-- BEGIN GENERATED INVENTORY -->
+## Current inventory (generated; not certification)
+
+Hero: `npc_dota_hero_disruptor`; role: Support. Progression target: hero level 50 / all five abilities 10 total ranks; the KV rank inventory below and runtime unlock acceptance are tracked separately.
+
+| Slot | Stable ability ID | Current explicit MaxLevel | Behavior | Script | Icon (not native counterpart proof) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `enfos_disruptor_thunder_strike` | 10 | DOTA_ABILITY_BEHAVIOR_UNIT_TARGET \| DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | NOT_EXPLICIT | disruptor_thunder_strike |
+| 2 | `enfos_disruptor_glimpse` | 10 | DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | NOT_EXPLICIT | disruptor_glimpse |
+| 3 | `enfos_disruptor_kinetic_field` | 10 | DOTA_ABILITY_BEHAVIOR_POINT \| DOTA_ABILITY_BEHAVIOR_AOE \| DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | NOT_EXPLICIT | disruptor_kinetic_field |
+| 4 | `enfos_disruptor_static_storm` | 10 | DOTA_ABILITY_BEHAVIOR_POINT \| DOTA_ABILITY_BEHAVIOR_AOE \| DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | NOT_EXPLICIT | disruptor_static_storm |
+| 5 | `enfos_disruptor_electromagnetic_repulsion` | 10 | DOTA_ABILITY_BEHAVIOR_PASSIVE | NOT_EXPLICIT | disruptor_electromagnetic_repulsion |
+
+Source: [hero KV](../../../game/scripts/npc/npc_heroes_custom.txt), [ability KV](../../../game/scripts/npc/npc_abilities_custom.txt), native mechanics (no Lua ability wrappers), [structural contracts](../../audit/HERO_ABILITY_CONTRACTS.json).
+
+### Installed native source (not a custom-slot mapping)
+
+Source: `scripts/npc/heroes/npc_dota_hero_disruptor.txt`; status: FILE_VERIFIED_NOT_ENGINE_VERIFIED; SHA256: `0277a532f1c3c4b9acdbc0b3dcdc88bc8fa69b50bb15148b3fec70befccbb784`.
+Installed build: ClientVersion=6989; SourceRevision=11264029; Nov 20 2026. Snapshot observation UTC: 2026-11-23.
+Archive provenance: [source snapshot](../../audit/DISRUPTOR_NATIVE_SOURCE_2026-11-23.json). Re-read installed resources after a patch.
+
+| Native field | Observed value |
+| --- | --- |
+| Model | `models/heroes/disruptor/disruptor.vmdl` |
+| SoundSet | `Hero_Disruptor` |
+| Enabled | `1` |
+| Role | `Support,Disabler,Nuker,Initiator` |
+| Rolelevels | `2,2,1,1` |
+| Complexity | `2` |
+| Team | `Good` |
+| HeroID | `87` |
+| HeroOrderID | `85` |
+| ModelScale | `0.790000` |
+| VersusScale | `0.79` |
+| LoadoutScale | `0.79` |
+| SpectatorLoadoutScale | `0.74` |
+| NameAliases | `disruptor` |
+| workshop_guide_name | `Disruptor` |
+| PickSound | `disruptor_dis_spawn_01` |
+| BanSound | `disruptor_dis_anger_06` |
+| CMEnabled | `1` |
+| new_player_enable | `1` |
+| SimilarHeroes | `68,3,75` |
+| LastHitChallengeRival | `npc_dota_hero_warlock` |
+| HeroSelectSoundEffect | `Hero_Disruptor.Pick` |
+| GibType | `default` |
+| Ability1 | `disruptor_thunder_strike` |
+| Ability2 | `disruptor_glimpse` |
+| Ability3 | `disruptor_kinetic_field` |
+| Ability4 | `disruptor_kinetic_fence` |
+| Ability5 | `disruptor_electromagnetic_repulsion` |
+| Ability6 | `disruptor_static_storm` |
+| Ability10 | `special_bonus_movement_speed_20` |
+| Ability11 | `special_bonus_unique_disruptor_consecutive_strike_damage` |
+| Ability12 | `special_bonus_unique_disruptor_9` |
+| Ability13 | `special_bonus_unique_disruptor` |
+| Ability14 | `special_bonus_unique_disruptor_5` |
+| Ability15 | `special_bonus_unique_disruptor_8` |
+| Ability16 | `special_bonus_unique_disruptor_4` |
+| Ability17 | `special_bonus_unique_disruptor_thunder_strike_strikes` |
+| ArmorPhysical | `0.000000` |
+| AttackCapabilities | `DOTA_UNIT_CAP_RANGED_ATTACK` |
+| AttackDamageMin | `26` |
+| AttackDamageMax | `36` |
+| AttackRate | `1.700000` |
+| AttackAnimationPoint | `0.400000` |
+| AttackAcquisitionRange | `800` |
+| AttackRange | `625` |
+| ProjectileModel | `particles/units/heroes/hero_disruptor/disruptor_base_attack.vpcf` |
+| ProjectileSpeed | `1200` |
+| AttributePrimary | `DOTA_ATTRIBUTE_INTELLECT` |
+| AttributeBaseStrength | `21` |
+| AttributeStrengthGain | `2.400000` |
+| AttributeBaseAgility | `15` |
+| AttributeAgilityGain | `1.400000` |
+| AttributeBaseIntelligence | `21` |
+| AttributeIntelligenceGain | `2.900000` |
+| MovementSpeed | `300` |
+| particle_folder | `particles/units/heroes/hero_disruptor` |
+| GameSoundsFile | `soundevents/game_sounds_heroes/game_sounds_disruptor.vsndevts` |
+| VoiceFile | `soundevents/voscripts/game_sounds_vo_disruptor.vsndevts` |
+
+### Per-ability review leads
+
+- `enfos_disruptor_thunder_strike`: target flags, immunity, spell block/reflect if applicable, target loss.
+- `enfos_disruptor_glimpse`: target flags, immunity, spell block/reflect if applicable, target loss.
+- `enfos_disruptor_kinetic_field`: world position, travel/impact timing and radius alignment.
+- `enfos_disruptor_static_storm`: world position, travel/impact timing and radius alignment; ultimate unlock curve, Scepter/Blessing and boss burst.
+- `enfos_disruptor_electromagnetic_repulsion`: Enfos passive free starting rank, native innate separation, respawn/point budget; intrinsic modifier, Break/illusion behavior, live rank refresh.
+
 <!-- END GENERATED INVENTORY -->
+
+## Source validation, 2026-11-23
+
+Five native aliases, ten-rank/free-passive gates, hidden talents, selection,
+current Field/Fence Shard and Storm Scepter ownership, native particle/sound
+precache and four-language presentation are implemented. Glimpse's BASIC
+metadata is the only targeting conversion. No history or damage manager added.
+
+Three focused tests verify source/hash, finite native spell fields, exact Fence
+assignment, paid-rank metadata and native upgrade-manager lifecycle. Stored/
+consumed Shard, independent Scepter/Blessing/loss, idempotence, missing/invalid
+helpers, client/illusion guards and generic Support suppression are covered.
+The content run passes96 tests and full `npm run check` passes with zero failed
+checks, including wave-pressure and12 native Boss source audits. The270-slot
+inventory records176 Lua mocked passes and94 native slots pending owner Dota.
+All actual engine acceptance ledgers below remain PENDING.
 
 ## Owner acceptance pending
 
@@ -58,3 +163,133 @@ cleanup, R ramp/silence/item mute, D damage counter/INT/Break and shared Shard
 touch cadence. Include Fence vector targeting, active/consumed Shard/Blessing,
 death, recasts, reconnect, dense waves, four locales, native VFX/SFX/cold resource
 loading and VConsole. Source/mocks do not certify these areas.
+
+## Slot 1: `enfos_disruptor_thunder_strike`
+
+Native counterpart: `disruptor_thunder_strike`
+
+Classification: TUNE
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+
+## Slot 2: `enfos_disruptor_glimpse`
+
+Native counterpart: `disruptor_glimpse`
+
+Classification: PVE-CONVERT
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+
+## Slot 3: `enfos_disruptor_kinetic_field`
+
+Native counterpart: `disruptor_kinetic_field`
+
+Classification: TUNE
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+
+## Slot 4: `enfos_disruptor_static_storm`
+
+Native counterpart: `disruptor_static_storm`
+
+Classification: TUNE
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+
+## Slot 5: `enfos_disruptor_electromagnetic_repulsion`
+
+Native counterpart: `disruptor_electromagnetic_repulsion`
+
+Classification: TUNE
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
