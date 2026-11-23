@@ -14,7 +14,7 @@ KV roster and their native hero files were found in installed build6989.
 
 | Order | Hero | Stable native ID | Enfos role | Source status |
 | --- | --- | --- | --- | --- |
-| 1 | Death Prophet | `npc_dota_hero_death_prophet` | Mage | Discovery/classification |
+| 1 | Death Prophet | `npc_dota_hero_death_prophet` | Mage | Source integrated, automated checks passed, owner runtime pending |
 | 2 | Abaddon | `npc_dota_hero_abaddon` | Support | Queued |
 | 3 | Magnus | `npc_dota_hero_magnataur` | Tank | Queued |
 | 4 | Bloodseeker | `npc_dota_hero_bloodseeker` | Fighter | Queued |
@@ -25,6 +25,12 @@ KV roster and their native hero files were found in installed build6989.
 
 Final planned role totals:11 Tank,11 Fighter,11 Carry,11 Mage,12 Support.
 Native attribute identity is preserved independently of the Enfos class.
+
+Current source milestone49:10 Tank,10 Fighter,10 Carry,10 Mage,9 Support.
+Death Prophet has five native ten-rank aliases, native Shard/Scepter ownership,
+four-language presentation and verified resource precache. Its three focused
+regressions and full `npm run check` pass with zero failed checks. Native C++
+aliases/ranks, VFX/SFX and all owner engine acceptance remain pending.
 
 ## Acceptance
 

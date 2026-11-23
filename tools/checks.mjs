@@ -323,7 +323,7 @@ check('isolated hero test room', () => {
   if(result.status!==0)throw new Error(result.stderr||result.stdout);
 });
 check('Expansion hero upgrade ownership and lifecycle', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs', 'tools/tests/gyrocopter_native.test.mjs', 'tools/tests/lifestealer_native.test.mjs', 'tools/tests/mars_native.test.mjs', 'tools/tests/kunkka_native.test.mjs'], { encoding: 'utf8' });
+  const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs', 'tools/tests/gyrocopter_native.test.mjs', 'tools/tests/lifestealer_native.test.mjs', 'tools/tests/mars_native.test.mjs', 'tools/tests/kunkka_native.test.mjs', 'tools/tests/death_prophet_native.test.mjs'], { encoding: 'utf8' });
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('installed map/theme matches recorded playable version', () => {
@@ -451,10 +451,10 @@ check('Lua ability entrypoints and authoritative hero references', () => {
   }
   const counts={};
   for (const h of Object.values(roster)) counts[h.Role]=(counts[h.Role]||0)+1;
-  const expected = { Tank: 10, Fighter: 10, Carry: 10, Mage: 9, Support: 9 };
+  const expected = { Tank: 10, Fighter: 10, Carry: 10, Mage: 10, Support: 9 };
   if (Object.keys(counts).length !== Object.keys(expected).length ||
       Object.entries(expected).some(([role, count]) => counts[role] !== count)) {
-    throw new Error('Expected 48 heroes with 10 Tanks, 10 Fighters, 10 Carries and 9 per other role');
+    throw new Error('Expected 49 heroes with 10 Tanks, 10 Fighters, 10 Carries, 10 Mages and 9 Supports');
   }
   for (const [id,a] of Object.entries(abilities)) if (a.BaseClass==='ability_lua') {
     const source=fs.readFileSync('game/scripts/vscripts/'+a.ScriptFile+'.lua','utf8');

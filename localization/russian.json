@@ -2071,6 +2071,19 @@
     "DOTA_Tooltip_Ability_kunkka_return": "Возврат",
     "DOTA_Tooltip_Ability_kunkka_return_Description": "Возвращает отмеченное существо к кресту.",
     "DOTA_Tooltip_Ability_kunkka_tidal_wave": "Приливная волна",
-    "DOTA_Tooltip_Ability_kunkka_tidal_wave_Description": "Выпускает волну из-за спины Кункки. Она наносит урон и увлекает врагов за собой. Враги не могут атаковать, пока их несёт волна."
+    "DOTA_Tooltip_Ability_kunkka_tidal_wave_Description": "Выпускает волну из-за спины Кункки. Она наносит урон и увлекает врагов за собой. Враги не могут атаковать, пока их несёт волна.",
+    "npc_dota_hero_death_prophet": "Пророчица смерти",
+    "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm": "Могильный рой",
+    "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm_Description": "Посылает расширяющийся рой, наносящий врагам на пути {{damage}} магического урона.",
+    "DOTA_Tooltip_Ability_enfos_dp_silence": "Безмолвие",
+    "DOTA_Tooltip_Ability_enfos_dp_silence_Description": "Выпускает снаряд, запрещающий врагам в выбранной области применять заклинания. Не запрещает использование предметов.",
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon": "Похищение духа",
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_Description": "Связывается с врагом, постоянно нанося урон и исцеляя Пророчицу смерти. Связь обрывается, если цель слишком далеко. На одну цель нельзя наложить несколько её связей.",
+    "DOTA_Tooltip_Ability_enfos_dp_exorcism": "Изгнание духов",
+    "DOTA_Tooltip_Ability_enfos_dp_exorcism_Description": "Выпускает {{spirits}} возвращающихся духов, наносящих физический урон ближайшим врагам и строениям. По окончании исцеляет Пророчицу смерти на {{heal_percent}}% нанесённого урона.",
+    "DOTA_Tooltip_Ability_enfos_dp_witchcraft": "Колдовство",
+    "DOTA_Tooltip_Ability_enfos_dp_witchcraft_Description": "Каждая атака выпускает возвращающегося духа. Он наносит {{attack_damage_pct}}% урона атаки Пророчицы смерти и исцеляет её на {{heal_percent}}% нанесённого им урона. Также даёт {{movement_speed_pct}}% скорости передвижения.",
+    "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm_shard_description": "Могильный рой получает два заряда, короткий интервал между применениями и ненадолго сильно замедляет врагов.",
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_scepter_description": "Похищение духа наносит дополнительный урон от максимального здоровья цели. У вражеских героев также крадёт скорость атаки."
   }
 }

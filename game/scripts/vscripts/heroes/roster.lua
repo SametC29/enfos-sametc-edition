@@ -48,4 +48,5 @@ return {
   { id="npc_dota_hero_life_stealer", name="Lifestealer", role="Carry", primary="DOTA_ATTRIBUTE_STRENGTH", abilities={"enfos_ls_rage","enfos_ls_open_wounds","enfos_ls_feast","enfos_ls_infest","enfos_ls_ghoul_frenzy"} },
   { id="npc_dota_hero_mars", name="Mars", role="Tank", primary="DOTA_ATTRIBUTE_STRENGTH", abilities={"enfos_mars_spear","enfos_mars_gods_rebuke","enfos_mars_bulwark","enfos_mars_arena_of_blood","enfos_mars_dauntless"} },
   { id="npc_dota_hero_kunkka", name="Kunkka", role="Fighter", primary="DOTA_ATTRIBUTE_STRENGTH", abilities={"enfos_kunkka_torrent","enfos_kunkka_tidebringer","enfos_kunkka_x_marks_the_spot","enfos_kunkka_ghostship","enfos_kunkka_admirals_rum"} },
+  { id="npc_dota_hero_death_prophet", name="Death Prophet", role="Mage", primary="DOTA_ATTRIBUTE_ALL", abilities={"enfos_dp_carrion_swarm","enfos_dp_silence","enfos_dp_spirit_siphon","enfos_dp_exorcism","enfos_dp_witchcraft"} },
 }

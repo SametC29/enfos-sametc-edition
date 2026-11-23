@@ -2071,6 +2071,19 @@
     "DOTA_Tooltip_Ability_kunkka_return": "Return",
     "DOTA_Tooltip_Ability_kunkka_return_Description": "Returns the marked unit to the X.",
     "DOTA_Tooltip_Ability_kunkka_tidal_wave": "Tidal Wave",
-    "DOTA_Tooltip_Ability_kunkka_tidal_wave_Description": "Releases a wave from behind Kunkka that damages and drags enemies along its path. Dragged enemies cannot attack."
+    "DOTA_Tooltip_Ability_kunkka_tidal_wave_Description": "Releases a wave from behind Kunkka that damages and drags enemies along its path. Dragged enemies cannot attack.",
+    "npc_dota_hero_death_prophet": "Death Prophet",
+    "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm": "Crypt Swarm",
+    "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm_Description": "Sends a widening swarm forward, dealing {{damage}} magical damage to enemies along its path.",
+    "DOTA_Tooltip_Ability_enfos_dp_silence": "Silence",
+    "DOTA_Tooltip_Ability_enfos_dp_silence_Description": "Fires a projectile that prevents enemies in the target area from casting spells. It does not prevent item use.",
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon": "Spirit Siphon",
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_Description": "Links to an enemy unit, continuously dealing damage and healing Death Prophet. The link breaks if the target moves too far away. The same target cannot receive multiple links from Death Prophet.",
+    "DOTA_Tooltip_Ability_enfos_dp_exorcism": "Exorcism",
+    "DOTA_Tooltip_Ability_enfos_dp_exorcism_Description": "Releases {{spirits}} returning spirits that deal physical damage to nearby enemies and structures. When Exorcism ends, Death Prophet heals for {{heal_percent}}% of the damage dealt.",
+    "DOTA_Tooltip_Ability_enfos_dp_witchcraft": "Witchcraft",
+    "DOTA_Tooltip_Ability_enfos_dp_witchcraft_Description": "Each attack sends a returning spirit that deals {{attack_damage_pct}}% of Death Prophet’s attack damage and heals her for {{heal_percent}}% of its damage. Also grants {{movement_speed_pct}}% movement speed.",
+    "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm_shard_description": "Crypt Swarm gains two charges, a short interval between uses, and briefly slows enemies to a crawl.",
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_scepter_description": "Spirit Siphon deals additional damage based on the target’s maximum health. Against enemy heroes it also steals attack speed."
   }
 }

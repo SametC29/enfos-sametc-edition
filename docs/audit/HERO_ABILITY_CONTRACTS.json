@@ -5396,6 +5396,135 @@
           "hasParticle": false
         }
       ]
+    },
+    {
+      "id": "npc_dota_hero_death_prophet",
+      "role": "Mage",
+      "abilities": [
+        {
+          "slot": 1,
+          "id": "enfos_dp_carrion_swarm",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_POINT",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "death_prophet_carrion_swarm",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "damage": "100 125 150 175 200 225 250 275 300 325",
+            "start_radius": "110",
+            "end_radius": "300",
+            "range": "900",
+            "speed": "1100 1100 1100 1100",
+            "apply_debuff": "0",
+            "slow_duration": "0",
+            "slow_movement_pct": "0",
+            "AbilityCharges": "0",
+            "AbilityChargeRestoreTime": "0 0 0 0 0 0 0 0 0 0",
+            "AbilityCooldown": "10 9.67 9.33 9 8.67 8.33 8 7.67 7.33 7"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 2,
+          "id": "enfos_dp_silence",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_POINT",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "death_prophet_silence",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "radius": "450",
+            "projectile_speed": "1750",
+            "movement_slow": "0",
+            "damage_per_second": "0",
+            "tick_interval": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 3,
+          "id": "enfos_dp_spirit_siphon",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "death_prophet_spirit_siphon",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "damage": "25 33 42 50 58 67 75 83 92 100",
+            "haunt_duration": "6",
+            "siphon_buffer": "250",
+            "AbilityChargeRestoreTime": "35",
+            "bonus_charges": "+0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 4,
+          "id": "enfos_dp_exorcism",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "death_prophet_exorcism",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "radius": "700 700 700",
+            "spirits": "10 12 14 15 17 19 21 22 24 26",
+            "spirit_speed": "525",
+            "max_distance": "2000",
+            "give_up_distance": "1200",
+            "min_damage": "62 63 63 64 65 65 66 67 67 68",
+            "max_damage": "68 69 69 70 71 71 72 73 73 74",
+            "heal_percent": "25",
+            "average_damage": "65 66 66 67 68 68 69 70 70 71",
+            "ghost_spawn_rate": "0.25",
+            "duration_increase_per_kill": "0",
+            "unslowable": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 5,
+          "id": "enfos_dp_witchcraft",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "death_prophet_witchcraft",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "spirits": "1",
+            "radius": "700",
+            "spirit_speed": "650",
+            "max_distance": "2000",
+            "give_up_distance": "1200",
+            "attack_damage_pct": "15 18 21 25 28 31 34 38 41 44",
+            "building_damage_pct": "50",
+            "spirit_duration": "20",
+            "heal_percent": "50",
+            "movement_speed_pct": "0.5 2 3.5 5 6.5 8 9.5 11 13 15"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        }
+      ]
     }
   ]
 }

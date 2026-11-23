@@ -2071,6 +2071,19 @@
     "DOTA_Tooltip_Ability_kunkka_return": "回归",
     "DOTA_Tooltip_Ability_kunkka_return_Description": "将被标记的单位送回X标记处。",
     "DOTA_Tooltip_Ability_kunkka_tidal_wave": "潮汐之波",
-    "DOTA_Tooltip_Ability_kunkka_tidal_wave_Description": "从昆卡身后释放一道波浪，对敌人造成伤害并沿途拖动敌人。被拖动的敌人无法攻击。"
+    "DOTA_Tooltip_Ability_kunkka_tidal_wave_Description": "从昆卡身后释放一道波浪，对敌人造成伤害并沿途拖动敌人。被拖动的敌人无法攻击。",
+    "npc_dota_hero_death_prophet": "死亡先知",
+    "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm": "墓地虫群",
+    "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm_Description": "向前释放不断扩大的虫群，对路径上的敌人造成{{damage}}点魔法伤害。",
+    "DOTA_Tooltip_Ability_enfos_dp_silence": "沉默魔法",
+    "DOTA_Tooltip_Ability_enfos_dp_silence_Description": "发射弹道，使目标区域的敌人无法施放技能。不会阻止使用物品。",
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon": "吸魂巫术",
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_Description": "与一个敌方单位建立连接，持续造成伤害并治疗死亡先知。目标距离过远时连接中断。同一目标无法承受死亡先知的多个连接。",
+    "DOTA_Tooltip_Ability_enfos_dp_exorcism": "驱使恶灵",
+    "DOTA_Tooltip_Ability_enfos_dp_exorcism_Description": "释放{{spirits}}个往返的恶灵，对附近敌人和建筑造成物理伤害。技能结束时，死亡先知恢复所造成伤害{{heal_percent}}%的生命。",
+    "DOTA_Tooltip_Ability_enfos_dp_witchcraft": "巫术精研",
+    "DOTA_Tooltip_Ability_enfos_dp_witchcraft_Description": "每次攻击释放一个会返回的恶灵，造成死亡先知攻击力{{attack_damage_pct}}%的伤害，并根据恶灵所造成伤害的{{heal_percent}}%治疗自身。另外获得{{movement_speed_pct}}%移动速度。",
+    "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm_shard_description": "墓地虫群获得两次充能，使用间隔缩短，并使敌人短时间内大幅减速。",
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_scepter_description": "吸魂巫术根据目标最大生命值造成额外伤害。对敌方英雄还会窃取攻击速度。"
   }
 }

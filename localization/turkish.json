@@ -2068,6 +2068,19 @@
     "DOTA_Tooltip_Ability_kunkka_return": "Dönüş",
     "DOTA_Tooltip_Ability_kunkka_return_Description": "İşaretli birimi X işaretine geri döndürür.",
     "DOTA_Tooltip_Ability_kunkka_tidal_wave": "Gelgit Dalgası",
-    "DOTA_Tooltip_Ability_kunkka_tidal_wave_Description": "Kunkka’nın arkasından bir dalga çıkarır. Düşmanlara hasar verir ve onları yolu boyunca sürükler. Sürüklenen düşmanlar saldıramaz."
+    "DOTA_Tooltip_Ability_kunkka_tidal_wave_Description": "Kunkka’nın arkasından bir dalga çıkarır. Düşmanlara hasar verir ve onları yolu boyunca sürükler. Sürüklenen düşmanlar saldıramaz.",
+    "npc_dota_hero_death_prophet": "Ölüm Kâhini",
+    "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm": "Mezar Sürüsü",
+    "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm_Description": "Önüne doğru genişleyen bir sürü gönderir ve yolundaki düşmanlara {{damage}} büyü hasarı verir.",
+    "DOTA_Tooltip_Ability_enfos_dp_silence": "Sessizlik",
+    "DOTA_Tooltip_Ability_enfos_dp_silence_Description": "Hedef bölgedeki düşmanların büyü kullanmasını engelleyen bir mermi gönderir. Eşya kullanımını engellemez.",
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon": "Ruh Sömürüsü",
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_Description": "Bir düşman birimine bağlanarak sürekli hasar verir ve Ölüm Kâhini’ni iyileştirir. Hedef çok uzaklaşırsa bağ kopar. Aynı hedefe Ölüm Kâhini tarafından birden fazla bağ uygulanamaz.",
+    "DOTA_Tooltip_Ability_enfos_dp_exorcism": "Ruh Salımı",
+    "DOTA_Tooltip_Ability_enfos_dp_exorcism_Description": "Yakındaki düşmanlara ve yapılara fiziksel hasar veren {{spirits}} geri dönen ruh salar. Yetenek sona erdiğinde Ölüm Kâhini verilen hasarın %{{heal_percent}} kadarıyla iyileşir.",
+    "DOTA_Tooltip_Ability_enfos_dp_witchcraft": "Cadılık",
+    "DOTA_Tooltip_Ability_enfos_dp_witchcraft_Description": "Her saldırı geri dönen bir ruh gönderir. Ruh, Ölüm Kâhini’nin saldırı hasarının %{{attack_damage_pct}} kadarını verir ve verdiği hasarın %{{heal_percent}} kadarıyla onu iyileştirir. Ayrıca %{{movement_speed_pct}} hareket hızı verir.",
+    "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm_shard_description": "Mezar Sürüsü iki yük kazanır. Kullanımlar arasındaki süre kısalır ve düşmanları kısa süreliğine çok ağır yavaşlatır.",
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_scepter_description": "Ruh Sömürüsü hedefin azami canına göre ek hasar verir. Düşman kahramanlardan ayrıca saldırı hızı çalar."
   }
 }

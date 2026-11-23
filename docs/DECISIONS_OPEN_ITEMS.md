@@ -7,6 +7,9 @@ working selection is Death Prophet/Mage, Abaddon/Support, Magnus/Tank,
 Bloodseeker/Fighter, Queen of Pain/Mage, Disruptor/Support, Spectre/Carry and
 Winter Wyvern/Support. Names remain reversible defaults. Native file existence
 and absence from the48 roster are verified. [Scope and acceptance](audit/EIGHT_MORE_HEROES_GOAL_2026-11-23.md).
+Death Prophet is source-integrated as hero49. Its current native Witchcraft
+attack spirit replaces stale CDR assumptions, with paid-rank tuning and no copied
+spirit manager. Full automated checks pass; actual owner Dota acceptance is pending.
 
 ## 2026-11-23 match summary, measured balance, then four more heroes
 

@@ -32,6 +32,7 @@ local native_expansion_kits = {
     npc_dota_hero_life_stealer = "enfos_ls_infest",
     npc_dota_hero_mars = "enfos_mars_arena_of_blood",
     npc_dota_hero_kunkka = "enfos_kunkka_ghostship",
+    npc_dota_hero_death_prophet = "enfos_dp_exorcism",
 }
 
 local function owns_native_expansion_kit(hero)
@@ -493,6 +494,7 @@ function modifier_enfos_shard_upgrade:GetModifierMoveSpeedBonus_Percentage()
 end
 
 function modifier_enfos_shard_upgrade:GetModifierSpellAmplify_Percentage()
+    if owns_native_expansion_kit(self.GetParent and self:GetParent()) then return 0 end
     if NecrophosShard.OwnsKit(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/storm_spirit/ownership').UsesNativeShard(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/nevermore/ownership').IsEnfos(self.GetParent and self:GetParent()) then return 0 end

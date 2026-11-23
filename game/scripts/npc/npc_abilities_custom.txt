@@ -8165,4 +8165,262 @@
 		"RequiredLevel" "1"
 		"LevelsBetweenUpgrades" "1"
 	}
+	"enfos_dp_carrion_swarm"
+	{
+		"BaseClass" "death_prophet_carrion_swarm"
+		"AbilityTextureName" "death_prophet_carrion_swarm"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_POINT"
+		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_NO"
+		"FightRecapLevel" "1"
+		"AbilitySound" "Hero_DeathProphet.CarrionSwarm"
+		"HasShardUpgrade" "1"
+		"AbilityCastRange" "900"
+		"AbilityCastPoint" "0.2"
+		"AbilityManaCost" "80 83 87 90 93 97 100 103 107 110"
+		"AbilityValues"
+		{
+			"damage"
+			{
+				"value" "100 125 150 175 200 225 250 275 300 325"
+				"special_bonus_unique_death_prophet_crypt_swarm_damage" "+110"
+			}
+			"start_radius"
+			{
+				"value" "110"
+				"affected_by_aoe_increase" "1"
+			}
+			"end_radius"
+			{
+				"value" "300"
+				"affected_by_aoe_increase" "1"
+			}
+			"range" "900"
+			"speed" "1100 1100 1100 1100"
+			"apply_debuff"
+			{
+				"value" "0"
+				"special_bonus_shard" "+1"
+			}
+			"slow_duration"
+			{
+				"value" "0"
+				"special_bonus_shard" "+0.5"
+			}
+			"slow_movement_pct"
+			{
+				"value" "0"
+				"special_bonus_shard" "+100"
+			}
+			"AbilityCharges"
+			{
+				"value" "0"
+				"special_bonus_shard" "+2"
+			}
+			"AbilityChargeRestoreTime"
+			{
+				"value" "0 0 0 0 0 0 0 0 0 0"
+				"special_bonus_shard" "=10 =9.67 =9.33 =9 =8.67 =8.33 =8 =7.67 =7.33 =7"
+			}
+			"AbilityCooldown"
+			{
+				"value" "10 9.67 9.33 9 8.67 8.33 8 7.67 7.33 7"
+				"special_bonus_shard" "=1.0"
+			}
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_1"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_dp_silence"
+	{
+		"BaseClass" "death_prophet_silence"
+		"AbilityTextureName" "death_prophet_silence"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_POINT"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType" "SPELL_DISPELLABLE_YES"
+		"AbilitySound" "Hero_DeathProphet.Silence"
+		"AbilityCastRange" "900"
+		"AbilityCastPoint" "0.2"
+		"AbilityCooldown" "17 16.33 15.67 15 14.33 13.67 13 12.33 11.67 11"
+		"AbilityDuration" "3.5 3.67 3.83 4 4.17 4.33 4.5 4.67 4.83 5"
+		"AbilityManaCost" "80 83 87 90 93 97 100 103 107 110"
+		"AbilityValues"
+		{
+			"radius"
+			{
+				"value" "450"
+				"special_bonus_unique_death_prophet_silence_aoe" "+125"
+				"affected_by_aoe_increase" "1"
+			}
+			"projectile_speed" "1750"
+			"movement_slow"
+			{
+				"value" "0"
+			}
+			"damage_per_second"
+			{
+				"value" "0"
+			}
+			"tick_interval"
+			{
+				"value" "0"
+			}
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_2"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_dp_spirit_siphon"
+	{
+		"BaseClass" "death_prophet_spirit_siphon"
+		"AbilityTextureName" "death_prophet_spirit_siphon"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_YES"
+		"SpellDispellableType" "SPELL_DISPELLABLE_NO"
+		"FightRecapLevel" "1"
+		"AbilitySound" "Hero_DeathProphet.SpiritSiphon.Cast"
+		"HasScepterUpgrade" "1"
+		"AbilityCastAnimation" "ACT_DOTA_DP_SPIRIT_SIPHON"
+		"AbilityCastGestureSlot" "DEFAULT"
+		"AbilityCastRange" "500"
+		"AbilityCastPoint" "0.1"
+		"AbilityCooldown" "0"
+		"AbilityCharges" "1 1 2 2 2 3 3 3 4 4"
+		"AbilityManaCost" "60"
+		"AbilityValues"
+		{
+			"damage"
+			{
+				"value" "25 33 42 50 58 67 75 83 92 100"
+			}
+			"haunt_duration"
+			{
+				"value" "6"
+			}
+			"siphon_buffer" "250"
+			"AbilityChargeRestoreTime"
+			{
+				"value" "35"
+				"special_bonus_unique_death_prophet_5" "-8"
+			}
+			"bonus_charges"
+			{
+				"value" "+0"
+			}
+			"max_health_damage_pct"
+			{
+				"special_bonus_scepter" "+2.0"
+			}
+			"attack_slow"
+			{
+				"special_bonus_scepter" "+120"
+			}
+			"movement_slow"
+			{
+				"special_bonus_scepter" "+0"
+			}
+		}
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_dp_exorcism"
+	{
+		"BaseClass" "death_prophet_exorcism"
+		"AbilityTextureName" "death_prophet_exorcism"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityType" "DOTA_ABILITY_TYPE_ULTIMATE"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_YES"
+		"SpellDispellableType" "SPELL_DISPELLABLE_NO"
+		"FightRecapLevel" "2"
+		"AbilitySound" "Hero_DeathProphet.Exorcism.Cast"
+		"AbilityCastPoint" "0.5 0.5 0.5"
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_4"
+		"AbilityCooldown" "145 143 141 138 136 134 132 129 127 125"
+		"AbilityDuration" "40"
+		"AbilityManaCost" "200 222 244 267 289 311 333 356 378 400"
+		"AbilityValues"
+		{
+			"radius"
+			{
+				"value" "700 700 700"
+				"affected_by_aoe_increase" "1"
+			}
+			"spirits"
+			{
+				"value" "10 12 14 15 17 19 21 22 24 26"
+				"special_bonus_unique_death_prophet" "+6"
+			}
+			"spirit_speed" "525"
+			"max_distance" "2000"
+			"give_up_distance" "1200"
+			"min_damage" "62 63 63 64 65 65 66 67 67 68"
+			"max_damage" "68 69 69 70 71 71 72 73 73 74"
+			"heal_percent" "25"
+			"average_damage" "65 66 66 67 68 68 69 70 70 71"
+			"ghost_spawn_rate" "0.25"
+			"duration_increase_per_kill"
+			{
+				"value" "0"
+			}
+			"unslowable"
+			{
+				"value" "0"
+				"special_bonus_unique_death_prophet_4" "+1"
+			}
+		}
+		"MaxLevel" "10"
+		"RequiredLevel" "5"
+		"LevelsBetweenUpgrades" "5"
+	}
+	"enfos_dp_witchcraft"
+	{
+		"BaseClass" "death_prophet_witchcraft"
+		"AbilityTextureName" "death_prophet_witchcraft"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel" "10"
+		"IsBreakable" "1"
+		"AbilityValues"
+		{
+			"spirits"
+			{
+				"value" "1"
+				"special_bonus_unique_death_prophet_2" "+1"
+			}
+			"radius"
+			{
+				"value" "700"
+				"affected_by_aoe_increase" "1"
+			}
+			"spirit_speed" "650"
+			"max_distance" "2000"
+			"give_up_distance" "1200"
+			"attack_damage_pct"
+			{
+				"value" "15 18 21 25 28 31 34 38 41 44"
+			}
+			"current_damage_tooltip"
+			{
+				"dynamic_value" "true"
+			}
+			"building_damage_pct" "50"
+			"spirit_duration" "20"
+			"heal_percent" "50"
+			"movement_speed_pct"
+			{
+				"value" "0.5 2 3.5 5 6.5 8 9.5 11 13 15"
+			}
+		}
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
 }
