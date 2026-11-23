@@ -1,5 +1,12 @@
 # Steam Workshop — ilk yayın ve güncellemeler
 
+Güncel durum (2026-11-23): **V1.0.21 yüklemesi başarılı. Resmi Steam kaydı
+herkese açık V1.0.21 gösteriyor; temiz anonim indirme henüz V1.0.20 veriyor.**
+56 kahraman, maç sonu özeti ve yerel denge ölçümleri pakette. İzole kaynak,
+varlık ve217 dosyalık arşiv kontrolleri geçti. Yeni dosyaların abonelere teslimi,
+oyun içi kabul ve gerçek maç verisine dayalı dengeleme bekliyor.
+[Yayın ve teslim kanıtı](audit/WORKSHOP_V1.0.21_2026-11-23.md).
+
 Güncel durum (2026-10-04): **V1.0.16 takım seçimi düzeltmesi başarıyla yüklendi; resmi Steam kaydı herkese açık V1.0.16 gösteriyor. Temiz anonim indirme henüz V1.0.15 veriyor; düzeltmenin abonelere teslimi bekliyor.** İzole kod ve paket kontrolleri geçti. İki oyunculu oyun içi kabul bekliyor. [Yayın kanıtı](audit/WORKSHOP_V1.0.16_2026-10-04.md).
 
 Güncel durum (2026-10-04): **V1.0.15 yüklemesi başarılı ve resmi Steam API kaydı
