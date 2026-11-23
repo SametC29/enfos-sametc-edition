@@ -93,3 +93,22 @@ malformed or unsupported reports do not become balance samples.
 
 SOURCE_REVIEW implemented. AUTOMATED_VALIDATION passed.
 OWNER_RUNTIME pending. Numerical retuning and the four new heroes remain open.
+
+## Next four candidates, discovery only
+
+The current role inventory is Tank9/Fighter9/Carry8/Mage9/Support9. The suggested
+Lifestealer/Carry, Gyrocopter/Carry, Mars/Tank and Kunkka/Fighter would produce
+10/10/10/9/9. These names were presented as an optional owner preference and
+remain proposals. All four are absent from the enabled roster.
+
+Their installed build6989 sources were read directly from
+`scripts/npc/heroes/npc_dota_hero_<id>.txt` in `pak01_dir.vpk` on November23.
+This is preliminary identifier/dependency evidence, before per-ability
+classification and implementation.
+
+| Candidate | Verified native entry points | Follow-up evidence needed |
+| --- | --- | --- |
+| `life_stealer` | Rage, Open Wounds, Feast, Infest, Ghoul Frenzy. Infest declares CUSTOM target type/team and has Consume/Control helpers. | Exact host validity, Boss interaction, helper swaps, percentage damage and match-local Feast health growth. Ghoul Frenzy is a hidden native innate with hero-level scaling. |
+| `gyrocopter` | Rocket Barrage, Homing Missile, Flak Cannon, Call Down, Afterburner. Flak declares the Scepter Side Gunner helper. | Ten-rank Afterburner conversion, missile Shard lookup, Side Gunner ownership and additional Lock On/native innate dependencies. Installed Call Down declares three strikes. |
+| `mars` | Spear, God's Rebuke, Bulwark, Arena of Blood, Dauntless. | Installed Bulwark is POINT-targeted. Preserve that current behavior. Examine innate qualification/scaling, additional Immovable innate, Arena/Spear links and Boss control before classification. |
+| `kunkka` | Torrent, Tidebringer, X Marks the Spot, Ghostship, Admiral's Rum. Return and Shard Tidal Wave are separate native definitions. | X declares HERO-only targeting. Establish the minimal PvE change and Return linkage. Check native Scepter fleet and Rum's hero-level scaling. |
