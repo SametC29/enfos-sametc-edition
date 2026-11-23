@@ -2097,6 +2097,21 @@
     "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist": "Withering Mist",
     "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist_Description": "Non-item damage reduces the enemy’s health restoration for {{duration}} seconds. Reduction increases as the enemy loses health, from {{min_heal_reduction_pct}}% up to {{max_heal_reduction_pct}}%.",
     "DOTA_Tooltip_Ability_enfos_abaddon_death_coil_scepter_description": "Mist Coil affects nearby units around its target. Enemy hits also deliver an attack with on-hit effects at reduced item potency.",
-    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_shard_description": "Aphotic Shield also deals a portion of absorbed damage to nearby enemies."
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_shard_description": "Aphotic Shield also deals a portion of absorbed damage to nearby enemies.",
+    "npc_dota_hero_magnataur": "Magnus",
+    "DOTA_Tooltip_Ability_enfos_magnus_shockwave": "Shockwave",
+    "DOTA_Tooltip_Ability_enfos_magnus_shockwave_Description": "Sends a wave of force that deals {{shock_damage}} magical damage, pulls enemies toward Magnus and briefly slows them.",
+    "DOTA_Tooltip_Ability_enfos_magnus_empower": "Empower",
+    "DOTA_Tooltip_Ability_enfos_magnus_empower_Description": "Grants an ally bonus damage and melee cleave. Magnus always has Empower with a {{self_multiplier}}% larger bonus. Ranged units cannot cleave.",
+    "DOTA_Tooltip_Ability_enfos_magnus_skewer": "Skewer",
+    "DOTA_Tooltip_Ability_enfos_magnus_skewer_Description": "Rushes forward, carrying caught enemies to the destination, then damaging and slowing them. Damage increases with distance travelled. Roots prevent casting; stuns, hexes and banishment interrupt the rush.",
+    "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity": "Reverse Polarity",
+    "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity_Description": "Pulls nearby enemies in front of Magnus, dealing {{polarity_damage}} magical damage and stunning them.",
+    "DOTA_Tooltip_Ability_enfos_magnus_solid_core": "Solid Core",
+    "DOTA_Tooltip_Ability_enfos_magnus_solid_core_Description": "Grants {{slow_resistance}}% slow resistance and reduces forced movement from enemy abilities and items by {{knockback_reduction}}%.",
+    "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity_scepter_description": "Grants Horn Toss, which throws nearby enemies from Magnus’s front to his rear, damaging and stunning them.",
+    "DOTA_Tooltip_Ability_enfos_magnus_skewer_shard_description": "Skewer reaches farther and deals extra damage when dragging enemies into trees or cliffs.",
+    "DOTA_Tooltip_Ability_magnataur_horn_toss": "Horn Toss",
+    "DOTA_Tooltip_Ability_magnataur_horn_toss_Description": "Throws enemies in front of Magnus to his rear, dealing damage and stunning them during flight and after landing."
   }
 }

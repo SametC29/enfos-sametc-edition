@@ -253,6 +253,7 @@ check('hero / ability / localization references', () => {
   const consume = JSON.parse(fs.readFileSync('docs/audit/LIFESTEALER_NATIVE_SOURCE_2026-11-23.json', 'utf8'))
     .definitions.life_stealer_consume;
   const kunkkaNative = JSON.parse(fs.readFileSync('docs/audit/KUNKKA_NATIVE_SOURCE_2026-11-23.json', 'utf8')).definitions;
+  const hornToss = JSON.parse(fs.readFileSync('docs/audit/MAGNUS_NATIVE_SOURCE_2026-11-23.json', 'utf8')).definitions.magnataur_horn_toss;
   for (const [heroId, hero] of Object.entries(heroes)) {
     for (const [key, ability] of Object.entries(hero)) {
       const verifiedCatch = heroId === 'npc_dota_hero_tidehunter' && key === 'Ability7'
@@ -287,6 +288,8 @@ check('hero / ability / localization references', () => {
         || key === 'Ability7' && ability === 'kunkka_tidal_wave'
           && kunkkaNative[ability].IsGrantedByShard === '1' && kunkkaNative[ability].MaxLevel === '1');
       if (/^Ability\d+$/.test(key) && ability !== 'generic_hidden' && !abilities[ability]
+          && !(heroId === 'npc_dota_hero_magnataur' && key === 'Ability6' && ability === 'magnataur_horn_toss'
+            && hornToss.IsGrantedByScepter === '1' && hornToss.MaxLevel === '1')
           && !verifiedCatch && !verifiedMaul && !verifiedDeathSeeker && !verifiedConverge && !verifiedRain && !verifiedSideGunner && !verifiedConsume && !verifiedKunkkaHelper) throw new Error(`Unknown ability ${ability}`);
     }
   }
@@ -323,7 +326,7 @@ check('isolated hero test room', () => {
   if(result.status!==0)throw new Error(result.stderr||result.stdout);
 });
 check('Expansion hero upgrade ownership and lifecycle', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs', 'tools/tests/gyrocopter_native.test.mjs', 'tools/tests/lifestealer_native.test.mjs', 'tools/tests/mars_native.test.mjs', 'tools/tests/kunkka_native.test.mjs', 'tools/tests/death_prophet_native.test.mjs', 'tools/tests/abaddon_native.test.mjs'], { encoding: 'utf8' });
+  const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs', 'tools/tests/gyrocopter_native.test.mjs', 'tools/tests/lifestealer_native.test.mjs', 'tools/tests/mars_native.test.mjs', 'tools/tests/kunkka_native.test.mjs', 'tools/tests/death_prophet_native.test.mjs', 'tools/tests/abaddon_native.test.mjs', 'tools/tests/magnus_native.test.mjs'], { encoding: 'utf8' });
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('installed map/theme matches recorded playable version', () => {
@@ -451,10 +454,10 @@ check('Lua ability entrypoints and authoritative hero references', () => {
   }
   const counts={};
   for (const h of Object.values(roster)) counts[h.Role]=(counts[h.Role]||0)+1;
-  const expected = { Tank: 10, Fighter: 10, Carry: 10, Mage: 10, Support: 10 };
+  const expected = { Tank: 11, Fighter: 10, Carry: 10, Mage: 10, Support: 10 };
   if (Object.keys(counts).length !== Object.keys(expected).length ||
       Object.entries(expected).some(([role, count]) => counts[role] !== count)) {
-    throw new Error('Expected 50 heroes with 10 per role');
+    throw new Error('Expected 51 heroes with 11 Tanks and 10 per other role');
   }
   for (const [id,a] of Object.entries(abilities)) if (a.BaseClass==='ability_lua') {
     const source=fs.readFileSync('game/scripts/vscripts/'+a.ScriptFile+'.lua','utf8');

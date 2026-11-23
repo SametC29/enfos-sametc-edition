@@ -9,6 +9,11 @@
 // Storm source: docs/audit/STORM_SPIRIT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 // Dragon Knight source: docs/audit/DRAGON_KNIGHT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 export const nativeHeroAbilities = new Map([
+  ['enfos_magnus_shockwave', 'magnataur_shockwave'],
+  ['enfos_magnus_empower', 'magnataur_empower'],
+  ['enfos_magnus_skewer', 'magnataur_skewer'],
+  ['enfos_magnus_reverse_polarity', 'magnataur_reverse_polarity'],
+  ['enfos_magnus_solid_core', 'magnataur_solid_core'],
   ['enfos_abaddon_death_coil', 'abaddon_death_coil'],
   ['enfos_abaddon_aphotic_shield', 'abaddon_aphotic_shield'],
   ['enfos_abaddon_frostmourne', 'abaddon_frostmourne'],

@@ -2094,6 +2094,21 @@
     "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist": "Solduran Sis",
     "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist_Description": "Eşya dışı kaynaklardan verilen hasar, düşmanın can yenilenmesini {{duration}} saniyeliğine azaltır. Düşmanın canı azaldıkça etki %{{min_heal_reduction_pct}} ile %{{max_heal_reduction_pct}} arasında güçlenir.",
     "DOTA_Tooltip_Ability_enfos_abaddon_death_coil_scepter_description": "Sis Sarmalı hedefin çevresindeki birimleri de etkiler. Düşmana isabetler ayrıca azaltılmış eşya etkinliğiyle vuruş etkilerini uygulayan bir saldırı yapar.",
-    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_shard_description": "Karanlık Kalkan emdiği hasarın bir bölümünü yakındaki düşmanlara da verir."
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_shard_description": "Karanlık Kalkan emdiği hasarın bir bölümünü yakındaki düşmanlara da verir.",
+    "npc_dota_hero_magnataur": "Magnus",
+    "DOTA_Tooltip_Ability_enfos_magnus_shockwave": "Şok Dalgası",
+    "DOTA_Tooltip_Ability_enfos_magnus_shockwave_Description": "Düşmanlara {{shock_damage}} büyü hasarı veren, onları Magnus’a doğru çeken ve kısa süreliğine yavaşlatan bir güç dalgası gönderir.",
+    "DOTA_Tooltip_Ability_enfos_magnus_empower": "Güçlendirme",
+    "DOTA_Tooltip_Ability_enfos_magnus_empower_Description": "Bir dosta ek hasar ve yakın dövüş yarma hasarı verir. Magnus üzerinde her zaman %{{self_multiplier}} daha güçlü Güçlendirme bulunur. Menzilli birimler yarma hasarı veremez.",
+    "DOTA_Tooltip_Ability_enfos_magnus_skewer": "Şişleme",
+    "DOTA_Tooltip_Ability_enfos_magnus_skewer_Description": "İleri atılarak yakaladığı düşmanları hedef konuma taşır, ardından onlara hasar verir ve yavaşlatır. Alınan mesafe hasarı artırır. Köklenme kullanımı engeller; sersemletme, hex ve oyundan çıkarma atılmayı keser.",
+    "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity": "Ters Kutupluluk",
+    "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity_Description": "Yakındaki düşmanları Magnus’un önüne çeker, {{polarity_damage}} büyü hasarı verir ve onları sersemletir.",
+    "DOTA_Tooltip_Ability_enfos_magnus_solid_core": "Sağlam Çekirdek",
+    "DOTA_Tooltip_Ability_enfos_magnus_solid_core_Description": "%{{slow_resistance}} yavaşlatma direnci verir ve düşman yetenekleriyle eşyalarının zorunlu hareket etkilerini %{{knockback_reduction}} azaltır.",
+    "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity_scepter_description": "Boynuz Savuruşu yeteneğini kazandırır. Öndeki düşmanları Magnus’un arkasına atar, hasar verir ve sersemletir.",
+    "DOTA_Tooltip_Ability_enfos_magnus_skewer_shard_description": "Şişleme daha uzağa ulaşır ve düşmanları ağaçlara veya uçurumlara sürüklerken ek hasar verir.",
+    "DOTA_Tooltip_Ability_magnataur_horn_toss": "Boynuz Savuruşu",
+    "DOTA_Tooltip_Ability_magnataur_horn_toss_Description": "Magnus’un önündeki düşmanları arkasına atar, hasar verir ve onları havadayken ve yere indikten sonra sersemletir."
   }
 }

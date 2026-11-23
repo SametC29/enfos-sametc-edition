@@ -13,6 +13,9 @@ spirit manager. Full automated checks pass; actual owner Dota acceptance is pend
 Abaddon is source-integrated as hero50, balancing the source roster to10 per
 role. Its native Q Scepter and W Shard replace obsolete upgrade assumptions.
 Focused and final full checks pass. Actual engine acceptance stays pending.
+Magnus is source-integrated as hero51. Horn Toss follows native Scepter/Blessing,
+Shard stays on Skewer and Solid Core has paid-rank scaling. Native BASIC Skewer
+filtering remains an explicit owner test gate. Focused/full source checks pass.
 
 ## 2026-11-23 match summary, measured balance, then four more heroes
 

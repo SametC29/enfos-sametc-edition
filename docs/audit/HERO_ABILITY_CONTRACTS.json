@@ -5644,6 +5644,142 @@
           "hasParticle": false
         }
       ]
+    },
+    {
+      "id": "npc_dota_hero_magnataur",
+      "role": "Tank",
+      "abilities": [
+        {
+          "slot": 1,
+          "id": "enfos_magnus_shockwave",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_POINT",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "magnataur_shockwave",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "shock_speed": "1200",
+            "shock_width": "200",
+            "shock_damage": "90 113 137 160 183 207 230 253 277 300",
+            "movement_slow": "75",
+            "slow_duration": "2",
+            "pull_duration": "0.2",
+            "pull_distance": "150",
+            "max_level": "4",
+            "basic_slow_duration": "0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1",
+            "return_damage_pct": "0",
+            "AbilityCastRange": "1200",
+            "return_shockwave_bonus_distance": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        },
+        {
+          "slot": 2,
+          "id": "enfos_magnus_empower",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "magnataur_empower",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCastRange": "800",
+            "should_self_cast": "0",
+            "empower_duration": "30 31 32 33 34 35 36 37 38 39",
+            "bonus_damage_pct": "16 19 21 24 27 29 32 35 37 40",
+            "cleave_damage_pct": "16 19 21 24 27 29 32 35 37 40",
+            "cleave_starting_width": "150",
+            "cleave_ending_width": "360",
+            "cleave_distance": "650",
+            "secondary_cleave_distance": "0",
+            "self_multiplier": "30",
+            "always_on": "1",
+            "self_multiplier_bonus_stack_duration": "0",
+            "self_multiplier_bonus_max_stacks": "25 30 35 40",
+            "self_multiplier_bonus_per_stack": "5 6 7 8"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 3,
+          "id": "enfos_magnus_skewer",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "magnataur_skewer",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCooldown": "22 21.33 20.67 20 19.33 18.67 18 17.33 16.67 16",
+            "skewer_speed": "900",
+            "range": "800 833 867 900 933 967 1000 1033 1067 1100",
+            "slow_pct": "20 23.33 26.67 30 33.33 36.67 40 43.33 46.67 50",
+            "skewer_radius": "145",
+            "slow_duration": "3.25",
+            "skewer_damage": "80 107 133 160 187 213 240 267 293 320",
+            "damage_distance_pct": "6 7 8 9 10 11 12 13 14 15",
+            "tree_radius": "200",
+            "tree_hit_damage": "0",
+            "cliff_hit_damage": "0",
+            "terrain_hit_cooldown": "0.5"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 4,
+          "id": "enfos_magnus_reverse_polarity",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "magnataur_reverse_polarity",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCooldown": "115",
+            "pull_radius": "430",
+            "push_radius": "0",
+            "max_knockback_distance": "0",
+            "knockback_height": "0",
+            "polarity_damage": "100 122 144 167 189 211 233 256 278 300",
+            "hero_stun_duration": "2.5 2.61 2.72 2.83 2.94 3.06 3.17 3.28 3.39 3.5",
+            "pull_duration": "0.0",
+            "stat_buff_duration": "0",
+            "stats_per_stack": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 5,
+          "id": "enfos_magnus_solid_core",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "magnataur_solid_core",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "knockback_reduction": "50",
+            "slow_resistance": "24 27 30 34 37 40 43 47 50 53"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        }
+      ]
     }
   ]
 }

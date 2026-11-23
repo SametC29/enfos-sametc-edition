@@ -8656,4 +8656,306 @@
 		"RequiredLevel" "1"
 		"LevelsBetweenUpgrades" "1"
 	}
+	"enfos_magnus_shockwave"
+	{
+		"BaseClass" "magnataur_shockwave"
+		"AbilityTextureName" "magnataur_shockwave"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_POINT"
+		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_NO"
+		"FightRecapLevel" "1"
+		"HasShardUpgrade" "0"
+		"AbilityCastPoint" "0.3 0.3 0.3 0.3"
+		"AbilityCooldown" "13 12.67 12.33 12 11.67 11.33 11 10.67 10.33 10"
+		"AbilityDuration" "0.6875 0.6875 0.6875 0.6875"
+		"AbilityManaCost" "85 87 88 90 92 93 95 97 98 100"
+		"AbilityValues"
+		{
+			"shock_speed"
+			{
+				"value" "1200"
+			}
+			"shock_width"
+			{
+				"value" "200"
+				"affected_by_aoe_increase" "1"
+			}
+			"shock_damage"
+			{
+				"value" "90 113 137 160 183 207 230 253 277 300"
+				"special_bonus_unique_magnus" "+125"
+			}
+			"movement_slow" "75"
+			"slow_duration" "2"
+			"pull_duration" "0.2"
+			"pull_distance" "150"
+			"max_level"
+			{
+				"value" "4"
+			}
+			"basic_slow_duration"
+			{
+				"value" "0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1"
+			}
+			"return_damage_pct"
+			{
+				"value" "0"
+				"special_bonus_unique_magnus_2" "+100"
+			}
+			"AbilityCastRange"
+			{
+				"value" "1200"
+			}
+			"return_shockwave_bonus_distance"
+			{
+				"value" "0"
+				"special_bonus_unique_magnus_2" "+200"
+			}
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_1"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_magnus_empower"
+	{
+		"BaseClass" "magnataur_empower"
+		"AbilityTextureName" "magnataur_empower"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"SpellImmunityType" "SPELL_IMMUNITY_ALLIES_YES"
+		"SpellDispellableType" "SPELL_DISPELLABLE_YES"
+		"AbilitySound" "Hero_Magnataur.Empower.Cast"
+		"AbilityCastPoint" "0.3 0.3 0.3 0.3"
+		"AbilityCooldown" "8"
+		"AbilityManaCost" "45 48 52 55 58 62 65 68 72 75"
+		"AbilityModifierSupportValue" "0.3"
+		"AbilityValues"
+		{
+			"AbilityCastRange"
+			{
+				"value" "800"
+			}
+			"should_self_cast"
+			{
+				"value" "0"
+			}
+			"empower_duration"
+			{
+				"value" "30 31 32 33 34 35 36 37 38 39"
+				"special_bonus_unique_magnus_4" "+10"
+			}
+			"bonus_damage_pct"
+			{
+				"value" "16 19 21 24 27 29 32 35 37 40"
+			}
+			"cleave_damage_pct"
+			{
+				"value" "16 19 21 24 27 29 32 35 37 40"
+			}
+			"cleave_starting_width"
+			{
+				"value" "150"
+				"affected_by_aoe_increase" "1"
+			}
+			"cleave_ending_width"
+			{
+				"value" "360"
+				"affected_by_aoe_increase" "1"
+			}
+			"cleave_distance"
+			{
+				"value" "650"
+				"affected_by_aoe_increase" "1"
+			}
+			"secondary_cleave_distance"
+			{
+				"value" "0"
+			}
+			"self_multiplier" "30"
+			"always_on" "1"
+			"self_multiplier_bonus_stack_duration" "0"
+			"self_multiplier_bonus_max_stacks" "25 30 35 40"
+			"self_multiplier_bonus_per_stack" "5 6 7 8"
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_2"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_magnus_skewer"
+	{
+		"BaseClass" "magnataur_skewer"
+		"AbilityTextureName" "magnataur_skewer"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES"
+		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType" "SPELL_DISPELLABLE_YES"
+		"FightRecapLevel" "1"
+		"AbilitySound" "Hero_Magnataur.Skewer.Cast"
+		"HasShardUpgrade" "1"
+		"AbilityCastPoint" "0.3 0.3 0.3 0.3"
+		"AbilityManaCost" "80 80 80 80"
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value" "22 21.33 20.67 20 19.33 18.67 18 17.33 16.67 16"
+				"special_bonus_unique_magnus_7" "-5"
+			}
+			"skewer_speed" "900"
+			"range"
+			{
+				"value" "800 833 867 900 933 967 1000 1033 1067 1100"
+				"special_bonus_shard" "+300"
+			}
+			"slow_pct"
+			{
+				"value" "20 23.33 26.67 30 33.33 36.67 40 43.33 46.67 50"
+			}
+			"skewer_radius"
+			{
+				"value" "145"
+				"affected_by_aoe_increase" "1"
+			}
+			"slow_duration"
+			{
+				"value" "3.25"
+				"special_bonus_unique_magnus_6" "+1.25"
+			}
+			"skewer_damage" "80 107 133 160 187 213 240 267 293 320"
+			"damage_distance_pct"
+			{
+				"value" "6 7 8 9 10 11 12 13 14 15"
+				"special_bonus_unique_magnus_skewer_damage_distance" "+15"
+			}
+			"tree_radius"
+			{
+				"value" "200"
+				"affected_by_aoe_increase" "1"
+			}
+			"tree_hit_damage"
+			{
+				"value" "0"
+				"special_bonus_shard" "40"
+			}
+			"cliff_hit_damage"
+			{
+				"value" "0"
+				"special_bonus_shard" "150"
+			}
+			"terrain_hit_cooldown"
+			{
+				"value" "0.5"
+			}
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_3"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_magnus_reverse_polarity"
+	{
+		"BaseClass" "magnataur_reverse_polarity"
+		"AbilityTextureName" "magnataur_reverse_polarity"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"AbilityType" "DOTA_ABILITY_TYPE_ULTIMATE"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_YES"
+		"SpellDispellableType" "SPELL_DISPELLABLE_YES_STRONG"
+		"FightRecapLevel" "2"
+		"AbilitySound" "Hero_Magnataur.ReversePolarity.Cast"
+		"AbilityDraftExtraAbilities"
+		{
+			"magnataur_horn_toss" "scepter"
+		}
+		"AbilityCastPoint" "0.3 0.3 0.3"
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_4"
+		"AbilityManaCost" "150 167 183 200 217 233 250 267 283 300"
+		"AbilityCastRange" "410 410 410"
+		"AbilityModifierSupportValue" "0.5"
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value" "115"
+				"special_bonus_facet_magnataur_reverse_reverse_polarity" "=100"
+			}
+			"pull_radius"
+			{
+				"value" "430"
+				"affected_by_aoe_increase" "1"
+				"special_bonus_facet_magnataur_reverse_reverse_polarity" "-100%"
+			}
+			"push_radius"
+			{
+				"value" "0"
+				"special_bonus_facet_magnataur_reverse_reverse_polarity" "+700"
+				"affected_by_aoe_increase" "1"
+			}
+			"max_knockback_distance"
+			{
+				"value" "0"
+				"special_bonus_facet_magnataur_reverse_reverse_polarity" "+850"
+				"affected_by_aoe_increase" "1"
+			}
+			"knockback_height"
+			{
+				"value" "0"
+				"special_bonus_facet_magnataur_reverse_reverse_polarity" "+100"
+			}
+			"polarity_damage"
+			{
+				"value" "100 122 144 167 189 211 233 256 278 300"
+				"CalculateSpellDamageTooltip" "1"
+			}
+			"hero_stun_duration"
+			{
+				"value" "2.5 2.61 2.72 2.83 2.94 3.06 3.17 3.28 3.39 3.5"
+				"special_bonus_unique_magnus_5" "+0.8"
+			}
+			"pull_duration"
+			{
+				"value" "0.0"
+				"special_bonus_facet_magnataur_reverse_reverse_polarity" "+0.2"
+			}
+			"stat_buff_duration"
+			{
+				"value" "0"
+				"special_bonus_unique_magnus_reverse_polarity_stats" "+20"
+			}
+			"stats_per_stack"
+			{
+				"value" "0"
+				"special_bonus_unique_magnus_reverse_polarity_stats" "+14"
+			}
+		}
+		"MaxLevel" "10"
+		"RequiredLevel" "5"
+		"LevelsBetweenUpgrades" "5"
+		"HasScepterUpgrade" "1"
+	}
+	"enfos_magnus_solid_core"
+	{
+		"BaseClass" "magnataur_solid_core"
+		"AbilityTextureName" "magnataur_solid_core"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_NONE"
+		"MaxLevel" "10"
+		"IsBreakable" "1"
+		"AbilityValues"
+		{
+			"knockback_reduction" "50"
+			"slow_resistance"
+			{
+				"value" "24 27 30 34 37 40 43 47 50 53"
+			}
+		}
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
 }

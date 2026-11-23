@@ -2097,6 +2097,21 @@
     "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist": "凋零迷雾",
     "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist_Description": "非物品伤害会降低敌人的生命恢复，持续{{duration}}秒。敌人生命越低，降低效果越强，从{{min_heal_reduction_pct}}%提升至{{max_heal_reduction_pct}}%。",
     "DOTA_Tooltip_Ability_enfos_abaddon_death_coil_scepter_description": "迷雾缠绕影响目标周围的单位。命中敌人时还会进行一次攻击，触发攻击特效但物品效果降低。",
-    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_shard_description": "无光之盾还会将部分吸收伤害施加给附近敌人。"
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_shard_description": "无光之盾还会将部分吸收伤害施加给附近敌人。",
+    "npc_dota_hero_magnataur": "马格纳斯",
+    "DOTA_Tooltip_Ability_enfos_magnus_shockwave": "震荡波",
+    "DOTA_Tooltip_Ability_enfos_magnus_shockwave_Description": "释放一道冲击波，造成{{shock_damage}}点魔法伤害，将敌人拉向马格纳斯并短暂减速。",
+    "DOTA_Tooltip_Ability_enfos_magnus_empower": "授予力量",
+    "DOTA_Tooltip_Ability_enfos_magnus_empower_Description": "给予友军额外攻击力和近战分裂攻击。马格纳斯始终获得此效果，且加成提高{{self_multiplier}}%。远程单位无法造成分裂伤害。",
+    "DOTA_Tooltip_Ability_enfos_magnus_skewer": "巨角冲撞",
+    "DOTA_Tooltip_Ability_enfos_magnus_skewer_Description": "向前冲锋，将捕获的敌人带至终点，随后造成伤害和减速。行进距离越远，伤害越高。缠绕会阻止施放，眩晕、妖术和放逐会中断冲锋。",
+    "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity": "两极反转",
+    "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity_Description": "将附近敌人拉到马格纳斯面前，造成{{polarity_damage}}点魔法伤害并眩晕。",
+    "DOTA_Tooltip_Ability_enfos_magnus_solid_core": "坚实核心",
+    "DOTA_Tooltip_Ability_enfos_magnus_solid_core_Description": "获得{{slow_resistance}}%减速抗性，受到敌方技能和物品造成的强制位移减少{{knockback_reduction}}%。",
+    "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity_scepter_description": "获得长角抛物，将前方敌人抛至身后，造成伤害和眩晕。",
+    "DOTA_Tooltip_Ability_enfos_magnus_skewer_shard_description": "巨角冲撞距离增加，将敌人拖入树木或悬崖时造成额外伤害。",
+    "DOTA_Tooltip_Ability_magnataur_horn_toss": "长角抛物",
+    "DOTA_Tooltip_Ability_magnataur_horn_toss_Description": "将马格纳斯前方的敌人抛至身后，造成伤害，并在腾空和落地后使其眩晕。"
   }
 }

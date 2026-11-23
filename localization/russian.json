@@ -2097,6 +2097,21 @@
     "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist": "Иссушающий туман",
     "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist_Description": "Урон не от предметов снижает восстановление здоровья врага на {{duration}} сек. Чем меньше здоровья у врага, тем сильнее снижение: от {{min_heal_reduction_pct}}% до {{max_heal_reduction_pct}}%.",
     "DOTA_Tooltip_Ability_enfos_abaddon_death_coil_scepter_description": "Туманная спираль действует и на существ вокруг цели. Попадания по врагам также наносят атаку с эффектами попадания и сниженной эффективностью предметов.",
-    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_shard_description": "Тёмный щит также наносит часть поглощённого урона ближайшим врагам."
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_shard_description": "Тёмный щит также наносит часть поглощённого урона ближайшим врагам.",
+    "npc_dota_hero_magnataur": "Магнус",
+    "DOTA_Tooltip_Ability_enfos_magnus_shockwave": "Ударная волна",
+    "DOTA_Tooltip_Ability_enfos_magnus_shockwave_Description": "Посылает волну силы, которая наносит {{shock_damage}} магического урона, притягивает врагов к Магнусу и ненадолго замедляет их.",
+    "DOTA_Tooltip_Ability_enfos_magnus_empower": "Усиление",
+    "DOTA_Tooltip_Ability_enfos_magnus_empower_Description": "Даёт союзнику дополнительный урон и прорубающий урон в ближнем бою. На Магнусе усиление действует постоянно с бонусом на {{self_multiplier}}% больше. Дальние атаки не наносят прорубающий урон.",
+    "DOTA_Tooltip_Ability_enfos_magnus_skewer": "Пронзание",
+    "DOTA_Tooltip_Ability_enfos_magnus_skewer_Description": "Устремляется вперёд, увлекая задетых врагов к точке назначения, затем наносит урон и замедляет их. Урон растёт с пройденным расстоянием. Привязка запрещает применение; оглушение, превращение и изгнание прерывают рывок.",
+    "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity": "Обратная полярность",
+    "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity_Description": "Стягивает ближайших врагов перед Магнусом, наносит {{polarity_damage}} магического урона и оглушает их.",
+    "DOTA_Tooltip_Ability_enfos_magnus_solid_core": "Твёрдое ядро",
+    "DOTA_Tooltip_Ability_enfos_magnus_solid_core_Description": "Даёт {{slow_resistance}}% сопротивления замедлению и сокращает принудительное перемещение от вражеских способностей и предметов на {{knockback_reduction}}%.",
+    "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity_scepter_description": "Даёт «Бросок рогом»: подбрасывает врагов спереди за спину Магнусу, нанося урон и оглушая.",
+    "DOTA_Tooltip_Ability_enfos_magnus_skewer_shard_description": "Увеличивает дальность Пронзания и добавляет урон при столкновении увлекаемых врагов с деревьями или скалами.",
+    "DOTA_Tooltip_Ability_magnataur_horn_toss": "Бросок рогом",
+    "DOTA_Tooltip_Ability_magnataur_horn_toss_Description": "Перебрасывает врагов перед Магнусом ему за спину, нанося урон и оглушая в полёте и после приземления."
   }
 }
