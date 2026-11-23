@@ -52,4 +52,5 @@ return {
   { id="npc_dota_hero_abaddon", name="Abaddon", role="Support", primary="DOTA_ATTRIBUTE_ALL", abilities={"enfos_abaddon_death_coil","enfos_abaddon_aphotic_shield","enfos_abaddon_frostmourne","enfos_abaddon_borrowed_time","enfos_abaddon_withering_mist"} },
   { id="npc_dota_hero_magnataur", name="Magnus", role="Tank", primary="DOTA_ATTRIBUTE_ALL", abilities={"enfos_magnus_shockwave","enfos_magnus_empower","enfos_magnus_skewer","enfos_magnus_reverse_polarity","enfos_magnus_solid_core"} },
   { id="npc_dota_hero_bloodseeker", name="Bloodseeker", role="Fighter", primary="DOTA_ATTRIBUTE_AGILITY", abilities={"enfos_bs_bloodrage","enfos_bs_blood_bath","enfos_bs_thirst","enfos_bs_rupture","enfos_bs_sanguivore"} },
+  { id="npc_dota_hero_queenofpain", name="Queen of Pain", role="Mage", primary="DOTA_ATTRIBUTE_INTELLECT", abilities={"enfos_qop_shadow_strike","enfos_qop_blink","enfos_qop_scream_of_pain","enfos_qop_sonic_wave","enfos_qop_succubus"} },
 }

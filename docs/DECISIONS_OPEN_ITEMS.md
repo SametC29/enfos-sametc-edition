@@ -19,6 +19,10 @@ filtering remains an explicit owner test gate. Focused/full source checks pass.
 Bloodseeker is source-integrated as hero52. Sanguivore supplies native creature-
 kill healing, Thirst remains hero-only, Rupture already accepts BASIC and current
 Scepter stays on Rupture. Focused/full checks pass; owner runtime remains pending.
+Queen of Pain is source-integrated as hero53. Current Succubus and Scream cost
+remain native, with Q Scepter/W Shard. Succubus lacks a dedicated spell icon in
+build6989, so the paid D uses verified native lifesteal icon fallback. Focused/
+full checks pass; native aliases, actual lifesteal/reflection and icons stay pending.
 
 ## 2026-11-23 match summary, measured balance, then four more heroes
 

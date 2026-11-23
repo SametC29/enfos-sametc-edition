@@ -18,7 +18,7 @@ KV roster and their native hero files were found in installed build6989.
 | 2 | Abaddon | `npc_dota_hero_abaddon` | Support | Source integrated, automated checks passed, owner runtime pending |
 | 3 | Magnus | `npc_dota_hero_magnataur` | Tank | Source integrated, automated checks passed, owner runtime pending |
 | 4 | Bloodseeker | `npc_dota_hero_bloodseeker` | Fighter | Source integrated, automated checks passed, owner runtime pending |
-| 5 | Queen of Pain | `npc_dota_hero_queenofpain` | Mage | Queued |
+| 5 | Queen of Pain | `npc_dota_hero_queenofpain` | Mage | Source integrated, automated checks passed, owner runtime pending |
 | 6 | Disruptor | `npc_dota_hero_disruptor` | Support | Queued |
 | 7 | Spectre | `npc_dota_hero_spectre` | Carry | Queued |
 | 8 | Winter Wyvern | `npc_dota_hero_winter_wyvern` | Support | Queued |
@@ -26,7 +26,7 @@ KV roster and their native hero files were found in installed build6989.
 Final planned role totals:11 Tank,11 Fighter,11 Carry,11 Mage,12 Support.
 Native attribute identity is preserved independently of the Enfos class.
 
-Current source milestone52:11 Tank,11 Fighter,10 each Carry/Mage/Support.
+Current source milestone53:11 each Tank/Fighter/Mage,10 Carry,10 Support.
 Death Prophet has five native ten-rank aliases, native Shard/Scepter ownership,
 four-language presentation and verified resource precache. Its three focused
 regressions and full `npm run check` pass with zero failed checks. Native C++
@@ -42,6 +42,10 @@ Bloodseeker adds the52nd source hero, preserving native kill healing, hero-only
 Thirst, BASIC-target Rupture and current Q Shard/R Scepter. Focused/full checks
 pass with zero failures. Four additions remain: Queen of Pain, Disruptor,
 Spectre and Winter Wyvern. All runtime acceptance stays pending.
+Queen of Pain adds the53rd source hero with current Succubus, native Scream's
+nonlethal hero reflection, Q Scepter/W Shard and a verified lifesteal icon fallback.
+Focused and full checks pass with zero failures. Three additions remain:
+Disruptor, Spectre and Winter Wyvern. Actual engine acceptance stays pending.
 
 ## Acceptance
 

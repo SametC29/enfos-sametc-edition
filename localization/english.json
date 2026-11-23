@@ -2125,6 +2125,19 @@
     "DOTA_Tooltip_Ability_enfos_bs_sanguivore": "Sanguivore",
     "DOTA_Tooltip_Ability_enfos_bs_sanguivore_Description": "Kills restore {{base_heal}} health plus {{heal_hp_pct}}% of the slain unit’s maximum health. Healing from creeps is reduced by {{creep_lifesteal_reduction_pct}}%. Nearby allied kills of enemy heroes grant half healing.",
     "DOTA_Tooltip_Ability_enfos_bs_bloodrage_shard_description": "Bloodrage attacks deal additional pure damage based on the target’s maximum health.",
-    "DOTA_Tooltip_Ability_enfos_bs_rupture_scepter_description": "Rupture gains two charges, increased initial damage and a shorter cooldown."
+    "DOTA_Tooltip_Ability_enfos_bs_rupture_scepter_description": "Rupture gains two charges, increased initial damage and a shorter cooldown.",
+    "npc_dota_hero_queenofpain": "Queen of Pain",
+    "DOTA_Tooltip_Ability_enfos_qop_shadow_strike": "Shadow Strike",
+    "DOTA_Tooltip_Ability_enfos_qop_shadow_strike_Description": "Throws a poisoned dagger that deals initial magical damage and periodic damage every {{damage_interval}} seconds. The target is slowed and gradually recovers its movement speed.",
+    "DOTA_Tooltip_Ability_enfos_qop_blink": "Blink",
+    "DOTA_Tooltip_Ability_enfos_qop_blink_Description": "Teleports to a nearby point to enter or leave combat. Cannot be used while rooted.",
+    "DOTA_Tooltip_Ability_enfos_qop_scream_of_pain": "Scream of Pain",
+    "DOTA_Tooltip_Ability_enfos_qop_scream_of_pain_Description": "Damages nearby enemies with magical projectiles. {{damage_reflected_to_self}}% of damage dealt to real heroes is reflected back nonlethally. Illusion damage is excluded; reflected damage cannot lifesteal or reflect again.",
+    "DOTA_Tooltip_Ability_enfos_qop_sonic_wave": "Sonic Wave",
+    "DOTA_Tooltip_Ability_enfos_qop_sonic_wave_Description": "Releases a directional wave that deals {{damage}} pure damage and pushes enemies back.",
+    "DOTA_Tooltip_Ability_enfos_qop_succubus": "Succubus",
+    "DOTA_Tooltip_Ability_enfos_qop_succubus_Description": "Grants spell lifesteal from {{spell_lifesteal}}% at long distance to {{spell_lifesteal_close}}% within {{close_radius}} units. Minimum lifesteal applies at {{max_radius}} units or farther. Spell lifesteal also applies to pure damage.",
+    "DOTA_Tooltip_Ability_enfos_qop_shadow_strike_scepter_description": "Shadow Strike affects an area. When it ends or is reapplied to an enemy hero, that hero releases a Scream of Pain.",
+    "DOTA_Tooltip_Ability_enfos_qop_blink_shard_description": "Blink damages and silences enemies at both the starting and ending locations."
   }
 }

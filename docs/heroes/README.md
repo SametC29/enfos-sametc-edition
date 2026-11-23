@@ -2,9 +2,9 @@
 
 Her skill görevinde ilgili kahramanın **AGENTS.md** ve **ABILITIES.md** dosyalarını, ardından [ortak teknik rehberin](../HERO_ABILITY_REFERENCE.md) ilgili bölümünü oku. Root AGENTS.md bu okuma yükümlülüğünü paylaşılan Lua/KV/precache/localization değişiklikleri için de açıkça uygular.
 
-52 kahraman / 260 skill için envanter ve ayrı kabul kayıtları hazır. Native yuvalar kurulu Valve kaynağından çıkarıldı; her özel skill eşlemesi ve çalışma kanıtı ilgili dossier'de tutulur. PENDING oyun içi kayıtlar bilinçlidir: kaynak dosyası, VPK varlığı ve mock test, oyunda doğru çalışma iddiası değildir.
+53 kahraman / 265 skill için envanter ve ayrı kabul kayıtları hazır. Native yuvalar kurulu Valve kaynağından çıkarıldı; her özel skill eşlemesi ve çalışma kanıtı ilgili dossier'de tutulur. PENDING oyun içi kayıtlar bilinçlidir: kaynak dosyası, VPK varlığı ve mock test, oyunda doğru çalışma iddiası değildir.
 
-İlerleme hedefi için ortak seviye-50 XP/başlangıç sistemi ve 52 kahramanın tümünde beş yuvaya ait KV rütbe kapıları uygulandı. Q/W/E/pasif 1. seviyede açılır ve her seviyede rütbe kazanır; R 5. seviyede açılır ve her beş seviyede rütbe kazanır. Oyuncu puanı/HUD ve beceri davranışlarının Dota motorundaki kabulü canlı test bekler.
+İlerleme hedefi için ortak seviye-50 XP/başlangıç sistemi ve 53 kahramanın tümünde beş yuvaya ait KV rütbe kapıları uygulandı. Q/W/E/pasif 1. seviyede açılır ve her seviyede rütbe kazanır; R 5. seviyede açılır ve her beş seviyede rütbe kazanır. Oyuncu puanı/HUD ve beceri davranışlarının Dota motorundaki kabulü canlı test bekler.
 
 | Kahraman | Proje rolü | Çalışma talimatı | Skill referansı ve kabul kayıtları |
 | --- | --- | --- | --- |
@@ -60,6 +60,7 @@ Her skill görevinde ilgili kahramanın **AGENTS.md** ve **ABILITIES.md** dosyal
 | Abaddon | Support | [AGENTS.md](abaddon/AGENTS.md) | [ABILITIES.md](abaddon/ABILITIES.md) |
 | Magnus | Tank | [AGENTS.md](magnataur/AGENTS.md) | [ABILITIES.md](magnataur/ABILITIES.md) |
 | Bloodseeker | Fighter | [AGENTS.md](bloodseeker/AGENTS.md) | [ABILITIES.md](bloodseeker/ABILITIES.md) |
+| Queen of Pain | Mage | [AGENTS.md](queenofpain/AGENTS.md) | [ABILITIES.md](queenofpain/ABILITIES.md) |
 
 ## Bakım
 

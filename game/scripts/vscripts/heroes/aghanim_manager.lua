@@ -36,6 +36,7 @@ local native_expansion_kits = {
     npc_dota_hero_abaddon = "enfos_abaddon_borrowed_time",
     npc_dota_hero_magnataur = "enfos_magnus_reverse_polarity",
     npc_dota_hero_bloodseeker = "enfos_bs_rupture",
+    npc_dota_hero_queenofpain = "enfos_qop_sonic_wave",
 }
 
 local function owns_native_expansion_kit(hero)

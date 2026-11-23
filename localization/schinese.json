@@ -2125,6 +2125,19 @@
     "DOTA_Tooltip_Ability_enfos_bs_sanguivore": "血食",
     "DOTA_Tooltip_Ability_enfos_bs_sanguivore_Description": "击杀恢复{{base_heal}}点生命，另加被击杀单位最大生命的{{heal_hp_pct}}%。从小兵获得的治疗减少{{creep_lifesteal_reduction_pct}}%。友军在附近击杀敌方英雄时获得一半治疗。",
     "DOTA_Tooltip_Ability_enfos_bs_bloodrage_shard_description": "血怒攻击根据目标最大生命值造成额外纯粹伤害。",
-    "DOTA_Tooltip_Ability_enfos_bs_rupture_scepter_description": "割裂获得两次充能，初始伤害增加且冷却时间缩短。"
+    "DOTA_Tooltip_Ability_enfos_bs_rupture_scepter_description": "割裂获得两次充能，初始伤害增加且冷却时间缩短。",
+    "npc_dota_hero_queenofpain": "痛苦女王",
+    "DOTA_Tooltip_Ability_enfos_qop_shadow_strike": "暗影突袭",
+    "DOTA_Tooltip_Ability_enfos_qop_shadow_strike_Description": "投掷淬毒匕首，造成初始魔法伤害，此后每{{damage_interval}}秒造成持续伤害。目标受到减速，并逐渐恢复移动速度。",
+    "DOTA_Tooltip_Ability_enfos_qop_blink": "闪烁",
+    "DOTA_Tooltip_Ability_enfos_qop_blink_Description": "传送至附近位置以进入或离开战斗。被缠绕时无法使用。",
+    "DOTA_Tooltip_Ability_enfos_qop_scream_of_pain": "痛苦尖叫",
+    "DOTA_Tooltip_Ability_enfos_qop_scream_of_pain_Description": "向附近敌人发射魔法弹道。对真实英雄造成伤害的{{damage_reflected_to_self}}%会以非致死伤害反射回来。对幻象的伤害不计入；反射伤害不能吸血或再次反射。",
+    "DOTA_Tooltip_Ability_enfos_qop_sonic_wave": "超声冲击波",
+    "DOTA_Tooltip_Ability_enfos_qop_sonic_wave_Description": "释放一道定向波浪，造成{{damage}}点纯粹伤害并击退敌人。",
+    "DOTA_Tooltip_Ability_enfos_qop_succubus": "魅惑魔女",
+    "DOTA_Tooltip_Ability_enfos_qop_succubus_Description": "获得随距离变化的技能吸血，从远处的{{spell_lifesteal}}%提高到{{close_radius}}范围内的{{spell_lifesteal_close}}%。{{max_radius}}距离及更远处为最低值。技能吸血也对纯粹伤害生效。",
+    "DOTA_Tooltip_Ability_enfos_qop_shadow_strike_scepter_description": "暗影突袭变为范围技能。效果在敌方英雄身上结束或被重新施加时，该英雄会释放痛苦尖叫。",
+    "DOTA_Tooltip_Ability_enfos_qop_blink_shard_description": "闪烁在起点和终点对敌人造成伤害与沉默。"
   }
 }

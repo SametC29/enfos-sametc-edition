@@ -28,11 +28,11 @@ GameRules={State_Get=function() return phase end,IsGamePaused=function() return 
 CustomGameEventManager={RegisterListener=function() end}
 CustomNetTables={SetTableValue=function() end}
 local S=require('setup/enfos_setup_manager')
-test('server roster and Aghanim roles cover all 52 real heroes',function()
+test('server roster and Aghanim roles cover all 53 real heroes',function()
  local A=require('heroes/aghanim_manager');local counts={}
- assert(#S.HERO_ROSTER==52)
+ assert(#S.HERO_ROSTER==53)
  for _,h in ipairs(S.HERO_ROSTER) do counts[h.role]=(counts[h.role] or 0)+1;assert(A:DetectHeroRole(h.id)==h.role) end
- for role,n in pairs(counts) do assert(n==((role=='Tank' or role=='Fighter') and 11 or 10)) end
+ for role,n in pairs(counts) do assert(n==((role=='Tank' or role=='Fighter' or role=='Mage') and 11 or 10)) end
 end)
 test('setup denies non-host, missing identity and mid-match mutation',function()
  S:Init(nil,nil);S:OnSetDifficulty({difficulty='hell'});assert(S.selectedDifficulty=='normal')

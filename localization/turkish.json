@@ -2122,6 +2122,19 @@
     "DOTA_Tooltip_Ability_enfos_bs_sanguivore": "Kanla Beslenme",
     "DOTA_Tooltip_Ability_enfos_bs_sanguivore_Description": "Öldürmeler {{base_heal}} can ve öldürülen birimin azami canının %{{heal_hp_pct}} kadarıyla iyileştirir. Yaratıklardan gelen iyileştirme %{{creep_lifesteal_reduction_pct}} azaltılır. Yakında bir dost düşman kahraman öldürürse yarım iyileştirme kazanılır.",
     "DOTA_Tooltip_Ability_enfos_bs_bloodrage_shard_description": "Kan Öfkesi saldırıları hedefin azami canına göre ek saf hasar verir.",
-    "DOTA_Tooltip_Ability_enfos_bs_rupture_scepter_description": "Yırtılma iki yük, daha yüksek başlangıç hasarı ve daha kısa bekleme süresi kazanır."
+    "DOTA_Tooltip_Ability_enfos_bs_rupture_scepter_description": "Yırtılma iki yük, daha yüksek başlangıç hasarı ve daha kısa bekleme süresi kazanır.",
+    "npc_dota_hero_queenofpain": "Acı Kraliçesi",
+    "DOTA_Tooltip_Ability_enfos_qop_shadow_strike": "Gölge Darbesi",
+    "DOTA_Tooltip_Ability_enfos_qop_shadow_strike_Description": "İlk isabette büyü hasarı ve ardından her {{damage_interval}} saniyede bir hasar veren zehirli bir hançer atar. Hedef yavaşlar ve hareket hızını zamanla geri kazanır.",
+    "DOTA_Tooltip_Ability_enfos_qop_blink": "Sıçrama",
+    "DOTA_Tooltip_Ability_enfos_qop_blink_Description": "Savaşa girmek veya çıkmak için yakındaki bir noktaya ışınlanır. Köklenmişken kullanılamaz.",
+    "DOTA_Tooltip_Ability_enfos_qop_scream_of_pain": "Acı Çığlığı",
+    "DOTA_Tooltip_Ability_enfos_qop_scream_of_pain_Description": "Yakındaki düşmanlara büyülü mermilerle hasar verir. Gerçek kahramanlara verilen hasarın %{{damage_reflected_to_self}} kadarı öldürücü olmayan biçimde geri yansır. İllüzyon hasarı buna dâhil değildir; yansıyan hasar can çalamaz ve tekrar yansıyamaz.",
+    "DOTA_Tooltip_Ability_enfos_qop_sonic_wave": "Sonik Dalga",
+    "DOTA_Tooltip_Ability_enfos_qop_sonic_wave_Description": "İleriye doğru {{damage}} saf hasar veren ve düşmanları geri iten bir dalga gönderir.",
+    "DOTA_Tooltip_Ability_enfos_qop_succubus": "Sukkubus",
+    "DOTA_Tooltip_Ability_enfos_qop_succubus_Description": "Uzaktan %{{spell_lifesteal}}, {{close_radius}} birim içinde %{{spell_lifesteal_close}} büyü can çalması verir. En düşük değer {{max_radius}} birim ve ötesinde uygulanır. Büyü can çalması saf hasarda da çalışır.",
+    "DOTA_Tooltip_Ability_enfos_qop_shadow_strike_scepter_description": "Gölge Darbesi bir alanı etkiler. Bir düşman kahramanda sona erdiğinde veya yeniden uygulandığında o kahramandan Acı Çığlığı yayılır.",
+    "DOTA_Tooltip_Ability_enfos_qop_blink_shard_description": "Sıçrama hem başlangıç hem varış konumundaki düşmanlara hasar verir ve onları susturur."
   }
 }

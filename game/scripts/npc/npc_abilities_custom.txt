@@ -9233,4 +9233,221 @@
 		"RequiredLevel" "1"
 		"LevelsBetweenUpgrades" "1"
 	}
+	"enfos_qop_shadow_strike"
+	{
+		"BaseClass" "queenofpain_shadow_strike"
+		"AbilityTextureName" "queenofpain_shadow_strike"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType" "SPELL_DISPELLABLE_YES"
+		"FightRecapLevel" "1"
+		"AbilitySound" "Hero_QueenOfPain.ShadowStrike"
+		"HasScepterUpgrade" "1"
+		"AbilityCastRange" "450 467 483 500 517 533 550 567 583 600"
+		"AbilityCastPoint" "0.3"
+		"AbilityCooldown" "11 10.33 9.67 9 8.33 7.67 7 6.33 5.67 5"
+		"AbilityManaCost" "100 102 103 105 107 108 110 112 113 115"
+		"AbilityValues"
+		{
+			"strike_damage"
+			{
+				"value" "50 60 70 80 90 100 110 120 130 140"
+			}
+			"duration_damage" "25 33 42 50 58 67 75 83 92 100"
+			"movement_slow" "-25 -28.33 -31.67 -35 -38.33 -41.67 -45 -48.33 -51.67 -55"
+			"projectile_speed" "900"
+			"attack_speed"
+			{
+				"special_bonus_unique_queen_of_pain_1" "+35"
+			}
+			"damage_interval"
+			{
+				"value" "3.0"
+				"special_bonus_unique_queen_of_pain_4" "-1"
+			}
+			"duration_heal"
+			{
+				"value" "0"
+			}
+			"generate_scream"
+			{
+				"value" "0"
+				"special_bonus_scepter" "+1"
+			}
+			"aoe_radius"
+			{
+				"value" "0"
+				"special_bonus_scepter" "+300"
+				"affected_by_aoe_increase" "1"
+			}
+			"duration" "13"
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_1"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_qop_blink"
+	{
+		"BaseClass" "queenofpain_blink"
+		"AbilityTextureName" "queenofpain_blink"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES | DOTA_ABILITY_BEHAVIOR_OVERSHOOT"
+		"AbilitySound" "Hero_QueenOfPain.Blink_in"
+		"HasShardUpgrade" "1"
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_2"
+		"AbilityCastRange" "1075 1100 1125 1150 1175 1200 1225 1250 1275 1300"
+		"AbilityCastPoint" "0.33 0.33 0.33 0.33"
+		"AbilityManaCost" "65"
+		"AbilityValues"
+		{
+			"min_blink_range" "200"
+			"shard_damage"
+			{
+				"special_bonus_shard" "125"
+			}
+			"shard_duration"
+			{
+				"special_bonus_shard" "1.75"
+			}
+			"shard_aoe"
+			{
+				"special_bonus_shard" "300"
+				"affected_by_aoe_increase" "1"
+			}
+			"AbilityCooldown"
+			{
+				"value" "12 11.33 10.67 10 9.33 8.67 8 7.33 6.67 6"
+				"special_bonus_unique_queen_of_pain_6" "-2"
+			}
+		}
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_qop_scream_of_pain"
+	{
+		"BaseClass" "queenofpain_scream_of_pain"
+		"AbilityTextureName" "queenofpain_scream_of_pain"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilitySound" "Hero_QueenOfPain.ScreamOfPain"
+		"AbilityCastRange" "0"
+		"AbilityCastPoint" "0.0 0.0 0.0 0.0"
+		"AbilityManaCost" "120"
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value" "7.5 7.33 7.17 7 6.83 6.67 6.5 6.33 6.17 6"
+			}
+			"area_of_effect"
+			{
+				"value" "600"
+				"affected_by_aoe_increase" "1"
+			}
+			"projectile_speed" "900"
+			"damage"
+			{
+				"value" "90 118 147 175 203 232 260 288 317 345"
+				"special_bonus_unique_queen_of_pain_2" "+100"
+			}
+			"damage_reflected_to_self" "25.0"
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_3"
+		"AbilityCastGestureSlot" "DEFAULT"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_qop_sonic_wave"
+	{
+		"BaseClass" "queenofpain_sonic_wave"
+		"AbilityTextureName" "queenofpain_sonic_wave"
+		"AbilityType" "DOTA_ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_DIRECTIONAL | DOTA_ABILITY_BEHAVIOR_POINT"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_YES"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_PURE"
+		"FightRecapLevel" "2"
+		"AbilitySound" "Hero_QueenOfPain.SonicWave"
+		"AbilityCastRange" "700"
+		"AbilityCastPoint" "0.452 0.452 0.452"
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_4"
+		"AbilityManaCost" "250 283 317 350 383 417 450 483 517 550"
+		"AbilityValues"
+		{
+			"starting_aoe"
+			{
+				"value" "100"
+			}
+			"distance"
+			{
+				"value" "900"
+			}
+			"final_aoe"
+			{
+				"value" "450"
+				"affected_by_aoe_increase" "1"
+			}
+			"speed" "900"
+			"damage"
+			{
+				"value" "325 354 383 412 441 469 498 527 556 585"
+				"special_bonus_unique_queen_of_pain_7" "+215"
+			}
+			"tick_rate" "0.1"
+			"knockback_distance"
+			{
+				"value" "350"
+				"affected_by_aoe_increase" "1"
+			}
+			"knockback_duration" "1.4"
+			"AbilityCooldown"
+			{
+				"value" "105 102 98 95 92 88 85 82 78 75"
+				"special_bonus_unique_queen_of_pain_3" "-40"
+			}
+		}
+		"MaxLevel" "10"
+		"RequiredLevel" "5"
+		"LevelsBetweenUpgrades" "5"
+	}
+	"enfos_qop_succubus"
+	{
+		"BaseClass" "queenofpain_succubus"
+		"AbilityTextureName" "leoric_lifesteal_aura"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel" "10"
+		"IsBreakable" "1"
+		"AbilityValues"
+		{
+			"spell_lifesteal"
+			{
+				"value" "1 1.22 1.44 1.67 1.89 2.11 2.33 2.56 2.78 3"
+			}
+			"close_radius"
+			{
+				"value" "150"
+				"affected_by_aoe_increase" "1"
+			}
+			"max_radius"
+			{
+				"value" "800"
+				"affected_by_aoe_increase" "1"
+			}
+			"spell_lifesteal_close"
+			{
+				"value" "5 6.33 7.67 9 10.33 11.67 13 14.33 15.67 17"
+			}
+			"lifesteal_reflected"
+			{
+				"value" "0"
+			}
+		}
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
 }

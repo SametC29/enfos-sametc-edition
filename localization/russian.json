@@ -2125,6 +2125,19 @@
     "DOTA_Tooltip_Ability_enfos_bs_sanguivore": "Кровопийца",
     "DOTA_Tooltip_Ability_enfos_bs_sanguivore_Description": "Убийства восстанавливают {{base_heal}} здоровья плюс {{heal_hp_pct}}% максимального здоровья убитого существа. Исцеление от крипов снижено на {{creep_lifesteal_reduction_pct}}%. Убийство союзником вражеского героя поблизости даёт половину исцеления.",
     "DOTA_Tooltip_Ability_enfos_bs_bloodrage_shard_description": "Атаки под Кровавым гневом наносят дополнительный чистый урон от максимального здоровья цели.",
-    "DOTA_Tooltip_Ability_enfos_bs_rupture_scepter_description": "Разрыв получает два заряда, больше начального урона и меньшую перезарядку."
+    "DOTA_Tooltip_Ability_enfos_bs_rupture_scepter_description": "Разрыв получает два заряда, больше начального урона и меньшую перезарядку.",
+    "npc_dota_hero_queenofpain": "Королева боли",
+    "DOTA_Tooltip_Ability_enfos_qop_shadow_strike": "Теневой удар",
+    "DOTA_Tooltip_Ability_enfos_qop_shadow_strike_Description": "Бросает отравленный кинжал, наносящий начальный магический урон и периодический урон каждые {{damage_interval}} сек. Цель замедляется и постепенно восстанавливает скорость передвижения.",
+    "DOTA_Tooltip_Ability_enfos_qop_blink": "Скачок",
+    "DOTA_Tooltip_Ability_enfos_qop_blink_Description": "Телепортируется в ближайшую точку, входя в бой или выходя из него. Нельзя применять под привязкой.",
+    "DOTA_Tooltip_Ability_enfos_qop_scream_of_pain": "Крик боли",
+    "DOTA_Tooltip_Ability_enfos_qop_scream_of_pain_Description": "Наносит урон ближайшим врагам магическими снарядами. {{damage_reflected_to_self}}% урона настоящим героям возвращается как несмертельный урон. Урон иллюзиям не учитывается; отражённый урон не даёт вампиризма и не отражается повторно.",
+    "DOTA_Tooltip_Ability_enfos_qop_sonic_wave": "Звуковая волна",
+    "DOTA_Tooltip_Ability_enfos_qop_sonic_wave_Description": "Выпускает направленную волну, которая наносит {{damage}} чистого урона и отталкивает врагов.",
+    "DOTA_Tooltip_Ability_enfos_qop_succubus": "Суккуб",
+    "DOTA_Tooltip_Ability_enfos_qop_succubus_Description": "Даёт вампиризм заклинаний от {{spell_lifesteal}}% вдали до {{spell_lifesteal_close}}% в пределах {{close_radius}}. Минимум действует на расстоянии {{max_radius}} и дальше. Вампиризм заклинаний также работает с чистым уроном.",
+    "DOTA_Tooltip_Ability_enfos_qop_shadow_strike_scepter_description": "Теневой удар действует по области. Когда эффект заканчивается на вражеском герое или применяется повторно, тот выпускает Крик боли.",
+    "DOTA_Tooltip_Ability_enfos_qop_blink_shard_description": "Скачок наносит урон и накладывает безмолвие на врагов в начальной и конечной точках."
   }
 }
