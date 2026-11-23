@@ -18,7 +18,7 @@ export function parseCapture(text) {
         if (!pair || Object.hasOwn(fields, pair[1])) throw new Error('Malformed or duplicate metric field');
         fields[pair[1]] = decodeURIComponent(pair[2]);
       }
-      if (fields.schema !== '1') throw new Error('Unsupported metric schema');
+      if (fields.schema !== '2') throw new Error('Unsupported metric schema');
       if (fields.event === 'match_start') {
         if (current) matches.push(current);
         current = {start: fields, waves: [], teams: [], complete: false, invalid: false};
@@ -84,6 +84,11 @@ export function analyzeCaptures(captures) {
           number(team, 'players');
           number(team, 'first_ascended_s', -1);
           number(team, 'reached_wave');
+          // Final summaries declare exactly which wave rows the server emitted.
+          // A final marker alone cannot detect a lost whole console line.
+          const waveIDs = match.waves.filter(row => row.team === team.team)
+            .map(row => Number(row.wave)).sort((a, b) => a - b).join(',');
+          if (team.wave_ids !== waveIDs) throw new Error(`Wave row manifest mismatch for team ${team.team}`);
         }
         for (const row of match.waves) {
           for (const key of ['players', 'planned', 'spawning_finished', 'spawned', 'killed', 'leaked', 'removed', 'alive', 'life_lost']) number(row, key);
@@ -116,7 +121,7 @@ export function analyzeCaptures(captures) {
     }
   }
   return {
-    schema_version: 1, complete_matches: complete, partial_matches: partial,
+    schema_version: 2, complete_matches: complete, partial_matches: partial,
     duplicate_captures: duplicates, issues,
     cohorts: [...cohorts.values()].map(cohort => ({
       config: cohort.config, radiant_players: cohort.radiant_players, dire_players: cohort.dire_players,

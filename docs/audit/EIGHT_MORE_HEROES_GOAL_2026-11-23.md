@@ -62,7 +62,7 @@ extra rank violates the ten-rank contract, so only D is replaced with original
 match-local2..25% base-intellect knowledge. It grants no item or extra ranks.
 Current native Shard/Scepter owners replace stale-tooltip assumptions throughout.
 
-Owner Dota acceptance and fresh schema-1 match measurements remain deferred.
+Owner Dota acceptance and fresh schema-2 match measurements remain deferred.
 Numerical retuning is still open. No deployment, Workshop upload or remote push.
 
 ## Acceptance
@@ -78,4 +78,6 @@ Source, automated and owner-runtime states remain separate. Native aliases,
 helper lookups, Boss behavior, Break/death/cleanup, live ranks, reconnect, dense
 waves, cold resources, VFX/SFX and VConsole require actual owner Dota evidence.
 No observed runtime success is claimed by the source additions. Numerical balance
-remains provisional until real schema-1 match captures exist.
+remains provisional until real schema-2 match captures exist. The reporting
+[completion audit](MATCH_SUMMARY_BALANCE_2026-11-23.md) records the schema2
+wave-manifest repair; old schema1 captures cannot prove complete wave delivery.

@@ -36,6 +36,11 @@ match-local2..25% base-intellect knowledge, no item/extra ranks/account state.
 Server-only base-stat reads use replicated cached modifier data. Focused/final
 full checks pass; owner runtime remains deferred. Final roles:11 Tank/Fighter/
 Carry/Mage and12 Support. All eight source additions are implemented.
+Follow-up reporting audit reproduced whole-wave console-line loss passing as
+complete evidence. Schema2 now declares each team's exact wave-row manifest;
+the analyzer rejects missing/inconsistent histories and schema1 captures.
+Fresh schema2 real matches and owner engine acceptance remain required; no
+numerical balance adjustment can yet be supported by observed match data.
 
 ## 2026-11-23 match summary, measured balance, then four more heroes
 

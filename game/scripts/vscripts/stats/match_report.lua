@@ -1,7 +1,7 @@
 -- Match-local combat evidence. Aggregate scheduled waves without retaining units.
 require("lib/log")
 
-local Report = {SCHEMA_VERSION = 1}
+local Report = {SCHEMA_VERSION = 2}
 local LANES = {left = true, right = true, center = true, unknown = true}
 
 local function seconds(value)
@@ -151,9 +151,11 @@ function Report:Finish(result, winner)
     local duration = self:Elapsed()
     for _, team in ipairs({2, 3}) do
         local data = self.teams[team]
+        local waveIDs = {}
         for wave = 1, 60 do
             local row = data.waves[wave]
             if row then
+                waveIDs[#waveIDs + 1] = wave
                 CustomNetTables:SetTableValue("match_report", team .. "_" .. wave, row)
                 self:Emit("wave_result", row)
             end
@@ -162,6 +164,7 @@ function Report:Finish(result, winner)
         for key, value in pairs(data) do
             if key ~= "waves" then summary[key] = value end
         end
+        summary.wave_ids = table.concat(waveIDs, ",")
         CustomNetTables:SetTableValue("match_report", "team_" .. team, summary)
         self:Emit("team_result", summary)
     end
