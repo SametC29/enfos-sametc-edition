@@ -2112,6 +2112,19 @@
     "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity_scepter_description": "Grants Horn Toss, which throws nearby enemies from Magnus’s front to his rear, damaging and stunning them.",
     "DOTA_Tooltip_Ability_enfos_magnus_skewer_shard_description": "Skewer reaches farther and deals extra damage when dragging enemies into trees or cliffs.",
     "DOTA_Tooltip_Ability_magnataur_horn_toss": "Horn Toss",
-    "DOTA_Tooltip_Ability_magnataur_horn_toss_Description": "Throws enemies in front of Magnus to his rear, dealing damage and stunning them during flight and after landing."
+    "DOTA_Tooltip_Ability_magnataur_horn_toss_Description": "Throws enemies in front of Magnus to his rear, dealing damage and stunning them during flight and after landing.",
+    "npc_dota_hero_bloodseeker": "Bloodseeker",
+    "DOTA_Tooltip_Ability_enfos_bs_bloodrage": "Bloodrage",
+    "DOTA_Tooltip_Ability_enfos_bs_bloodrage_Description": "Enters a rage that grants {{attack_speed}} attack speed and {{spell_amp}}% spell amplification for {{duration}} seconds. Loses {{damage_pct}}% health per second without dying from this cost.",
+    "DOTA_Tooltip_Ability_enfos_bs_blood_bath": "Blood Rite",
+    "DOTA_Tooltip_Ability_enfos_bs_blood_bath_Description": "Marks an area with blood. After a delay, enemies inside take {{damage}} pure damage and are silenced.",
+    "DOTA_Tooltip_Ability_enfos_bs_thirst": "Thirst",
+    "DOTA_Tooltip_Ability_enfos_bs_thirst_Description": "Gains movement speed as enemy heroes lose health and reveals critically wounded enemy heroes. Bonuses stack per hero and unlock the movement speed limit. Ordinary creatures do not trigger Thirst.",
+    "DOTA_Tooltip_Ability_enfos_bs_rupture": "Rupture",
+    "DOTA_Tooltip_Ability_enfos_bs_rupture_Description": "Deals pure damage based on the target’s current health, then deals additional damage as the target moves. Can target enemy heroes and creatures.",
+    "DOTA_Tooltip_Ability_enfos_bs_sanguivore": "Sanguivore",
+    "DOTA_Tooltip_Ability_enfos_bs_sanguivore_Description": "Kills restore {{base_heal}} health plus {{heal_hp_pct}}% of the slain unit’s maximum health. Healing from creeps is reduced by {{creep_lifesteal_reduction_pct}}%. Nearby allied kills of enemy heroes grant half healing.",
+    "DOTA_Tooltip_Ability_enfos_bs_bloodrage_shard_description": "Bloodrage attacks deal additional pure damage based on the target’s maximum health.",
+    "DOTA_Tooltip_Ability_enfos_bs_rupture_scepter_description": "Rupture gains two charges, increased initial damage and a shorter cooldown."
   }
 }

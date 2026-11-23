@@ -2112,6 +2112,19 @@
     "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity_scepter_description": "获得长角抛物，将前方敌人抛至身后，造成伤害和眩晕。",
     "DOTA_Tooltip_Ability_enfos_magnus_skewer_shard_description": "巨角冲撞距离增加，将敌人拖入树木或悬崖时造成额外伤害。",
     "DOTA_Tooltip_Ability_magnataur_horn_toss": "长角抛物",
-    "DOTA_Tooltip_Ability_magnataur_horn_toss_Description": "将马格纳斯前方的敌人抛至身后，造成伤害，并在腾空和落地后使其眩晕。"
+    "DOTA_Tooltip_Ability_magnataur_horn_toss_Description": "将马格纳斯前方的敌人抛至身后，造成伤害，并在腾空和落地后使其眩晕。",
+    "npc_dota_hero_bloodseeker": "血魔",
+    "DOTA_Tooltip_Ability_enfos_bs_bloodrage": "血怒",
+    "DOTA_Tooltip_Ability_enfos_bs_bloodrage_Description": "进入持续{{duration}}秒的血怒，获得{{attack_speed}}攻击速度和{{spell_amp}}%技能增强。每秒损失{{damage_pct}}%生命，此消耗不会致死。",
+    "DOTA_Tooltip_Ability_enfos_bs_blood_bath": "血之祭祀",
+    "DOTA_Tooltip_Ability_enfos_bs_blood_bath_Description": "以鲜血标记一个区域。延迟后，区域内的敌人受到{{damage}}点纯粹伤害并被沉默。",
+    "DOTA_Tooltip_Ability_enfos_bs_thirst": "焦渴",
+    "DOTA_Tooltip_Ability_enfos_bs_thirst_Description": "敌方英雄生命降低时获得移动速度，并显露重伤的敌方英雄。每名英雄提供的加成可以叠加，并解除移动速度上限。普通生物不会触发焦渴。",
+    "DOTA_Tooltip_Ability_enfos_bs_rupture": "割裂",
+    "DOTA_Tooltip_Ability_enfos_bs_rupture_Description": "根据目标当前生命造成纯粹伤害，此后目标移动时受到额外伤害。可对敌方英雄和生物施放。",
+    "DOTA_Tooltip_Ability_enfos_bs_sanguivore": "血食",
+    "DOTA_Tooltip_Ability_enfos_bs_sanguivore_Description": "击杀恢复{{base_heal}}点生命，另加被击杀单位最大生命的{{heal_hp_pct}}%。从小兵获得的治疗减少{{creep_lifesteal_reduction_pct}}%。友军在附近击杀敌方英雄时获得一半治疗。",
+    "DOTA_Tooltip_Ability_enfos_bs_bloodrage_shard_description": "血怒攻击根据目标最大生命值造成额外纯粹伤害。",
+    "DOTA_Tooltip_Ability_enfos_bs_rupture_scepter_description": "割裂获得两次充能，初始伤害增加且冷却时间缩短。"
   }
 }

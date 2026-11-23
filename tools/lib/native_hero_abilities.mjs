@@ -9,6 +9,11 @@
 // Storm source: docs/audit/STORM_SPIRIT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 // Dragon Knight source: docs/audit/DRAGON_KNIGHT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 export const nativeHeroAbilities = new Map([
+  ['enfos_bs_bloodrage', 'bloodseeker_bloodrage'],
+  ['enfos_bs_blood_bath', 'bloodseeker_blood_bath'],
+  ['enfos_bs_thirst', 'bloodseeker_thirst'],
+  ['enfos_bs_rupture', 'bloodseeker_rupture'],
+  ['enfos_bs_sanguivore', 'bloodseeker_sanguivore'],
   ['enfos_magnus_shockwave', 'magnataur_shockwave'],
   ['enfos_magnus_empower', 'magnataur_empower'],
   ['enfos_magnus_skewer', 'magnataur_skewer'],

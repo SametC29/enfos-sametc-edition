@@ -17,7 +17,7 @@ KV roster and their native hero files were found in installed build6989.
 | 1 | Death Prophet | `npc_dota_hero_death_prophet` | Mage | Source integrated, automated checks passed, owner runtime pending |
 | 2 | Abaddon | `npc_dota_hero_abaddon` | Support | Source integrated, automated checks passed, owner runtime pending |
 | 3 | Magnus | `npc_dota_hero_magnataur` | Tank | Source integrated, automated checks passed, owner runtime pending |
-| 4 | Bloodseeker | `npc_dota_hero_bloodseeker` | Fighter | Queued |
+| 4 | Bloodseeker | `npc_dota_hero_bloodseeker` | Fighter | Source integrated, automated checks passed, owner runtime pending |
 | 5 | Queen of Pain | `npc_dota_hero_queenofpain` | Mage | Queued |
 | 6 | Disruptor | `npc_dota_hero_disruptor` | Support | Queued |
 | 7 | Spectre | `npc_dota_hero_spectre` | Carry | Queued |
@@ -26,7 +26,7 @@ KV roster and their native hero files were found in installed build6989.
 Final planned role totals:11 Tank,11 Fighter,11 Carry,11 Mage,12 Support.
 Native attribute identity is preserved independently of the Enfos class.
 
-Current source milestone51:11 Tank,10 each Fighter/Carry/Mage/Support.
+Current source milestone52:11 Tank,11 Fighter,10 each Carry/Mage/Support.
 Death Prophet has five native ten-rank aliases, native Shard/Scepter ownership,
 four-language presentation and verified resource precache. Its three focused
 regressions and full `npm run check` pass with zero failed checks. Native C++
@@ -38,6 +38,10 @@ Magnus adds the51st source hero, including native Horn Toss, current Skewer Shar
 and ten-rank Solid Core. Its focused and full checks pass with zero failures.
 Actual native creep dragging, rank refresh, resources and engine acceptance are
 pending owner tests.
+Bloodseeker adds the52nd source hero, preserving native kill healing, hero-only
+Thirst, BASIC-target Rupture and current Q Shard/R Scepter. Focused/full checks
+pass with zero failures. Four additions remain: Queen of Pain, Disruptor,
+Spectre and Winter Wyvern. All runtime acceptance stays pending.
 
 ## Acceptance
 

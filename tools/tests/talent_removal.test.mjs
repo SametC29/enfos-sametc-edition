@@ -5,7 +5,7 @@ import {spawnSync} from 'node:child_process';
 test('talent slots and active talent-point/profile hooks are disabled; match levels remain',()=>{
  const kv=spawnSync(process.execPath,['tools/check_talent_tree_removed.mjs'],{encoding:'utf8'});
  assert.equal(kv.status,0,kv.stdout+kv.stderr);
- assert.match(kv.stdout,/PASS talent tree disabled for 51 heroes/);
+ assert.match(kv.stdout,/PASS talent tree disabled for 52 heroes/);
  for(const file of ['addon_game_mode.lua','enfos_sametc.lua','setup/enfos_setup_manager.lua'])
   assert.doesNotMatch(fs.readFileSync('game/scripts/vscripts/'+file,'utf8'),/require\(["'](?:evolution|progression)\//);
  for(const prefix of ['game','content'])

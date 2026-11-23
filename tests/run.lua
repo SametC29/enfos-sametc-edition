@@ -1332,10 +1332,10 @@ end)
 -- =========================================================================
 -- Hero Roster Tests (Phase 13 - 40 Heroes Milestone)
 -- =========================================================================
-test("expanded roster has 51 heroes with 11 Tanks and 10 per other role", function()
+test("expanded roster has 52 heroes with 11 Tanks/Fighters and 10 per other role", function()
     local heroList = require("heroes/roster")
 
-    assert(#heroList == 51, "Must have exactly 51 heroes in the current roster milestone, got: " .. tostring(#heroList))
+    assert(#heroList == 52, "Must have exactly 52 heroes in the current roster milestone, got: " .. tostring(#heroList))
 
     local roleCounts = {}
     for _, h in ipairs(heroList) do
@@ -1343,7 +1343,7 @@ test("expanded roster has 51 heroes with 11 Tanks and 10 per other role", functi
     end
 
     assert(roleCounts["Tank"] == 11, "Must have exactly 11 Tanks, got: " .. tostring(roleCounts["Tank"]))
-    assert(roleCounts["Fighter"] == 10, "Must have exactly 10 Fighters, got: " .. tostring(roleCounts["Fighter"]))
+    assert(roleCounts["Fighter"] == 11, "Must have exactly 11 Fighters, got: " .. tostring(roleCounts["Fighter"]))
     assert(roleCounts["Carry"] == 10, "Must have exactly 10 Carries, got: " .. tostring(roleCounts["Carry"]))
     assert(roleCounts["Mage"] == 10, "Must have exactly 10 Mages, got: " .. tostring(roleCounts["Mage"]))
     assert(roleCounts["Support"] == 10, "Must have exactly 10 Supports, got: " .. tostring(roleCounts["Support"]))

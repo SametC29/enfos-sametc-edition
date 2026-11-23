@@ -81,6 +81,8 @@ function Precache(context)
 	PrecacheResource("soundfile","soundevents/game_sounds_heroes/game_sounds_abaddon.vsndevts",context)
 	PrecacheResource("particle_folder","particles/units/heroes/hero_magnataur",context)
 	PrecacheResource("soundfile","soundevents/game_sounds_heroes/game_sounds_magnataur.vsndevts",context)
+	PrecacheResource("particle_folder","particles/units/heroes/hero_bloodseeker",context)
+	PrecacheResource("soundfile","soundevents/game_sounds_heroes/game_sounds_bloodseeker.vsndevts",context)
 	-- Spellbringer can cast without these native heroes being selected.
 	for _,name in ipairs({"silencer","enigma","chen","legion_commander"}) do
 		PrecacheResource("soundfile","soundevents/game_sounds_heroes/game_sounds_"..name..".vsndevts",context)

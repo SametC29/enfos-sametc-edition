@@ -56,4 +56,5 @@
 	"npc_dota_hero_death_prophet" "1"
 	"npc_dota_hero_abaddon" "1"
 	"npc_dota_hero_magnataur" "1"
+	"npc_dota_hero_bloodseeker" "1"
 }

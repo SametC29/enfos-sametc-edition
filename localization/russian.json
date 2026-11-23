@@ -2112,6 +2112,19 @@
     "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity_scepter_description": "Даёт «Бросок рогом»: подбрасывает врагов спереди за спину Магнусу, нанося урон и оглушая.",
     "DOTA_Tooltip_Ability_enfos_magnus_skewer_shard_description": "Увеличивает дальность Пронзания и добавляет урон при столкновении увлекаемых врагов с деревьями или скалами.",
     "DOTA_Tooltip_Ability_magnataur_horn_toss": "Бросок рогом",
-    "DOTA_Tooltip_Ability_magnataur_horn_toss_Description": "Перебрасывает врагов перед Магнусом ему за спину, нанося урон и оглушая в полёте и после приземления."
+    "DOTA_Tooltip_Ability_magnataur_horn_toss_Description": "Перебрасывает врагов перед Магнусом ему за спину, нанося урон и оглушая в полёте и после приземления.",
+    "npc_dota_hero_bloodseeker": "Бладсикер",
+    "DOTA_Tooltip_Ability_enfos_bs_bloodrage": "Кровавый гнев",
+    "DOTA_Tooltip_Ability_enfos_bs_bloodrage_Description": "Даёт {{attack_speed}} скорости атаки и {{spell_amp}}% усиления заклинаний на {{duration}} сек. Расходует {{damage_pct}}% здоровья в секунду, но эта плата не может убить героя.",
+    "DOTA_Tooltip_Ability_enfos_bs_blood_bath": "Кровавый обряд",
+    "DOTA_Tooltip_Ability_enfos_bs_blood_bath_Description": "Отмечает область кровью. После задержки враги внутри получают {{damage}} чистого урона и безмолвие.",
+    "DOTA_Tooltip_Ability_enfos_bs_thirst": "Жажда",
+    "DOTA_Tooltip_Ability_enfos_bs_thirst_Description": "Ускоряется по мере потери здоровья вражескими героями и раскрывает тяжелораненых вражеских героев. Бонусы складываются за каждого героя и снимают предел скорости передвижения. Обычные существа не активируют Жажду.",
+    "DOTA_Tooltip_Ability_enfos_bs_rupture": "Разрыв",
+    "DOTA_Tooltip_Ability_enfos_bs_rupture_Description": "Наносит чистый урон от текущего здоровья цели, затем наносит дополнительный урон при её движении. Можно применять на вражеских героев и существ.",
+    "DOTA_Tooltip_Ability_enfos_bs_sanguivore": "Кровопийца",
+    "DOTA_Tooltip_Ability_enfos_bs_sanguivore_Description": "Убийства восстанавливают {{base_heal}} здоровья плюс {{heal_hp_pct}}% максимального здоровья убитого существа. Исцеление от крипов снижено на {{creep_lifesteal_reduction_pct}}%. Убийство союзником вражеского героя поблизости даёт половину исцеления.",
+    "DOTA_Tooltip_Ability_enfos_bs_bloodrage_shard_description": "Атаки под Кровавым гневом наносят дополнительный чистый урон от максимального здоровья цели.",
+    "DOTA_Tooltip_Ability_enfos_bs_rupture_scepter_description": "Разрыв получает два заряда, больше начального урона и меньшую перезарядку."
   }
 }

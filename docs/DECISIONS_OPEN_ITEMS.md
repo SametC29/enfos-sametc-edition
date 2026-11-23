@@ -16,6 +16,9 @@ Focused and final full checks pass. Actual engine acceptance stays pending.
 Magnus is source-integrated as hero51. Horn Toss follows native Scepter/Blessing,
 Shard stays on Skewer and Solid Core has paid-rank scaling. Native BASIC Skewer
 filtering remains an explicit owner test gate. Focused/full source checks pass.
+Bloodseeker is source-integrated as hero52. Sanguivore supplies native creature-
+kill healing, Thirst remains hero-only, Rupture already accepts BASIC and current
+Scepter stays on Rupture. Focused/full checks pass; owner runtime remains pending.
 
 ## 2026-11-23 match summary, measured balance, then four more heroes
 

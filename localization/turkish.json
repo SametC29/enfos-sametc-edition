@@ -2109,6 +2109,19 @@
     "DOTA_Tooltip_Ability_enfos_magnus_reverse_polarity_scepter_description": "Boynuz Savuruşu yeteneğini kazandırır. Öndeki düşmanları Magnus’un arkasına atar, hasar verir ve sersemletir.",
     "DOTA_Tooltip_Ability_enfos_magnus_skewer_shard_description": "Şişleme daha uzağa ulaşır ve düşmanları ağaçlara veya uçurumlara sürüklerken ek hasar verir.",
     "DOTA_Tooltip_Ability_magnataur_horn_toss": "Boynuz Savuruşu",
-    "DOTA_Tooltip_Ability_magnataur_horn_toss_Description": "Magnus’un önündeki düşmanları arkasına atar, hasar verir ve onları havadayken ve yere indikten sonra sersemletir."
+    "DOTA_Tooltip_Ability_magnataur_horn_toss_Description": "Magnus’un önündeki düşmanları arkasına atar, hasar verir ve onları havadayken ve yere indikten sonra sersemletir.",
+    "npc_dota_hero_bloodseeker": "Bloodseeker",
+    "DOTA_Tooltip_Ability_enfos_bs_bloodrage": "Kan Öfkesi",
+    "DOTA_Tooltip_Ability_enfos_bs_bloodrage_Description": "{{duration}} saniyeliğine {{attack_speed}} saldırı hızı ve %{{spell_amp}} büyü güçlendirmesi verir. Her saniye %{{damage_pct}} can kaybeder; bu bedel onu öldüremez.",
+    "DOTA_Tooltip_Ability_enfos_bs_blood_bath": "Kan Ayini",
+    "DOTA_Tooltip_Ability_enfos_bs_blood_bath_Description": "Bir bölgeyi kanla işaretler. Gecikmenin ardından içindeki düşmanlar {{damage}} saf hasar alır ve susturulur.",
+    "DOTA_Tooltip_Ability_enfos_bs_thirst": "Kan Susuzluğu",
+    "DOTA_Tooltip_Ability_enfos_bs_thirst_Description": "Düşman kahramanların canı azaldıkça hareket hızı kazanır ve ağır yaralı düşman kahramanları ortaya çıkarır. Bonuslar kahraman başına birikir ve hareket hızı sınırını açar. Normal yaratıklar bu pasifi tetiklemez.",
+    "DOTA_Tooltip_Ability_enfos_bs_rupture": "Yırtılma",
+    "DOTA_Tooltip_Ability_enfos_bs_rupture_Description": "Hedefin mevcut canına göre saf hasar verir. Hedef hareket ettikçe ek hasar alır. Düşman kahramanlar ve yaratıklar hedeflenebilir.",
+    "DOTA_Tooltip_Ability_enfos_bs_sanguivore": "Kanla Beslenme",
+    "DOTA_Tooltip_Ability_enfos_bs_sanguivore_Description": "Öldürmeler {{base_heal}} can ve öldürülen birimin azami canının %{{heal_hp_pct}} kadarıyla iyileştirir. Yaratıklardan gelen iyileştirme %{{creep_lifesteal_reduction_pct}} azaltılır. Yakında bir dost düşman kahraman öldürürse yarım iyileştirme kazanılır.",
+    "DOTA_Tooltip_Ability_enfos_bs_bloodrage_shard_description": "Kan Öfkesi saldırıları hedefin azami canına göre ek saf hasar verir.",
+    "DOTA_Tooltip_Ability_enfos_bs_rupture_scepter_description": "Yırtılma iki yük, daha yüksek başlangıç hasarı ve daha kısa bekleme süresi kazanır."
   }
 }
