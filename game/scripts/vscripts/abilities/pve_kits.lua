@@ -8,6 +8,7 @@ require('abilities/heroes/antimage/q')
 require('abilities/heroes/ursa/d')
 require('abilities/heroes/ursa/e')
 require('abilities/heroes/tidehunter/d')
+require('abilities/heroes/mars/integration')
 local Helpers = require('abilities/shared/pve_helpers')
 local value, enemies, is_boss, get_int, damage = Helpers.value, Helpers.enemies, Helpers.is_boss, Helpers.get_int, Helpers.damage
 

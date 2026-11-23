@@ -2039,6 +2039,21 @@
     "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy": "Ghoul Frenzy",
     "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy_Description": "Grants {{attack_speed_bonus}} attack speed and {{movement_speed_bonus}}% movement speed.",
     "DOTA_Tooltip_Ability_enfos_ls_infest_shard_description": "The Infest burst spreads Open Wounds. Consuming a creep adds damage over time based on its remaining health.",
-    "DOTA_Tooltip_Ability_enfos_ls_infest_scepter_description": "Infest can briefly target enemy heroes, attacking them from inside. Increases range and regeneration and reduces its cooldown."
+    "DOTA_Tooltip_Ability_enfos_ls_infest_scepter_description": "Infest can briefly target enemy heroes, attacking them from inside. Increases range and regeneration and reduces its cooldown.",
+    "npc_dota_hero_mars": "Mars",
+    "DOTA_Tooltip_Ability_enfos_mars_spear": "Spear of Mars",
+    "DOTA_Tooltip_Ability_enfos_mars_spear_Description": "Throws a spear that damages enemies and can pin an impaled target to terrain or Arena walls.",
+    "DOTA_Tooltip_Ability_enfos_mars_gods_rebuke": "God’s Rebuke",
+    "DOTA_Tooltip_Ability_enfos_mars_gods_rebuke_Description": "Strikes enemies in front with an enhanced physical attack, knocking them back and slowing them.",
+    "DOTA_Tooltip_Ability_enfos_mars_bulwark": "Bulwark",
+    "DOTA_Tooltip_Ability_enfos_mars_bulwark_Description": "Blocks part of incoming physical attacks from the front and sides. Raise the shield toward a point to lock facing and redirect attacks aimed at allies.",
+    "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood": "Arena of Blood",
+    "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood_Description": "Creates an arena whose soldiers block escape and strike nearby enemies.",
+    "DOTA_Tooltip_Ability_enfos_mars_dauntless": "Dauntless",
+    "DOTA_Tooltip_Ability_enfos_mars_dauntless_Description": "Amplifies health regeneration when outnumbered by enemy heroes. Extra hostile wave creatures grant {{creep_regen_amp}}% regeneration amplification each, up to {{creep_count_cap}} extra creatures after nearby allied heroes are counted.",
+    "DOTA_Tooltip_Ability_enfos_mars_spear_shard_description": "Spear can impale another target and leaves a burning trail that damages and slows enemies.",
+    "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood_scepter_description": "Arena lasts longer and has a shorter cooldown. Arena kills restore allies’ health and mana and grant stacking attack damage.",
+    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps": "Dauntless",
+    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps_Description": "Health regeneration amplified while outnumbered by nearby wave creatures."
   }
 }

@@ -27,16 +27,17 @@ local function owns_oracle_kit(hero)
 	return promise and (not promise.IsNull or not promise:IsNull())
 end
 
-local function owns_gyrocopter_kit(hero)
-	local flak = hero and hero.GetUnitName and hero:GetUnitName() == "npc_dota_hero_gyrocopter"
-		and hero.FindAbilityByName and hero:FindAbilityByName("enfos_gyro_flak_cannon")
-	return flak and (not flak.IsNull or not flak:IsNull())
-end
+local native_expansion_kits = {
+    npc_dota_hero_gyrocopter = "enfos_gyro_flak_cannon",
+    npc_dota_hero_life_stealer = "enfos_ls_infest",
+    npc_dota_hero_mars = "enfos_mars_arena_of_blood",
+}
 
-local function owns_lifestealer_kit(hero)
-	local infest = hero and hero.GetUnitName and hero:GetUnitName() == "npc_dota_hero_life_stealer"
-		and hero.FindAbilityByName and hero:FindAbilityByName("enfos_ls_infest")
-	return infest and (not infest.IsNull or not infest:IsNull())
+local function owns_native_expansion_kit(hero)
+    local name = hero and hero.GetUnitName and hero:GetUnitName()
+    local id = native_expansion_kits[name]
+    local ability = id and hero.FindAbilityByName and hero:FindAbilityByName(id)
+    return ability and (not ability.IsNull or not ability:IsNull())
 end
 
 local function reconcile_native_upgrade(hero, name, enabled)
@@ -172,7 +173,7 @@ function AghanimManager:HasScepter(hero)
 	end
 
 	-- Oracle's native card effects depend on an active Scepter, not a stored item.
-	if (owns_oracle_kit(hero) or owns_gyrocopter_kit(hero) or owns_lifestealer_kit(hero)) and hero.HasScepter then return false end
+	if (owns_oracle_kit(hero) or owns_native_expansion_kit(hero)) and hero.HasScepter then return false end
 	if hero.HasItemInInventory and hero:HasItemInInventory("item_ultimate_scepter") then
 		return true
 	end
@@ -186,8 +187,7 @@ function AghanimManager:HasShard(hero)
 	if hero.HasModifier then
 		if NecrophosShard.OwnsKit(hero) and hero:HasModifier("modifier_item_aghanims_shard_permanent_buff") then return true end
 		if owns_oracle_kit(hero) and hero:HasModifier("modifier_item_aghanims_shard_permanent_buff") then return true end
-		if owns_gyrocopter_kit(hero) and hero:HasModifier("modifier_item_aghanims_shard_permanent_buff") then return true end
-		if owns_lifestealer_kit(hero) and hero:HasModifier("modifier_item_aghanims_shard_permanent_buff") then return true end
+		if owns_native_expansion_kit(hero) and hero:HasModifier("modifier_item_aghanims_shard_permanent_buff") then return true end
 		-- Installed native localization identifies this permanent Shard buff.
 		if require('tools/hero_test_room'):IsEnabled() and hero:HasModifier('modifier_item_aghanims_shard_permanent_buff') then return true end
 		-- Introduce the compatibility branch only for the hero under review.
@@ -200,7 +200,7 @@ function AghanimManager:HasShard(hero)
 	end
 
 	-- Native-upgrade kits require consumed Shard state.
-	if NecrophosShard.OwnsKit(hero) or owns_oracle_kit(hero) or owns_gyrocopter_kit(hero) or owns_lifestealer_kit(hero) then return false end
+	if NecrophosShard.OwnsKit(hero) or owns_oracle_kit(hero) or owns_native_expansion_kit(hero) then return false end
 	if hero.HasItemInInventory and hero:HasItemInInventory("item_aghanims_shard") then
 		return true
 	end
@@ -220,7 +220,7 @@ function AghanimManager:UpdateHeroAghanimState(hero, role)
 		reconcile_native_upgrade(hero, "oracle_rain_of_destiny", hasShard)
 		reconcile_native_upgrade(hero, "enfos_oracle_diviners_deck", hasScepter)
 	end
-	if owns_gyrocopter_kit(hero) and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
+	if owns_native_expansion_kit(hero) and hero:GetUnitName() == "npc_dota_hero_gyrocopter" and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
 		reconcile_native_upgrade(hero, "gyrocopter_side_gunner_spawn_ability", hasScepter)
 	end
 	if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(hero) then
@@ -347,8 +347,7 @@ local function uses_necrophos_scepter(modifier)
         and hero.FindAbilityByName and hero:FindAbilityByName("enfos_necro_heartstopper_aura") ~= nil
 end
 function modifier_enfos_scepter_upgrade:IsHidden()
-    if owns_lifestealer_kit(self.GetParent and self:GetParent()) then return true end
-    if owns_gyrocopter_kit(self.GetParent and self:GetParent()) then return true end
+    if owns_native_expansion_kit(self.GetParent and self:GetParent()) then return true end
     if owns_oracle_kit(self.GetParent and self:GetParent()) then return true end
     if uses_dawnbreaker_upgrade(self.GetParent and self:GetParent(), "enfos_dawnbreaker_solar_guardian") then return true end
     if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return true end
@@ -376,8 +375,7 @@ function modifier_enfos_scepter_upgrade:DeclareFunctions()
 	}
 end
 function modifier_enfos_scepter_upgrade:GetModifierSpellAmplify_Percentage(event)
-    if owns_lifestealer_kit(self.GetParent and self:GetParent()) then return 0 end
-    if owns_gyrocopter_kit(self.GetParent and self:GetParent()) then return 0 end
+    if owns_native_expansion_kit(self.GetParent and self:GetParent()) then return 0 end
     if owns_oracle_kit(self.GetParent and self:GetParent()) then return 0 end
     if uses_dawnbreaker_upgrade(self.GetParent and self:GetParent(), "enfos_dawnbreaker_solar_guardian") then return 0 end
     if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return 0 end
@@ -401,8 +399,7 @@ function modifier_enfos_scepter_upgrade:GetModifierSpellAmplify_Percentage(event
 	return a and a.GetAbilityType and a:GetAbilityType()==DOTA_ABILITY_TYPE_ULTIMATE and 40 or 0
 end
 function modifier_enfos_scepter_upgrade:GetModifierPercentageCooldown(event)
-    if owns_lifestealer_kit(self.GetParent and self:GetParent()) then return 0 end
-    if owns_gyrocopter_kit(self.GetParent and self:GetParent()) then return 0 end
+    if owns_native_expansion_kit(self.GetParent and self:GetParent()) then return 0 end
     if owns_oracle_kit(self.GetParent and self:GetParent()) then return 0 end
     if uses_dawnbreaker_upgrade(self.GetParent and self:GetParent(), "enfos_dawnbreaker_solar_guardian") then return 0 end
     if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return 0 end
@@ -428,8 +425,7 @@ end
 -- Shard Role Upgrade Modifier
 modifier_enfos_shard_upgrade = class({})
 function modifier_enfos_shard_upgrade:IsHidden()
-    if owns_lifestealer_kit(self.GetParent and self:GetParent()) then return true end
-    if owns_gyrocopter_kit(self.GetParent and self:GetParent()) then return true end
+    if owns_native_expansion_kit(self.GetParent and self:GetParent()) then return true end
     if owns_oracle_kit(self.GetParent and self:GetParent()) then return true end
     if uses_dawnbreaker_upgrade(self.GetParent and self:GetParent(), "enfos_dawnbreaker_fire_wreath") then return true end
     if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return true end
@@ -468,6 +464,7 @@ function modifier_enfos_shard_upgrade:DeclareFunctions()
 end
 
 function modifier_enfos_shard_upgrade:GetModifierHealthBonus()
+    if owns_native_expansion_kit(self.GetParent and self:GetParent()) then return 0 end
     if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(self.GetParent and self:GetParent()) then return 0 end
     if self.GetParent and self:GetParent().GetUnitName and self:GetParent():GetUnitName()=="npc_dota_hero_tidehunter" then return 0 end
@@ -483,8 +480,7 @@ function modifier_enfos_shard_upgrade:GetModifierAttackSpeedBonus_Constant()
 end
 
 function modifier_enfos_shard_upgrade:GetModifierMoveSpeedBonus_Percentage()
-    if owns_lifestealer_kit(self.GetParent and self:GetParent()) then return 0 end
-    if owns_gyrocopter_kit(self.GetParent and self:GetParent()) then return 0 end
+    if owns_native_expansion_kit(self.GetParent and self:GetParent()) then return 0 end
     if require('abilities/heroes/luna/integration').UsesNativeShard(self:GetParent()) then return 0 end
     if require('abilities/heroes/antimage/ownership').UsesNativeShard(self:GetParent()) then return 0 end
 	if self.role == "Carry" then return 15 end
@@ -509,6 +505,7 @@ function modifier_enfos_shard_upgrade:GetModifierHealAmplify_PercentageSource()
 end
 
 function modifier_enfos_shard_upgrade:OnTakeDamage(keys)
+    if owns_native_expansion_kit(self.GetParent and self:GetParent()) then return end
     if uses_sand_king_epicenter(self.GetParent and self:GetParent()) then return end
     if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(self.GetParent and self:GetParent()) then return end
     if self.GetParent and self:GetParent().GetUnitName and self:GetParent():GetUnitName()=="npc_dota_hero_tidehunter" then return end
@@ -533,8 +530,7 @@ function modifier_enfos_shard_upgrade:OnTakeDamage(keys)
 end
 
 function modifier_enfos_shard_upgrade:OnAttackLanded(keys)
-    if owns_lifestealer_kit(self.GetParent and self:GetParent()) then return end
-    if owns_gyrocopter_kit(self.GetParent and self:GetParent()) then return end
+    if owns_native_expansion_kit(self.GetParent and self:GetParent()) then return end
     if uses_dawnbreaker_upgrade(self.GetParent and self:GetParent(), "enfos_dawnbreaker_fire_wreath") then return end
 	if not IsServer or not IsServer() then return end
 	if keys.attacker ~= self:GetParent() then return end

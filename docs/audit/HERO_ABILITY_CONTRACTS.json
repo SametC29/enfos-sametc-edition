@@ -5123,6 +5123,145 @@
           "hasParticle": false
         }
       ]
+    },
+    {
+      "id": "npc_dota_hero_mars",
+      "role": "Tank",
+      "abilities": [
+        {
+          "slot": 1,
+          "id": "enfos_mars_spear",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_DIRECTIONAL",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "mars_spear",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "damage": "100 125 150 175 200 225 250 275 300 325",
+            "spear_speed": "1400",
+            "spear_width": "125",
+            "spear_vision": "300",
+            "max_impale_targets": "1",
+            "spear_range": "900 930 960 1000 1030 1060 1100 1130 1160 1200",
+            "activity_duration": "1.7",
+            "stun_duration": "1.3 1.4 1.5 1.6 1.7 1.8 1.9 2 2.1 2.2",
+            "knockback_duration": "0.25",
+            "knockback_distance": "75"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 2,
+          "id": "enfos_mars_gods_rebuke",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_NORMAL_WHEN_STOLEN",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "mars_gods_rebuke",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "crit_mult": "160 175 190 205 220 235 250 260 270 280",
+            "angle": "140",
+            "radius": "500 510 520 530 540 550 560 565 570 575",
+            "knockback_duration": "0.3",
+            "knockback_distance": "150",
+            "knockback_slow": "40",
+            "knockback_slow_duration": "2.5",
+            "activity_duration": "2",
+            "bonus_damage_vs_heroes": "5 6 7 8 10 12 14 16 18 20",
+            "AbilityCooldown": "14 13.4 12.8 12.2 11.6 11 10.4 9.6 8.8 8"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 3,
+          "id": "enfos_mars_bulwark",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_IMMEDIATE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "mars_bulwark",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "physical_damage_reduction": "40 43 46 50 53 56 60 63 66 70",
+            "forward_angle": "140",
+            "physical_damage_reduction_side": "20 21.5 23 25 26.5 28 30 31.5 33 35",
+            "side_angle": "240",
+            "redirect_chance": "70",
+            "redirect_range": "900",
+            "redirect_speed_penatly": "18",
+            "redirect_close_range": "200",
+            "attack_redirection_grace_distance": "0",
+            "forced_movement_immunity": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        },
+        {
+          "slot": 4,
+          "id": "enfos_mars_arena_of_blood",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "mars_arena_of_blood",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCooldown": "105 103 101 99 97 95 92 90 87 85",
+            "duration": "5.5",
+            "radius": "550",
+            "width": "100",
+            "spear_damage": "80 100 120 140 160 180 200 220 240 260",
+            "formation_time": "0.1",
+            "spear_distance_from_wall": "160",
+            "spear_attack_interval": "1",
+            "warrior_count": "14",
+            "first_warrior_angle": "0.0",
+            "warrior_fade_min_dist": "350.0",
+            "warrior_fade_max_dist": "450.0",
+            "cast_around_self_and_leash": "0",
+            "obscure_vision": "0",
+            "arena_kill_buff_duration": "0",
+            "arena_kill_buff_damage_pct": "0",
+            "arena_kill_buff_heal_pct": "0",
+            "allied_reduction_pct": "0",
+            "pierces_debuff_immunity": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 5,
+          "id": "enfos_mars_dauntless",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "mars_dauntless",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "health_regen_per_enemy": "10 15 20 25 30 34 38 42 46 50",
+            "radius": "900",
+            "creep_regen_amp": "2 3 4 5 6 7 8 9 10 12",
+            "creep_count_cap": "6"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        }
+      ]
     }
   ]
 }

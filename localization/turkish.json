@@ -2036,6 +2036,21 @@
     "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy": "Gulyabani Çılgınlığı",
     "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy_Description": "{{attack_speed_bonus}} saldırı hızı ve %{{movement_speed_bonus}} hareket hızı kazandırır.",
     "DOTA_Tooltip_Ability_enfos_ls_infest_shard_description": "İstila patlaması Açık Yaralar uygular. Bir yaratığı tüketmek, kalan canına bağlı zamanla hasar etkisi ekler.",
-    "DOTA_Tooltip_Ability_enfos_ls_infest_scepter_description": "İstila kısa süreliğine düşman kahramanları hedefleyebilir ve içeriden saldırır. Menzil ve yenilenme artar, bekleme süresi azalır."
+    "DOTA_Tooltip_Ability_enfos_ls_infest_scepter_description": "İstila kısa süreliğine düşman kahramanları hedefleyebilir ve içeriden saldırır. Menzil ve yenilenme artar, bekleme süresi azalır.",
+    "npc_dota_hero_mars": "Mars",
+    "DOTA_Tooltip_Ability_enfos_mars_spear": "Mars’ın Mızrağı",
+    "DOTA_Tooltip_Ability_enfos_mars_spear_Description": "Düşmanlara hasar veren bir mızrak fırlatır. Saplanan hedefi araziye veya Arena duvarlarına çivileyebilir.",
+    "DOTA_Tooltip_Ability_enfos_mars_gods_rebuke": "Tanrıların Azarı",
+    "DOTA_Tooltip_Ability_enfos_mars_gods_rebuke_Description": "Önündeki düşmanlara güçlendirilmiş fiziksel saldırıyla vurur, geri iter ve yavaşlatır.",
+    "DOTA_Tooltip_Ability_enfos_mars_bulwark": "Siper",
+    "DOTA_Tooltip_Ability_enfos_mars_bulwark_Description": "Önden ve yanlardan gelen fiziksel saldırıların bir kısmını engeller. Kalkanı bir noktaya doğru kaldırarak yönünü kilitler ve müttefiklere yönelen saldırıları üzerine çeker.",
+    "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood": "Kan Arenası",
+    "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood_Description": "Askerleriyle kaçışı engelleyen ve yakındaki düşmanlara vuran bir arena oluşturur.",
+    "DOTA_Tooltip_Ability_enfos_mars_dauntless": "Yılmaz",
+    "DOTA_Tooltip_Ability_enfos_mars_dauntless_Description": "Düşman kahramanlar sayıca üstünken can yenilenmesini artırır. Yakındaki müttefik kahramanlar hesaba katıldıktan sonra en fazla {{creep_count_cap}} ek düşman dalga yaratığı, her biri %{{creep_regen_amp}} yenilenme artışı sağlar.",
+    "DOTA_Tooltip_Ability_enfos_mars_spear_shard_description": "Mızrak ek bir hedefe saplanabilir ve düşmanları yakan, yavaşlatan bir iz bırakır.",
+    "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood_scepter_description": "Arena daha uzun sürer ve bekleme süresi kısalır. Arena içindeki öldürmeler müttefiklerin canını ve manasını yeniler, biriken saldırı hasarı sağlar.",
+    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps": "Yılmaz",
+    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps_Description": "Yakındaki dalga yaratıkları sayıca üstünken can yenilenmesi artar."
   }
 }

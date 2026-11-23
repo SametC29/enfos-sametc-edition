@@ -34,11 +34,12 @@ test('personal home trigger follows elevation and is reused across repeated upda
  hero.IsIllusion=function() return true end;assert(not shop:FollowHero(hero))
 end)
 
-test('all 46 Enfos passives receive only their initial free rank; respawn cannot reset training',function()
+test('all 47 Enfos passives receive only their initial free rank; respawn cannot reset training',function()
  local service=require('heroes/innates');local count=0
  for name,id in pairs(service.byHero) do
-  local a={level=0,GetLevel=function(s) return s.level end,SetLevel=function(s,v) s.level=v end}
+  local a={level=0,IsNull=function() return false end,GetLevel=function(s) return s.level end,SetLevel=function(s,v) s.level=v end}
   local h={IsNull=function() return false end,IsRealHero=function() return true end,IsIllusion=function() return false end,
+   FindModifierByName=function() return nil end,AddNewModifier=function() return nil end,
    GetUnitName=function() return name end,FindAbilityByName=function(_,key)
     if key==id then return a end
     assert((name=='npc_dota_hero_luna' and (key=='enfos_luna_lucent_beam' or key=='enfos_luna_lunar_blessing'))
@@ -54,7 +55,7 @@ test('all 46 Enfos passives receive only their initial free rank; respawn cannot
    end}
   assert(service:Apply(h) and a.level==1);a.level=4;service:Apply(h);assert(a.level==4);count=count+1
  end
- assert(count==46)
+ assert(count==47)
 end)
 
 local hero={IsIllusion=function() return false end,GetPlayerOwnerID=function() return 7 end,GetTeamNumber=function() return 2 end}

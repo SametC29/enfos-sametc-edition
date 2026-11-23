@@ -100,7 +100,7 @@ SOURCE_REVIEW implemented. AUTOMATED_VALIDATION passed.
 OWNER_RUNTIME pending. Numerical retuning and the full four-hero expansion
 remain open.
 
-## Next four candidates, discovery only
+## Four-hero expansion, source integration in progress
 
 The initial role inventory was Tank9/Fighter9/Carry8/Mage9/Support9. The suggested
 Lifestealer/Carry, Gyrocopter/Carry, Mars/Tank and Kunkka/Fighter would produce
@@ -112,6 +112,15 @@ Their installed build6989 sources were read directly from
 `scripts/npc/heroes/npc_dota_hero_<id>.txt` in `pak01_dir.vpk` on November23.
 This is preliminary identifier/dependency evidence, before per-ability
 classification and implementation.
+
+Gyrocopter and Lifestealer are source-integrated as heroes45 and46. Mars is
+source-integrated as hero47, with five native aliases, bounded wave-creep
+Dauntless amplification, four-language presentation and native upgrade ownership.
+Its three focused tests and the full suite pass with zero failed checks. Existing
+native-upgrade regressions also pass. The role totals are now10 Tank,9 Fighter,
+10 Carry,9 Mage and9 Support. Kunkka/Fighter is the remaining planned addition.
+These are source milestones. Actual Dota/VConsole acceptance remains pending
+for the new heroes, as does measured numerical tuning from fresh match logs.
 
 | Candidate | Verified native entry points | Follow-up evidence needed |
 | --- | --- | --- |

@@ -12,12 +12,13 @@ Its five native-first ten-rank slots and upgrade reconciliation are implemented
 with actual Dota acceptance pending. Lifestealer is the second source unit,
 expanding45 to46 with ten Carries. Its native host/Consume identity and five
 ten-rank slots are preserved. A focused shared repair yields route orders and
-Life leaks during player control. Mars and Kunkka remain queued. Full-source
-checks pass; both heroes' actual native alias/upgrade behavior still needs Dota.
-Mars discovery confirms a hero-only percentage-regeneration innate and an
-absent Dauntless spell icon. Its [pre-implementation dossier](heroes/mars/ABILITIES.md)
-plans the existing native hero path plus a capped wave-creep contribution and
-the verified shield icon. Its numerical seeds are provisional.
+Life leaks during player control. Mars is the third source unit, expanding46
+to47 with ten Tanks. Its native hero-regeneration path remains intact, with a
+separate capped wave-creep regeneration-amplification modifier and the verified
+shield icon. The [dossier](heroes/mars/ABILITIES.md) records source and mocked
+lifecycle evidence. Full-source checks pass. All three heroes' actual native
+alias/upgrade behavior still needs owner Dota testing. Numerical seeds remain
+provisional. Kunkka remains queued as the fourth source unit.
 [Implementation and acceptance](audit/MATCH_SUMMARY_BALANCE_2026-11-23.md).
 
 ## 2026-10-25 owner starts four-hero expansion

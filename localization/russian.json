@@ -2039,6 +2039,21 @@
     "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy": "Бешенство гуля",
     "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy_Description": "Даёт {{attack_speed_bonus}} к скорости атаки и {{movement_speed_bonus}}% к скорости передвижения.",
     "DOTA_Tooltip_Ability_enfos_ls_infest_shard_description": "Взрыв Заражения накладывает Открытые раны. Поглощение крипа добавляет периодический урон, зависящий от его оставшегося здоровья.",
-    "DOTA_Tooltip_Ability_enfos_ls_infest_scepter_description": "Заражение ненадолго действует на вражеских героев, атакуя их изнутри. Увеличивает дальность и восстановление здоровья и уменьшает перезарядку."
+    "DOTA_Tooltip_Ability_enfos_ls_infest_scepter_description": "Заражение ненадолго действует на вражеских героев, атакуя их изнутри. Увеличивает дальность и восстановление здоровья и уменьшает перезарядку.",
+    "npc_dota_hero_mars": "Mars",
+    "DOTA_Tooltip_Ability_enfos_mars_spear": "Копьё Марса",
+    "DOTA_Tooltip_Ability_enfos_mars_spear_Description": "Бросает копьё, наносящее урон врагам. Пронзённую цель можно пригвоздить к препятствию или стене арены.",
+    "DOTA_Tooltip_Ability_enfos_mars_gods_rebuke": "Божественный отпор",
+    "DOTA_Tooltip_Ability_enfos_mars_gods_rebuke_Description": "Совершает усиленную физическую атаку перед собой, отталкивая и замедляя врагов.",
+    "DOTA_Tooltip_Ability_enfos_mars_bulwark": "Бастион",
+    "DOTA_Tooltip_Ability_enfos_mars_bulwark_Description": "Блокирует часть физических атак спереди и сбоку. Подняв щит в выбранном направлении, фиксирует поворот и перенаправляет на себя атаки по союзникам.",
+    "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood": "Кровавая арена",
+    "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood_Description": "Создаёт арену, солдаты которой препятствуют выходу и атакуют ближайших врагов.",
+    "DOTA_Tooltip_Ability_enfos_mars_dauntless": "Бесстрашие",
+    "DOTA_Tooltip_Ability_enfos_mars_dauntless_Description": "Усиливает восстановление здоровья при численном превосходстве вражеских героев. После учёта ближайших союзных героев каждый лишний враг волны даёт {{creep_regen_amp}}% усиления, до {{creep_count_cap}} лишних существ.",
+    "DOTA_Tooltip_Ability_enfos_mars_spear_shard_description": "Копьё пронзает дополнительную цель и оставляет огненный след, наносящий урон и замедляющий врагов.",
+    "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood_scepter_description": "Арена длится дольше и быстрее перезаряжается. Убийства внутри дают союзникам восстановление и суммирующийся бонус атаки.",
+    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps": "Бесстрашие",
+    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps_Description": "Восстановление здоровья усилено при численном превосходстве существ волны рядом."
   }
 }

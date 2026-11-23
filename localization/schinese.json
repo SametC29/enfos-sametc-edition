@@ -2039,6 +2039,21 @@
     "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy": "鬼魂狂热",
     "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy_Description": "获得{{attack_speed_bonus}}点攻击速度和{{movement_speed_bonus}}%移动速度。",
     "DOTA_Tooltip_Ability_enfos_ls_infest_shard_description": "感染爆发会施加撕裂伤口。吞噬小兵还会根据其剩余生命值施加持续伤害。",
-    "DOTA_Tooltip_Ability_enfos_ls_infest_scepter_description": "感染可以短暂进入敌方英雄体内并从内部攻击。提高施法距离和生命恢复，降低冷却时间。"
+    "DOTA_Tooltip_Ability_enfos_ls_infest_scepter_description": "感染可以短暂进入敌方英雄体内并从内部攻击。提高施法距离和生命恢复，降低冷却时间。",
+    "npc_dota_hero_mars": "玛尔斯",
+    "DOTA_Tooltip_Ability_enfos_mars_spear": "战神迅矛",
+    "DOTA_Tooltip_Ability_enfos_mars_spear_Description": "掷出长矛对敌人造成伤害，并可将被刺穿的目标钉在地形或竞技场墙壁上。",
+    "DOTA_Tooltip_Ability_enfos_mars_gods_rebuke": "神之谴戒",
+    "DOTA_Tooltip_Ability_enfos_mars_gods_rebuke_Description": "强化攻击前方敌人，造成物理伤害、击退并减速。",
+    "DOTA_Tooltip_Ability_enfos_mars_bulwark": "护身甲盾",
+    "DOTA_Tooltip_Ability_enfos_mars_bulwark_Description": "格挡来自正面和侧面的部分物理攻击。朝目标位置举盾可固定朝向，并吸引原本攻击盟友的攻击。",
+    "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood": "热血竞技场",
+    "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood_Description": "创造竞技场，士兵会阻止敌人逃离并攻击附近敌人。",
+    "DOTA_Tooltip_Ability_enfos_mars_dauntless": "无畏",
+    "DOTA_Tooltip_Ability_enfos_mars_dauntless_Description": "敌方英雄数量占优时，提高生命恢复。计入附近友方英雄后，每个额外敌方波次生物提供{{creep_regen_amp}}%生命恢复增强，最多计入{{creep_count_cap}}个额外生物。",
+    "DOTA_Tooltip_Ability_enfos_mars_spear_shard_description": "长矛可以额外刺穿一个目标，并留下造成伤害和减速的火焰路径。",
+    "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood_scepter_description": "竞技场持续更久，冷却更短。场内击杀会为盟友提供恢复和可叠加的攻击加成。",
+    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps": "无畏",
+    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps_Description": "附近波次生物数量占优时，生命恢复得到增强。"
   }
 }

@@ -15,6 +15,7 @@ const expansionSources = new Map();
 for (const [id, filename] of [
   ['npc_dota_hero_gyrocopter', 'GYROCOPTER_NATIVE_SOURCE_2026-11-23.json'],
   ['npc_dota_hero_life_stealer', 'LIFESTEALER_NATIVE_SOURCE_2026-11-23.json'],
+  ['npc_dota_hero_mars', 'MARS_NATIVE_SOURCE_2026-11-23.json'],
 ]) {
   const record = JSON.parse(fs.readFileSync('docs/audit/' + filename, 'utf8'));
   expansionSources.set(id, {filename, record});
