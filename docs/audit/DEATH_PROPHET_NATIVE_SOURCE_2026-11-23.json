@@ -1,0 +1,328 @@
+{
+  "observedDate": "2026-11-23",
+  "build": {
+    "ClientVersion": "6989",
+    "ServerVersion": "6989",
+    "ProductName": "dota2_workshop",
+    "appID": "570",
+    "ServerAppID": "373310",
+    "CustomGameServerAppID": "471280",
+    "ToolsAppID": "316570",
+    "SourceRevision": "11264029",
+    "VersionDate": "Nov 20 2026",
+    "VersionTime": "16:33:21"
+  },
+  "source": "scripts/npc/heroes/npc_dota_hero_death_prophet.txt",
+  "status": "FILE_VERIFIED_NOT_ENGINE_VERIFIED",
+  "sha256": "c38f53c8e2f7fef6d9b08562587b1f71ca8acd0fc3636da6890b39c128fb8d9e",
+  "archiveSha256": "3cde38b31cc4c06b77d831a6256020bf85fa099a7b13d6789d9b1f50ec14a1d8",
+  "archiveNormalization": "CRLF_TO_LF_ONLY",
+  "fields": {
+    "Model": "models/heroes/death_prophet/death_prophet.vmdl",
+    "SoundSet": "Hero_DeathProphet",
+    "IdleSoundLoop": "Hero_DeathProphet.IdleLoop",
+    "Enabled": "1",
+    "BotImplemented": "1",
+    "HeroUnlockOrder": "1",
+    "Role": "Carry,Pusher,Nuker,Disabler",
+    "Rolelevels": "1,3,1,1",
+    "Complexity": "1",
+    "Team": "Bad",
+    "HeroID": "43",
+    "HeroOrderID": "62",
+    "ModelScale": "0.930000",
+    "VersusScale": "0.93",
+    "HeroGlowColor": "15 241 28",
+    "CMEnabled": "1",
+    "NameAliases": "dp;Krobelus",
+    "PickSound": "death_prophet_dpro_spawn_01",
+    "BanSound": "death_prophet_dpro_anger_01",
+    "workshop_guide_name": "Death Prophet",
+    "new_player_enable": "1",
+    "SimilarHeroes": "36,15,45",
+    "LastHitChallengeRival": "npc_dota_hero_dazzle",
+    "HeroSelectSoundEffect": "Hero_DeathProphet.Pick",
+    "GibType": "ethereal",
+    "GibTintColor": "148 206 100 255",
+    "Ability1": "death_prophet_carrion_swarm",
+    "Ability2": "death_prophet_silence",
+    "Ability3": "death_prophet_spirit_siphon",
+    "Ability4": "death_prophet_witchcraft",
+    "Ability5": "generic_hidden",
+    "Ability6": "death_prophet_exorcism",
+    "Ability10": "special_bonus_attack_damage_20",
+    "Ability11": "special_bonus_hp_200",
+    "Ability12": "special_bonus_unique_death_prophet_silence_aoe",
+    "Ability13": "special_bonus_unique_death_prophet_5",
+    "Ability14": "special_bonus_unique_death_prophet",
+    "Ability15": "special_bonus_unique_death_prophet_crypt_swarm_damage",
+    "Ability16": "special_bonus_unique_death_prophet_4",
+    "Ability17": "special_bonus_unique_death_prophet_2",
+    "ArmorPhysical": "1",
+    "AttackCapabilities": "DOTA_UNIT_CAP_RANGED_ATTACK",
+    "AttackDamageMin": "18",
+    "AttackDamageMax": "28",
+    "AttackRate": "1.700000",
+    "AttackAnimationPoint": "0.5",
+    "AttackAcquisitionRange": "800",
+    "AttackRange": "500",
+    "BaseAttackSpeed": "100",
+    "ProjectileModel": "particles/units/heroes/hero_death_prophet/death_prophet_base_attack.vpcf",
+    "ProjectileSpeed": "1000",
+    "AttributePrimary": "DOTA_ATTRIBUTE_ALL",
+    "AttributeBaseStrength": "21",
+    "AttributeStrengthGain": "2.900000",
+    "AttributeBaseAgility": "17",
+    "AttributeAgilityGain": "2.3",
+    "AttributeBaseIntelligence": "24",
+    "AttributeIntelligenceGain": "3.000000",
+    "StatusManaRegen": "0.5",
+    "MovementSpeed": "295",
+    "MovementTurnRate": "0.800000",
+    "BoundsHullName": "DOTA_HULL_SIZE_HERO",
+    "particle_folder": "particles/units/heroes/hero_death_prophet",
+    "GameSoundsFile": "soundevents/game_sounds_heroes/game_sounds_death_prophet.vsndevts",
+    "VoiceFile": "soundevents/voscripts/game_sounds_vo_death_prophet.vsndevts"
+  },
+  "definitions": {
+    "death_prophet_carrion_swarm": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_POINT",
+      "AbilityUnitTargetTeam": "DOTA_UNIT_TARGET_TEAM_ENEMY",
+      "AbilityUnitTargetType": "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "FightRecapLevel": "1",
+      "AbilitySound": "Hero_DeathProphet.CarrionSwarm",
+      "HasShardUpgrade": "1",
+      "AbilityCastRange": "900",
+      "AbilityCastPoint": "0.2",
+      "AbilityManaCost": "80 90 100 110",
+      "AbilityValues": {
+        "damage": {
+          "value": "100 175 250 325",
+          "special_bonus_unique_death_prophet_crypt_swarm_damage": "+110"
+        },
+        "start_radius": {
+          "value": "110",
+          "affected_by_aoe_increase": "1"
+        },
+        "end_radius": {
+          "value": "300",
+          "affected_by_aoe_increase": "1"
+        },
+        "range": "900",
+        "speed": "1100 1100 1100 1100",
+        "apply_debuff": {
+          "value": "0",
+          "special_bonus_shard": "+1"
+        },
+        "slow_duration": {
+          "value": "0",
+          "special_bonus_shard": "+0.5"
+        },
+        "slow_movement_pct": {
+          "value": "0",
+          "special_bonus_shard": "+100"
+        },
+        "AbilityCharges": {
+          "value": "0",
+          "special_bonus_shard": "+2"
+        },
+        "AbilityChargeRestoreTime": {
+          "value": "0 0 0 0",
+          "special_bonus_shard": "=10 =9 =8 =7"
+        },
+        "AbilityCooldown": {
+          "value": "10 9 8 7",
+          "special_bonus_shard": "=1.0"
+        }
+      },
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_1"
+    },
+    "death_prophet_silence": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_POINT",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "SpellDispellableType": "SPELL_DISPELLABLE_YES",
+      "AbilitySound": "Hero_DeathProphet.Silence",
+      "AbilityCastRange": "900",
+      "AbilityCastPoint": "0.2",
+      "AbilityCooldown": "17 15 13 11",
+      "AbilityDuration": "3.5 4.0 4.5 5.0",
+      "AbilityManaCost": "80 90 100 110",
+      "AbilityValues": {
+        "radius": {
+          "value": "450",
+          "special_bonus_unique_death_prophet_silence_aoe": "+125",
+          "affected_by_aoe_increase": "1"
+        },
+        "projectile_speed": "1750",
+        "movement_slow": {
+          "value": "0"
+        },
+        "damage_per_second": {
+          "value": "0"
+        },
+        "tick_interval": {
+          "value": "0"
+        }
+      },
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_2"
+    },
+    "death_prophet_witchcraft": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN",
+      "MaxLevel": "1",
+      "Innate": "1",
+      "IsBreakable": "1",
+      "AbilityValues": {
+        "spirits": {
+          "value": "1",
+          "special_bonus_unique_death_prophet_2": "+1"
+        },
+        "radius": {
+          "value": "700",
+          "affected_by_aoe_increase": "1"
+        },
+        "spirit_speed": "650",
+        "max_distance": "2000",
+        "give_up_distance": "1200",
+        "attack_damage_pct": {
+          "value": "15",
+          "hero_levelup": "1"
+        },
+        "current_damage_tooltip": {
+          "dynamic_value": "true"
+        },
+        "building_damage_pct": "50",
+        "spirit_duration": "20",
+        "heal_percent": "50",
+        "movement_speed_pct": {
+          "hero_levelup": "+0.5"
+        }
+      }
+    },
+    "death_prophet_spirit_siphon": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING",
+      "AbilityUnitTargetTeam": "DOTA_UNIT_TARGET_TEAM_ENEMY",
+      "AbilityUnitTargetType": "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_YES",
+      "SpellDispellableType": "SPELL_DISPELLABLE_NO",
+      "FightRecapLevel": "1",
+      "AbilitySound": "Hero_DeathProphet.SpiritSiphon.Cast",
+      "HasScepterUpgrade": "1",
+      "AbilityCastAnimation": "ACT_DOTA_DP_SPIRIT_SIPHON",
+      "AbilityCastGestureSlot": "DEFAULT",
+      "AbilityCastRange": "500",
+      "AbilityCastPoint": "0.1",
+      "AbilityCooldown": "0",
+      "AbilityCharges": "1 2 3 4",
+      "AbilityManaCost": "60",
+      "AbilityValues": {
+        "damage": {
+          "value": "25 50 75 100"
+        },
+        "haunt_duration": {
+          "value": "6"
+        },
+        "siphon_buffer": "250",
+        "AbilityChargeRestoreTime": {
+          "value": "35",
+          "special_bonus_unique_death_prophet_5": "-8"
+        },
+        "bonus_charges": {
+          "value": "+0"
+        },
+        "max_health_damage_pct": {
+          "special_bonus_scepter": "+2.0"
+        },
+        "attack_slow": {
+          "special_bonus_scepter": "+120"
+        },
+        "movement_slow": {
+          "special_bonus_scepter": "+0"
+        }
+      }
+    },
+    "death_prophet_exorcism": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET",
+      "AbilityType": "ABILITY_TYPE_ULTIMATE",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_PHYSICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_YES",
+      "SpellDispellableType": "SPELL_DISPELLABLE_NO",
+      "FightRecapLevel": "2",
+      "AbilitySound": "Hero_DeathProphet.Exorcism.Cast",
+      "AbilityCastPoint": "0.5 0.5 0.5",
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_4",
+      "AbilityCooldown": "145 135 125",
+      "AbilityDuration": "40",
+      "AbilityManaCost": "200 300 400",
+      "AbilityValues": {
+        "radius": {
+          "value": "700 700 700",
+          "affected_by_aoe_increase": "1"
+        },
+        "spirits": {
+          "value": "10 18 26",
+          "special_bonus_unique_death_prophet": "+6"
+        },
+        "spirit_speed": "525",
+        "max_distance": "2000",
+        "give_up_distance": "1200",
+        "min_damage": "62 65 68",
+        "max_damage": "68 71 74",
+        "heal_percent": "25",
+        "average_damage": "65 68 71",
+        "ghost_spawn_rate": "0.25",
+        "duration_increase_per_kill": {
+          "value": "0"
+        },
+        "unslowable": {
+          "value": "0",
+          "special_bonus_unique_death_prophet_4": "+1"
+        }
+      }
+    },
+    "death_prophet_spirit_collector": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE",
+      "SpellDispellableType": "SPELL_DISPELLABLE_NO",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_PHYSICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_YES",
+      "MaxLevel": "1",
+      "DependentOnAbility": "death_prophet_exorcism"
+    },
+    "death_prophet_innate_healing_mastery": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_INNATE_UI",
+      "SpellDispellableType": "SPELL_DISPELLABLE_NO",
+      "MaxLevel": "1",
+      "AbilityValues": {
+        "heal_amplify": "20"
+      }
+    },
+    "death_prophet_mourning_ritual": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE",
+      "MaxLevel": "4",
+      "DependentOnAbility": "death_prophet_exorcism",
+      "Innate": "1",
+      "IsBreakable": "1",
+      "AbilityValues": {
+        "delay_pct": "15 25 35 45",
+        "delay_time": "5",
+        "damage_interval": "1"
+      }
+    }
+  },
+  "verifiedAssets": [
+    "models/heroes/death_prophet/death_prophet.vmdl_c",
+    "soundevents/game_sounds_heroes/game_sounds_death_prophet.vsndevts_c",
+    "soundevents/voscripts/game_sounds_vo_death_prophet.vsndevts_c",
+    "panorama/images/spellicons/death_prophet_carrion_swarm_png.vtex_c",
+    "panorama/images/spellicons/death_prophet_silence_png.vtex_c",
+    "panorama/images/spellicons/death_prophet_spirit_siphon_png.vtex_c",
+    "panorama/images/spellicons/death_prophet_exorcism_png.vtex_c",
+    "panorama/images/spellicons/death_prophet_witchcraft_png.vtex_c"
+  ],
+  "particleFolder": "particles/units/heroes/hero_death_prophet",
+  "particleEntries": 135,
+  "localizationEvidence": "\t\t\"DOTA_Tooltip_Ability_death_prophet_witchcraft\"\t\t\t\t\t\t\t\t\t\"Witchcraft\"\n\t\t\"DOTA_Tooltip_Ability_death_prophet_witchcraft_Description\"\t\t\t\t\t\t\"Whenever Death Prophet attacks an enemy, a ghost will fly out and hit the enemy and return to her with life. The spirit has a percentage of Death Prophet's attack damage and heals for %heal_percent%%% of the damage.<br><br>Death Prophet's occult knowledge deepens with experience, gaining movement speed and Witchcraft spirit damage.\"\n\t\t\"DOTA_Tooltip_Ability_death_prophet_witchcraft_Note0\"\t\t\t\t\t\t\t\"Spirits do %building_damage_pct%%% damage to buildings.\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_carrion_swarm\"\t\t\t\t\t\t\t\t\"Crypt Swarm\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_carrion_swarm_Description\"\t\t\t\t\t\"Sends a swarm of winged beasts to savage enemy units in front of Death Prophet.\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_carrion_swarm_shard_description\"\t\t\t\"Crypt Swarm has %AbilityCharges% charges with a %AbilityCooldown%s cooldown between uses. Crypt Swarm slows enemies by %slow_movement_pct%%% for %slow_duration%s.\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_carrion_swarm_Note0\"\t\t\t\t\t\t\"Can hit units up to 1110 range away.\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_carrion_swarm_Note1\"\t\t\t\t\t\t\"Does not trigger spell block or spell reflect.\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_silence\"\t\t\t\t\t\t\t\t\t\"Silence\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_silence_Description\"\t\t\t\t\t\t\"Fires a projectile that prevents enemy units in a target area from casting spells.\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_silence_Note0\"\t\t\t\t\t\t\t\t\"Doesn't prevent usage of items.\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_spirit_siphon\"\t\t\t\t\t\t\t\t\"Spirit Siphon\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_spirit_siphon_Description\"\t\t\t\t\t\"Creates a spirit link between Death Prophet and an enemy unit, continuously dealing damage to the enemy and healing herself.\"\n       \t\"DOTA_Tooltip_ability_death_prophet_spirit_siphon_scepter_description\"\t\t    \"Spirit Siphon steals %attack_slow% attack speed from each afflicted enemy hero. Spirit Siphon drains an additional %max_health_damage_pct%%% of the target's maximum health per second.\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_spirit_siphon_Note0\"                        \"Cannot cast multiple on same target.\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_spirit_siphon_Note1\"                        \"Death Prophet's Heal amount is not affected if the damage is mitigated or amplified.\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_exorcism\"\t\t\t\t\t\t\t\t\t\"Exorcism\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_exorcism_Description\"\t\t\t\t\t\t\"Unleashes evil spirits to drain the life of nearby enemy units and structures. Spirits need to return back to Death Prophet in order to attack again. At the end of the spell's duration, Death Prophet is healed in proportion to the damage dealt. Deals 50% damage to buildings. Lasts %abilityduration% seconds.\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_exorcism_Note0\"\t\t\t\t\t\t\t\t\"Radius represents the area in which the spirits will acquire targets around Death Prophet.\"\n\t\t\"DOTA_Tooltip_ability_death_prophet_exorcism_Note1\"\t\t\t\t\t\t\t\t\"Spirit damage isn't reduced by damage block abilities.\"",
+  "runtime": "PENDING_OWNER_DOTA"
+}

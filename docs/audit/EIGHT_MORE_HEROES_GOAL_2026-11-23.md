@@ -1,0 +1,42 @@
+# Eight more heroes: 48 to 56
+
+Owner explicitly requested eight more heroes on November23 after confirming that
+the previous48-hero source has not been playtested. Continue source additions;
+owner Dota/VConsole acceptance stays deferred. This extends the current goal's
+roster milestone from48 to56 and does not complete its outstanding match-summary
+runtime or measured-balance gates. Publication and remote-push boundaries remain.
+
+## Working selection and sequence
+
+The owner selected the number eight. The agent selects these names as reversible
+working defaults, subject to owner steering. All eight were absent from the48-hero
+KV roster and their native hero files were found in installed build6989.
+
+| Order | Hero | Stable native ID | Enfos role | Source status |
+| --- | --- | --- | --- | --- |
+| 1 | Death Prophet | `npc_dota_hero_death_prophet` | Mage | Discovery/classification |
+| 2 | Abaddon | `npc_dota_hero_abaddon` | Support | Queued |
+| 3 | Magnus | `npc_dota_hero_magnataur` | Tank | Queued |
+| 4 | Bloodseeker | `npc_dota_hero_bloodseeker` | Fighter | Queued |
+| 5 | Queen of Pain | `npc_dota_hero_queenofpain` | Mage | Queued |
+| 6 | Disruptor | `npc_dota_hero_disruptor` | Support | Queued |
+| 7 | Spectre | `npc_dota_hero_spectre` | Carry | Queued |
+| 8 | Winter Wyvern | `npc_dota_hero_winter_wyvern` | Support | Queued |
+
+Final planned role totals:11 Tank,11 Fighter,11 Carry,11 Mage,12 Support.
+Native attribute identity is preserved independently of the Enfos class.
+
+## Acceptance
+
+Each hero gets its own source snapshot/build/hash, instructions, five-slot
+classification before implementation, native-first ten-rank progression, separate
+free passive first rank, hidden talents, current native upgrades, verified native
+resources, EN/TR/RU/zh-CN presentation, roster/selection integration, meaningful
+regressions and a separate atomic source commit. Existing48 hero definitions and
+contributor Lich work must remain preserved.
+
+Source, automated and owner-runtime states remain separate. Native aliases,
+helper lookups, Boss behavior, Break/death/cleanup, live ranks, reconnect, dense
+waves, cold resources, VFX/SFX and VConsole require actual owner Dota evidence.
+No observed runtime success is claimed by the source additions. Numerical balance
+remains provisional until real schema-1 match captures exist.

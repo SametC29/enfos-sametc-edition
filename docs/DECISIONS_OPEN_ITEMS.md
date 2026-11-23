@@ -1,3 +1,13 @@
+## 2026-11-23 owner extends roster48 to56 and defers playtests
+
+Owner confirms the48-hero version has not been tested and explicitly requests
+eight more source additions, total56. Continue sequential hero work while owner
+runtime acceptance and real-match numerical tuning remain open. The agent's
+working selection is Death Prophet/Mage, Abaddon/Support, Magnus/Tank,
+Bloodseeker/Fighter, Queen of Pain/Mage, Disruptor/Support, Spectre/Carry and
+Winter Wyvern/Support. Names remain reversible defaults. Native file existence
+and absence from the48 roster are verified. [Scope and acceptance](audit/EIGHT_MORE_HEROES_GOAL_2026-11-23.md).
+
 ## 2026-11-23 match summary, measured balance, then four more heroes
 
 Owner selected the numbered match-summary and data-driven balance proposals,
