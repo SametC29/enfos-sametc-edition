@@ -2,9 +2,14 @@
 
 Owner selected the numbered match-summary and data-driven balance proposals,
 followed by four additional heroes (44 to 48). Implement these in that order.
-The next four hero identities are open. Match-only summary and schema-versioned
-local console metrics are implemented in source. Actual Dota/UI acceptance and
-fresh match evidence for numerical tuning remain pending.
+Match-only summary and schema-versioned local console metrics are implemented
+in source. Actual Dota/UI acceptance and fresh match evidence for numerical
+tuning remain pending. The optional hero preference received no reply, so the
+working selection is Gyrocopter/Carry, Lifestealer/Carry, Mars/Tank and
+Kunkka/Fighter. These are agent-selected defaults subject to owner steering.
+Gyrocopter is the first source unit, expanding44 to45 with nine heroes per role.
+Its five native-first ten-rank slots and upgrade reconciliation are implemented
+with actual Dota acceptance pending. The other three remain queued.
 [Implementation and acceptance](audit/MATCH_SUMMARY_BALANCE_2026-11-23.md).
 
 ## 2026-10-25 owner starts four-hero expansion

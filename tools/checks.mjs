@@ -248,6 +248,8 @@ check('hero / ability / localization references', () => {
   const nativeConverge = dawnNative.match(/"dawnbreaker_converge"\s*\{([^}]*)\}/)?.[1] ?? '';
   const oracleNative = fs.readFileSync('docs/audit/sources/oracle_native_hero_6975.txt','utf8');
   const nativeRain = oracleNative.match(/"oracle_rain_of_destiny"\s*\{([^}]*)\}/)?.[1] ?? '';
+  const sideGunner = JSON.parse(fs.readFileSync('docs/audit/GYROCOPTER_NATIVE_SOURCE_2026-11-23.json', 'utf8'))
+    .definitions.gyrocopter_side_gunner_spawn_ability;
   for (const [heroId, hero] of Object.entries(heroes)) {
     for (const [key, ability] of Object.entries(hero)) {
       const verifiedCatch = heroId === 'npc_dota_hero_tidehunter' && key === 'Ability7'
@@ -268,8 +270,11 @@ check('hero / ability / localization references', () => {
       const verifiedRain = heroId === 'npc_dota_hero_oracle' && key === 'Ability6'
         && ability === 'oracle_rain_of_destiny' && /"IsGrantedByShard"\s*"1"/.test(nativeRain)
         && /"MaxLevel"\s*"1"/.test(nativeRain);
+      const verifiedSideGunner = heroId === 'npc_dota_hero_gyrocopter' && key === 'Ability6'
+        && ability === 'gyrocopter_side_gunner_spawn_ability'
+        && sideGunner.IsGrantedByScepter === '1' && sideGunner.MaxLevel === '1';
       if (/^Ability\d+$/.test(key) && ability !== 'generic_hidden' && !abilities[ability]
-          && !verifiedCatch && !verifiedMaul && !verifiedDeathSeeker && !verifiedConverge && !verifiedRain) throw new Error(`Unknown ability ${ability}`);
+          && !verifiedCatch && !verifiedMaul && !verifiedDeathSeeker && !verifiedConverge && !verifiedRain && !verifiedSideGunner) throw new Error(`Unknown ability ${ability}`);
     }
   }
   for (const lang of languages) {
@@ -304,8 +309,8 @@ check('isolated hero test room', () => {
   const result=spawnSync(process.execPath,['--test','tools/tests/hero_test_room.test.mjs','tools/tests/tidehunter_shard_guard.test.mjs'],{encoding:'utf8'});
   if(result.status!==0)throw new Error(result.stderr||result.stdout);
 });
-check('Necrophos and Oracle upgrade ownership and lifecycle', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs'], { encoding: 'utf8' });
+check('Expansion hero upgrade ownership and lifecycle', () => {
+  const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs', 'tools/tests/gyrocopter_native.test.mjs'], { encoding: 'utf8' });
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('installed map/theme matches recorded playable version', () => {
@@ -433,10 +438,10 @@ check('Lua ability entrypoints and authoritative hero references', () => {
   }
   const counts={};
   for (const h of Object.values(roster)) counts[h.Role]=(counts[h.Role]||0)+1;
-  const expected = { Tank: 9, Fighter: 9, Carry: 8, Mage: 9, Support: 9 };
+  const expected = { Tank: 9, Fighter: 9, Carry: 9, Mage: 9, Support: 9 };
   if (Object.keys(counts).length !== Object.keys(expected).length ||
       Object.entries(expected).some(([role, count]) => counts[role] !== count)) {
-    throw new Error('Expected 44 heroes with 8 Carries and 9 per other role');
+    throw new Error('Expected 45 heroes with 9 per role');
   }
   for (const [id,a] of Object.entries(abilities)) if (a.BaseClass==='ability_lua') {
     const source=fs.readFileSync('game/scripts/vscripts/'+a.ScriptFile+'.lua','utf8');

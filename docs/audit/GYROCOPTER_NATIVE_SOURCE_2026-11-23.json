@@ -1,0 +1,317 @@
+{
+  "observedDate": "2026-11-23",
+  "build": {
+    "ClientVersion": "6989",
+    "ServerVersion": "6989",
+    "ProductName": "dota2_workshop",
+    "appID": "570",
+    "ServerAppID": "373310",
+    "CustomGameServerAppID": "471280",
+    "ToolsAppID": "316570",
+    "SourceRevision": "11264029",
+    "VersionDate": "Nov 20 2026",
+    "VersionTime": "16:33:21"
+  },
+  "source": "scripts/npc/heroes/npc_dota_hero_gyrocopter.txt",
+  "sha256": "791272595ad0ec29e18250a5508733a70a03e8d74333c6808a83d9475b8b54d5",
+  "definitions": {
+    "gyrocopter_rocket_barrage": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "SpellDispellableType": "SPELL_DISPELLABLE_YES",
+      "FightRecapLevel": "1",
+      "AbilityCastRange": "0",
+      "AbilityCastPoint": "0",
+      "AbilityCooldown": "7.0 6.5 6 5.5",
+      "AbilityManaCost": "75",
+      "AbilityValues": {
+        "radius": "400",
+        "rockets_per_second": "10",
+        "rocket_interval": "0.1",
+        "barrage_duration": "3",
+        "rocket_damage": {
+          "value": "8 14 20 26",
+          "special_bonus_unique_gyrocopter_3": "+14"
+        }
+      },
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_1"
+    },
+    "gyrocopter_homing_missile": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING",
+      "AbilityUnitTargetTeam": "DOTA_UNIT_TARGET_TEAM_ENEMY",
+      "AbilityUnitTargetType": "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "SpellDispellableType": "SPELL_DISPELLABLE_YES_STRONG",
+      "FightRecapLevel": "1",
+      "HasShardUpgrade": "1",
+      "AbilityCastRange": "1050",
+      "AbilityCastPoint": "0",
+      "AbilityCooldown": "26 21 16 11",
+      "AbilityManaCost": "120",
+      "AbilityValues": {
+        "hits_to_kill_tooltip": "3",
+        "stun_duration": {
+          "value": "1.3 1.7 2.1 2.5",
+          "special_bonus_unique_gyrocopter_6": "+0.3"
+        },
+        "attack_speed_bonus_pct": "400 400 400 400",
+        "hit_damage": {
+          "value": "90 180 270 360",
+          "special_bonus_unique_gyrocopter_homing_missile_damage": "+25%"
+        },
+        "max_distance": "1500",
+        "pre_flight_time": "2.5",
+        "hits_to_kill": "3",
+        "speed": "500",
+        "acceleration": "15",
+        "enemy_vision_time": "4",
+        "shard_delay": {
+          "special_bonus_shard": "1.0"
+        },
+        "shard_radius": {
+          "special_bonus_shard": "700",
+          "affected_by_aoe_increase": "1"
+        }
+      },
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_2"
+    },
+    "gyrocopter_flak_cannon": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_PHYSICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_YES",
+      "SpellDispellableType": "SPELL_DISPELLABLE_NO",
+      "FightRecapLevel": "1",
+      "AbilitySound": "Hero_Gyrocopter.FlackCannon",
+      "AbilityCastPoint": "0 0 0 0",
+      "AbilityDraftExtraAbilities": {
+        "gyrocopter_side_gunner_spawn_ability": "scepter"
+      },
+      "AbilityManaCost": "50 60 70 80",
+      "AbilityDuration": "12",
+      "AbilityValues": {
+        "AbilityCooldown": {
+          "value": "25",
+          "special_bonus_unique_gyrocopter_1": "-6"
+        },
+        "radius": {
+          "value": "1050",
+          "affected_by_aoe_increase": "1"
+        },
+        "max_attacks": {
+          "value": "4 5 6 7",
+          "special_bonus_unique_gyrocopter_2": "+3"
+        },
+        "attack_effectiveness": "50",
+        "projectile_speed": "800",
+        "bonus_damage": {
+          "value": "0"
+        },
+        "bonus_night_vision": "0",
+        "additional_targets": "0",
+        "proc_attack_modifiers": "0"
+      },
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_3"
+    },
+    "gyrocopter_call_down": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_SHOW_IN_GUIDES",
+      "AbilityType": "ABILITY_TYPE_ULTIMATE",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "SpellDispellableType": "SPELL_DISPELLABLE_YES",
+      "FightRecapLevel": "2",
+      "AbilitySound": "Hero_Gyrocopter.CallDown.Fire",
+      "AbilityCastPoint": "0.3 0.3 0.3",
+      "AbilityCastAnimation": "ACT_INVALID",
+      "AbilityManaCost": "150 200 250",
+      "AbilityValues": {
+        "AbilityCastRange": {
+          "value": "1000"
+        },
+        "AbilityCooldown": {
+          "value": "75 65 55",
+          "special_bonus_unique_gyrocopter_5": "-10"
+        },
+        "slow_duration": "4",
+        "slow": "60",
+        "damage": {
+          "value": "200 350 500"
+        },
+        "radius": {
+          "value": "425",
+          "affected_by_aoe_increase": "1"
+        },
+        "tracking_strike_radius": {
+          "value": "0",
+          "affected_by_aoe_increase": "1"
+        },
+        "missile_delay_tooltip": "2",
+        "strike_delay": {
+          "value": "1.0"
+        },
+        "total_strikes": "3",
+        "strike_separation": "500",
+        "tracking_strike_delay": {
+          "value": "0"
+        },
+        "tracking_missile_damage": {
+          "value": "50"
+        }
+      }
+    },
+    "gyrocopter_side_gunner_spawn_ability": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_PHYSICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_YES",
+      "AbilityUnitTargetTeam": "DOTA_UNIT_TARGET_TEAM_ENEMY",
+      "AbilitySound": "Hero_Gyrocopter.FlackCannon",
+      "IsBreakable": "1",
+      "IsGrantedByScepter": "1",
+      "MaxLevel": "1",
+      "AbilityCastRange": "700",
+      "AbilityValues": {
+        "double_target": "1",
+        "sidegunner_fire_rate": "1.3",
+        "attack_effectiveness": "75"
+      }
+    },
+    "gyrocopter_lock_on": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL",
+      "AbilityUnitTargetTeam": "DOTA_UNIT_TARGET_TEAM_BOTH",
+      "AbilityUnitTargetType": "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC",
+      "MaxLevel": "1",
+      "AbilityCastPoint": "0.0 0.0 0.0 0.0",
+      "AbilityCastAnimation": "ACT_INVALID",
+      "AbilityCooldown": "0.0 0.0 0.0"
+    },
+    "gyrocopter_chop_shop": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS",
+      "MaxLevel": "1",
+      "Innate": "1"
+    },
+    "gyrocopter_afterburner": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN",
+      "MaxLevel": "1",
+      "Innate": "1",
+      "IsBreakable": "1",
+      "AbilityValues": {
+        "bonus_movespeed_duration": {
+          "value": "4.9",
+          "hero_levelup": "0.1"
+        },
+        "bonus_movement_speed_per_hit": {
+          "value": "1",
+          "special_bonus_unique_gyrocopter_4": "x2"
+        },
+        "bonus_movement_speed_per_hit_creep": {
+          "value": "0.5",
+          "special_bonus_unique_gyrocopter_4": "x2"
+        }
+      }
+    }
+  },
+  "fields": {
+    "Model": "models/heroes/gyro/gyro.vmdl",
+    "SoundSet": "Hero_Gyrocopter",
+    "IdleSoundLoop": "Hero_Gyrocopter.IdleLoop",
+    "Enabled": "1",
+    "HeroUnlockOrder": "2",
+    "Role": "Carry,Nuker,Disabler",
+    "Rolelevels": "3,1,1",
+    "Complexity": "1",
+    "Team": "Good",
+    "HeroID": "72",
+    "HeroOrderID": "78",
+    "ModelScale": "0.840000",
+    "VersusScale": "0.84",
+    "SpectatorLoadoutScale": "0.82",
+    "PickSound": "gyrocopter_gyro_spawn_01",
+    "BanSound": "gyrocopter_gyro_anger_08",
+    "CMEnabled": "1",
+    "workshop_guide_name": "Gyrocopter",
+    "new_player_enable": "1",
+    "SimilarHeroes": "94,109,6",
+    "LastHitChallengeRival": "npc_dota_hero_sniper",
+    "HeroSelectSoundEffect": "Hero_Gyrocopter.Pick",
+    "GibType": "motor",
+    "NameAliases": "Aurel",
+    "Ability1": "gyrocopter_rocket_barrage",
+    "Ability2": "gyrocopter_homing_missile",
+    "Ability3": "gyrocopter_flak_cannon",
+    "Ability4": "gyrocopter_afterburner",
+    "Ability5": "gyrocopter_side_gunner_spawn_ability",
+    "Ability6": "gyrocopter_call_down",
+    "Ability7": "generic_hidden",
+    "Ability8": "generic_hidden",
+    "Ability10": "special_bonus_unique_gyrocopter_homing_missile_damage",
+    "Ability11": "special_bonus_hp_175",
+    "Ability12": "special_bonus_unique_gyrocopter_6",
+    "Ability13": "special_bonus_unique_gyrocopter_5",
+    "Ability14": "special_bonus_unique_gyrocopter_2",
+    "Ability15": "special_bonus_unique_gyrocopter_3",
+    "Ability16": "special_bonus_unique_gyrocopter_1",
+    "Ability17": "special_bonus_unique_gyrocopter_4",
+    "ArmorPhysical": "1",
+    "AttackCapabilities": "DOTA_UNIT_CAP_RANGED_ATTACK",
+    "BaseAttackSpeed": "115",
+    "AttackDamageMin": "18",
+    "AttackDamageMax": "24",
+    "AttackRate": "1.700000",
+    "AttackAnimationPoint": "0.200000",
+    "AttackAcquisitionRange": "800",
+    "AttackRange": "365",
+    "ProjectileSpeed": "3000",
+    "ProjectileModel": "particles/units/heroes/hero_gyrocopter/gyro_base_attack.vpcf",
+    "AttributePrimary": "DOTA_ATTRIBUTE_AGILITY",
+    "AttributeBaseStrength": "22",
+    "AttributeStrengthGain": "2.500000",
+    "AttributeBaseAgility": "25",
+    "AttributeAgilityGain": "3.4",
+    "AttributeBaseIntelligence": "21",
+    "AttributeIntelligenceGain": "2.400000",
+    "VisionNighttimeRange": "1000",
+    "MovementSpeed": "315",
+    "HasAggressiveStance": "1",
+    "particle_folder": "particles/units/heroes/hero_gyrocopter",
+    "GameSoundsFile": "soundevents/game_sounds_heroes/game_sounds_gyrocopter.vsndevts",
+    "VoiceFile": "soundevents/voscripts/game_sounds_vo_gyrocopter.vsndevts"
+  },
+  "status": "FILE_VERIFIED_NOT_ENGINE_VERIFIED",
+  "assets": [
+    {
+      "path": "models/heroes/gyro/gyro.vmdl_c",
+      "exists": true
+    },
+    {
+      "path": "soundevents/game_sounds_heroes/game_sounds_gyrocopter.vsndevts_c",
+      "exists": true
+    },
+    {
+      "path": "particles/units/heroes/hero_gyrocopter/gyro_base_attack.vpcf_c",
+      "exists": true
+    },
+    {
+      "path": "panorama/images/spellicons/gyrocopter_rocket_barrage_png.vtex_c",
+      "exists": true
+    },
+    {
+      "path": "panorama/images/spellicons/gyrocopter_homing_missile_png.vtex_c",
+      "exists": true
+    },
+    {
+      "path": "panorama/images/spellicons/gyrocopter_flak_cannon_png.vtex_c",
+      "exists": true
+    },
+    {
+      "path": "panorama/images/spellicons/gyrocopter_call_down_png.vtex_c",
+      "exists": true
+    },
+    {
+      "path": "panorama/images/spellicons/gyrocopter_afterburner_png.vtex_c",
+      "exists": true
+    }
+  ],
+  "archiveSha256": "cd52b8a581814dd6bf6a377ed75b8ee46b66548bfb0964215f55209c564dded8",
+  "archiveNormalization": "CRLF_TO_LF_ONLY"
+}

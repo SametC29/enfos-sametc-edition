@@ -2013,6 +2013,19 @@
     "enfos_report_result_elimination": "比赛结束",
     "enfos_report_result_draw": "平局",
     "enfos_report_result_completed": "已完成60波",
-    "enfos_report_result_ended": "比赛结束"
+    "enfos_report_result_ended": "比赛结束",
+    "npc_dota_hero_gyrocopter": "矮人直升机",
+    "DOTA_Tooltip_Ability_enfos_gyro_rocket_barrage": "火箭弹幕",
+    "DOTA_Tooltip_Ability_enfos_gyro_rocket_barrage_Description": "向附近敌人发射火箭，每枚造成{{rocket_damage}}点魔法伤害。",
+    "DOTA_Tooltip_Ability_enfos_gyro_homing_missile": "追踪导弹",
+    "DOTA_Tooltip_Ability_enfos_gyro_homing_missile_Description": "发射追踪敌人的导弹，命中时造成{{hit_damage}}点魔法伤害并眩晕目标。敌人可以在导弹命中前将其摧毁。",
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon": "高射火炮",
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_Description": "接下来的{{max_attacks}}次攻击也会以降低的效能命中附近敌人。",
+    "DOTA_Tooltip_Ability_enfos_gyro_call_down": "召唤飞弹",
+    "DOTA_Tooltip_Ability_enfos_gyro_call_down_Description": "沿目标方向连续发动三次飞弹打击，每次造成{{damage}}点魔法伤害并减速敌人。",
+    "DOTA_Tooltip_Ability_enfos_gyro_afterburner": "加力燃烧",
+    "DOTA_Tooltip_Ability_enfos_gyro_afterburner_Description": "攻击或技能对敌人造成伤害时，获得可叠加的移动速度加成，持续{{bonus_movespeed_duration}}秒。命中小兵提供一半的移动速度加成。",
+    "DOTA_Tooltip_Ability_enfos_gyro_homing_missile_shard_description": "追踪导弹会向自身周围发射火箭弹幕，优先攻击其追踪目标。",
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_scepter_description": "获得侧翼机枪，自动对附近敌人发动额外攻击。"
   }
 }

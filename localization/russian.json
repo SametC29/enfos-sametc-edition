@@ -2013,6 +2013,19 @@
     "enfos_report_result_elimination": "Матч окончен",
     "enfos_report_result_draw": "Ничья",
     "enfos_report_result_completed": "60 волн пройдено",
-    "enfos_report_result_ended": "Матч окончен"
+    "enfos_report_result_ended": "Матч окончен",
+    "npc_dota_hero_gyrocopter": "Gyrocopter",
+    "DOTA_Tooltip_Ability_enfos_gyro_rocket_barrage": "Ракетный залп",
+    "DOTA_Tooltip_Ability_enfos_gyro_rocket_barrage_Description": "Выпускает ракеты в ближайших врагов. Каждая ракета наносит {{rocket_damage}} магического урона.",
+    "DOTA_Tooltip_Ability_enfos_gyro_homing_missile": "Самонаводящаяся ракета",
+    "DOTA_Tooltip_Ability_enfos_gyro_homing_missile_Description": "Запускает ракету, преследующую врага. При попадании она наносит {{hit_damage}} магического урона и оглушает. Враги могут уничтожить ракету до попадания.",
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon": "Зенитная установка",
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_Description": "Следующие {{max_attacks}} атак также поражают ближайших врагов с уменьшенной эффективностью.",
+    "DOTA_Tooltip_Ability_enfos_gyro_call_down": "Авиаудар",
+    "DOTA_Tooltip_Ability_enfos_gyro_call_down_Description": "Вызывает три последовательных ракетных удара в выбранном направлении. Каждый наносит {{damage}} магического урона и замедляет врагов.",
+    "DOTA_Tooltip_Ability_enfos_gyro_afterburner": "Форсаж",
+    "DOTA_Tooltip_Ability_enfos_gyro_afterburner_Description": "Урон от атак и способностей даёт суммирующийся бонус скорости передвижения на {{bonus_movespeed_duration}} сек. Попадания по крипам дают вдвое меньший бонус.",
+    "DOTA_Tooltip_Ability_enfos_gyro_homing_missile_shard_description": "Самонаводящаяся ракета выпускает Ракетный залп вокруг себя, отдавая приоритет своей цели.",
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_scepter_description": "Даёт бортового стрелка, который совершает дополнительные атаки по ближайшим врагам."
   }
 }

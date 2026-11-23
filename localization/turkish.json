@@ -2010,6 +2010,19 @@
     "enfos_report_result_elimination": "Maç sona erdi",
     "enfos_report_result_draw": "Berabere",
     "enfos_report_result_completed": "60 dalga tamamlandı",
-    "enfos_report_result_ended": "Maç sona erdi"
+    "enfos_report_result_ended": "Maç sona erdi",
+    "npc_dota_hero_gyrocopter": "Gyrocopter",
+    "DOTA_Tooltip_Ability_enfos_gyro_rocket_barrage": "Roket Salvosu",
+    "DOTA_Tooltip_Ability_enfos_gyro_rocket_barrage_Description": "Yakındaki düşmanlara roket yağdırır. Her roket {{rocket_damage}} büyü hasarı verir.",
+    "DOTA_Tooltip_Ability_enfos_gyro_homing_missile": "Güdümlü Füze",
+    "DOTA_Tooltip_Ability_enfos_gyro_homing_missile_Description": "Bir düşmanı takip eden füze fırlatır. Füze çarptığında {{hit_damage}} büyü hasarı verir ve sersemletir. Düşmanlar füzeyi ulaşmadan yok edebilir.",
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon": "Uçaksavar",
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_Description": "Sonraki {{max_attacks}} saldırı, yakındaki düşmanlara da azaltılmış güçle isabet eder.",
+    "DOTA_Tooltip_Ability_enfos_gyro_call_down": "Hava Saldırısı",
+    "DOTA_Tooltip_Ability_enfos_gyro_call_down_Description": "Hedeflenen yönde art arda üç füze saldırısı çağırır. Her saldırı {{damage}} büyü hasarı verir ve düşmanları yavaşlatır.",
+    "DOTA_Tooltip_Ability_enfos_gyro_afterburner": "Art Yakıcı",
+    "DOTA_Tooltip_Ability_enfos_gyro_afterburner_Description": "Saldırı veya yeteneklerle düşmanlara hasar vermek, {{bonus_movespeed_duration}} saniyeliğine biriken hareket hızı kazandırır. Yaratıklara isabetler yarı miktarda hareket hızı verir.",
+    "DOTA_Tooltip_Ability_enfos_gyro_homing_missile_shard_description": "Güdümlü Füze çevresine Roket Salvosu ateşler ve işaretli hedefine öncelik verir.",
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_scepter_description": "Yakındaki düşmanlara ek saldırılar yapan Yan Nişancıyı kazandırır."
   }
 }

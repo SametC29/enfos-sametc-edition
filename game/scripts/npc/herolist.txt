@@ -49,4 +49,5 @@
 	"npc_dota_hero_sand_king"	"1"
 	"npc_dota_hero_dawnbreaker"	"1"
 	"npc_dota_hero_oracle"	"1"
+	"npc_dota_hero_gyrocopter" "1"
 }

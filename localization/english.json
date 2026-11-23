@@ -2013,6 +2013,19 @@
     "enfos_report_result_elimination": "Match ended",
     "enfos_report_result_draw": "Draw",
     "enfos_report_result_completed": "60 waves completed",
-    "enfos_report_result_ended": "Match ended"
+    "enfos_report_result_ended": "Match ended",
+    "npc_dota_hero_gyrocopter": "Gyrocopter",
+    "DOTA_Tooltip_Ability_enfos_gyro_rocket_barrage": "Rocket Barrage",
+    "DOTA_Tooltip_Ability_enfos_gyro_rocket_barrage_Description": "Fires a barrage of rockets at nearby enemies. Each rocket deals {{rocket_damage}} magical damage.",
+    "DOTA_Tooltip_Ability_enfos_gyro_homing_missile": "Homing Missile",
+    "DOTA_Tooltip_Ability_enfos_gyro_homing_missile_Description": "Launches a missile that pursues an enemy, dealing {{hit_damage}} magical damage and stunning on impact. Enemies can destroy it before it arrives.",
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon": "Flak Cannon",
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_Description": "The next {{max_attacks}} attacks also strike nearby enemies with reduced effectiveness.",
+    "DOTA_Tooltip_Ability_enfos_gyro_call_down": "Call Down",
+    "DOTA_Tooltip_Ability_enfos_gyro_call_down_Description": "Calls three successive missile strikes along the targeted direction. Each strike deals {{damage}} magical damage and slows enemies.",
+    "DOTA_Tooltip_Ability_enfos_gyro_afterburner": "Afterburner",
+    "DOTA_Tooltip_Ability_enfos_gyro_afterburner_Description": "Damaging enemies with attacks or abilities grants stacking movement speed for {{bonus_movespeed_duration}} seconds. Creeps grant half as much movement speed per hit.",
+    "DOTA_Tooltip_Ability_enfos_gyro_homing_missile_shard_description": "Homing Missile fires Rocket Barrage around itself, prioritizing its marked target.",
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_scepter_description": "Grants Side Gunner, which fires additional attacks at nearby enemies."
   }
 }

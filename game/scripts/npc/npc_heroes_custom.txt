@@ -1574,4 +1574,30 @@
 		"Ability25" "generic_hidden"
 	}
 
+	"npc_dota_hero_gyrocopter"
+	{
+		"override_hero" "npc_dota_hero_gyrocopter"
+		"HeroID" "72"
+		"Role" "Carry"
+		"AttributePrimary" "DOTA_ATTRIBUTE_AGILITY"
+		"Ability1" "enfos_gyro_rocket_barrage"
+		"Ability2" "enfos_gyro_homing_missile"
+		"Ability3" "enfos_gyro_flak_cannon"
+		"Ability4" "enfos_gyro_call_down"
+		"Ability5" "enfos_gyro_afterburner"
+		"Ability6" "gyrocopter_side_gunner_spawn_ability"
+		"Ability7" "generic_hidden"
+		"Ability8" "generic_hidden"
+		"Ability9" "generic_hidden"
+		"Ability10" "generic_hidden"
+		"Ability11" "generic_hidden"
+		"Ability12" "generic_hidden"
+		"Ability13" "generic_hidden"
+		"Ability14" "generic_hidden"
+		"Ability15" "generic_hidden"
+		"Ability16" "generic_hidden"
+		"Ability17" "generic_hidden"
+		"Ability19" "generic_hidden"
+		"Ability25" "generic_hidden"
+	}
 }

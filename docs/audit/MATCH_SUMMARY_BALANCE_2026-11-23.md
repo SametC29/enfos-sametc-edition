@@ -1,8 +1,10 @@
 # Match summary and balance evidence
 
 Owner requested the match summary and match-data balance work before the next
-four-hero expansion. Current source roster is 44. The four additional names are
-open. This record covers the first two features' source implementation.
+four-hero expansion. The starting source roster was44. This record covers the
+first two features and the subsequent candidate discovery. The first expansion
+source unit is now [Gyrocopter](../heroes/gyrocopter/ABILITIES.md), bringing the
+roster to45. Its engine acceptance remains pending.
 
 ## Source and research
 
@@ -92,14 +94,16 @@ malformed or unsupported reports do not become balance samples.
    Analyze cohorts and use repeated observed pressure to justify balance edits.
 
 SOURCE_REVIEW implemented. AUTOMATED_VALIDATION passed.
-OWNER_RUNTIME pending. Numerical retuning and the four new heroes remain open.
+OWNER_RUNTIME pending. Numerical retuning and the full four-hero expansion
+remain open.
 
 ## Next four candidates, discovery only
 
-The current role inventory is Tank9/Fighter9/Carry8/Mage9/Support9. The suggested
+The initial role inventory was Tank9/Fighter9/Carry8/Mage9/Support9. The suggested
 Lifestealer/Carry, Gyrocopter/Carry, Mars/Tank and Kunkka/Fighter would produce
 10/10/10/9/9. These names were presented as an optional owner preference and
-remain proposals. All four are absent from the enabled roster.
+received no reply. They are the subsequent working selection, subject to owner
+steering. At discovery all four were absent from the enabled roster.
 
 Their installed build6989 sources were read directly from
 `scripts/npc/heroes/npc_dota_hero_<id>.txt` in `pak01_dir.vpk` on November23.
