@@ -2153,6 +2153,21 @@
     "DOTA_Tooltip_Ability_enfos_disruptor_static_storm_scepter_description": "静态风暴还会阻止敌人使用物品。",
     "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field_shard_description": "触碰动能力场的敌人受到击退效果减弱的电磁排斥。获得动力围栏。",
     "DOTA_Tooltip_Ability_disruptor_kinetic_fence": "动力围栏",
-    "DOTA_Tooltip_Ability_disruptor_kinetic_fence_Description": "短暂延迟后创造一道直线屏障。触碰的敌人受到击退效果减弱的电磁排斥。"
+    "DOTA_Tooltip_Ability_disruptor_kinetic_fence_Description": "短暂延迟后创造一道直线屏障。触碰的敌人受到击退效果减弱的电磁排斥。",
+    "npc_dota_hero_spectre": "幽鬼",
+    "DOTA_Tooltip_Ability_enfos_spectre_spectral_dagger": "幽鬼之刃",
+    "DOTA_Tooltip_Ability_enfos_spectre_spectral_dagger_Description": "投掷匕首，对暗影之径上的敌人造成伤害和减速。幽鬼在路径上移动更快，并可穿越地形。",
+    "DOTA_Tooltip_Ability_enfos_spectre_shadow_step": "暗影步",
+    "DOTA_Tooltip_Ability_enfos_spectre_shadow_step_Description": "派出不可控制的幻象，追击并攻击一名敌方英雄或生物。可使用降临前往幻象并摧毁它。",
+    "DOTA_Tooltip_Ability_enfos_spectre_dispersion": "折射",
+    "DOTA_Tooltip_Ability_enfos_spectre_dispersion_Description": "减免部分所受伤害并反射给附近敌人。效果随距离增加而降低。反射伤害不能吸血或再次反射。",
+    "DOTA_Tooltip_Ability_enfos_spectre_haunt": "鬼影重重",
+    "DOTA_Tooltip_Ability_enfos_spectre_haunt_Description": "为每名敌方英雄创造一个持续{{duration}}秒的不可控制幻象。幻象造成的伤害较低，受到的伤害较高。可使用降临前往其中一个幻象并摧毁它。普通生物不是此技能的目标。",
+    "DOTA_Tooltip_Ability_enfos_spectre_desolate": "荒芜",
+    "DOTA_Tooltip_Ability_enfos_spectre_desolate_Description": "当敌人{{radius}}范围内没有友军时，幽鬼和她的幻象对其攻击造成{{bonus_damage}}点额外纯粹伤害。",
+    "DOTA_Tooltip_Ability_enfos_spectre_haunt_scepter_description": "首次对鬼影重重幻象使用降临时，恐惧并减速附近敌人。同时降低鬼影重重的冷却时间。",
+    "DOTA_Tooltip_Ability_enfos_spectre_dispersion_shard_description": "折射可以主动开启，暂时提高吸收和反射伤害。",
+    "DOTA_Tooltip_Ability_spectre_reality": "降临",
+    "DOTA_Tooltip_Ability_spectre_reality_Description": "前往暗影步或鬼影重重的幻象并摧毁它。被缠绕时无法使用。"
   }
 }

@@ -2153,6 +2153,21 @@
     "DOTA_Tooltip_Ability_enfos_disruptor_static_storm_scepter_description": "Статический шторм также запрещает врагам использовать предметы.",
     "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field_shard_description": "Касание Кинетического поля вызывает Электромагнитное отталкивание с ослабленным толчком. Даёт Кинетическую ограду.",
     "DOTA_Tooltip_Ability_disruptor_kinetic_fence": "Кинетическая ограда",
-    "DOTA_Tooltip_Ability_disruptor_kinetic_fence_Description": "После короткой задержки создаёт прямой барьер. Касающиеся враги получают Электромагнитное отталкивание с ослабленным толчком."
+    "DOTA_Tooltip_Ability_disruptor_kinetic_fence_Description": "После короткой задержки создаёт прямой барьер. Касающиеся враги получают Электромагнитное отталкивание с ослабленным толчком.",
+    "npc_dota_hero_spectre": "Спектра",
+    "DOTA_Tooltip_Ability_enfos_spectre_spectral_dagger": "Призрачный кинжал",
+    "DOTA_Tooltip_Ability_enfos_spectre_spectral_dagger_Description": "Бросает кинжал, наносящий урон и замедляющий врагов на теневом пути. На пути Спектра движется быстрее и проходит сквозь рельеф.",
+    "DOTA_Tooltip_Ability_enfos_spectre_shadow_step": "Теневой шаг",
+    "DOTA_Tooltip_Ability_enfos_spectre_shadow_step_Description": "Посылает неподконтрольную иллюзию преследовать и атаковать вражеского героя или существо. Реальность позволяет переместиться к иллюзии, уничтожив её.",
+    "DOTA_Tooltip_Ability_enfos_spectre_dispersion": "Рассеивание",
+    "DOTA_Tooltip_Ability_enfos_spectre_dispersion_Description": "Уменьшает часть входящего урона и отражает её ближайшим врагам. Эффект слабеет с расстоянием. Отражённый урон не даёт вампиризма и не отражается повторно.",
+    "DOTA_Tooltip_Ability_enfos_spectre_haunt": "Преследование",
+    "DOTA_Tooltip_Ability_enfos_spectre_haunt_Description": "Создаёт неподконтрольного призрака для каждого вражеского героя на {{duration}} сек. Призраки наносят меньше урона и получают больше. Реальность перемещает к одному из них, уничтожая его. Обычные существа не являются целями этой способности.",
+    "DOTA_Tooltip_Ability_enfos_spectre_desolate": "Опустошение",
+    "DOTA_Tooltip_Ability_enfos_spectre_desolate_Description": "Спектра и её иллюзии наносят {{bonus_damage}} дополнительного чистого урона атаками врагам, у которых нет союзников в радиусе {{radius}}.",
+    "DOTA_Tooltip_Ability_enfos_spectre_haunt_scepter_description": "Первое применение Реальности к призраку Преследования пугает и замедляет ближайших врагов. Также уменьшает перезарядку Преследования.",
+    "DOTA_Tooltip_Ability_enfos_spectre_dispersion_shard_description": "Рассеивание можно активировать для временного усиления поглощения и отражения урона.",
+    "DOTA_Tooltip_Ability_spectre_reality": "Реальность",
+    "DOTA_Tooltip_Ability_spectre_reality_Description": "Перемещает к иллюзии Теневого шага или Преследования, уничтожая её. Нельзя применять под привязкой."
   }
 }

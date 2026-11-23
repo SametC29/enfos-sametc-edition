@@ -54,4 +54,5 @@ return {
   { id="npc_dota_hero_bloodseeker", name="Bloodseeker", role="Fighter", primary="DOTA_ATTRIBUTE_AGILITY", abilities={"enfos_bs_bloodrage","enfos_bs_blood_bath","enfos_bs_thirst","enfos_bs_rupture","enfos_bs_sanguivore"} },
   { id="npc_dota_hero_queenofpain", name="Queen of Pain", role="Mage", primary="DOTA_ATTRIBUTE_INTELLECT", abilities={"enfos_qop_shadow_strike","enfos_qop_blink","enfos_qop_scream_of_pain","enfos_qop_sonic_wave","enfos_qop_succubus"} },
   { id="npc_dota_hero_disruptor", name="Disruptor", role="Support", primary="DOTA_ATTRIBUTE_INTELLECT", abilities={"enfos_disruptor_thunder_strike","enfos_disruptor_glimpse","enfos_disruptor_kinetic_field","enfos_disruptor_static_storm","enfos_disruptor_electromagnetic_repulsion"} },
+  { id="npc_dota_hero_spectre", name="Spectre", role="Carry", primary="DOTA_ATTRIBUTE_AGILITY", abilities={"enfos_spectre_spectral_dagger","enfos_spectre_shadow_step","enfos_spectre_dispersion","enfos_spectre_haunt","enfos_spectre_desolate"} },
 }

@@ -9697,4 +9697,259 @@
 		"RequiredLevel" "1"
 		"LevelsBetweenUpgrades" "1"
 	}
+	"enfos_spectre_spectral_dagger"
+	{
+		"BaseClass" "spectre_spectral_dagger"
+		"AbilityTextureName" "spectre_spectral_dagger"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"SpellDispellableType" "SPELL_DISPELLABLE_YES"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"FightRecapLevel" "1"
+		"AbilitySound" "Hero_Spectre.DaggerCast"
+		"AbilityCastRange" "1800"
+		"AbilityCastPoint" "0.3"
+		"AbilityManaCost" "100 103 107 110 113 117 120 123 127 130"
+		"AbilityModifierSupportValue" "0.0"
+		"AbilityValues"
+		{
+			"damage"
+			{
+				"value" "80 93 107 120 133 147 160 173 187 200"
+				"special_bonus_unique_spectre_6" "+80"
+			}
+			"bonus_movespeed"
+			{
+				"value" "14 14.67 15.33 16 16.67 17.33 18 18.67 19.33 20"
+				"special_bonus_unique_spectre_3" "+12"
+			}
+			"dagger_path_duration" "12.0"
+			"hero_path_duration" "7.0"
+			"buff_persistence" "4.0"
+			"dagger_radius"
+			{
+				"value" "125"
+				"affected_by_aoe_increase" "1"
+			}
+			"path_radius"
+			{
+				"value" "175"
+				"affected_by_aoe_increase" "1"
+			}
+			"vision_radius"
+			{
+				"value" "200"
+				"affected_by_aoe_increase" "1"
+			}
+			"speed" "800"
+			"dagger_grace_period" "1.0"
+			"applies_desolate"
+			{
+				"value" "0"
+			}
+			"AbilityCooldown"
+			{
+				"value" "22 21.33 20.67 20 19.33 18.67 18 17.33 16.67 16"
+				"special_bonus_unique_spectre" "-3"
+			}
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_1"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_spectre_shadow_step"
+	{
+		"BaseClass" "spectre_shadow_step"
+		"AbilityTextureName" "spectre_shadow_step"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitTargetFlags" "DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_YES"
+		"FightRecapLevel" "2"
+		"LinkedAbility" "spectre_reality"
+		"AbilityCastPoint" "0.3"
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_4"
+		"AbilityCooldown" "24 23 22 21 20 19 18 17 16 15"
+		"AbilityManaCost" "60 62 63 65 67 68 70 72 73 75"
+		"AbilityValues"
+		{
+			"AbilityCastRange"
+			{
+				"value" "1000"
+			}
+			"duration"
+			{
+				"value" "3.5 3.67 3.83 4 4.17 4.33 4.5 4.67 4.83 5"
+				"special_bonus_unique_spectre_shadow_step_duration" "+0.75"
+			}
+			"illusion_damage_incoming" "75"
+			"tooltip_illusion_total_damage_incoming"
+			{
+				"value" "175"
+				"CalculateSpellDamageTooltip" "0"
+				"DamageTypeTooltip" "DAMAGE_TYPE_NONE"
+			}
+			"illusion_outgoing_damage"
+			{
+				"value" "35 36.67 38.33 40 41.67 43.33 45 46.67 48.33 50"
+				"CalculateSpellDamageTooltip" "0"
+				"DamageTypeTooltip" "DAMAGE_TYPE_PHYSICAL"
+			}
+			"illusion_effectiveness" "25"
+			"move_speed" "900"
+			"bonus_move_speed_illusion_pct" "35"
+		}
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_spectre_dispersion"
+	{
+		"BaseClass" "spectre_dispersion"
+		"AbilityTextureName" "spectre_dispersion"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_YES"
+		"HasShardUpgrade" "1"
+		"IsBreakable" "1"
+		"AbilityValues"
+		{
+			"damage_reflection_pct"
+			{
+				"value" "9 10 11 12 13 14 15 16 17 18"
+				"special_bonus_unique_spectre_5" "+4"
+			}
+			"min_radius"
+			{
+				"value" "350"
+				"affected_by_aoe_increase" "1"
+			}
+			"max_radius"
+			{
+				"value" "700"
+				"affected_by_aoe_increase" "1"
+			}
+			"activation_cooldown"
+			{
+				"value" "0"
+				"special_bonus_shard" "+25"
+			}
+			"activation_manacost"
+			{
+				"value" "0"
+				"special_bonus_shard" "+50"
+			}
+			"activation_bonus_pct"
+			{
+				"value" "0"
+				"special_bonus_shard" "+50"
+			}
+			"activation_duration"
+			{
+				"value" "0"
+				"special_bonus_shard" "+5"
+			}
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_3"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_spectre_haunt"
+	{
+		"BaseClass" "spectre_haunt"
+		"AbilityTextureName" "spectre_haunt"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityType" "DOTA_ABILITY_TYPE_ULTIMATE"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_YES"
+		"FightRecapLevel" "2"
+		"AbilitySound" "Hero_Spectre.Haunt"
+		"HasScepterUpgrade" "1"
+		"AbilityDraftExtraAbilities"
+		{
+			"spectre_reality" ""
+		}
+		"AbilityCastPoint" "0.3"
+		"AbilityCastAnimation" "ACT_DOTA_OVERRIDE_ABILITY_4"
+		"AbilityManaCost" "125 136 147 158 169 181 192 203 214 225"
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value" "160 158 156 153 151 149 147 144 142 140"
+				"special_bonus_scepter" "-20"
+			}
+			"scepter_cooldown_reduction_tooltip" "20"
+			"duration" "6.0"
+			"illusion_damage_outgoing"
+			{
+				"value" "-65 -62 -58 -55 -52 -48 -45 -42 -38 -35"
+			}
+			"illusion_effectiveness" "40"
+			"tooltip_outgoing"
+			{
+				"value" "35 38 42 45 48 52 55 58 62 65"
+			}
+			"illusion_damage_incoming" "100 100 100"
+			"tooltip_illusion_total_damage_incoming"
+			{
+				"value" "200 200 200"
+				"CalculateSpellDamageTooltip" "0"
+				"DamageTypeTooltip" "DAMAGE_TYPE_NONE"
+			}
+			"attack_delay" "0"
+			"destroy_if_target_is_dead"
+			{
+				"value" "1"
+				"special_bonus_facet_spectre_twist_the_knife" "=0"
+			}
+			"fear_duration"
+			{
+				"value" "0"
+				"special_bonus_scepter" "=2.0"
+			}
+			"fear_aoe"
+			{
+				"value" "0"
+				"special_bonus_scepter" "=400"
+			}
+			"fear_movespeed_slow"
+			{
+				"value" "0"
+				"special_bonus_scepter" "50"
+			}
+		}
+		"MaxLevel" "10"
+		"RequiredLevel" "5"
+		"LevelsBetweenUpgrades" "5"
+	}
+	"enfos_spectre_desolate"
+	{
+		"BaseClass" "spectre_desolate"
+		"AbilityTextureName" "spectre_desolate"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_PURE"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_YES"
+		"AbilitySound" "Hero_Spectre.Desolate"
+		"IsBreakable" "1"
+		"MaxLevel" "10"
+		"AbilityValues"
+		{
+			"bonus_damage"
+			{
+				"value" "25 29.83 34.67 39.5 44.33 49.17 54 58.83 63.67 68.5"
+				"special_bonus_unique_spectre_2" "+10"
+			}
+			"radius" "350"
+			"illusion_damage_outgoing"
+			{
+				"special_bonus_unique_spectre_4" "+12"
+			}
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_2"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
 }

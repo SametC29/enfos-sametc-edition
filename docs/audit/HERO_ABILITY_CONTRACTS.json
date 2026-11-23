@@ -6152,6 +6152,134 @@
           "hasParticle": false
         }
       ]
+    },
+    {
+      "id": "npc_dota_hero_spectre",
+      "role": "Carry",
+      "abilities": [
+        {
+          "slot": 1,
+          "id": "enfos_spectre_spectral_dagger",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_UNIT_TARGET",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "spectre_spectral_dagger",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "damage": "80 93 107 120 133 147 160 173 187 200",
+            "bonus_movespeed": "14 14.67 15.33 16 16.67 17.33 18 18.67 19.33 20",
+            "dagger_path_duration": "12.0",
+            "hero_path_duration": "7.0",
+            "buff_persistence": "4.0",
+            "dagger_radius": "125",
+            "path_radius": "175",
+            "vision_radius": "200",
+            "speed": "800",
+            "dagger_grace_period": "1.0",
+            "applies_desolate": "0",
+            "AbilityCooldown": "22 21.33 20.67 20 19.33 18.67 18 17.33 16.67 16"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 2,
+          "id": "enfos_spectre_shadow_step",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "spectre_shadow_step",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCastRange": "1000",
+            "duration": "3.5 3.67 3.83 4 4.17 4.33 4.5 4.67 4.83 5",
+            "illusion_damage_incoming": "75",
+            "tooltip_illusion_total_damage_incoming": "175",
+            "illusion_outgoing_damage": "35 36.67 38.33 40 41.67 43.33 45 46.67 48.33 50",
+            "illusion_effectiveness": "25",
+            "move_speed": "900",
+            "bonus_move_speed_illusion_pct": "35"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        },
+        {
+          "slot": 3,
+          "id": "enfos_spectre_dispersion",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "spectre_dispersion",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "damage_reflection_pct": "9 10 11 12 13 14 15 16 17 18",
+            "min_radius": "350",
+            "max_radius": "700",
+            "activation_cooldown": "0",
+            "activation_manacost": "0",
+            "activation_bonus_pct": "0",
+            "activation_duration": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        },
+        {
+          "slot": 4,
+          "id": "enfos_spectre_haunt",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "spectre_haunt",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCooldown": "160 158 156 153 151 149 147 144 142 140",
+            "scepter_cooldown_reduction_tooltip": "20",
+            "duration": "6.0",
+            "illusion_damage_outgoing": "-65 -62 -58 -55 -52 -48 -45 -42 -38 -35",
+            "illusion_effectiveness": "40",
+            "tooltip_outgoing": "35 38 42 45 48 52 55 58 62 65",
+            "illusion_damage_incoming": "100 100 100",
+            "tooltip_illusion_total_damage_incoming": "200 200 200",
+            "attack_delay": "0",
+            "destroy_if_target_is_dead": "1",
+            "fear_duration": "0",
+            "fear_aoe": "0",
+            "fear_movespeed_slow": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 5,
+          "id": "enfos_spectre_desolate",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "spectre_desolate",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "bonus_damage": "25 29.83 34.67 39.5 44.33 49.17 54 58.83 63.67 68.5",
+            "radius": "350"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        }
+      ]
     }
   ]
 }

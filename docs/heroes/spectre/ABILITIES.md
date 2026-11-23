@@ -1,8 +1,8 @@
 # Spectre
 
-Seventh planned addition in the owner-requested48-to56 expansion. Native hero67,
-Agility, Enfos Carry. Current source roster54. Classification precedes gameplay
-changes. Source integration and owner Dota acceptance are pending.
+Seventh source addition in the owner-requested48-to56 expansion. Native hero67,
+Agility, Enfos Carry. Classification preceded gameplay changes. Source roster
+is now55. Actual owner Dota acceptance remains pending.
 
 Primary evidence: [build6989 snapshot](../../audit/SPECTRE_NATIVE_SOURCE_2026-11-23.json)
 and [native archive](../../audit/sources/spectre_native_hero_6989.txt), read
@@ -59,7 +59,116 @@ WORLD OF DOTA's custom Shadow Step. Exact version/license was not established;
 no code/custom assets imported or native alias behavior inferred.
 
 <!-- BEGIN GENERATED INVENTORY -->
+## Current inventory (generated; not certification)
+
+Hero: `npc_dota_hero_spectre`; role: Carry. Progression target: hero level 50 / all five abilities 10 total ranks; the KV rank inventory below and runtime unlock acceptance are tracked separately.
+
+| Slot | Stable ability ID | Current explicit MaxLevel | Behavior | Script | Icon (not native counterpart proof) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `enfos_spectre_spectral_dagger` | 10 | DOTA_ABILITY_BEHAVIOR_POINT \| DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | NOT_EXPLICIT | spectre_spectral_dagger |
+| 2 | `enfos_spectre_shadow_step` | 10 | DOTA_ABILITY_BEHAVIOR_UNIT_TARGET \| DOTA_ABILITY_BEHAVIOR_AOE | NOT_EXPLICIT | spectre_shadow_step |
+| 3 | `enfos_spectre_dispersion` | 10 | DOTA_ABILITY_BEHAVIOR_PASSIVE | NOT_EXPLICIT | spectre_dispersion |
+| 4 | `enfos_spectre_haunt` | 10 | DOTA_ABILITY_BEHAVIOR_NO_TARGET | NOT_EXPLICIT | spectre_haunt |
+| 5 | `enfos_spectre_desolate` | 10 | DOTA_ABILITY_BEHAVIOR_PASSIVE | NOT_EXPLICIT | spectre_desolate |
+
+Source: [hero KV](../../../game/scripts/npc/npc_heroes_custom.txt), [ability KV](../../../game/scripts/npc/npc_abilities_custom.txt), native mechanics (no Lua ability wrappers), [structural contracts](../../audit/HERO_ABILITY_CONTRACTS.json).
+
+### Installed native source (not a custom-slot mapping)
+
+Source: `scripts/npc/heroes/npc_dota_hero_spectre.txt`; status: FILE_VERIFIED_NOT_ENGINE_VERIFIED; SHA256: `bbb7d643e565ea09dc773e4a6e76ed403d33d2f2815e556efea3d7906857ce80`.
+Installed build: ClientVersion=6989; SourceRevision=11264029; Nov 20 2026. Snapshot observation UTC: 2026-11-23.
+Archive provenance: [source snapshot](../../audit/SPECTRE_NATIVE_SOURCE_2026-11-23.json). Re-read installed resources after a patch.
+
+| Native field | Observed value |
+| --- | --- |
+| Model | `models/heroes/spectre/spectre.vmdl` |
+| IdleExpression | `scenes/spectre/spectre_exp_idle_01.vcd` |
+| SoundSet | `Hero_Spectre` |
+| IdleSoundLoop | `Hero_Spectre.IdleLoop` |
+| Enabled | `1` |
+| HeroUnlockOrder | `2` |
+| Role | `Carry,Durable,Escape` |
+| Rolelevels | `3,1,1` |
+| Complexity | `2` |
+| Team | `Bad` |
+| HeroID | `67` |
+| HeroOrderID | `44` |
+| ModelScale | `0.670000` |
+| VersusScale | `0.67` |
+| SpectatorLoadoutScale | `0.8` |
+| LoadoutScale | `0.67` |
+| HeroGlowColor | `107 74 53` |
+| PickSound | `spectre_spec_spawn_01` |
+| BanSound | `spectre_spec_anger_02` |
+| CMEnabled | `1` |
+| workshop_guide_name | `Spectre` |
+| new_player_enable | `1` |
+| SimilarHeroes | `12,89,109` |
+| LastHitChallengeRival | `npc_dota_hero_bounty_hunter` |
+| HeroSelectSoundEffect | `Hero_Spectre.Pick` |
+| GibType | `ethereal` |
+| GibTintColor | `115 47 94 255` |
+| NameAliases | `Mercurial` |
+| Ability1 | `spectre_spectral_dagger` |
+| Ability2 | `spectre_shadow_step` |
+| Ability3 | `spectre_dispersion` |
+| Ability4 | `spectre_reality` |
+| Ability5 | `spectre_desolate` |
+| Ability6 | `spectre_haunt` |
+| Ability10 | `special_bonus_unique_spectre` |
+| Ability11 | `special_bonus_unique_spectre_2` |
+| Ability12 | `special_bonus_unique_spectre_shadow_step_duration` |
+| Ability13 | `special_bonus_unique_spectre_6` |
+| Ability14 | `special_bonus_hp_300` |
+| Ability15 | `special_bonus_unique_spectre_3` |
+| Ability16 | `special_bonus_unique_spectre_4` |
+| Ability17 | `special_bonus_unique_spectre_5` |
+| ArmorPhysical | `0` |
+| AttackCapabilities | `DOTA_UNIT_CAP_MELEE_ATTACK` |
+| BaseAttackSpeed | `110` |
+| AttackDamageMin | `23` |
+| AttackDamageMax | `27` |
+| AttackRate | `1.800000` |
+| AttackAnimationPoint | `0.300000` |
+| AttackAcquisitionRange | `600` |
+| AttackRange | `150` |
+| AttributePrimary | `DOTA_ATTRIBUTE_AGILITY` |
+| AttributeBaseStrength | `22` |
+| AttributeStrengthGain | `2.3` |
+| AttributeBaseAgility | `29` |
+| AttributeAgilityGain | `2.3` |
+| AttributeBaseIntelligence | `16` |
+| AttributeIntelligenceGain | `1.7` |
+| StatusHealthRegen | `1.5` |
+| MovementSpeed | `295` |
+| particle_folder | `particles/units/heroes/hero_spectre` |
+| GameSoundsFile | `soundevents/game_sounds_heroes/game_sounds_spectre.vsndevts` |
+| VoiceFile | `soundevents/voscripts/game_sounds_vo_spectre.vsndevts` |
+
+### Per-ability review leads
+
+- `enfos_spectre_spectral_dagger`: target flags, immunity, spell block/reflect if applicable, target loss; world position, travel/impact timing and radius alignment.
+- `enfos_spectre_shadow_step`: target flags, immunity, spell block/reflect if applicable, target loss.
+- `enfos_spectre_dispersion`: intrinsic modifier, Break/illusion behavior, live rank refresh.
+- `enfos_spectre_haunt`: ultimate unlock curve, Scepter/Blessing and boss burst.
+- `enfos_spectre_desolate`: Enfos passive free starting rank, native innate separation, respawn/point budget; intrinsic modifier, Break/illusion behavior, live rank refresh.
+
 <!-- END GENERATED INVENTORY -->
+
+## Source validation, 2026-11-23
+
+Five native aliases, ten-rank/free-passive gates, hidden talents, selection,
+engine-owned Reality slot, current E Shard/R Scepter, native particle/sound
+precache and four-language presentation are implemented. Dagger/Shadow Step
+add BASIC target metadata. No Lua illusions, movement or damage replicas added.
+
+Three focused tests cover source/hash and identical duplicate normalization,
+strict authored-KV rejection, current layout/native finite lifetimes, outgoing
+illusion percentage semantics, paid ranks, item state, untouched Reality and
+generic Carry/ultimate suppression. The content run passes96 tests. Full
+`npm run check` passes with zero failed checks, including wave-pressure and12
+native Boss source audits. Its275-slot inventory records176 Lua mocked passes
+and99 native slots pending actual owner Dota. All engine ledgers remain PENDING.
 
 ## Owner acceptance pending
 
@@ -69,3 +178,133 @@ Reality destruction/root/travel/fear once, E native reflection/Shard activation
 and D isolation/illusion attacks. Include Break, death, repeat casts, rewards,
 item loss/Blessing, reconnect, dense waves, four locales, cold resources,
 native VFX/SFX and VConsole. No source test certifies these engine areas.
+
+## Slot 1: `enfos_spectre_spectral_dagger`
+
+Native counterpart: `spectre_spectral_dagger`
+
+Classification: PVE-CONVERT
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+
+## Slot 2: `enfos_spectre_shadow_step`
+
+Native counterpart: `spectre_shadow_step`
+
+Classification: PVE-CONVERT
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+
+## Slot 3: `enfos_spectre_dispersion`
+
+Native counterpart: `spectre_dispersion`
+
+Classification: TUNE
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+
+## Slot 4: `enfos_spectre_haunt`
+
+Native counterpart: `spectre_haunt`
+
+Classification: TUNE
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+
+## Slot 5: `enfos_spectre_desolate`
+
+Native counterpart: `spectre_desolate`
+
+Classification: TUNE
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |

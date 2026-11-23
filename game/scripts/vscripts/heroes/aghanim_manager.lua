@@ -38,6 +38,7 @@ local native_expansion_kits = {
     npc_dota_hero_bloodseeker = "enfos_bs_rupture",
     npc_dota_hero_queenofpain = "enfos_qop_sonic_wave",
     npc_dota_hero_disruptor = "enfos_disruptor_static_storm",
+    npc_dota_hero_spectre = "enfos_spectre_haunt",
 }
 
 local function owns_native_expansion_kit(hero)

@@ -2153,6 +2153,21 @@
     "DOTA_Tooltip_Ability_enfos_disruptor_static_storm_scepter_description": "Static Storm also prevents enemies from using items.",
     "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field_shard_description": "Kinetic Field strikes touching enemies with Electromagnetic Repulsion at reduced knockback. Grants Kinetic Fence.",
     "DOTA_Tooltip_Ability_disruptor_kinetic_fence": "Kinetic Fence",
-    "DOTA_Tooltip_Ability_disruptor_kinetic_fence_Description": "After a short delay, creates a straight kinetic barrier. Enemies touching it are struck by Electromagnetic Repulsion with reduced knockback."
+    "DOTA_Tooltip_Ability_disruptor_kinetic_fence_Description": "After a short delay, creates a straight kinetic barrier. Enemies touching it are struck by Electromagnetic Repulsion with reduced knockback.",
+    "npc_dota_hero_spectre": "Spectre",
+    "DOTA_Tooltip_Ability_enfos_spectre_spectral_dagger": "Spectral Dagger",
+    "DOTA_Tooltip_Ability_enfos_spectre_spectral_dagger_Description": "Throws a dagger that damages and slows enemies along a shadow path. Spectre moves faster on the path and can pass through terrain.",
+    "DOTA_Tooltip_Ability_enfos_spectre_shadow_step": "Shadow Step",
+    "DOTA_Tooltip_Ability_enfos_spectre_shadow_step_Description": "Sends an uncontrollable illusion to follow and attack an enemy hero or creature. Reality can travel to the illusion and destroy it.",
+    "DOTA_Tooltip_Ability_enfos_spectre_dispersion": "Dispersion",
+    "DOTA_Tooltip_Ability_enfos_spectre_dispersion_Description": "Reduces and reflects part of incoming damage to nearby enemies. The effect weakens with distance. Reflected damage cannot lifesteal or reflect again.",
+    "DOTA_Tooltip_Ability_enfos_spectre_haunt": "Haunt",
+    "DOTA_Tooltip_Ability_enfos_spectre_haunt_Description": "Creates an uncontrollable nemesis for each enemy hero for {{duration}} seconds. They deal reduced damage and take extra damage. Reality can travel to one and destroy it. Ordinary creatures are not Haunt targets.",
+    "DOTA_Tooltip_Ability_enfos_spectre_desolate": "Desolate",
+    "DOTA_Tooltip_Ability_enfos_spectre_desolate_Description": "Spectre and her illusions deal {{bonus_damage}} bonus pure attack damage to enemies with no allied units within {{radius}} units.",
+    "DOTA_Tooltip_Ability_enfos_spectre_haunt_scepter_description": "The first Reality used on a Haunt illusion fears and slows nearby enemies. Also reduces Haunt’s cooldown.",
+    "DOTA_Tooltip_Ability_enfos_spectre_dispersion_shard_description": "Dispersion can be activated to temporarily increase its absorption and reflected damage.",
+    "DOTA_Tooltip_Ability_spectre_reality": "Reality",
+    "DOTA_Tooltip_Ability_spectre_reality_Description": "Travels to a Shadow Step or Haunt illusion, destroying it. Cannot be used while rooted."
   }
 }

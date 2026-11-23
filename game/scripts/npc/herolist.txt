@@ -59,4 +59,5 @@
 	"npc_dota_hero_bloodseeker" "1"
 	"npc_dota_hero_queenofpain" "1"
 	"npc_dota_hero_disruptor" "1"
+	"npc_dota_hero_spectre" "1"
 }

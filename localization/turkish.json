@@ -2150,6 +2150,21 @@
     "DOTA_Tooltip_Ability_enfos_disruptor_static_storm_scepter_description": "Statik Fırtına düşmanların eşya kullanmasını da engeller.",
     "DOTA_Tooltip_Ability_enfos_disruptor_kinetic_field_shard_description": "Kinetik Alan’a dokunan düşmanlara azaltılmış itmeyle Elektromanyetik İtme uygulanır. Kinetik Çit yeteneğini kazandırır.",
     "DOTA_Tooltip_Ability_disruptor_kinetic_fence": "Kinetik Çit",
-    "DOTA_Tooltip_Ability_disruptor_kinetic_fence_Description": "Kısa gecikmeden sonra düz bir kinetik bariyer kurar. Dokunan düşmanlara azaltılmış itmeyle Elektromanyetik İtme uygulanır."
+    "DOTA_Tooltip_Ability_disruptor_kinetic_fence_Description": "Kısa gecikmeden sonra düz bir kinetik bariyer kurar. Dokunan düşmanlara azaltılmış itmeyle Elektromanyetik İtme uygulanır.",
+    "npc_dota_hero_spectre": "Spectre",
+    "DOTA_Tooltip_Ability_enfos_spectre_spectral_dagger": "Hayalet Hançer",
+    "DOTA_Tooltip_Ability_enfos_spectre_spectral_dagger_Description": "Gölge yolu üzerindeki düşmanlara hasar veren ve onları yavaşlatan bir hançer atar. Spectre yolda daha hızlı hareket eder ve araziden geçebilir.",
+    "DOTA_Tooltip_Ability_enfos_spectre_shadow_step": "Gölge Adımı",
+    "DOTA_Tooltip_Ability_enfos_spectre_shadow_step_Description": "Bir düşman kahramanı veya yaratığı takip edip saldıran, kontrol edilemeyen bir illüzyon gönderir. Gerçeklik ile illüzyona gidilip illüzyon yok edilebilir.",
+    "DOTA_Tooltip_Ability_enfos_spectre_dispersion": "Dağılım",
+    "DOTA_Tooltip_Ability_enfos_spectre_dispersion_Description": "Gelen hasarın bir bölümünü azaltır ve yakındaki düşmanlara yansıtır. Etki uzaklıkla azalır. Yansıyan hasar can çalamaz veya tekrar yansıyamaz.",
+    "DOTA_Tooltip_Ability_enfos_spectre_haunt": "Musallat",
+    "DOTA_Tooltip_Ability_enfos_spectre_haunt_Description": "Her düşman kahraman için {{duration}} saniyeliğine kontrol edilemeyen bir hayalet oluşturur. Hayaletler daha az hasar verir ve daha fazla hasar alır. Gerçeklik ile birine gidilip yok edilebilir. Normal yaratıklar bu ultinin hedefi değildir.",
+    "DOTA_Tooltip_Ability_enfos_spectre_desolate": "Issızlık",
+    "DOTA_Tooltip_Ability_enfos_spectre_desolate_Description": "Spectre ve illüzyonları, {{radius}} birim içinde dostu bulunmayan düşmanlara saldırırken {{bonus_damage}} ek saf hasar verir.",
+    "DOTA_Tooltip_Ability_enfos_spectre_haunt_scepter_description": "Musallat illüzyonuna ilk Gerçeklik kullanımında yakındaki düşmanları korkutup yavaşlatır. Musallat’ın bekleme süresini de azaltır.",
+    "DOTA_Tooltip_Ability_enfos_spectre_dispersion_shard_description": "Dağılım, emilen ve yansıtılan hasarı geçici olarak artırmak için etkinleştirilebilir.",
+    "DOTA_Tooltip_Ability_spectre_reality": "Gerçeklik",
+    "DOTA_Tooltip_Ability_spectre_reality_Description": "Gölge Adımı veya Musallat illüzyonuna gider ve onu yok eder. Köklenmişken kullanılamaz."
   }
 }

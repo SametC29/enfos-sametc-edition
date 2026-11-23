@@ -26,6 +26,10 @@ full checks pass; native aliases, actual lifesteal/reflection and icons stay pen
 Disruptor is source-integrated as hero54. Current Shard belongs to Kinetic Field/
 Fence, not the stale Thunder Strike tooltip. Native Glimpse history on BASIC
 targets and Field/Fence/D alias linkage remain owner gates. Focused/full checks pass.
+Spectre is source-integrated as hero55 with current W Shadow Step/R Haunt layout,
+native Reality, E Shard/R Scepter and ten-rank Desolate. Haunt remains hero-only;
+Dagger/Shadow Step BASIC targeting and native illusion links remain owner gates.
+Focused/full source checks pass. The roster now has11 heroes per role.
 
 ## 2026-11-23 match summary, measured balance, then four more heroes
 

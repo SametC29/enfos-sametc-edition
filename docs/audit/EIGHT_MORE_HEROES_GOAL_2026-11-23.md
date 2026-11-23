@@ -20,13 +20,13 @@ KV roster and their native hero files were found in installed build6989.
 | 4 | Bloodseeker | `npc_dota_hero_bloodseeker` | Fighter | Source integrated, automated checks passed, owner runtime pending |
 | 5 | Queen of Pain | `npc_dota_hero_queenofpain` | Mage | Source integrated, automated checks passed, owner runtime pending |
 | 6 | Disruptor | `npc_dota_hero_disruptor` | Support | Source integrated, automated checks passed, owner runtime pending |
-| 7 | Spectre | `npc_dota_hero_spectre` | Carry | Queued |
+| 7 | Spectre | `npc_dota_hero_spectre` | Carry | Source integrated, automated checks passed, owner runtime pending |
 | 8 | Winter Wyvern | `npc_dota_hero_winter_wyvern` | Support | Queued |
 
 Final planned role totals:11 Tank,11 Fighter,11 Carry,11 Mage,12 Support.
 Native attribute identity is preserved independently of the Enfos class.
 
-Current source milestone54:10 Carry,11 each Tank/Fighter/Mage/Support.
+Current source milestone55:11 heroes per role.
 Death Prophet has five native ten-rank aliases, native Shard/Scepter ownership,
 four-language presentation and verified resource precache. Its three focused
 regressions and full `npm run check` pass with zero failed checks. Native C++
@@ -50,6 +50,10 @@ Disruptor adds the54th source hero with current Field/Fence Shard, native Storm
 item mute and ten-rank Repulsion. Glimpse adds BASIC targeting metadata with
 actual creep history explicitly pending. Focused/full checks pass with zero
 failures. Spectre and Winter Wyvern remain; actual Dota acceptance is deferred.
+Spectre adds the55th source hero with native Shadow Step/Haunt/Reality and
+paid Desolate. Dagger/Shadow Step BASIC metadata needs actual creature tests.
+Focused/full checks pass with zero failures. Winter Wyvern is the final queued
+addition. Actual Dota acceptance remains deferred.
 
 ## Acceptance
 
