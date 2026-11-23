@@ -235,7 +235,7 @@ test("life core starts at 100 life for both teams and deducts on leaks", functio
             IsAlive = function() return true end,
             ForceKill = function() end,
             GetUnitName = function() return name end,
-            GetTeamNumber = function() return 2 end,
+            GetTeamNumber = function() return 4 end, -- Scheduled hostiles use the neutral team.
         }
     end
 

@@ -182,9 +182,15 @@ end
 --------------------------------------------------------------------------------
 -- Move to Current Waypoint
 --------------------------------------------------------------------------------
+function CreepAI:IsPlayerControlled(unit, defendingTeam)
+	return (unit.GetTeamNumber and unit:GetTeamNumber() == defendingTeam)
+		or (unit.IsControllableByAnyPlayer and unit:IsControllableByAnyPlayer())
+end
+
 function CreepAI:OrderMoveToWaypoint(state)
 	local unit = state.unit
 	if not unit or unit:IsNull() or not unit:IsAlive() then return end
+	if self:IsPlayerControlled(unit, state.defendingTeam) then return end
 
 	local targetPos = state.route[state.waypointIndex]
 	if not targetPos then return end
@@ -208,6 +214,11 @@ function CreepAI:OnThink(state)
 	local unit = state.unit
 	if not unit or unit:IsNull() or not unit:IsAlive() then
 		return nil -- Stop thinking
+	end
+	if self:IsPlayerControlled(unit, state.defendingTeam) then
+		state.stuckTimer = 0
+		state.lastPos = unit:GetAbsOrigin()
+		return THINK_INTERVAL
 	end
 
 	local currentPos = unit:GetAbsOrigin()

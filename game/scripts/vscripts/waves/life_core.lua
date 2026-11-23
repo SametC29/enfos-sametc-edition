@@ -96,6 +96,7 @@ end
 --------------------------------------------------------------------------------
 function LifeCore:ProcessLeak(unit, team)
 	if not unit or unit:IsNull() then return end
+	if require("waves/creep_ai"):IsPlayerControlled(unit, team) then return end
 	if unit.enfosLeaked then return end
 	unit.enfosLeaked = true
 	-- Count the terminal leak before Life damage can finalize the report.
