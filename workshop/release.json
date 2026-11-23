@@ -1,9 +1,9 @@
 {
   "appid": "570",
   "publishedfileid": "3809160125",
-  "version": "1.0.20",
-  "title": "Enfos Team Survival - SametC Edition V1.0.20",
-  "changenote": "V1.0.20 fixes Dire defeat resolution, preserves pending wave XP when hero selection is temporarily unavailable, protects the Scepter and Lumber on a failed Blessing purchase, and tightens Necrophos and Oracle upgrade activation. Restores missing troll projectiles and Dawnbreaker's passive icon. Includes the 44-hero roster.",
+  "version": "1.0.21",
+  "title": "Enfos Team Survival - SametC Edition V1.0.21",
+  "changenote": "V1.0.21 / EN: Expands the roster from 44 to 56 heroes, adds a localized match summary with wave/lane Life losses and Boss times, and records versioned local balance measurements. Player-controlled wave units no longer receive route orders or leak Life. Gameplay and measured balance acceptance remain pending. / TR: Kadro 44'ten 56 kahramana çıktı. Dalga/koridor Life kayıpları ve Boss süreleriyle maç sonu özeti, sürümlü yerel denge ölçümleri eklendi. Oyuncu kontrolündeki dalga birimleri rota emri almıyor ve Life kaybettirmiyor. Oyun içi ve ölçümlü denge kabulü bekliyor. / RU: Состав расширен с 44 до 56 героев. Добавлены локализованные итоги матча с потерями Life по волнам и линиям, временем убийства боссов и локальными данными баланса. Подконтрольные игроку существа волн не получают маршрутные приказы и не отнимают Life. Игровая проверка и балансировка по реальным матчам ещё ожидаются. / 简体中文：英雄从44位增加到56位。新增本地化赛后总结，显示各波次和路线的生命损失、首领击杀用时，并记录带版本的本地平衡数据。玩家控制的波次单位不再收到路线指令或扣除生命。游戏内验证及基于实战的平衡调整仍待完成。",
   "visibility": "0",
   "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3809160125"
 }
