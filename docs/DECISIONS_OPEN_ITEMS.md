@@ -14,6 +14,10 @@ expanding45 to46 with ten Carries. Its native host/Consume identity and five
 ten-rank slots are preserved. A focused shared repair yields route orders and
 Life leaks during player control. Mars and Kunkka remain queued. Full-source
 checks pass; both heroes' actual native alias/upgrade behavior still needs Dota.
+Mars discovery confirms a hero-only percentage-regeneration innate and an
+absent Dauntless spell icon. Its [pre-implementation dossier](heroes/mars/ABILITIES.md)
+plans the existing native hero path plus a capped wave-creep contribution and
+the verified shield icon. Its numerical seeds are provisional.
 [Implementation and acceptance](audit/MATCH_SUMMARY_BALANCE_2026-11-23.md).
 
 ## 2026-10-25 owner starts four-hero expansion

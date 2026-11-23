@@ -6,6 +6,8 @@ first two features and the subsequent candidate discovery. The first expansion
 source units are [Gyrocopter](../heroes/gyrocopter/ABILITIES.md) and
 [Lifestealer](../heroes/life_stealer/ABILITIES.md), bringing the roster to46.
 Their engine acceptance remains pending. Mars and Kunkka remain queued.
+Mars has a [source-backed pre-implementation dossier](../heroes/mars/ABILITIES.md)
+covering the hero-only innate conversion and missing dedicated icon.
 
 ## Source and research
 
