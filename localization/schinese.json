@@ -2084,6 +2084,19 @@
     "DOTA_Tooltip_Ability_enfos_dp_witchcraft": "巫术精研",
     "DOTA_Tooltip_Ability_enfos_dp_witchcraft_Description": "每次攻击释放一个会返回的恶灵，造成死亡先知攻击力{{attack_damage_pct}}%的伤害，并根据恶灵所造成伤害的{{heal_percent}}%治疗自身。另外获得{{movement_speed_pct}}%移动速度。",
     "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm_shard_description": "墓地虫群获得两次充能，使用间隔缩短，并使敌人短时间内大幅减速。",
-    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_scepter_description": "吸魂巫术根据目标最大生命值造成额外伤害。对敌方英雄还会窃取攻击速度。"
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_scepter_description": "吸魂巫术根据目标最大生命值造成额外伤害。对敌方英雄还会窃取攻击速度。",
+    "npc_dota_hero_abaddon": "亚巴顿",
+    "DOTA_Tooltip_Ability_enfos_abaddon_death_coil": "迷雾缠绕",
+    "DOTA_Tooltip_Ability_enfos_abaddon_death_coil_Description": "释放迷雾，治疗友军并提高其移动速度，或对敌人造成{{damage_heal}}点魔法伤害并使其减速。亚巴顿消耗相当于治疗或伤害量{{self_damage_pct}}%的生命，此消耗不会致死。",
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield": "无光之盾",
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_Description": "对友军施加强驱散和可吸收{{damage_absorb}}点伤害的护盾。护盾被摧毁或到期时爆炸，对周围造成相当于全部吸收容量的伤害。",
+    "DOTA_Tooltip_Ability_enfos_abaddon_frostmourne": "魔霭诅咒",
+    "DOTA_Tooltip_Ability_enfos_abaddon_frostmourne_Description": "攻击对敌人施加持续{{curse_duration}}秒的诅咒，使其减速并受到持续伤害。友军攻击被诅咒目标时获得攻击速度，亚巴顿获得{{curse_self_attack_speed_multiplier_tooltip_only}}倍加成。",
+    "DOTA_Tooltip_Ability_enfos_abaddon_borrowed_time": "回光返照",
+    "DOTA_Tooltip_Ability_enfos_abaddon_borrowed_time_Description": "对亚巴顿施加强驱散，并将受到的伤害转化为治疗。技能就绪且生命低于{{hp_threshold}}时自动触发。破坏会阻止自动触发。",
+    "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist": "凋零迷雾",
+    "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist_Description": "非物品伤害会降低敌人的生命恢复，持续{{duration}}秒。敌人生命越低，降低效果越强，从{{min_heal_reduction_pct}}%提升至{{max_heal_reduction_pct}}%。",
+    "DOTA_Tooltip_Ability_enfos_abaddon_death_coil_scepter_description": "迷雾缠绕影响目标周围的单位。命中敌人时还会进行一次攻击，触发攻击特效但物品效果降低。",
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_shard_description": "无光之盾还会将部分吸收伤害施加给附近敌人。"
   }
 }

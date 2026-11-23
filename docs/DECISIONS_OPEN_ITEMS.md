@@ -10,6 +10,9 @@ and absence from the48 roster are verified. [Scope and acceptance](audit/EIGHT_M
 Death Prophet is source-integrated as hero49. Its current native Witchcraft
 attack spirit replaces stale CDR assumptions, with paid-rank tuning and no copied
 spirit manager. Full automated checks pass; actual owner Dota acceptance is pending.
+Abaddon is source-integrated as hero50, balancing the source roster to10 per
+role. Its native Q Scepter and W Shard replace obsolete upgrade assumptions.
+Focused and final full checks pass. Actual engine acceptance stays pending.
 
 ## 2026-11-23 match summary, measured balance, then four more heroes
 

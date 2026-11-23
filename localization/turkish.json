@@ -2081,6 +2081,19 @@
     "DOTA_Tooltip_Ability_enfos_dp_witchcraft": "Cadılık",
     "DOTA_Tooltip_Ability_enfos_dp_witchcraft_Description": "Her saldırı geri dönen bir ruh gönderir. Ruh, Ölüm Kâhini’nin saldırı hasarının %{{attack_damage_pct}} kadarını verir ve verdiği hasarın %{{heal_percent}} kadarıyla onu iyileştirir. Ayrıca %{{movement_speed_pct}} hareket hızı verir.",
     "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm_shard_description": "Mezar Sürüsü iki yük kazanır. Kullanımlar arasındaki süre kısalır ve düşmanları kısa süreliğine çok ağır yavaşlatır.",
-    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_scepter_description": "Ruh Sömürüsü hedefin azami canına göre ek hasar verir. Düşman kahramanlardan ayrıca saldırı hızı çalar."
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_scepter_description": "Ruh Sömürüsü hedefin azami canına göre ek hasar verir. Düşman kahramanlardan ayrıca saldırı hızı çalar.",
+    "npc_dota_hero_abaddon": "Abaddon",
+    "DOTA_Tooltip_Ability_enfos_abaddon_death_coil": "Sis Sarmalı",
+    "DOTA_Tooltip_Ability_enfos_abaddon_death_coil_Description": "Bir dostu iyileştirip hareket hızını artıran veya düşmana {{damage_heal}} büyü hasarı verip onu yavaşlatan sis gönderir. İyileştirme veya hasar miktarının %{{self_damage_pct}} kadarı Abaddon’un canından alınır. Bu bedel onu öldüremez.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield": "Karanlık Kalkan",
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_Description": "Bir dosta güçlü arındırma uygular ve {{damage_absorb}} hasar emen bir bariyer verir. Yok edildiğinde veya süresi dolduğunda korunan birimin çevresine tam emme kapasitesi kadar hasar verir.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_frostmourne": "Avernus Laneti",
+    "DOTA_Tooltip_Ability_enfos_abaddon_frostmourne_Description": "Saldırılar düşmanı {{curse_duration}} saniyeliğine lanetler, yavaşlatır ve zamanla hasar verir. Lanetli hedefe saldıran dostlar saldırı hızı kazanır. Abaddon bu bonusun {{curse_self_attack_speed_multiplier_tooltip_only}} katını alır.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_borrowed_time": "Ödünç Zaman",
+    "DOTA_Tooltip_Ability_enfos_abaddon_borrowed_time_Description": "Abaddon’a güçlü arındırma uygular ve gelen hasarın onu iyileştirmesini sağlar. Hazır olduğunda canı {{hp_threshold}} altına düşerse kendiliğinden tetiklenir. Kırılma otomatik tetiklemeyi engeller.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist": "Solduran Sis",
+    "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist_Description": "Eşya dışı kaynaklardan verilen hasar, düşmanın can yenilenmesini {{duration}} saniyeliğine azaltır. Düşmanın canı azaldıkça etki %{{min_heal_reduction_pct}} ile %{{max_heal_reduction_pct}} arasında güçlenir.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_death_coil_scepter_description": "Sis Sarmalı hedefin çevresindeki birimleri de etkiler. Düşmana isabetler ayrıca azaltılmış eşya etkinliğiyle vuruş etkilerini uygulayan bir saldırı yapar.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_shard_description": "Karanlık Kalkan emdiği hasarın bir bölümünü yakındaki düşmanlara da verir."
   }
 }

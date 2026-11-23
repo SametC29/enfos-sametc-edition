@@ -2084,6 +2084,19 @@
     "DOTA_Tooltip_Ability_enfos_dp_witchcraft": "Колдовство",
     "DOTA_Tooltip_Ability_enfos_dp_witchcraft_Description": "Каждая атака выпускает возвращающегося духа. Он наносит {{attack_damage_pct}}% урона атаки Пророчицы смерти и исцеляет её на {{heal_percent}}% нанесённого им урона. Также даёт {{movement_speed_pct}}% скорости передвижения.",
     "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm_shard_description": "Могильный рой получает два заряда, короткий интервал между применениями и ненадолго сильно замедляет врагов.",
-    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_scepter_description": "Похищение духа наносит дополнительный урон от максимального здоровья цели. У вражеских героев также крадёт скорость атаки."
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_scepter_description": "Похищение духа наносит дополнительный урон от максимального здоровья цели. У вражеских героев также крадёт скорость атаки.",
+    "npc_dota_hero_abaddon": "Абаддон",
+    "DOTA_Tooltip_Ability_enfos_abaddon_death_coil": "Туманная спираль",
+    "DOTA_Tooltip_Ability_enfos_abaddon_death_coil_Description": "Посылает туман, исцеляющий союзника и ускоряющий его либо наносящий врагу {{damage_heal}} магического урона и замедляющий его. Абаддон тратит здоровье в размере {{self_damage_pct}}% исцеления или урона. Эта плата не может его убить.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield": "Тёмный щит",
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_Description": "Применяет к союзнику сильное развеивание и барьер, поглощающий {{damage_absorb}} урона. При разрушении или окончании действует взрыв, наносящий вокруг полный объём поглощения.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_frostmourne": "Проклятие Аверно",
+    "DOTA_Tooltip_Ability_enfos_abaddon_frostmourne_Description": "Атаки проклинают врага на {{curse_duration}} сек., замедляя и нанося периодический урон. Союзники, атакующие проклятую цель, получают скорость атаки; Абаддон получает этот бонус с множителем {{curse_self_attack_speed_multiplier_tooltip_only}}.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_borrowed_time": "Заёмное время",
+    "DOTA_Tooltip_Ability_enfos_abaddon_borrowed_time_Description": "Применяет к Абаддону сильное развеивание и превращает входящий урон в исцеление. Если способность готова, автоматически срабатывает при здоровье ниже {{hp_threshold}}. Истощение отключает автоматическое срабатывание.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist": "Иссушающий туман",
+    "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist_Description": "Урон не от предметов снижает восстановление здоровья врага на {{duration}} сек. Чем меньше здоровья у врага, тем сильнее снижение: от {{min_heal_reduction_pct}}% до {{max_heal_reduction_pct}}%.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_death_coil_scepter_description": "Туманная спираль действует и на существ вокруг цели. Попадания по врагам также наносят атаку с эффектами попадания и сниженной эффективностью предметов.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_shard_description": "Тёмный щит также наносит часть поглощённого урона ближайшим врагам."
   }
 }

@@ -2084,6 +2084,19 @@
     "DOTA_Tooltip_Ability_enfos_dp_witchcraft": "Witchcraft",
     "DOTA_Tooltip_Ability_enfos_dp_witchcraft_Description": "Each attack sends a returning spirit that deals {{attack_damage_pct}}% of Death Prophet’s attack damage and heals her for {{heal_percent}}% of its damage. Also grants {{movement_speed_pct}}% movement speed.",
     "DOTA_Tooltip_Ability_enfos_dp_carrion_swarm_shard_description": "Crypt Swarm gains two charges, a short interval between uses, and briefly slows enemies to a crawl.",
-    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_scepter_description": "Spirit Siphon deals additional damage based on the target’s maximum health. Against enemy heroes it also steals attack speed."
+    "DOTA_Tooltip_Ability_enfos_dp_spirit_siphon_scepter_description": "Spirit Siphon deals additional damage based on the target’s maximum health. Against enemy heroes it also steals attack speed.",
+    "npc_dota_hero_abaddon": "Abaddon",
+    "DOTA_Tooltip_Ability_enfos_abaddon_death_coil": "Mist Coil",
+    "DOTA_Tooltip_Ability_enfos_abaddon_death_coil_Description": "Sends mist to heal an ally and increase its movement speed, or deal {{damage_heal}} magical damage and slow an enemy. Costs {{self_damage_pct}}% of the heal or damage amount as Abaddon’s health. This cost cannot kill him.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield": "Aphotic Shield",
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_Description": "Strongly dispels an ally and grants a barrier that absorbs {{damage_absorb}} damage. When destroyed or expired, it bursts for its full absorption amount around the protected unit.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_frostmourne": "Curse of Avernus",
+    "DOTA_Tooltip_Ability_enfos_abaddon_frostmourne_Description": "Attacks curse enemies for {{curse_duration}} seconds, slowing them and dealing damage over time. Allies attacking the cursed target gain attack speed; Abaddon receives {{curse_self_attack_speed_multiplier_tooltip_only}} times that bonus.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_borrowed_time": "Borrowed Time",
+    "DOTA_Tooltip_Ability_enfos_abaddon_borrowed_time_Description": "Strongly dispels Abaddon and causes incoming damage to heal him instead. Automatically activates below {{hp_threshold}} health while ready. Break prevents automatic activation.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist": "Withering Mist",
+    "DOTA_Tooltip_Ability_enfos_abaddon_withering_mist_Description": "Non-item damage reduces the enemy’s health restoration for {{duration}} seconds. Reduction increases as the enemy loses health, from {{min_heal_reduction_pct}}% up to {{max_heal_reduction_pct}}%.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_death_coil_scepter_description": "Mist Coil affects nearby units around its target. Enemy hits also deliver an attack with on-hit effects at reduced item potency.",
+    "DOTA_Tooltip_Ability_enfos_abaddon_aphotic_shield_shard_description": "Aphotic Shield also deals a portion of absorbed damage to nearby enemies."
   }
 }

@@ -33,6 +33,7 @@ local native_expansion_kits = {
     npc_dota_hero_mars = "enfos_mars_arena_of_blood",
     npc_dota_hero_kunkka = "enfos_kunkka_ghostship",
     npc_dota_hero_death_prophet = "enfos_dp_exorcism",
+    npc_dota_hero_abaddon = "enfos_abaddon_borrowed_time",
 }
 
 local function owns_native_expansion_kit(hero)
@@ -503,6 +504,7 @@ function modifier_enfos_shard_upgrade:GetModifierSpellAmplify_Percentage()
 end
 
 function modifier_enfos_shard_upgrade:GetModifierHealAmplify_PercentageSource()
+    if owns_native_expansion_kit(self.GetParent and self:GetParent()) then return 0 end
     if owns_oracle_kit(self.GetParent and self:GetParent()) then return 0 end
 	local parent = self.GetParent and self:GetParent()
 	if parent and parent.GetUnitName and (parent:GetUnitName() == "npc_dota_hero_lion" or parent:GetUnitName() == "npc_dota_hero_jakiro" or parent:GetUnitName() == "npc_dota_hero_lich" or parent:GetUnitName() == "npc_dota_hero_vengefulspirit") then return 0 end

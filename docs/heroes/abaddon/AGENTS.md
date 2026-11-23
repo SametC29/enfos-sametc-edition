@@ -4,7 +4,7 @@ Hero `npc_dota_hero_abaddon`, Enfos Support. Read the [shared contract](../AGENT
 [dossier](ABILITIES.md) and [technical reference](../../HERO_ABILITY_REFERENCE.md).
 
 - Preserve native Universal attributes, ally heal/enemy damage, strong dispels,
-  physical barrier, native curse, Borrowed Time and health-restoration reduction.
+  all-damage barrier, native curse, Borrowed Time and health-restoration reduction.
 - Build6989 Scepter belongs to Mist Coil, Shard to Aphotic Shield. Do not restore
   obsolete automatic Scepter coils or give Scepter to Borrowed Time.
 - Native Curse of Avernus is already an attack-applied slow/DoT/attack-speed

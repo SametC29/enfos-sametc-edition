@@ -1,8 +1,8 @@
 # Abaddon
 
-Second planned addition in the owner-requested48-to56 expansion. Native hero102,
-Universal, Enfos Support. Current source roster49. Classification precedes
-gameplay changes. Source integration and actual owner Dota acceptance are pending.
+Second source addition in the owner-requested48-to56 expansion. Native hero102,
+Universal, Enfos Support. Classification preceded gameplay changes. Source roster
+is now50. Actual owner Dota acceptance remains pending.
 
 Primary evidence: [build6989 snapshot](../../audit/ABADDON_NATIVE_SOURCE_2026-11-23.json)
 and [native source archive](../../audit/sources/abaddon_native_hero_6989.txt),
@@ -42,7 +42,117 @@ Exact source version/license was not established. No external code or custom
 assets were imported; that reference does not prove our native alias behavior.
 
 <!-- BEGIN GENERATED INVENTORY -->
+## Current inventory (generated; not certification)
+
+Hero: `npc_dota_hero_abaddon`; role: Support. Progression target: hero level 50 / all five abilities 10 total ranks; the KV rank inventory below and runtime unlock acceptance are tracked separately.
+
+| Slot | Stable ability ID | Current explicit MaxLevel | Behavior | Script | Icon (not native counterpart proof) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `enfos_abaddon_death_coil` | 10 | DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | NOT_EXPLICIT | abaddon_death_coil |
+| 2 | `enfos_abaddon_aphotic_shield` | 10 | DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | NOT_EXPLICIT | abaddon_aphotic_shield |
+| 3 | `enfos_abaddon_frostmourne` | 10 | DOTA_ABILITY_BEHAVIOR_PASSIVE | NOT_EXPLICIT | abaddon_frostmourne |
+| 4 | `enfos_abaddon_borrowed_time` | 10 | DOTA_ABILITY_BEHAVIOR_NO_TARGET \| DOTA_ABILITY_BEHAVIOR_IMMEDIATE \| DOTA_ABILITY_BEHAVIOR_IGNORE_PSEUDO_QUEUE | NOT_EXPLICIT | abaddon_borrowed_time |
+| 5 | `enfos_abaddon_withering_mist` | 10 | DOTA_ABILITY_BEHAVIOR_PASSIVE | NOT_EXPLICIT | abaddon_withering_mist |
+
+Source: [hero KV](../../../game/scripts/npc/npc_heroes_custom.txt), [ability KV](../../../game/scripts/npc/npc_abilities_custom.txt), native mechanics (no Lua ability wrappers), [structural contracts](../../audit/HERO_ABILITY_CONTRACTS.json).
+
+### Installed native source (not a custom-slot mapping)
+
+Source: `scripts/npc/heroes/npc_dota_hero_abaddon.txt`; status: FILE_VERIFIED_NOT_ENGINE_VERIFIED; SHA256: `5fb70fdb7db03d3002bd1bd1c7fe741b1ff3f01845a988e1e4d3a5c58d5794f6`.
+Installed build: ClientVersion=6989; SourceRevision=11264029; Nov 20 2026. Snapshot observation UTC: 2026-11-23.
+Archive provenance: [source snapshot](../../audit/ABADDON_NATIVE_SOURCE_2026-11-23.json). Re-read installed resources after a patch.
+
+| Native field | Observed value |
+| --- | --- |
+| Model | `models/heroes/abaddon/abaddon.vmdl` |
+| SoundSet | `Hero_Abaddon` |
+| Enabled | `1` |
+| Role | `Support,Carry,Durable` |
+| Rolelevels | `2,1,2` |
+| Complexity | `1` |
+| Team | `Bad` |
+| HeroID | `102` |
+| HeroOrderID | `102` |
+| ModelScale | `0.780000` |
+| VersusScale | `0.78` |
+| LoadoutScale | `0.78` |
+| SpectatorLoadoutScale | `0.72` |
+| NameAliases | `Abaddon` |
+| workshop_guide_name | `Abaddon` |
+| PickSound | `abaddon_abad_spawn_01` |
+| BanSound | `abaddon_abad_anger_07` |
+| NoCombine | `1` |
+| CMEnabled | `1` |
+| new_player_enable | `1` |
+| SimilarHeroes | `57,99,104` |
+| LastHitChallengeRival | `npc_dota_hero_chaos_knight` |
+| HeroSelectSoundEffect | `Hero_Abaddon.Pick` |
+| GibType | `ethereal` |
+| GibTintColor | `76 147 148 255` |
+| Ability1 | `abaddon_death_coil` |
+| Ability2 | `abaddon_aphotic_shield` |
+| Ability3 | `abaddon_frostmourne` |
+| Ability4 | `abaddon_withering_mist` |
+| Ability5 | `generic_hidden` |
+| Ability6 | `abaddon_borrowed_time` |
+| Ability10 | `special_bonus_unique_abaddon_5` |
+| Ability11 | `special_bonus_unique_abaddon_7` |
+| Ability12 | `special_bonus_unique_abaddon_6` |
+| Ability13 | `special_bonus_unique_abaddon_borrowed_time_cd` |
+| Ability14 | `special_bonus_unique_abaddon` |
+| Ability15 | `special_bonus_unique_abaddon_4` |
+| Ability16 | `special_bonus_unique_abaddon_3` |
+| Ability17 | `special_bonus_unique_abaddon_2` |
+| ArmorPhysical | `-1` |
+| AttackCapabilities | `DOTA_UNIT_CAP_MELEE_ATTACK` |
+| AttackDamageMin | `22` |
+| AttackDamageMax | `32` |
+| BaseAttackSpeed | `100` |
+| AttackRate | `1.500000` |
+| AttackAnimationPoint | `0.560000` |
+| AttackAcquisitionRange | `600` |
+| AttackRange | `150` |
+| AttributePrimary | `DOTA_ATTRIBUTE_ALL` |
+| AttributeBaseStrength | `21` |
+| AttributeStrengthGain | `2.6` |
+| AttributeBaseAgility | `22` |
+| AttributeAgilityGain | `1.5` |
+| AttributeBaseIntelligence | `19` |
+| AttributeIntelligenceGain | `2.0` |
+| StatusManaRegen | `0` |
+| StatusHealthRegen | `1` |
+| MovementSpeed | `325` |
+| MovementTurnRate | `0.600000` |
+| HasAggressiveStance | `1` |
+| particle_folder | `particles/units/heroes/hero_abaddon` |
+| GameSoundsFile | `soundevents/game_sounds_heroes/game_sounds_abaddon.vsndevts` |
+| VoiceFile | `soundevents/voscripts/game_sounds_vo_abaddon.vsndevts` |
+
+### Per-ability review leads
+
+- `enfos_abaddon_death_coil`: target flags, immunity, spell block/reflect if applicable, target loss.
+- `enfos_abaddon_aphotic_shield`: target flags, immunity, spell block/reflect if applicable, target loss.
+- `enfos_abaddon_frostmourne`: intrinsic modifier, Break/illusion behavior, live rank refresh.
+- `enfos_abaddon_borrowed_time`: ultimate unlock curve, Scepter/Blessing and boss burst.
+- `enfos_abaddon_withering_mist`: Enfos passive free starting rank, native innate separation, respawn/point budget; intrinsic modifier, Break/illusion behavior, live rank refresh.
+
 <!-- END GENERATED INVENTORY -->
+
+## Source validation, 2026-11-23
+
+Five native aliases, ten-rank/free-passive gates, hidden talents, selection,
+current Q Scepter/W Shard ownership, native particle/sound precache and four-
+language presentation are implemented. No custom shield, damage inversion,
+curse or additional native-effect listener was introduced.
+
+Three focused tests cover installed source/hash and mechanical metadata,
+current item owners, active/consumed/Blessing state and isolation from generic
+Support/ultimate bonuses. The content/hero run passes96 tests. The initial full
+run caught an accidental test-only49-point expectation edit during roster-count
+maintenance. It was restored without changing gameplay. The final `npm run check`
+passes with zero failed checks, including wave-pressure and12 native Boss source
+audits. The250-slot inventory records176 Lua mocked passes and74 native slots
+pending owner acceptance. All actual engine ledgers below remain PENDING.
 
 ## Owner acceptance pending
 
@@ -53,3 +163,133 @@ Break, D non-item damage exclusion/health-dependent reduction and ranks1/5/10.
 Include creeps, Bosses, immunity, death, repeated casts, current item state and
 Blessing,49 paid points/free passive, reconnect, all four locales, VFX/SFX,
 cold resources and VConsole. Source/mocks do not certify these areas.
+
+## Slot 1: `enfos_abaddon_death_coil`
+
+Native counterpart: `abaddon_death_coil`
+
+Classification: TUNE
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+
+## Slot 2: `enfos_abaddon_aphotic_shield`
+
+Native counterpart: `abaddon_aphotic_shield`
+
+Classification: TUNE
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+
+## Slot 3: `enfos_abaddon_frostmourne`
+
+Native counterpart: `abaddon_frostmourne`
+
+Classification: TUNE
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+
+## Slot 4: `enfos_abaddon_borrowed_time`
+
+Native counterpart: `abaddon_borrowed_time`
+
+Classification: TUNE
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+
+## Slot 5: `enfos_abaddon_withering_mist`
+
+Native counterpart: `abaddon_withering_mist`
+
+Classification: TUNE
+
+Pre-implementation decisions and required owner checks appear above.
+
+| Area | Status | Source/build/test evidence or N/A reason |
+| --- | --- | --- |
+| Gameplay | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Targeting | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Ranks | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| SFX | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Animation | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Modifiers | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Precache | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Cleanup | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Boss | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Upgrades | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Localization | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Performance | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| Reconnect | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |
+| VConsole | PENDING | Build6989 native source inspected. Actual owner Dota acceptance remains pending. |

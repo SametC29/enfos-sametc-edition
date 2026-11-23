@@ -5525,6 +5525,125 @@
           "hasParticle": false
         }
       ]
+    },
+    {
+      "id": "npc_dota_hero_abaddon",
+      "role": "Support",
+      "abilities": [
+        {
+          "slot": 1,
+          "id": "enfos_abaddon_death_coil",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "abaddon_death_coil",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCastRange": "625",
+            "self_damage_pct": "40",
+            "missile_speed": "1300",
+            "damage_heal": "95 120 145 170 195 220 245 270 295 320",
+            "effect_radius": "0",
+            "perform_attack": "0",
+            "potency": "0",
+            "damage_percentage_on_perform_attack": "0",
+            "duration": "0.7 0.73 0.77 0.8 0.83 0.87 0.9 0.93 0.97 1",
+            "movement_speed_pct": "60"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 2,
+          "id": "enfos_abaddon_aphotic_shield",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "abaddon_aphotic_shield",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCooldown": "12 11.33 10.67 10 9.33 8.67 8 7.33 6.67 6",
+            "duration": "12.0",
+            "radius": "675",
+            "damage_absorb": "120 130 140 150 160 170 180 190 200 210",
+            "absorb_to_damage": "0",
+            "absorb_damage_aoe": "0",
+            "AbilityCharges": "0",
+            "AbilityChargeRestoreTime": "12 11.33 10.67 10 9.33 8.67 8 7.33 6.67 6"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 3,
+          "id": "enfos_abaddon_frostmourne",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "abaddon_frostmourne",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "curse_duration": "3.0",
+            "curse_slow": "10 11.67 13.33 15 16.67 18.33 20 21.67 23.33 25",
+            "curse_attack_speed": "15 16.67 18.33 20 21.67 23.33 25 26.67 28.33 30",
+            "curse_self_attack_speed": "22.5 25 27.5 30 32.5 35 37.5 40 42.5 45",
+            "curse_self_attack_speed_multiplier_tooltip_only": "1.5",
+            "curse_dps": "12 14.67 17.33 20 22.67 25.33 28 30.67 33.33 36",
+            "tower_dps_penalty_pct": "100",
+            "curse_interval": "0.5"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        },
+        {
+          "slot": 4,
+          "id": "enfos_abaddon_borrowed_time",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_PSEUDO_QUEUE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "abaddon_borrowed_time",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "AbilityCooldown": "85 82.78 80.56 78.33 76.11 73.89 71.67 69.44 67.22 65",
+            "hp_threshold": "400",
+            "duration": "4 4.22 4.44 4.67 4.89 5.11 5.33 5.56 5.78 6",
+            "immolate_tick": ".25"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 5,
+          "id": "enfos_abaddon_withering_mist",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "abaddon_withering_mist",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "min_heal_reduction_pct": "10.0",
+            "max_heal_reduction_pct": "40 43 46 50 53 56 59 63 66 69",
+            "duration": "5.0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        }
+      ]
     }
   ]
 }
