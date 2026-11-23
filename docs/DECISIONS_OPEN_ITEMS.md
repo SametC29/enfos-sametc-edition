@@ -9,7 +9,11 @@ working selection is Gyrocopter/Carry, Lifestealer/Carry, Mars/Tank and
 Kunkka/Fighter. These are agent-selected defaults subject to owner steering.
 Gyrocopter is the first source unit, expanding44 to45 with nine heroes per role.
 Its five native-first ten-rank slots and upgrade reconciliation are implemented
-with actual Dota acceptance pending. The other three remain queued.
+with actual Dota acceptance pending. Lifestealer is the second source unit,
+expanding45 to46 with ten Carries. Its native host/Consume identity and five
+ten-rank slots are preserved. A focused shared repair yields route orders and
+Life leaks during player control. Mars and Kunkka remain queued. Full-source
+checks pass; both heroes' actual native alias/upgrade behavior still needs Dota.
 [Implementation and acceptance](audit/MATCH_SUMMARY_BALANCE_2026-11-23.md).
 
 ## 2026-10-25 owner starts four-hero expansion

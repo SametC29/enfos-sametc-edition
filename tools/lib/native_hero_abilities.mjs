@@ -9,6 +9,11 @@
 // Storm source: docs/audit/STORM_SPIRIT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 // Dragon Knight source: docs/audit/DRAGON_KNIGHT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 export const nativeHeroAbilities = new Map([
+  ['enfos_ls_rage', 'life_stealer_rage'],
+  ['enfos_ls_open_wounds', 'life_stealer_open_wounds'],
+  ['enfos_ls_feast', 'life_stealer_feast'],
+  ['enfos_ls_infest', 'life_stealer_infest'],
+  ['enfos_ls_ghoul_frenzy', 'life_stealer_ghoul_frenzy'],
   ['enfos_gyro_rocket_barrage', 'gyrocopter_rocket_barrage'],
   ['enfos_gyro_homing_missile', 'gyrocopter_homing_missile'],
   ['enfos_gyro_flak_cannon', 'gyrocopter_flak_cannon'],

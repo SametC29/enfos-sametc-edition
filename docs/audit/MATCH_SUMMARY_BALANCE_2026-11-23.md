@@ -3,8 +3,9 @@
 Owner requested the match summary and match-data balance work before the next
 four-hero expansion. The starting source roster was44. This record covers the
 first two features and the subsequent candidate discovery. The first expansion
-source unit is now [Gyrocopter](../heroes/gyrocopter/ABILITIES.md), bringing the
-roster to45. Its engine acceptance remains pending.
+source units are [Gyrocopter](../heroes/gyrocopter/ABILITIES.md) and
+[Lifestealer](../heroes/life_stealer/ABILITIES.md), bringing the roster to46.
+Their engine acceptance remains pending. Mars and Kunkka remain queued.
 
 ## Source and research
 

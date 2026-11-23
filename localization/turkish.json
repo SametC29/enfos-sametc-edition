@@ -2023,6 +2023,19 @@
     "DOTA_Tooltip_Ability_enfos_gyro_afterburner": "Art Yakıcı",
     "DOTA_Tooltip_Ability_enfos_gyro_afterburner_Description": "Saldırı veya yeteneklerle düşmanlara hasar vermek, {{bonus_movespeed_duration}} saniyeliğine biriken hareket hızı kazandırır. Yaratıklara isabetler yarı miktarda hareket hızı verir.",
     "DOTA_Tooltip_Ability_enfos_gyro_homing_missile_shard_description": "Güdümlü Füze çevresine Roket Salvosu ateşler ve işaretli hedefine öncelik verir.",
-    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_scepter_description": "Yakındaki düşmanlara ek saldırılar yapan Yan Nişancıyı kazandırır."
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_scepter_description": "Yakındaki düşmanlara ek saldırılar yapan Yan Nişancıyı kazandırır.",
+    "npc_dota_hero_life_stealer": "Lifestealer",
+    "DOTA_Tooltip_Ability_enfos_ls_rage": "Öfke",
+    "DOTA_Tooltip_Ability_enfos_ls_rage_Description": "{{duration}} saniyeliğine zayıflatma bağışıklığı, büyü direnci ve hareket hızı kazandırır.",
+    "DOTA_Tooltip_Ability_enfos_ls_open_wounds": "Açık Yaralar",
+    "DOTA_Tooltip_Ability_enfos_ls_open_wounds_Description": "Bir düşmanı yavaşlatır. Hedefe hasar veren saldırganlar verdikleri hasarın bir bölümü kadar iyileşir.",
+    "DOTA_Tooltip_Ability_enfos_ls_feast": "Ziyafet",
+    "DOTA_Tooltip_Ability_enfos_ls_feast_Description": "Saldırılar hedefin azami canının %{{hp_damage_percent}} kadarı fiziksel hasar verir ve iyileştirir. Öldürmeler bu maç boyunca azami can kazandırır.",
+    "DOTA_Tooltip_Ability_enfos_ls_infest": "İstila",
+    "DOTA_Tooltip_Ability_enfos_ls_infest_Description": "Geçerli bir konağın içine girerek gizlenir ve can yeniler. Dışarı çıktığında konağın çevresine {{damage}} büyü hasarı verir. Düşman yaratıkları kontrol edilebilir ve tüketilebilir.",
+    "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy": "Gulyabani Çılgınlığı",
+    "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy_Description": "{{attack_speed_bonus}} saldırı hızı ve %{{movement_speed_bonus}} hareket hızı kazandırır.",
+    "DOTA_Tooltip_Ability_enfos_ls_infest_shard_description": "İstila patlaması Açık Yaralar uygular. Bir yaratığı tüketmek, kalan canına bağlı zamanla hasar etkisi ekler.",
+    "DOTA_Tooltip_Ability_enfos_ls_infest_scepter_description": "İstila kısa süreliğine düşman kahramanları hedefleyebilir ve içeriden saldırır. Menzil ve yenilenme artar, bekleme süresi azalır."
   }
 }

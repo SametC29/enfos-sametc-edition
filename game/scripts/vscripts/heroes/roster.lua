@@ -45,4 +45,5 @@ return {
   { id="npc_dota_hero_dawnbreaker", name="Dawnbreaker", role="Fighter", primary="DOTA_ATTRIBUTE_STRENGTH", abilities={"enfos_dawnbreaker_fire_wreath","enfos_dawnbreaker_celestial_hammer","enfos_dawnbreaker_luminosity","enfos_dawnbreaker_solar_guardian","enfos_dawnbreaker_break_of_dawn"} },
   { id="npc_dota_hero_oracle", name="Oracle", role="Support", primary="DOTA_ATTRIBUTE_INTELLECT", abilities={"enfos_oracle_fortunes_end","enfos_oracle_fates_edict","enfos_oracle_purifying_flames","enfos_oracle_false_promise","enfos_oracle_clairvoyant_cure"} },
   { id="npc_dota_hero_gyrocopter", name="Gyrocopter", role="Carry", primary="DOTA_ATTRIBUTE_AGILITY", abilities={"enfos_gyro_rocket_barrage","enfos_gyro_homing_missile","enfos_gyro_flak_cannon","enfos_gyro_call_down","enfos_gyro_afterburner"} },
+  { id="npc_dota_hero_life_stealer", name="Lifestealer", role="Carry", primary="DOTA_ATTRIBUTE_STRENGTH", abilities={"enfos_ls_rage","enfos_ls_open_wounds","enfos_ls_feast","enfos_ls_infest","enfos_ls_ghoul_frenzy"} },
 }

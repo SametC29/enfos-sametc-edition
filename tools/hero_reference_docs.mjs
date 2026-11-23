@@ -11,7 +11,14 @@ const abilities = parseKV(fs.readFileSync('game/scripts/npc/npc_abilities_custom
 const names = JSON.parse(fs.readFileSync('localization/english.json', 'utf8')).Tokens;
 const snapshot = JSON.parse(fs.readFileSync('docs/audit/HERO_REFERENCE_SOURCE_SNAPSHOT.json', 'utf8'));
 const necrophos = JSON.parse(fs.readFileSync('docs/audit/NECROPHOS_NATIVE_SOURCE_2026-10-25.json', 'utf8'));
-const gyrocopter = JSON.parse(fs.readFileSync('docs/audit/GYROCOPTER_NATIVE_SOURCE_2026-11-23.json', 'utf8'));
+const expansionSources = new Map();
+for (const [id, filename] of [
+  ['npc_dota_hero_gyrocopter', 'GYROCOPTER_NATIVE_SOURCE_2026-11-23.json'],
+  ['npc_dota_hero_life_stealer', 'LIFESTEALER_NATIVE_SOURCE_2026-11-23.json'],
+]) {
+  const record = JSON.parse(fs.readFileSync('docs/audit/' + filename, 'utf8'));
+  expansionSources.set(id, {filename, record});
+}
 const contracts = JSON.parse(fs.readFileSync('docs/audit/HERO_ABILITY_CONTRACTS.json', 'utf8'));
 const rows = Object.entries(heroes).filter(([, h]) => h.Role);
 const start = '<!-- BEGIN GENERATED INVENTORY -->', end = '<!-- END GENERATED INVENTORY -->';
@@ -20,7 +27,7 @@ const root = 'docs/heroes';
 const evidenceAreas = ['Gameplay', 'Targeting', 'Ranks', 'VFX', 'SFX', 'Animation', 'Modifiers', 'Precache', 'Cleanup', 'Boss', 'Upgrades', 'Localization', 'Performance', 'Reconnect', 'VConsole'];
 
 function inventory(id, hero) {
-  const isGyrocopter = id === 'npc_dota_hero_gyrocopter';
+  const expansion = expansionSources.get(id);
   const isNecrophos = id === 'npc_dota_hero_necrolyte';
   const isSandKing = id === 'npc_dota_hero_sand_king';
   const isDawnbreaker = id === 'npc_dota_hero_dawnbreaker';
@@ -49,10 +56,10 @@ function inventory(id, hero) {
       Ability2: 'sandking_sand_storm', Ability3: 'sandking_scorpion_strike',
       Ability4: 'sandking_caustic_finale', Ability6: 'sandking_epicenter' },
   };
-  const native = isGyrocopter ? gyrocopter : isOracle ? oracle : isDawnbreaker ? dawnbreaker : isSandKing ? sandKing : isNecrophos ? necrophos : snapshot.heroes.find(h => h.id === id);
-  const build = isGyrocopter ? gyrocopter.build : isOracle || isSandKing || isDawnbreaker ? { ClientVersion: 6975, SourceRevision: 11236380, VersionDate: 'Nov 12 2026' }
+  const native = expansion ? expansion.record : isOracle ? oracle : isDawnbreaker ? dawnbreaker : isSandKing ? sandKing : isNecrophos ? necrophos : snapshot.heroes.find(h => h.id === id);
+  const build = expansion ? expansion.record.build : isOracle || isSandKing || isDawnbreaker ? { ClientVersion: 6975, SourceRevision: 11236380, VersionDate: 'Nov 12 2026' }
     : isNecrophos ? necrophos.build : snapshot.build;
-  const provenance = isGyrocopter ? 'GYROCOPTER_NATIVE_SOURCE_2026-11-23.json' : isOracle ? 'sources/oracle_native_hero_6975.txt' : isDawnbreaker ? 'sources/dawnbreaker_native_hero_6975.txt' : isSandKing ? 'sources/sand_king_native_hero_6975.txt'
+  const provenance = expansion ? expansion.filename : isOracle ? 'sources/oracle_native_hero_6975.txt' : isDawnbreaker ? 'sources/dawnbreaker_native_hero_6975.txt' : isSandKing ? 'sources/sand_king_native_hero_6975.txt'
     : isNecrophos ? 'NECROPHOS_NATIVE_SOURCE_2026-10-25.json' : 'HERO_REFERENCE_SOURCE_SNAPSHOT.json';
   if (!native) throw new Error(`Missing native source record: ${id}`);
   const table = [start, '## Current inventory (generated; not certification)', '',
@@ -69,7 +76,7 @@ function inventory(id, hero) {
   table.push('', `Source: [hero KV](../../../game/scripts/npc/npc_heroes_custom.txt), [ability KV](../../../game/scripts/npc/npc_abilities_custom.txt), ${luaLinks}, [structural contracts](../../audit/HERO_ABILITY_CONTRACTS.json).`, '',
     '### Installed native source (not a custom-slot mapping)', '',
     `Source: \`${native.source}\`; status: ${native.status}; SHA256: \`${native.sha256 ?? 'PENDING'}\`.`,
-    `Installed build: ClientVersion=${build.ClientVersion}; SourceRevision=${build.SourceRevision}; ${isOracle || isDawnbreaker ? build.VersionDate + '. See dossier for source observation' : build.VersionDate + '. Snapshot observation UTC: ' + (isGyrocopter ? gyrocopter.observedDate : isSandKing ? '2026-11-14' : isNecrophos ? necrophos.observedDate : snapshot.observedAt)}.`,
+    `Installed build: ClientVersion=${build.ClientVersion}; SourceRevision=${build.SourceRevision}; ${isOracle || isDawnbreaker ? build.VersionDate + '. See dossier for source observation' : build.VersionDate + '. Snapshot observation UTC: ' + (expansion ? expansion.record.observedDate : isSandKing ? '2026-11-14' : isNecrophos ? necrophos.observedDate : snapshot.observedAt)}.`,
     `Archive provenance: [source snapshot](../../audit/${provenance}). Re-read installed resources after a patch.`, '',
     '| Native field | Observed value |', '| --- | --- |');
   for (const [key, value] of Object.entries(native.fields ?? {})) table.push(`| ${key} | \`${cell(value)}\` |`);

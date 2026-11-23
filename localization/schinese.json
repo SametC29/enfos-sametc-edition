@@ -2026,6 +2026,19 @@
     "DOTA_Tooltip_Ability_enfos_gyro_afterburner": "加力燃烧",
     "DOTA_Tooltip_Ability_enfos_gyro_afterburner_Description": "攻击或技能对敌人造成伤害时，获得可叠加的移动速度加成，持续{{bonus_movespeed_duration}}秒。命中小兵提供一半的移动速度加成。",
     "DOTA_Tooltip_Ability_enfos_gyro_homing_missile_shard_description": "追踪导弹会向自身周围发射火箭弹幕，优先攻击其追踪目标。",
-    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_scepter_description": "获得侧翼机枪，自动对附近敌人发动额外攻击。"
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_scepter_description": "获得侧翼机枪，自动对附近敌人发动额外攻击。",
+    "npc_dota_hero_life_stealer": "噬魂鬼",
+    "DOTA_Tooltip_Ability_enfos_ls_rage": "狂暴",
+    "DOTA_Tooltip_Ability_enfos_ls_rage_Description": "获得负面效果免疫、魔法抗性和移动速度，持续{{duration}}秒。",
+    "DOTA_Tooltip_Ability_enfos_ls_open_wounds": "撕裂伤口",
+    "DOTA_Tooltip_Ability_enfos_ls_open_wounds_Description": "减速一名敌人，对其造成伤害的攻击者会根据伤害量恢复生命。",
+    "DOTA_Tooltip_Ability_enfos_ls_feast": "盛宴",
+    "DOTA_Tooltip_Ability_enfos_ls_feast_Description": "攻击造成物理伤害并恢复生命，数值为目标最大生命值的{{hp_damage_percent}}%。击杀会提高本场比赛中的最大生命值。",
+    "DOTA_Tooltip_Ability_enfos_ls_infest": "感染",
+    "DOTA_Tooltip_Ability_enfos_ls_infest_Description": "进入有效宿主体内隐藏并恢复生命。破体而出时对宿主周围造成{{damage}}点魔法伤害。可以控制和吞噬敌方小兵。",
+    "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy": "鬼魂狂热",
+    "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy_Description": "获得{{attack_speed_bonus}}点攻击速度和{{movement_speed_bonus}}%移动速度。",
+    "DOTA_Tooltip_Ability_enfos_ls_infest_shard_description": "感染爆发会施加撕裂伤口。吞噬小兵还会根据其剩余生命值施加持续伤害。",
+    "DOTA_Tooltip_Ability_enfos_ls_infest_scepter_description": "感染可以短暂进入敌方英雄体内并从内部攻击。提高施法距离和生命恢复，降低冷却时间。"
   }
 }

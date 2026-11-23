@@ -2026,6 +2026,19 @@
     "DOTA_Tooltip_Ability_enfos_gyro_afterburner": "Форсаж",
     "DOTA_Tooltip_Ability_enfos_gyro_afterburner_Description": "Урон от атак и способностей даёт суммирующийся бонус скорости передвижения на {{bonus_movespeed_duration}} сек. Попадания по крипам дают вдвое меньший бонус.",
     "DOTA_Tooltip_Ability_enfos_gyro_homing_missile_shard_description": "Самонаводящаяся ракета выпускает Ракетный залп вокруг себя, отдавая приоритет своей цели.",
-    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_scepter_description": "Даёт бортового стрелка, который совершает дополнительные атаки по ближайшим врагам."
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_scepter_description": "Даёт бортового стрелка, который совершает дополнительные атаки по ближайшим врагам.",
+    "npc_dota_hero_life_stealer": "Lifestealer",
+    "DOTA_Tooltip_Ability_enfos_ls_rage": "Ярость",
+    "DOTA_Tooltip_Ability_enfos_ls_rage_Description": "Даёт невосприимчивость к отрицательным эффектам, сопротивление магии и скорость передвижения на {{duration}} сек.",
+    "DOTA_Tooltip_Ability_enfos_ls_open_wounds": "Открытые раны",
+    "DOTA_Tooltip_Ability_enfos_ls_open_wounds_Description": "Замедляет врага. Атакующие его союзники восстанавливают здоровье от наносимого цели урона.",
+    "DOTA_Tooltip_Ability_enfos_ls_feast": "Пир",
+    "DOTA_Tooltip_Ability_enfos_ls_feast_Description": "Атаки наносят физический урон и восстанавливают здоровье в размере {{hp_damage_percent}}% от максимального здоровья цели. Убийства увеличивают максимальное здоровье до конца матча.",
+    "DOTA_Tooltip_Ability_enfos_ls_infest": "Заражение",
+    "DOTA_Tooltip_Ability_enfos_ls_infest_Description": "Прячется в подходящем носителе и восстанавливает здоровье. При выходе наносит {{damage}} магического урона вокруг носителя. Вражеских крипов можно контролировать и поглощать.",
+    "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy": "Бешенство гуля",
+    "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy_Description": "Даёт {{attack_speed_bonus}} к скорости атаки и {{movement_speed_bonus}}% к скорости передвижения.",
+    "DOTA_Tooltip_Ability_enfos_ls_infest_shard_description": "Взрыв Заражения накладывает Открытые раны. Поглощение крипа добавляет периодический урон, зависящий от его оставшегося здоровья.",
+    "DOTA_Tooltip_Ability_enfos_ls_infest_scepter_description": "Заражение ненадолго действует на вражеских героев, атакуя их изнутри. Увеличивает дальность и восстановление здоровья и уменьшает перезарядку."
   }
 }

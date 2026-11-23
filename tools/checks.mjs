@@ -250,6 +250,8 @@ check('hero / ability / localization references', () => {
   const nativeRain = oracleNative.match(/"oracle_rain_of_destiny"\s*\{([^}]*)\}/)?.[1] ?? '';
   const sideGunner = JSON.parse(fs.readFileSync('docs/audit/GYROCOPTER_NATIVE_SOURCE_2026-11-23.json', 'utf8'))
     .definitions.gyrocopter_side_gunner_spawn_ability;
+  const consume = JSON.parse(fs.readFileSync('docs/audit/LIFESTEALER_NATIVE_SOURCE_2026-11-23.json', 'utf8'))
+    .definitions.life_stealer_consume;
   for (const [heroId, hero] of Object.entries(heroes)) {
     for (const [key, ability] of Object.entries(hero)) {
       const verifiedCatch = heroId === 'npc_dota_hero_tidehunter' && key === 'Ability7'
@@ -273,8 +275,12 @@ check('hero / ability / localization references', () => {
       const verifiedSideGunner = heroId === 'npc_dota_hero_gyrocopter' && key === 'Ability6'
         && ability === 'gyrocopter_side_gunner_spawn_ability'
         && sideGunner.IsGrantedByScepter === '1' && sideGunner.MaxLevel === '1';
+      const verifiedConsume = heroId === 'npc_dota_hero_life_stealer' && key === 'Ability6'
+        && ability === 'life_stealer_consume' && consume.AbilityType === 'ABILITY_TYPE_ULTIMATE'
+        && consume.AbilityBehavior.includes('DOTA_ABILITY_BEHAVIOR_HIDDEN')
+        && consume.AbilityBehavior.includes('DOTA_ABILITY_BEHAVIOR_NO_TARGET');
       if (/^Ability\d+$/.test(key) && ability !== 'generic_hidden' && !abilities[ability]
-          && !verifiedCatch && !verifiedMaul && !verifiedDeathSeeker && !verifiedConverge && !verifiedRain && !verifiedSideGunner) throw new Error(`Unknown ability ${ability}`);
+          && !verifiedCatch && !verifiedMaul && !verifiedDeathSeeker && !verifiedConverge && !verifiedRain && !verifiedSideGunner && !verifiedConsume) throw new Error(`Unknown ability ${ability}`);
     }
   }
   for (const lang of languages) {
@@ -310,7 +316,7 @@ check('isolated hero test room', () => {
   if(result.status!==0)throw new Error(result.stderr||result.stdout);
 });
 check('Expansion hero upgrade ownership and lifecycle', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs', 'tools/tests/gyrocopter_native.test.mjs'], { encoding: 'utf8' });
+  const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs', 'tools/tests/gyrocopter_native.test.mjs', 'tools/tests/lifestealer_native.test.mjs'], { encoding: 'utf8' });
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('installed map/theme matches recorded playable version', () => {
@@ -438,10 +444,10 @@ check('Lua ability entrypoints and authoritative hero references', () => {
   }
   const counts={};
   for (const h of Object.values(roster)) counts[h.Role]=(counts[h.Role]||0)+1;
-  const expected = { Tank: 9, Fighter: 9, Carry: 9, Mage: 9, Support: 9 };
+  const expected = { Tank: 9, Fighter: 9, Carry: 10, Mage: 9, Support: 9 };
   if (Object.keys(counts).length !== Object.keys(expected).length ||
       Object.entries(expected).some(([role, count]) => counts[role] !== count)) {
-    throw new Error('Expected 45 heroes with 9 per role');
+    throw new Error('Expected 46 heroes with 10 Carries and 9 per other role');
   }
   for (const [id,a] of Object.entries(abilities)) if (a.BaseClass==='ability_lua') {
     const source=fs.readFileSync('game/scripts/vscripts/'+a.ScriptFile+'.lua','utf8');

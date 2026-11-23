@@ -2026,6 +2026,19 @@
     "DOTA_Tooltip_Ability_enfos_gyro_afterburner": "Afterburner",
     "DOTA_Tooltip_Ability_enfos_gyro_afterburner_Description": "Damaging enemies with attacks or abilities grants stacking movement speed for {{bonus_movespeed_duration}} seconds. Creeps grant half as much movement speed per hit.",
     "DOTA_Tooltip_Ability_enfos_gyro_homing_missile_shard_description": "Homing Missile fires Rocket Barrage around itself, prioritizing its marked target.",
-    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_scepter_description": "Grants Side Gunner, which fires additional attacks at nearby enemies."
+    "DOTA_Tooltip_Ability_enfos_gyro_flak_cannon_scepter_description": "Grants Side Gunner, which fires additional attacks at nearby enemies.",
+    "npc_dota_hero_life_stealer": "Lifestealer",
+    "DOTA_Tooltip_Ability_enfos_ls_rage": "Rage",
+    "DOTA_Tooltip_Ability_enfos_ls_rage_Description": "Grants debuff immunity, magic resistance and movement speed for {{duration}} seconds.",
+    "DOTA_Tooltip_Ability_enfos_ls_open_wounds": "Open Wounds",
+    "DOTA_Tooltip_Ability_enfos_ls_open_wounds_Description": "Slows an enemy and lets attackers heal for a portion of the damage they deal to it.",
+    "DOTA_Tooltip_Ability_enfos_ls_feast": "Feast",
+    "DOTA_Tooltip_Ability_enfos_ls_feast_Description": "Attacks deal physical damage and heal for {{hp_damage_percent}}% of the target’s maximum health. Kills grant maximum health for this match.",
+    "DOTA_Tooltip_Ability_enfos_ls_infest": "Infest",
+    "DOTA_Tooltip_Ability_enfos_ls_infest_Description": "Enters a valid host, regenerating health while hidden inside. Emerge to deal {{damage}} magical damage around the host. Enemy creeps can be controlled and consumed.",
+    "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy": "Ghoul Frenzy",
+    "DOTA_Tooltip_Ability_enfos_ls_ghoul_frenzy_Description": "Grants {{attack_speed_bonus}} attack speed and {{movement_speed_bonus}}% movement speed.",
+    "DOTA_Tooltip_Ability_enfos_ls_infest_shard_description": "The Infest burst spreads Open Wounds. Consuming a creep adds damage over time based on its remaining health.",
+    "DOTA_Tooltip_Ability_enfos_ls_infest_scepter_description": "Infest can briefly target enemy heroes, attacking them from inside. Increases range and regeneration and reduces its cooldown."
   }
 }
