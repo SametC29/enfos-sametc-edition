@@ -1,0 +1,286 @@
+{
+  "observedDate": "2026-11-23",
+  "build": {
+    "ClientVersion": "6989",
+    "ServerVersion": "6989",
+    "ProductName": "dota2_workshop",
+    "appID": "570",
+    "ServerAppID": "373310",
+    "CustomGameServerAppID": "471280",
+    "ToolsAppID": "316570",
+    "SourceRevision": "11264029",
+    "VersionDate": "Nov 20 2026",
+    "VersionTime": "16:33:21"
+  },
+  "source": "scripts/npc/heroes/npc_dota_hero_queenofpain.txt",
+  "status": "FILE_VERIFIED_NOT_ENGINE_VERIFIED",
+  "sha256": "1881db80c277b972abd61503c2f42d8c00dc0fce45aa729f536f617c72420aee",
+  "archiveSha256": "0df35e1daa5b7971f6a37b50bc9d1925f28628755ca425dea67a37a472f0a3c0",
+  "archiveNormalization": "CRLF_TO_LF_ONLY",
+  "fields": {
+    "Model": "models/heroes/queenofpain/queenofpain.vmdl",
+    "SoundSet": "Hero_QueenOfPain",
+    "Enabled": "1",
+    "HeroUnlockOrder": "1",
+    "Role": "Carry,Nuker,Escape",
+    "Rolelevels": "1,3,3",
+    "Complexity": "2",
+    "Team": "Bad",
+    "HeroID": "39",
+    "HeroOrderID": "51",
+    "ModelScale": "0.840000",
+    "VersusScale": "0.84",
+    "LoadoutScale": "0.84",
+    "SpectatorLoadoutScale": "0.91",
+    "HeroGlowColor": "175 41 128",
+    "CMEnabled": "1",
+    "PickSound": "queenofpain_pain_spawn_04",
+    "BanSound": "queenofpain_pain_anger_03",
+    "NameAliases": "qop;Akasha",
+    "workshop_guide_name": "Queen of Pain",
+    "new_player_enable": "1",
+    "SimilarHeroes": "25,21,13",
+    "LastHitChallengeRival": "npc_dota_hero_vengefulspirit",
+    "HeroSelectSoundEffect": "Hero_QueenOfPain.Pick",
+    "GibType": "default",
+    "Ability1": "queenofpain_shadow_strike",
+    "Ability2": "queenofpain_blink",
+    "Ability3": "queenofpain_scream_of_pain",
+    "Ability4": "queenofpain_succubus",
+    "Ability5": "generic_hidden",
+    "Ability6": "queenofpain_sonic_wave",
+    "Ability10": "special_bonus_unique_queen_of_pain_1",
+    "Ability11": "special_bonus_strength_7",
+    "Ability12": "special_bonus_unique_queen_of_pain_4",
+    "Ability13": "special_bonus_attack_damage_35",
+    "Ability14": "special_bonus_unique_queen_of_pain_2",
+    "Ability15": "special_bonus_unique_queen_of_pain_3",
+    "Ability16": "special_bonus_unique_queen_of_pain_6",
+    "Ability17": "special_bonus_unique_queen_of_pain_7",
+    "ArmorPhysical": "0",
+    "AttackCapabilities": "DOTA_UNIT_CAP_RANGED_ATTACK",
+    "AttackDamageMin": "26",
+    "AttackDamageMax": "32",
+    "AttackRate": "1.500000",
+    "AttackAnimationPoint": "0.560000",
+    "AttackAcquisitionRange": "800",
+    "AttackRange": "550",
+    "ProjectileModel": "particles/units/heroes/hero_queenofpain/queen_base_attack.vpcf",
+    "ProjectileSpeed": "1500",
+    "AttributePrimary": "DOTA_ATTRIBUTE_INTELLECT",
+    "AttributeBaseStrength": "20",
+    "AttributeStrengthGain": "2.4",
+    "AttributeBaseAgility": "20",
+    "AttributeAgilityGain": "2.5",
+    "AttributeBaseIntelligence": "25",
+    "AttributeIntelligenceGain": "3.7",
+    "MovementSpeed": "290",
+    "HasAggressiveStance": "1",
+    "particle_folder": "particles/units/heroes/hero_queenofpain",
+    "GameSoundsFile": "soundevents/game_sounds_heroes/game_sounds_queenofpain.vsndevts",
+    "VoiceFile": "soundevents/voscripts/game_sounds_vo_queenofpain.vsndevts"
+  },
+  "definitions": {
+    "queenofpain_shadow_strike": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET",
+      "AbilityUnitTargetTeam": "DOTA_UNIT_TARGET_TEAM_ENEMY",
+      "AbilityUnitTargetType": "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "SpellDispellableType": "SPELL_DISPELLABLE_YES",
+      "FightRecapLevel": "1",
+      "AbilitySound": "Hero_QueenOfPain.ShadowStrike",
+      "HasScepterUpgrade": "1",
+      "AbilityCastRange": "450 500 550 600",
+      "AbilityCastPoint": "0.3",
+      "AbilityCooldown": "11 9 7 5",
+      "AbilityManaCost": "100 105 110 115",
+      "AbilityValues": {
+        "strike_damage": {
+          "value": "50 80 110 140"
+        },
+        "duration_damage": "25 50 75 100",
+        "movement_slow": "-25 -35 -45 -55",
+        "projectile_speed": "900",
+        "attack_speed": {
+          "special_bonus_unique_queen_of_pain_1": "+35"
+        },
+        "damage_interval": {
+          "value": "3.0",
+          "special_bonus_unique_queen_of_pain_4": "-1"
+        },
+        "duration_heal": {
+          "value": "0"
+        },
+        "generate_scream": {
+          "value": "0",
+          "special_bonus_scepter": "+1"
+        },
+        "aoe_radius": {
+          "value": "0",
+          "special_bonus_scepter": "+300",
+          "affected_by_aoe_increase": "1"
+        },
+        "duration": "13"
+      },
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_1"
+    },
+    "queenofpain_blink": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES | DOTA_ABILITY_BEHAVIOR_OVERSHOOT",
+      "AbilitySound": "Hero_QueenOfPain.Blink_in",
+      "HasShardUpgrade": "1",
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_2",
+      "AbilityCastRange": "1075 1150 1225 1300",
+      "AbilityCastPoint": "0.33 0.33 0.33 0.33",
+      "AbilityManaCost": "65",
+      "AbilityValues": {
+        "min_blink_range": "200",
+        "shard_damage": {
+          "special_bonus_shard": "125"
+        },
+        "shard_duration": {
+          "special_bonus_shard": "1.75"
+        },
+        "shard_aoe": {
+          "special_bonus_shard": "300",
+          "affected_by_aoe_increase": "1"
+        },
+        "AbilityCooldown": {
+          "value": "12.0 10.0 8.0 6.0",
+          "special_bonus_unique_queen_of_pain_6": "-2"
+        }
+      }
+    },
+    "queenofpain_scream_of_pain": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "AbilitySound": "Hero_QueenOfPain.ScreamOfPain",
+      "AbilityCastRange": "0",
+      "AbilityCastPoint": "0.0 0.0 0.0 0.0",
+      "AbilityManaCost": "120",
+      "AbilityValues": {
+        "AbilityCooldown": {
+          "value": "7.5 7 6.5 6"
+        },
+        "area_of_effect": {
+          "value": "600",
+          "affected_by_aoe_increase": "1"
+        },
+        "projectile_speed": "900",
+        "damage": {
+          "value": "90 175 260 345",
+          "special_bonus_unique_queen_of_pain_2": "+100"
+        },
+        "damage_reflected_to_self": "25.0"
+      },
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_3",
+      "AbilityCastGestureSlot": "DEFAULT"
+    },
+    "queenofpain_sonic_wave": {
+      "AbilityType": "ABILITY_TYPE_ULTIMATE",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_DIRECTIONAL | DOTA_ABILITY_BEHAVIOR_POINT",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_YES",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_PURE",
+      "FightRecapLevel": "2",
+      "AbilitySound": "Hero_QueenOfPain.SonicWave",
+      "AbilityCastRange": "700",
+      "AbilityCastPoint": "0.452 0.452 0.452",
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_4",
+      "AbilityManaCost": "250 400 550",
+      "AbilityValues": {
+        "starting_aoe": {
+          "value": "100"
+        },
+        "distance": {
+          "value": "900"
+        },
+        "final_aoe": {
+          "value": "450",
+          "affected_by_aoe_increase": "1"
+        },
+        "speed": "900",
+        "damage": {
+          "value": "325 455 585",
+          "special_bonus_unique_queen_of_pain_7": "+215"
+        },
+        "tick_rate": "0.1",
+        "knockback_distance": {
+          "value": "350",
+          "affected_by_aoe_increase": "1"
+        },
+        "knockback_duration": "1.4",
+        "AbilityCooldown": {
+          "value": "105 90 75",
+          "special_bonus_unique_queen_of_pain_3": "-40"
+        }
+      }
+    },
+    "queenofpain_masochist": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_INNATE_UI",
+      "MaxLevel": "1",
+      "Innate": "1",
+      "AbilityValues": {
+        "spell_amplification": "14",
+        "damage_reflected_to_self": "21.0"
+      }
+    },
+    "queenofpain_succubus": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_INNATE_UI",
+      "MaxLevel": "1",
+      "Innate": "1",
+      "IsBreakable": "1",
+      "AbilityValues": {
+        "spell_lifesteal": {
+          "value": "3.0"
+        },
+        "close_radius": {
+          "value": "150",
+          "affected_by_aoe_increase": "1"
+        },
+        "max_radius": {
+          "value": "800",
+          "affected_by_aoe_increase": "1"
+        },
+        "spell_lifesteal_close": {
+          "value": "17.0"
+        },
+        "lifesteal_reflected": {
+          "value": "0"
+        }
+      }
+    },
+    "queenofpain_bondage": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "MaxLevel": "1",
+      "IsBreakable": "1",
+      "Innate": "1",
+      "AbilityValues": {
+        "spell_reflect_pct": "20.0",
+        "radius": {
+          "value": "1200",
+          "affected_by_aoe_increase": "1"
+        }
+      }
+    }
+  },
+  "verifiedAssets": [
+    "models/heroes/queenofpain/queenofpain.vmdl_c",
+    "soundevents/game_sounds_heroes/game_sounds_queenofpain.vsndevts_c",
+    "soundevents/voscripts/game_sounds_vo_queenofpain.vsndevts_c",
+    "panorama/images/spellicons/queenofpain_shadow_strike_png.vtex_c",
+    "panorama/images/spellicons/queenofpain_blink_png.vtex_c",
+    "panorama/images/spellicons/queenofpain_scream_of_pain_png.vtex_c",
+    "panorama/images/spellicons/queenofpain_sonic_wave_png.vtex_c",
+    "panorama/images/spellicons/leoric_lifesteal_aura_png.vtex_c"
+  ],
+  "unavailableNativeIcons": [
+    "panorama/images/spellicons/queenofpain_succubus_png.vtex_c"
+  ],
+  "passiveIcon": "leoric_lifesteal_aura",
+  "particleFolder": "particles/units/heroes/hero_queenofpain",
+  "particleEntries": 128,
+  "localizationEvidence": "\t\t\"DOTA_Tooltip_ability_queenofpain_shadow_strike\"\t\t\t\t\t\t\t\t\"Shadow Strike\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_shadow_strike_Description\"\t\t\t\t\t\"Hurls a poisoned dagger which deals large initial damage, and then deals damage over time. The poisoned unit has its movement speed slowed for %duration% seconds.  An instance of damage is dealt every %damage_interval% seconds.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_shadow_strike_scepter_Description\"\t\t\t\"Causes Shadow Strike to become a %aoe_radius% AoE Spell. When Shadow Strike ends or is re-applied to an enemy Hero, the target emits a Scream of Pain, hitting any nearby enemies.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_shadow_strike_Note0\"\t\t\t\t\t\t\t\"The affected unit slowly regains its original movement speed every second during the duration.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_shadow_strike_Note1\"\t\t\t\t\t\t\t\"Units afflicted by Shadow Strike can be denied by their allies when their HP drops below 25% of their maximum health.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_blink\"\t\t\t\t\t\t\t\t\t\t\"Blink\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_blink_Description\"\t\t\t\t\t\t\t\"Short distance teleportation that allows Queen of Pain to move in and out of combat.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_blink_shard_description\"\t\t\t\t\t\t\"Releases a sonic boom when Queen of Pain blinks, at both her starting and ending locations. Deals %shard_damage% damage in a %shard_aoe% AoE and silences the target for %shard_duration% seconds.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_blink_Note0\"\t\t\t\t\t\t\t\t\t\"You can use Blink to dodge incoming projectiles.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_scream_of_pain\"\t\t\t\t\t\t\t\t\"Scream Of Pain\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_scream_of_pain_Description\"\t\t\t\t\t\"The Queen of Pain lets loose a piercing scream around her, damaging nearby enemies.<br><br>%damage_reflected_to_self%%% of the damage dealt to heroes is reflected back to her.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_scream_of_pain_Note0\"\t\t\t\t\t\t\t\"Scream Of Pain will hit invisible units.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_scream_of_pain_Note1\"\t\t\t\t\t\t\t\"Scream Of Pain cannot be disjointed.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_scream_of_pain_Note2\"\t\t\t\t\t\t\t\"Damage to illusions is not reflected. Damage reflected is before reduction and non-lethal.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_scream_of_pain_Note3\"\t\t\t\t\t\t\t\"Reflected damage does not provide any lifesteal and cannot be reflected.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_sonic_wave\"\t\t\t\t\t\t\t\t\t\"Sonic Wave\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_sonic_wave_Description\"\t\t\t\t\t\t\"Creates a gigantic wave of sound in front of Queen of Pain, dealing heavy damage to all enemy units in its wake and pushing them back.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_sonic_wave_Note0\"\t\t\t\t\t\t\t\t\"Sonic Wave can hit units up to 1150 units away.\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_succubus\"\t\t\t\t\t\t\t\t\"Succubus\"\n\t\t\"DOTA_Tooltip_ability_queenofpain_succubus_Description\"\t\t\t\t\t\"All sources of Spell Lifesteal also apply to Pure Damage. Queen of Pain gains Spell Lifesteal that increases with proximity to her enemies. Lifesteal is at its maximum when the enemy is %close_radius% units or closer to her and at its minimum when the enemy is %max_radius% units or further from her.\"",
+  "runtime": "PENDING_OWNER_DOTA"
+}
