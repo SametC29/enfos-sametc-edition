@@ -40,6 +40,19 @@ counts do not certify engine behavior. Initial integration fixes supplied the
 mock's verified server base-intellect API and conformed the new Edda declaration
 to the existing structural validator. No passing test was used as Dota evidence.
 
+Committed-source verification: detached worktree at
+`204cd06ea1a8e3970273cbc139f2652f90bfb08b` also passed the complete
+`npm run check` with exit0 and zero failed checks, independently of the owner's
+uncommitted Lich changes. The first clean-worktree run could not complete three
+map-dependent checks because compiled map/theme assets are Git-ignored. All ten
+dependencies were then verified against the committed SHA256 manifest and copied
+unchanged into the temporary worktree; tracked source remained clean. The rerun
+passed, including297 existing hero-kit regressions,280 primary-slot inventory,
+179 modifier smoke checks,25 expansion regressions, wave pressure and12 native
+Boss source audits. Local logs: `%TEMP%/enfos-56-clean-check.txt` (missing local
+map dependencies) and `%TEMP%/enfos-56-clean-check-with-map.txt` (exit0). This
+validates the saved source with required local assets, not Dota runtime behavior.
+
 Important boundaries: Magnus Skewer, Disruptor Glimpse and Spectre's targeted
 Dagger/Shadow Step add BASIC metadata, with actual C++ creature paths pending.
 Bloodseeker Thirst and Spectre Haunt retain native hero scope. Queen of Pain uses
