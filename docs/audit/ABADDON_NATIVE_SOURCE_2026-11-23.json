@@ -1,0 +1,326 @@
+{
+  "observedDate": "2026-11-23",
+  "build": {
+    "ClientVersion": "6989",
+    "ServerVersion": "6989",
+    "ProductName": "dota2_workshop",
+    "appID": "570",
+    "ServerAppID": "373310",
+    "CustomGameServerAppID": "471280",
+    "ToolsAppID": "316570",
+    "SourceRevision": "11264029",
+    "VersionDate": "Nov 20 2026",
+    "VersionTime": "16:33:21"
+  },
+  "source": "scripts/npc/heroes/npc_dota_hero_abaddon.txt",
+  "status": "FILE_VERIFIED_NOT_ENGINE_VERIFIED",
+  "sha256": "5fb70fdb7db03d3002bd1bd1c7fe741b1ff3f01845a988e1e4d3a5c58d5794f6",
+  "archiveSha256": "e2c7f0eee31021106050510ec2bedc80c63f0180638786cae15fc4f644c91d56",
+  "archiveNormalization": "CRLF_TO_LF_ONLY",
+  "fields": {
+    "Model": "models/heroes/abaddon/abaddon.vmdl",
+    "SoundSet": "Hero_Abaddon",
+    "Enabled": "1",
+    "Role": "Support,Carry,Durable",
+    "Rolelevels": "2,1,2",
+    "Complexity": "1",
+    "Team": "Bad",
+    "HeroID": "102",
+    "HeroOrderID": "102",
+    "ModelScale": "0.780000",
+    "VersusScale": "0.78",
+    "LoadoutScale": "0.78",
+    "SpectatorLoadoutScale": "0.72",
+    "NameAliases": "Abaddon",
+    "workshop_guide_name": "Abaddon",
+    "PickSound": "abaddon_abad_spawn_01",
+    "BanSound": "abaddon_abad_anger_07",
+    "NoCombine": "1",
+    "CMEnabled": "1",
+    "new_player_enable": "1",
+    "SimilarHeroes": "57,99,104",
+    "LastHitChallengeRival": "npc_dota_hero_chaos_knight",
+    "HeroSelectSoundEffect": "Hero_Abaddon.Pick",
+    "GibType": "ethereal",
+    "GibTintColor": "76 147 148 255",
+    "Ability1": "abaddon_death_coil",
+    "Ability2": "abaddon_aphotic_shield",
+    "Ability3": "abaddon_frostmourne",
+    "Ability4": "abaddon_withering_mist",
+    "Ability5": "generic_hidden",
+    "Ability6": "abaddon_borrowed_time",
+    "Ability10": "special_bonus_unique_abaddon_5",
+    "Ability11": "special_bonus_unique_abaddon_7",
+    "Ability12": "special_bonus_unique_abaddon_6",
+    "Ability13": "special_bonus_unique_abaddon_borrowed_time_cd",
+    "Ability14": "special_bonus_unique_abaddon",
+    "Ability15": "special_bonus_unique_abaddon_4",
+    "Ability16": "special_bonus_unique_abaddon_3",
+    "Ability17": "special_bonus_unique_abaddon_2",
+    "ArmorPhysical": "-1",
+    "AttackCapabilities": "DOTA_UNIT_CAP_MELEE_ATTACK",
+    "AttackDamageMin": "22",
+    "AttackDamageMax": "32",
+    "BaseAttackSpeed": "100",
+    "AttackRate": "1.500000",
+    "AttackAnimationPoint": "0.560000",
+    "AttackAcquisitionRange": "600",
+    "AttackRange": "150",
+    "AttributePrimary": "DOTA_ATTRIBUTE_ALL",
+    "AttributeBaseStrength": "21",
+    "AttributeStrengthGain": "2.6",
+    "AttributeBaseAgility": "22",
+    "AttributeAgilityGain": "1.5",
+    "AttributeBaseIntelligence": "19",
+    "AttributeIntelligenceGain": "2.0",
+    "StatusManaRegen": "0",
+    "StatusHealthRegen": "1",
+    "MovementSpeed": "325",
+    "MovementTurnRate": "0.600000",
+    "HasAggressiveStance": "1",
+    "particle_folder": "particles/units/heroes/hero_abaddon",
+    "GameSoundsFile": "soundevents/game_sounds_heroes/game_sounds_abaddon.vsndevts",
+    "VoiceFile": "soundevents/voscripts/game_sounds_vo_abaddon.vsndevts"
+  },
+  "definitions": {
+    "abaddon_death_coil": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET",
+      "AbilityUnitTargetTeam": "DOTA_UNIT_TARGET_TEAM_BOTH",
+      "AbilityUnitTargetType": "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_CREEP",
+      "SpellImmunityType": "SPELL_IMMUNITY_ALLIES_YES_ENEMIES_NO",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "FightRecapLevel": "1",
+      "AbilitySound": "Hero_Abaddon.DeathCoil.Cast",
+      "HasScepterUpgrade": "1",
+      "AbilityCastPoint": "0.25",
+      "AbilityCooldown": "8 7 6 5",
+      "AbilityManaCost": "50 55 60 65",
+      "AbilityValues": {
+        "AbilityCastRange": {
+          "value": "625",
+          "special_bonus_unique_abaddon_7": "+125"
+        },
+        "self_damage_pct": {
+          "value": "40"
+        },
+        "missile_speed": "1300",
+        "damage_heal": {
+          "value": "95 170 245 320"
+        },
+        "effect_radius": {
+          "value": "0",
+          "special_bonus_scepter": "+400",
+          "affected_by_aoe_increase": "1"
+        },
+        "perform_attack": {
+          "value": "0",
+          "special_bonus_scepter": "1"
+        },
+        "potency": {
+          "value": "0",
+          "special_bonus_scepter": "80"
+        },
+        "damage_percentage_on_perform_attack": {
+          "value": "0",
+          "special_bonus_scepter": "+100"
+        },
+        "duration": {
+          "value": "0.7 0.8 0.9 1.0"
+        },
+        "movement_speed_pct": {
+          "value": "60"
+        }
+      },
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_1"
+    },
+    "abaddon_aphotic_shield": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET",
+      "AbilityUnitTargetTeam": "DOTA_UNIT_TARGET_TEAM_FRIENDLY",
+      "AbilityUnitTargetType": "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC",
+      "AbilityUnitTargetFlags": "DOTA_UNIT_TARGET_FLAG_NOT_MAGIC_IMMUNE_ALLIES",
+      "SpellImmunityType": "SPELL_IMMUNITY_ALLIES_NO",
+      "SpellDispellableType": "SPELL_DISPELLABLE_YES",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "FightRecapLevel": "1",
+      "AbilitySound": "Hero_Abaddon.AphoticShield.Cast",
+      "HasShardUpgrade": "1",
+      "AbilityCastRange": "550",
+      "AbilityCastPoint": "0.3",
+      "AbilityManaCost": "110 120 130 140",
+      "AbilityValues": {
+        "AbilityCooldown": {
+          "value": "12 10 8 6"
+        },
+        "duration": {
+          "value": "12.0"
+        },
+        "radius": {
+          "value": "675",
+          "affected_by_aoe_increase": "1"
+        },
+        "damage_absorb": {
+          "value": "120 150 180 210",
+          "special_bonus_unique_abaddon": "+80",
+          "DamageTypeTooltip": "DAMAGE_TYPE_NONE"
+        },
+        "absorb_to_damage": {
+          "value": "0",
+          "special_bonus_shard": "75"
+        },
+        "absorb_damage_aoe": {
+          "value": "0",
+          "special_bonus_shard": "675",
+          "affected_by_aoe_increase": "1",
+          "CalculateSpellDamageTooltip": "0",
+          "DamageTypeTooltip": "DAMAGE_TYPE_NONE"
+        },
+        "AbilityCharges": {
+          "value": "0",
+          "special_bonus_unique_abaddon_2": "+2"
+        },
+        "AbilityChargeRestoreTime": {
+          "value": "12 10 8 6"
+        }
+      },
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_2"
+    },
+    "abaddon_withering_mist": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI",
+      "MaxLevel": "1",
+      "Innate": "1",
+      "IsBreakable": "1",
+      "AbilityValues": {
+        "min_heal_reduction_pct": {
+          "value": "10.0",
+          "special_bonus_unique_abaddon_6": "+10"
+        },
+        "max_heal_reduction_pct": {
+          "value": "40.0",
+          "hero_levelup": "+1.0",
+          "special_bonus_unique_abaddon_6": "+10"
+        },
+        "duration": "5.0"
+      }
+    },
+    "abaddon_frostmourne": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "SpellDispellableType": "SPELL_DISPELLABLE_YES",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "MaxLevel": "4",
+      "IsBreakable": "1",
+      "AbilityValues": {
+        "curse_duration": "3.0",
+        "curse_slow": "10 15 20 25",
+        "curse_attack_speed": {
+          "value": "15 20 25 30",
+          "special_bonus_unique_abaddon_3": "+50"
+        },
+        "curse_self_attack_speed": {
+          "value": "22.5 30 37.5 45",
+          "special_bonus_unique_abaddon_3": "+75"
+        },
+        "curse_self_attack_speed_multiplier_tooltip_only": "1.5",
+        "curse_dps": {
+          "value": "12 20 28 36",
+          "special_bonus_unique_abaddon_5": "+25"
+        },
+        "tower_dps_penalty_pct": "100",
+        "curse_interval": "0.5"
+      }
+    },
+    "abaddon_borrowed_time": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_PSEUDO_QUEUE",
+      "AbilityType": "ABILITY_TYPE_ULTIMATE",
+      "SpellDispellableType": "SPELL_DISPELLABLE_NO",
+      "FightRecapLevel": "2",
+      "AbilitySound": "Hero_Abaddon.BorrowedTime",
+      "IsBreakable": "1",
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_4",
+      "AbilityCastGestureSlot": "ABSOLUTE",
+      "AbilityManaCost": "0 0 0",
+      "AbilityValues": {
+        "AbilityCooldown": {
+          "value": "85 75 65",
+          "special_bonus_unique_abaddon_borrowed_time_cd": "-10"
+        },
+        "hp_threshold": "400",
+        "duration": {
+          "value": "4.0 5.0 6.0",
+          "special_bonus_unique_abaddon_4": "+2"
+        },
+        "immolate_damage": {
+          "special_bonus_unique_abaddon_immolation": "+100"
+        },
+        "immolate_aoe": {
+          "special_bonus_unique_abaddon_immolation": "+400",
+          "affected_by_aoe_increase": "1"
+        },
+        "immolate_tick": ".25"
+      }
+    },
+    "special_bonus_unique_abaddon": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "special_bonus_unique_abaddon_2": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "special_bonus_unique_abaddon_3": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "special_bonus_unique_abaddon_4": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "special_bonus_unique_abaddon_5": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+    },
+    "special_bonus_unique_abaddon_6": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "special_bonus_unique_abaddon_7": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "special_bonus_unique_abaddon_immolation": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    }
+  },
+  "verifiedAssets": [
+    "models/heroes/abaddon/abaddon.vmdl_c",
+    "soundevents/game_sounds_heroes/game_sounds_abaddon.vsndevts_c",
+    "soundevents/voscripts/game_sounds_vo_abaddon.vsndevts_c",
+    "panorama/images/spellicons/abaddon_death_coil_png.vtex_c",
+    "panorama/images/spellicons/abaddon_aphotic_shield_png.vtex_c",
+    "panorama/images/spellicons/abaddon_frostmourne_png.vtex_c",
+    "panorama/images/spellicons/abaddon_borrowed_time_png.vtex_c",
+    "panorama/images/spellicons/abaddon_withering_mist_png.vtex_c"
+  ],
+  "particleFolder": "particles/units/heroes/hero_abaddon",
+  "particleEntries": 137,
+  "localizationEvidence": "\t\t\"DOTA_Tooltip_ability_abaddon_death_coil\"\t\t\t\t\t\"Mist Coil\"\n\t\t\"DOTA_Tooltip_ability_abaddon_death_coil_Description\"\t\t\"Abaddon releases a coil of deathly mist at the cost of Abaddon's health. Friendly units are healed and have their movement speed increased. Enemy units are damaged and slowed.<br><br>Health cost is %self_damage_pct%%% of the Damage/Heal amount.\"\n\t\t\"DOTA_Tooltip_ability_abaddon_death_coil_Note0\"\t\t\t\t\"Abaddon can not kill himself with this skill.\"\n\t\t\"DOTA_Tooltip_ability_abaddon_death_coil_Note1\"\t\t\t\t\"Mist Coil's health cost will damage Aphotic Shield and other barriers before using Abaddon's health.\"\n\t\t\"DOTA_Tooltip_ability_abaddon_death_coil_scepter_Description\"\t\"Mist Coil affects all units in a %effect_radius% radius around the target.<br><br>When Mist Coil hits enemies, Abaddon deals %damage_percentage_on_perform_attack%%% of his attack damage and applies on-hit effects with %potency%%% Item Potency.\"\n\t\t\"DOTA_Tooltip_ability_abaddon_aphotic_shield\"\t\t\t\t\"Aphotic Shield\"\n\t\t\"DOTA_Tooltip_ability_abaddon_aphotic_shield_Description\"\t\"Summons dark energies around an ally unit, dispelling them and creating an all damage barrier that absorbs a set amount of damage before expiring. When the barrier is destroyed it will burst and deal damage equal to the amount it could absorb to an area around it.\\n\\nDISPEL TYPE: Strong Dispel\"\t\t\n\t\t\"DOTA_Tooltip_ability_abaddon_aphotic_shield_Shard_Description\"\t\"%absorb_to_damage%%% of absorbed damage is dealt to nearby enemies.\"\n\t\t\"DOTA_Tooltip_ability_abaddon_aphotic_shield_Note0\"\t\t\t\"The max damage is always dealt whether the barrier is destroyed by expiring or absorbing damage.\"\n\t\t\"DOTA_Tooltip_ability_abaddon_aphotic_shield_Note1\"\t\t\t\"The explosion does not damage units hidden by the fog of war.\"\n\t\t\"DOTA_Tooltip_ability_abaddon_withering_mist\"\t\t\t\t\"Withering Mist\"\n\t\t\"DOTA_Tooltip_ability_abaddon_withering_mist_Description\"\t\"Damaging enemies reduces their Health Restoration for %duration%s. The lower the enemy's HP, the stronger the Health restoration reduction effect. Minimum effect of %min_heal_reduction_pct%%% at full health. Maximum effect at zero health.<br><br>Does not apply from item damage.\"\n\t\t\"DOTA_Tooltip_ability_abaddon_frostmourne\"\t\t\t\t\t\"Curse of Avernus\"\n\t\t\"DOTA_Tooltip_ability_abaddon_frostmourne_Description\"\t\t\"Abaddon strikes an enemy, affecting them by a chilling curse, slowing them, causing them to take damage over time, and all attacks against them gain an attack speed boost. Abaddon gains %curse_self_attack_speed_multiplier_tooltip_only%x the attack speed boost. Damage over time component to buildings is reduced by %tower_dps_penalty_pct%%%.\"\n\t\t\"DOTA_Tooltip_ability_abaddon_borrowed_time\"\t\t\t\t\"Borrowed Time\"\n\t\t\"DOTA_Tooltip_ability_abaddon_borrowed_time_Description\"\t\"When activated, dispels you and all damage dealt to you will heal instead of harm. If the ability is not on cooldown, it will automatically activate if your health falls below %hp_threshold%.\\n\\nDISPEL TYPE: Strong Dispel\"\n\t\t\"DOTA_Tooltip_ability_abaddon_borrowed_time_Note0\"\t\t\"Borrowed Time can be manually activated while Abaddon is disabled, but not while silenced.  The passive activation can still occur while silenced.\"\n\t\t\"DOTA_Tooltip_ability_abaddon_borrowed_time_Note1\"\t\t\"Aphotic Shield does not block any damage to Abaddon when Borrowed Time is active, allowing him to heal.\"\n\t\t\"DOTA_Tooltip_ability_abaddon_borrowed_time_Note2\"\t\t\"Break prevents Borrowed Time from automatically activating.\"",
+  "externalReferences": [
+    {
+      "url": "https://www.dota2.com/patches/7.42069666",
+      "result": "Official search extract confirms current Mist Coil Scepter attack/AoE and Withering Mist changes. Installed KV/localization primary."
+    },
+    {
+      "source": "WORLD OF DOTA 2880603428 npc_heroes_custom.txt:1815",
+      "result": "Reference search assigns native Withering Mist beside custom kit. Exact version/license not established, nothing imported. Does not certify paid aliases."
+    }
+  ],
+  "runtime": "PENDING_OWNER_DOTA"
+}
