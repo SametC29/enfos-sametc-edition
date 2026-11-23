@@ -69,13 +69,14 @@ end
 --------------------------------------------------------------------------------
 -- Apply Damage (Leak or Overflow)
 --------------------------------------------------------------------------------
-function LifeCore:ApplyDamage(team, damage, reason, unitName)
+function LifeCore:ApplyDamage(team, damage, reason, unitName, unit)
 	if self.isGameOver then return end
 	if damage <= 0 then return end
 
 	local current = self.life[team] or 0
 	local newLife = math.max(0, current - damage)
 	self.life[team] = newLife
+	require("stats/match_report"):LifeDamage(team, current - newLife, unit)
 
 	Log:Warn("life_core", "LEAK! Team %s lost %d Life (Reason: %s, Unit: %s). Remaining: %d",
 		tostring(team), damage, tostring(reason or "leak"), tostring(unitName or "unknown"), newLife)
@@ -97,13 +98,15 @@ function LifeCore:ProcessLeak(unit, team)
 	if not unit or unit:IsNull() then return end
 	if unit.enfosLeaked then return end
 	unit.enfosLeaked = true
+	-- Count the terminal leak before Life damage can finalize the report.
+	require("stats/match_report"):UnitRemoved(unit, "leaked")
 
 	local unitName = unit:GetUnitName()
 	local damage = unit.isBoss and WaveDefinitions.LEAK_PENALTIES.boss or WaveDefinitions:GetLeakPenalty(unitName)
 
 	-- Apply the authoritative Life penalty
 	if damage > 0 then
-		self:ApplyDamage(team, damage, "creep_reached_core", unitName)
+		self:ApplyDamage(team, damage, "creep_reached_core", unitName, unit)
 	else
 		Log:Info("life_core", "Summoned unit %s reached core without Life penalty.", unitName)
 	end
@@ -156,16 +159,19 @@ function LifeCore:CheckGameOver()
 		-- Draw (extremely rare)
 		self.isGameOver = true
 		Log:Warn("life_core", "MATCH END: Draw! Both teams reached 0 Life.")
+		require("stats/match_report"):Finish("draw", 0)
 		GameRules:SetGameWinner(DOTA_TEAM_GOODGUYS or 2)
 	elseif goodLife <= 0 then
 		self.isGameOver = true
 		Log:Warn("life_core", "MATCH END: Radiant eliminated! Dire wins.")
+		require("stats/match_report"):Finish("elimination", DOTA_TEAM_BADGUYS or 3)
 		GameRules:SetGameWinner(DOTA_TEAM_BADGUYS or 3)
 	elseif badLife <= 0 then
 		-- Waves already decide which teams receive hostiles. Resolve zero Life
 		-- symmetrically, even if a defender disconnected during the wave.
 		self.isGameOver = true
 		Log:Warn("life_core", "MATCH END: Dire eliminated! Radiant wins.")
+		require("stats/match_report"):Finish("elimination", DOTA_TEAM_GOODGUYS or 2)
 		GameRules:SetGameWinner(DOTA_TEAM_GOODGUYS or 2)
 	end
 end

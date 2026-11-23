@@ -1,3 +1,12 @@
+## 2026-11-23 match summary, measured balance, then four more heroes
+
+Owner selected the numbered match-summary and data-driven balance proposals,
+followed by four additional heroes (44 to 48). Implement these in that order.
+The next four hero identities are open. Match-only summary and schema-versioned
+local console metrics are implemented in source. Actual Dota/UI acceptance and
+fresh match evidence for numerical tuning remain pending.
+[Implementation and acceptance](audit/MATCH_SUMMARY_BALANCE_2026-11-23.md).
+
 ## 2026-10-25 owner starts four-hero expansion
 
 The active owner goal preserves the existing40 heroes and adds four, starting

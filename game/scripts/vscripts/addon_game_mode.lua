@@ -332,6 +332,7 @@ function Activate()
 	GameRules.EnfosSametC:InitGameMode()
 	print("[ENFOS_BOOT] game mode initialized")
 	WaveManager:Init()
+	require("stats/match_report"):Init()
 	require('tools/hero_test_room'):Init()
 	print("[ENFOS_BOOT] wave manager initialized")
 	-- Register setup input and publish the first setup snapshot before optional

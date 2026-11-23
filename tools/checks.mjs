@@ -408,6 +408,10 @@ check('scoreboard stats regressions',()=>{
  const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','tests/scoreboard_regressions.lua'],{encoding:'utf8'});
  if(r.status!==0||r.stderr||!r.stdout.includes('Scoreboard regression tests passed'))throw Error(r.stderr||r.stdout);
 });
+check('match summary and terminal-event regressions', () => {
+  const result = spawnSync(process.execPath, ['--test', 'tools/tests/match_report.test.mjs', 'tools/tests/match_balance_report.test.mjs'], {encoding: 'utf8'});
+  if (result.status !== 0) throw new Error(result.stderr || result.stdout);
+});
 check('match hero level progression',()=>{
  const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','tests/match_levels.lua'],{cwd:root,encoding:'utf8'});
  if(r.status!==0||r.stderr||!r.stdout.includes('Match hero level progression tests passed'))throw Error(r.stderr||r.stdout);

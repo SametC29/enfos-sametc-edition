@@ -1,0 +1,95 @@
+# Match summary and balance evidence
+
+Owner requested the match summary and match-data balance work before the next
+four-hero expansion. Current source roster is 44. The four additional names are
+open. This record covers the first two features' source implementation.
+
+## Source and research
+
+The existing scoreboard owns player damage, kills and Gold. WaveManager owns
+scheduled spawning, team/wave/lane metadata and death removal. LifeCore owns
+actual Life deductions and terminal elimination. AscendedShop owns successful
+upgrade transactions. None supplied a final wave/lane history or first-upgrade
+time. The new `stats/match_report.lua` shares those existing event boundaries.
+
+Installed Dota Workshop ClientVersion 6989. The MCP Lua API confirms
+`CDOTAGameRules:GetGameTime` excludes pauses. Its API search exposes
+`SetGameWinner`, without a winner getter. Winner information therefore comes
+from LifeCore's authoritative outcome before the native winner call. External
+post-game transitions have an explicit generic ended outcome.
+
+The bundled `panorama/hud-ux-patterns` guide documents latched net tables,
+initial reads and subscriptions for reconnect. Reference-only inspection of
+Dota Run Old (Workshop 311707837), `scripts/vscripts/lib/statcollection.lua`,
+identified its single-submission guard and post-game lifecycle. Its HTTP,
+profile fields and code were not imported. The official Custom Nettables and
+Panorama API pages were attempted on November 23, returning timeout/403.
+Compiler and runtime evidence remain distinct.
+
+## Implemented behavior
+
+- Bounded aggregates for two teams and 60 scheduled waves. Each wave retains
+  planned/delivered/killed/leaked/removed/living counts, participant count,
+  actual Life loss and its source lane, timing and Boss identity.
+- A delayed leak belongs to its originating wave. Overkill records only actual
+  deducted Life. The terminal leak is counted before elimination finalizes.
+- Boss kill time begins at successful Boss registration, excluding resource
+  warmup. Escaped and surviving Bosses have explicit unfinished states.
+- Resolution requires the last spawn batch and zero living tracked units.
+  Wave 60 deadline survivors remain recorded through late kills/leaks.
+- First Ascended time is team-scoped and starts at the first scheduled wave.
+  It records only committed upgrades, including consumed Blessing. Later
+  purchases preserve the first timestamp. Failed transactions do not call it.
+- Final results use individually keyed net-table wave rows, two team summaries
+  and a readiness marker. The EN/TR/RU/zh-CN HUD shows both teams, wave/lane
+  losses, Boss times and first Ascended time. It can close and reopen and
+  rebuilds from the current server values after UI recreation.
+- The reporter emits percent-escaped, schema-1 `ENFOS_METRIC` console lines.
+  Optional reporting errors stop reporting and log the failure while gameplay
+  continues. It adds no periodic scans or unit-handle collections.
+
+`tools/match_balance_report.mjs` reads voluntarily saved console logs. Invoke
+`node tools/match_balance_report.mjs <console-log> [<console-log> ...]`.
+It separates complete captures by full scalar balance snapshot, starting team
+sizes and team size. Wave samples also retain their participant count. It
+reports Life pressure, Boss kill medians, Boss escapes, incomplete spawning,
+unresolved units and the first Ascended median with its sample count. Missing
+purchases remain missing. Duplicate capture files are removed, and partial,
+malformed or unsupported reports do not become balance samples.
+
+## Verification
+
+- Seven focused tests cover server accounting, terminal overkill/leak ordering,
+  duplicate notifications, actual wave batch/final
+  deadline entry points, reporting transport failure, UI recreation and close,
+  cohort separation and malformed/partial inputs.
+- One test feeds the actual Lua reporter's 60-wave/12-Boss synthetic output
+  directly to the analyzer. Synthetic results are test fixtures.
+- Source 2 resource compiler accepted the new XML/JS/CSS and the complete HUD
+  manifest with zero failed resources. It emitted a generic
+  `Leaked KeyValues blocks: 164` shutdown diagnostic. No game was launched.
+- Full `npm run check` passed with zero failed checks after the final source
+  changes, including the seven reporting/analysis regressions.
+- The existing local `game/dota/console.log`, last modified October 2, contains
+  zero completed schema-1 matches. Data-driven numerical tuning is pending
+  fresh local playtests.
+
+## Owner runtime acceptance pending
+
+1. Start a fresh normal `enfos` match with this source. Check the report after
+   elimination, close/reopen, and client UI recreation/reconnect. Verify actual
+   Panorama placement and input at common resolutions, including the native
+   post-game screen. Check all four locales and the VConsole.
+2. Leave a wave-one creep alive into wave two and leak it from each lane. Verify
+   the original wave, lane and actual Life subtraction. Test a lethal Boss leak
+   with fewer than five Life remaining.
+3. Kill and leak Bosses after resource preparation. Compare observed combat
+   time to the summary. Complete wave 60 before and after its deadline, keeping
+   a previous-wave hostile alive until the final removal.
+4. Buy an Ascended item, fail an upgrade, buy a second item, and consume
+   Blessing. Check the first successful acquisition time and single charges.
+5. Save console output for solo and multiplayer matches at the same difficulty.
+   Analyze cohorts and use repeated observed pressure to justify balance edits.
+
+SOURCE_REVIEW implemented. AUTOMATED_VALIDATION passed.
+OWNER_RUNTIME pending. Numerical retuning and the four new heroes remain open.

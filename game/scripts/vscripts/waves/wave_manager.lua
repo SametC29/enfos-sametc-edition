@@ -267,6 +267,7 @@ function WaveManager:StartWave(waveNumber)
 		Log:Info("wave_manager", "All 60 waves completed! Entering Endless or Victory.")
 		self.state = WaveManager.STATE_VICTORY
 		self:SyncNetTable()
+		self:FinalizeClearedReport()
 		return
 	end
 
@@ -287,6 +288,7 @@ function WaveManager:StartWave(waveNumber)
 	self.pendingBatches = {}
 
 	local isBoss = WaveDefinitions:IsBossWave(waveNumber)
+	require("stats/match_report"):WaveStarted(waveNumber, self:EnsureMatchConfig(), self.wavePlayers, self.spawnPlans)
 	self.bossResourcePlan = require("waves/native_roster").ResourcePlan(waveNumber)
 	if isBoss then
 		for _,entry in ipairs(WaveDefinitions:GetSpawnPlan(waveNumber,1)) do
@@ -321,6 +323,7 @@ function WaveManager:SpawnNextBatch()
 	if self.bossResourcePlan and not self.bossResources:IsPlanReady(self.bossResourcePlan) then return end
 	if #self.pendingBatches == 0 then
 		self.state = WaveManager.STATE_ACTIVE
+		require("stats/match_report"):SpawningFinished(self.currentWave)
 		self:SyncNetTable()
 		return
 	end
@@ -373,6 +376,7 @@ function WaveManager:SpawnNextBatch()
 
 	if #self.pendingBatches == 0 then
 		self.state = WaveManager.STATE_ACTIVE
+		require("stats/match_report"):SpawningFinished(self.currentWave)
 	end
 
 	self:SyncNetTable()
@@ -439,6 +443,7 @@ function WaveManager:SpawnCreepEntity(unitName, defendingTeam, lane, isBoss, act
 	end
 	-- Register active creep
 	self.activeCreeps[defendingTeam][creep:entindex()] = creep
+	require("stats/match_report"):Spawned(creep)
 
 	-- Attach AI navigation and leak callback
 	CreepAI:Attach(creep, defendingTeam, lane, function(leakingUnit, team)
@@ -451,13 +456,15 @@ end
 --------------------------------------------------------------------------------
 -- Creep Removed / Killed Handling
 --------------------------------------------------------------------------------
-function WaveManager:OnCreepRemoved(unit, team)
+function WaveManager:OnCreepRemoved(unit, team, outcome)
 	if not unit or unit:IsNull() then return end
+	require("stats/match_report"):UnitRemoved(unit, outcome)
 	local entIndex = unit:entindex()
 	if self.activeCreeps[team] then
 		self.activeCreeps[team][entIndex] = nil
 	end
 	self:SyncNetTable()
+	self:FinalizeClearedReport()
 end
 
 function WaveManager:OnEntityKilled(event)
@@ -479,7 +486,7 @@ function WaveManager:OnEntityKilled(event)
 				end
 			end
 		end
-		self:OnCreepRemoved(killedUnit, defendingTeam)
+		self:OnCreepRemoved(killedUnit, defendingTeam, "killed")
 		if killedUnit.isBoss then BossFramework:OnBossKilled(killedUnit) end
 	end
 end
@@ -491,9 +498,19 @@ function WaveManager:OnWaveCleared()
     -- Keep the existing deadline when cleared early; the button can skip it.
     if self.currentWave == WaveDefinitions:GetTotalWaves() then
         self.state = self.STATE_VICTORY
+        self:FinalizeClearedReport()
         return
     end
     self:StartPreparation(math.max(0,self.stateTimer))
+end
+
+-- The final deadline can leave living hostiles in VICTORY. Report completion
+-- after the last one is resolved, including a late kill or nonlethal leak.
+function WaveManager:FinalizeClearedReport()
+    if self.state == self.STATE_VICTORY and self.currentWave == WaveDefinitions:GetTotalWaves()
+        and #self.pendingBatches == 0 and self:GetActiveCreepCount(2) == 0 and self:GetActiveCreepCount(3) == 0 then
+        require("stats/match_report"):Finish("completed", 0)
+    end
 end
 
 function WaveManager:AdvanceScheduledWave()

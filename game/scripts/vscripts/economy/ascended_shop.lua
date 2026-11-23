@@ -203,6 +203,7 @@ function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
 			ParticleManager:ReleaseParticleIndex(fx)
 		end
 		Log:Info("ascended_shop", "Player %d upgraded Scepter -> Aghanim's Blessing (slot freed).", playerId)
+		require("stats/match_report"):AscendedPurchased(playerId, ascendedId)
 		return true, "ok", nil
 	end
 
@@ -236,6 +237,7 @@ function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
 
 	Log:Info("ascended_shop", "SUCCESS: Player %d upgraded %s -> %s (Cost: %d Lumber)",
 		playerId, entry.baseItem, ascendedId, entry.lumber)
+	require("stats/match_report"):AscendedPurchased(playerId, ascendedId)
 
 	return true, "success", newItem
 end

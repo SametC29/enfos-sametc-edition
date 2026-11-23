@@ -10,6 +10,7 @@
         "economy_state",
         "ascended_shop",
         "boon_state",
-        "player_stats"
+        "player_stats",
+        "match_report"
     ]
 }

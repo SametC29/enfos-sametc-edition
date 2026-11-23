@@ -1,0 +1,26 @@
+<root>
+    <styles>
+        <include src="s2r://panorama/styles/dotastyles.vcss_c" />
+        <include src="file://{resources}/styles/custom_game/match_report.css" />
+    </styles>
+    <scripts>
+        <include src="file://{resources}/scripts/custom_game/match_report.js" />
+    </scripts>
+    <Panel class="MatchReportRoot" hittest="false">
+        <Button id="OpenMatchReport" class="OpenMatchReport Hidden" onactivate="OpenMatchReport()">
+            <Label text="#enfos_report_title" />
+        </Button>
+        <Panel id="MatchReportDialog" class="MatchReportDialog Hidden" hittest="true">
+            <Panel class="ReportHeader">
+                <Panel class="ReportHeading">
+                    <Label text="#enfos_report_title" class="ReportTitle" />
+                    <Label id="MatchReportResult" class="ReportSubtitle" />
+                </Panel>
+                <Button class="ReportClose" onactivate="CloseMatchReport()">
+                    <Label text="#enfos_report_close" />
+                </Button>
+            </Panel>
+            <Panel id="MatchReportTeams" class="ReportTeams" />
+        </Panel>
+    </Panel>
+</root>
