@@ -1,0 +1,393 @@
+{
+  "observedDate": "2026-11-23",
+  "build": {
+    "ClientVersion": "6989",
+    "ServerVersion": "6989",
+    "ProductName": "dota2_workshop",
+    "appID": "570",
+    "ServerAppID": "373310",
+    "CustomGameServerAppID": "471280",
+    "ToolsAppID": "316570",
+    "SourceRevision": "11264029",
+    "VersionDate": "Nov 20 2026",
+    "VersionTime": "16:33:21"
+  },
+  "source": "scripts/npc/heroes/npc_dota_hero_disruptor.txt",
+  "status": "FILE_VERIFIED_NOT_ENGINE_VERIFIED",
+  "sha256": "0277a532f1c3c4b9acdbc0b3dcdc88bc8fa69b50bb15148b3fec70befccbb784",
+  "archiveSha256": "bb7789352c8f73e139202d6b90c4f77ed3f58219f476d184052975c7fb0e55ef",
+  "archiveNormalization": "CRLF_TO_LF_ONLY",
+  "fields": {
+    "Model": "models/heroes/disruptor/disruptor.vmdl",
+    "SoundSet": "Hero_Disruptor",
+    "Enabled": "1",
+    "Role": "Support,Disabler,Nuker,Initiator",
+    "Rolelevels": "2,2,1,1",
+    "Complexity": "2",
+    "Team": "Good",
+    "HeroID": "87",
+    "HeroOrderID": "85",
+    "ModelScale": "0.790000",
+    "VersusScale": "0.79",
+    "LoadoutScale": "0.79",
+    "SpectatorLoadoutScale": "0.74",
+    "NameAliases": "disruptor",
+    "workshop_guide_name": "Disruptor",
+    "PickSound": "disruptor_dis_spawn_01",
+    "BanSound": "disruptor_dis_anger_06",
+    "CMEnabled": "1",
+    "new_player_enable": "1",
+    "SimilarHeroes": "68,3,75",
+    "LastHitChallengeRival": "npc_dota_hero_warlock",
+    "HeroSelectSoundEffect": "Hero_Disruptor.Pick",
+    "GibType": "default",
+    "Ability1": "disruptor_thunder_strike",
+    "Ability2": "disruptor_glimpse",
+    "Ability3": "disruptor_kinetic_field",
+    "Ability4": "disruptor_kinetic_fence",
+    "Ability5": "disruptor_electromagnetic_repulsion",
+    "Ability6": "disruptor_static_storm",
+    "Ability10": "special_bonus_movement_speed_20",
+    "Ability11": "special_bonus_unique_disruptor_consecutive_strike_damage",
+    "Ability12": "special_bonus_unique_disruptor_9",
+    "Ability13": "special_bonus_unique_disruptor",
+    "Ability14": "special_bonus_unique_disruptor_5",
+    "Ability15": "special_bonus_unique_disruptor_8",
+    "Ability16": "special_bonus_unique_disruptor_4",
+    "Ability17": "special_bonus_unique_disruptor_thunder_strike_strikes",
+    "ArmorPhysical": "0.000000",
+    "AttackCapabilities": "DOTA_UNIT_CAP_RANGED_ATTACK",
+    "AttackDamageMin": "26",
+    "AttackDamageMax": "36",
+    "AttackRate": "1.700000",
+    "AttackAnimationPoint": "0.400000",
+    "AttackAcquisitionRange": "800",
+    "AttackRange": "625",
+    "ProjectileModel": "particles/units/heroes/hero_disruptor/disruptor_base_attack.vpcf",
+    "ProjectileSpeed": "1200",
+    "AttributePrimary": "DOTA_ATTRIBUTE_INTELLECT",
+    "AttributeBaseStrength": "21",
+    "AttributeStrengthGain": "2.400000",
+    "AttributeBaseAgility": "15",
+    "AttributeAgilityGain": "1.400000",
+    "AttributeBaseIntelligence": "21",
+    "AttributeIntelligenceGain": "2.900000",
+    "MovementSpeed": "300",
+    "particle_folder": "particles/units/heroes/hero_disruptor",
+    "GameSoundsFile": "soundevents/game_sounds_heroes/game_sounds_disruptor.vsndevts",
+    "VoiceFile": "soundevents/voscripts/game_sounds_vo_disruptor.vsndevts"
+  },
+  "definitions": {
+    "disruptor_thunder_strike": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING",
+      "AbilityUnitTargetTeam": "DOTA_UNIT_TARGET_TEAM_ENEMY",
+      "AbilityUnitTargetType": "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "SpellDispellableType": "SPELL_DISPELLABLE_YES",
+      "FightRecapLevel": "1",
+      "AbilitySound": "Hero_Disruptor.ThunderStrike.Target",
+      "HasShardUpgrade": "0",
+      "AbilityCastAnimation": "ACT_DOTA_THUNDER_STRIKE",
+      "AbilityCastGestureSlot": "DEFAULT",
+      "AbilityCastPoint": "0.05 0.05 0.05 0.05",
+      "AbilityCooldown": "18 15 12 9",
+      "AbilityManaCost": "115 120 125 130",
+      "AbilityValues": {
+        "AbilityCastRange": {
+          "value": "800"
+        },
+        "radius": {
+          "value": "260",
+          "affected_by_aoe_increase": "1"
+        },
+        "strikes": {
+          "value": "4",
+          "special_bonus_unique_disruptor_thunder_strike_strikes": "+6"
+        },
+        "strike_interval": {
+          "value": "2.0",
+          "special_bonus_unique_disruptor_thunder_strike_strikes": "-50%"
+        },
+        "strike_damage": "30 60 90 120",
+        "strike_damage_bonus": {
+          "value": "0",
+          "special_bonus_unique_disruptor_consecutive_strike_damage": "+15"
+        },
+        "slow_duration": {
+          "value": "0.3",
+          "special_bonus_facet_disruptor_thunderstorm": "x1.75"
+        },
+        "slow_amount": "100",
+        "shard_ground_delay": "4",
+        "hits_units_inside_kinetic": {
+          "value": "0",
+          "special_bonus_facet_disruptor_thunderstorm": "+1"
+        }
+      }
+    },
+    "disruptor_glimpse": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET",
+      "AbilityUnitTargetTeam": "DOTA_UNIT_TARGET_TEAM_ENEMY",
+      "AbilityUnitTargetType": "DOTA_UNIT_TARGET_HERO",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "SpellDispellableType": "SPELL_DISPELLABLE_NO",
+      "FightRecapLevel": "1",
+      "AbilitySound": "Hero_Disruptor.Glimpse.Target",
+      "AbilityCastPoint": "0.05 0.05 0.05 0.05",
+      "AbilityManaCost": "70 85 100 115",
+      "AbilityCastRange": "600 1000 1400 1800",
+      "AbilityValues": {
+        "backtrack_time": "4.0",
+        "cast_range": "600 1000 1400 1800",
+        "silence_duration": "0",
+        "AbilityCooldown": {
+          "value": "24 22 20 18"
+        },
+        "min_damage": "25",
+        "max_damage": {
+          "value": "100 160 220 280",
+          "special_bonus_unique_disruptor_9": "+300"
+        },
+        "damage_to_distance_pct": {
+          "value": "20 25 30 35",
+          "special_bonus_unique_disruptor_9": "+15"
+        },
+        "AbilityCharges": {
+          "value": "0",
+          "special_bonus_unique_disruptor_4": "+2"
+        }
+      },
+      "AbilityCastAnimation": "ACT_DOTA_CAST_ABILITY_2"
+    },
+    "disruptor_kinetic_field": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "FightRecapLevel": "1",
+      "AbilitySound": "Hero_Disruptor.KineticField",
+      "AbilityDraftExtraAbilities": {
+        "disruptor_kinetic_fence": "shard"
+      },
+      "AbilityCastAnimation": "ACT_DOTA_KINETIC_FIELD",
+      "AbilityCastGestureSlot": "DEFAULT",
+      "AbilityCastPoint": "0.05",
+      "HasShardUpgrade": "1",
+      "AbilityManaCost": "70",
+      "AbilityCastRange": "900",
+      "AbilityValues": {
+        "AbilityCooldown": {
+          "value": "20 18 16 14",
+          "special_bonus_unique_disruptor_2": "-3"
+        },
+        "radius": {
+          "value": "350",
+          "affected_by_aoe_increase": "1"
+        },
+        "formation_time": "1",
+        "duration": {
+          "value": "2.6 3.2 3.8 4.4",
+          "special_bonus_unique_disruptor_5": "+1"
+        },
+        "damage_per_second": {
+          "value": "0",
+          "special_bonus_unique_disruptor_kinetic_damage": "+50"
+        },
+        "wall_thickness": {
+          "value": "100"
+        },
+        "tick_rate": "0.1",
+        "cooldown_share": {
+          "value": "0",
+          "special_bonus_shard": "=0"
+        },
+        "strike_on_touch": {
+          "value": "0",
+          "special_bonus_shard": "+1"
+        },
+        "strike_knockback_pct_tooltip_only": {
+          "value": "0",
+          "special_bonus_shard": "+50"
+        }
+      }
+    },
+    "disruptor_kinetic_fence": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_VECTOR_TARGETING | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_HIDDEN",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "FightRecapLevel": "1",
+      "AbilitySound": "Hero_Disruptor.KineticField",
+      "IsGrantedByShard": "1",
+      "MaxLevel": "1",
+      "AbilityCastAnimation": "ACT_DOTA_KINETIC_FIELD",
+      "AbilityCastGestureSlot": "DEFAULT",
+      "AbilityCastPoint": "0.05",
+      "AbilityManaCost": "50",
+      "AbilityCooldown": "0",
+      "AbilityCastRange": "1200",
+      "AbilityValues": {
+        "wall_width": {
+          "value": "1200",
+          "affected_by_aoe_increase": "1"
+        },
+        "wall_thickness": {
+          "value": "100"
+        },
+        "AbilityCooldown": {
+          "value": "12",
+          "special_bonus_unique_disruptor_2": "-3"
+        },
+        "radius": {
+          "value": "350",
+          "affected_by_aoe_increase": "1"
+        },
+        "formation_time": "0.5",
+        "duration": {
+          "value": "4.4",
+          "special_bonus_unique_disruptor_5": "+1"
+        },
+        "damage_per_second": {
+          "value": "0",
+          "special_bonus_unique_disruptor_kinetic_damage": "+60"
+        },
+        "tick_rate": "0.1",
+        "cooldown_share": {
+          "value": "0",
+          "special_bonus_shard": "=0"
+        },
+        "strike_on_touch": {
+          "value": "0",
+          "special_bonus_shard": "+1"
+        },
+        "strike_knockback_pct_tooltip_only": {
+          "value": "0",
+          "special_bonus_shard": "+50"
+        }
+      }
+    },
+    "disruptor_static_storm": {
+      "AbilityType": "ABILITY_TYPE_ULTIMATE",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING",
+      "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+      "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+      "SpellDispellableType": "SPELL_DISPELLABLE_NO",
+      "FightRecapLevel": "2",
+      "AbilitySound": "Hero_Disruptor.StaticStorm.Cast",
+      "HasScepterUpgrade": "1",
+      "AbilityCastAnimation": "ACT_DOTA_STATIC_STORM",
+      "AbilityCastGestureSlot": "DEFAULT",
+      "AbilityCastPoint": "0.05",
+      "AbilityCooldown": "100 85 70",
+      "AbilityManaCost": "125 175 225",
+      "AbilityCastRange": "800",
+      "AbilityValues": {
+        "radius": {
+          "value": "550",
+          "affected_by_aoe_increase": "1",
+          "special_bonus_unique_disruptor_8": "+75"
+        },
+        "pulses": {
+          "value": "20"
+        },
+        "damage_max": {
+          "value": "200 275 350",
+          "special_bonus_unique_disruptor": "+60"
+        },
+        "duration": {
+          "value": "6.0"
+        }
+      }
+    },
+    "disruptor_electromagnetic_repulsion": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE",
+      "SpellDispellableType": "SPELL_DISPELLABLE_NO",
+      "Innate": "1",
+      "MaxLevel": "1",
+      "AbilityCooldown": "5",
+      "IsBreakable": "1",
+      "AbilityCastAnimation": "ACT_DOTA_OVERRIDE_ABILITY_4",
+      "AbilityCastGestureSlot": "DEFAULT",
+      "AbilityValues": {
+        "damage_threshold": "250",
+        "effect_radius": {
+          "value": "400",
+          "affected_by_aoe_increase": "1"
+        },
+        "knockback_duration": ".2",
+        "damage_reset_interval": "7",
+        "distance_per_int": "0",
+        "damage_per_int": "1.5",
+        "shard_touch_interval": "3.0",
+        "shard_touch_knockback_pct": "50"
+      }
+    },
+    "special_bonus_unique_disruptor": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "special_bonus_unique_disruptor_2": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "AbilityValues": {
+        "value": {
+          "value": "3"
+        }
+      }
+    },
+    "special_bonus_unique_disruptor_4": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "special_bonus_unique_disruptor_5": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "special_bonus_unique_disruptor_7": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "special_bonus_unique_disruptor_8": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "special_bonus_unique_disruptor_9": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "special_bonus_unique_disruptor_consecutive_strike_damage": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    },
+    "disruptor_innate_kinetic_circle": {
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN",
+      "SpellDispellableType": "SPELL_DISPELLABLE_NO",
+      "MaxLevel": "1"
+    },
+    "special_bonus_unique_disruptor_fence_charge": {
+      "AbilityType": "ABILITY_TYPE_ATTRIBUTES",
+      "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+      "BaseClass": "special_bonus_base"
+    }
+  },
+  "verifiedAssets": [
+    "models/heroes/disruptor/disruptor.vmdl_c",
+    "soundevents/game_sounds_heroes/game_sounds_disruptor.vsndevts_c",
+    "soundevents/voscripts/game_sounds_vo_disruptor.vsndevts_c",
+    "panorama/images/spellicons/disruptor_thunder_strike_png.vtex_c",
+    "panorama/images/spellicons/disruptor_glimpse_png.vtex_c",
+    "panorama/images/spellicons/disruptor_kinetic_field_png.vtex_c",
+    "panorama/images/spellicons/disruptor_static_storm_png.vtex_c",
+    "panorama/images/spellicons/disruptor_electromagnetic_repulsion_png.vtex_c",
+    "panorama/images/spellicons/disruptor_kinetic_fence_png.vtex_c"
+  ],
+  "particleFolder": "particles/units/heroes/hero_disruptor",
+  "particleEntries": 198,
+  "localizationEvidence": "\t\t\"DOTA_Tooltip_ability_disruptor_thunder_strike\"\t\t\t\t\t\t\t\"Thunder Strike\"\n\t\t\"DOTA_Tooltip_ability_disruptor_thunder_strike_Description\"\t\t\t\t\"Repeatedly strikes the targeted unit with lightning.  Each strike damages nearby enemy units in a small radius and slows enemy movement and attack speed by %slow_amount%%% for %slow_duration% seconds.  Provides vision of its target.\"\n\t\t\"DOTA_Tooltip_ability_disruptor_thunder_strike_shard_description\"\t\t\"Increases the cast range and strike count of Thunder Strike. It can now also be ground targeted, where it will lie dormant for up to %shard_ground_delay% seconds and attach to the first enemy that comes within the radius.\"\n\t\t\"DOTA_Tooltip_ability_disruptor_glimpse\"\t\t\t\t\t\t\t\t\"Glimpse\"\n\t\t\"DOTA_Tooltip_ability_disruptor_glimpse_Description\"\t\t\t\t\t\"Teleports the target hero back to where it was %backtrack_time% seconds ago.  Instantly kills illusions. Deals damage equal to a percentage of the distance glimpsed, that cannot go over a damage maximum.\"\n\t\t\"DOTA_Tooltip_ability_disruptor_glimpse_Note0\"\t\t\t\t\t\t\t\"The travel time is a function of the distance the target will travel.\"\n\t\t\"DOTA_Tooltip_ability_disruptor_kinetic_field\"\t\t\t\t\t\t\t\"Kinetic Field\"\n\t\t\"DOTA_Tooltip_ability_disruptor_kinetic_field_Description\"\t\t\t\t\"After a short formation time, creates a circular barrier of kinetic energy that enemies can't pass.\"\t\t\t\t\n\t\t\"DOTA_Tooltip_ability_disruptor_kinetic_field_Note0\"\t\t\t\t\t\"Debuff Immune units can travel through the field.\"\n\t\t\"DOTA_Tooltip_ability_disruptor_kinetic_field_shard_Description\"\t\t\"Causes enemies that touch the field to be struck by Electromagnetic Repulsion with %strike_knockback_pct_tooltip_only%%% reduced knockback.\"\n\t\t\"DOTA_Tooltip_ability_disruptor_static_storm\"\t\t\t\t\t\t\t\"Static Storm\"\n\t\t\"DOTA_Tooltip_ability_disruptor_static_storm_Description\"\t\t\t\t\"Creates a damaging static storm that also silences all enemy units in the area for the duration.  The damage starts off weak, but increases in power over the duration.\"\n\t\t\"DOTA_Tooltip_ability_disruptor_static_storm_scepter_description\"\t\t\"Mutes items.\"\n\t\t\"DOTA_Tooltip_ability_disruptor_kinetic_fence\"\t\t\t\t\t\t\t\"Kinetic Fence\"\n\t\t\"DOTA_Tooltip_ability_disruptor_kinetic_fence_Description\"\t\t\t\t\"After a short formation time, creates a wall out of kinetic energy that enemies cannot pass.  Enemies touching the wall are struck by Electromagnetic Repulsion with %strike_knockback_pct_tooltip_only%%% reduced knockback.\"\n\t\t\"DOTA_Tooltip_ability_disruptor_electromagnetic_repulsion\"\t\t\t\t\"Electromagnetic Repulsion\"\n\t\t\"DOTA_Tooltip_ability_disruptor_electromagnetic_repulsion_Description\"\t\"Whenever Disruptor takes more than %damage_threshold% damage from any source within %effect_radius% radius, all nearby enemies within take damage equal to %damage_per_int%x of Disruptor's Intelligence, and are pushed back up to a %effect_radius% distance away.\"\n\t\t\"DOTA_Tooltip_ability_disruptor_electromagnetic_repulsion_Note0\"\t\t\"After %damage_reset_interval%s, the damage counter is reset.\"",
+  "runtime": "PENDING_OWNER_DOTA"
+}
