@@ -2054,6 +2054,23 @@
     "DOTA_Tooltip_Ability_enfos_mars_spear_shard_description": "Копьё пронзает дополнительную цель и оставляет огненный след, наносящий урон и замедляющий врагов.",
     "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood_scepter_description": "Арена длится дольше и быстрее перезаряжается. Убийства внутри дают союзникам восстановление и суммирующийся бонус атаки.",
     "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps": "Бесстрашие",
-    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps_Description": "Восстановление здоровья усилено при численном превосходстве существ волны рядом."
+    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps_Description": "Восстановление здоровья усилено при численном превосходстве существ волны рядом.",
+    "npc_dota_hero_kunkka": "Кункка",
+    "DOTA_Tooltip_Ability_enfos_kunkka_torrent": "Поток",
+    "DOTA_Tooltip_Ability_enfos_kunkka_torrent_Description": "Вызывает отложенный водяной взрыв, который наносит {{torrent_damage}} магического урона, подбрасывает врагов и затем замедляет их.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_tidebringer": "Приливный клинок",
+    "DOTA_Tooltip_Ability_enfos_kunkka_tidebringer_Description": "Усиливает атаку на {{damage_bonus}} физического урона и наносит {{cleave_damage}}% прорубающего урона позади цели.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_x_marks_the_spot": "Крест на карте",
+    "DOTA_Tooltip_Ability_enfos_kunkka_x_marks_the_spot_Description": "Отмечает союзного или вражеского героя либо существо и возвращает к отмеченной позиции. Возврат можно вызвать раньше. Метка длится {{duration}} сек. на врагах и {{allied_duration}} сек. на союзниках.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship": "Корабль-призрак",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship_Description": "Посылает призрачный корабль через поле боя. При столкновении он наносит урон и оглушает врагов, а союзным героям даёт адмиральский ром с множителем {{rum_factor}}.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_admirals_rum": "Адмиральский ром",
+    "DOTA_Tooltip_Ability_enfos_kunkka_admirals_rum_Description": "Урон от вражеских героев, строений или Рошана, оставляющий Кункке менее {{damage_threshold}}% здоровья, активирует ром. Он даёт {{movespeed_bonus}}% скорости передвижения и откладывает {{ghostship_absorb}}% входящего урона на {{buff_duration}} сек. Отложенный урон возвращается, но не может убить героя. Атаки обычных существ волн не активируют эту пассивную способность.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship_scepter_description": "Корабль-призрак призывает флот, корабли которого стреляют ядрами по врагам.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship_shard_description": "Даёт способность «Приливная волна», наносящую урон и увлекающую врагов за собой.",
+    "DOTA_Tooltip_Ability_kunkka_return": "Возврат",
+    "DOTA_Tooltip_Ability_kunkka_return_Description": "Возвращает отмеченное существо к кресту.",
+    "DOTA_Tooltip_Ability_kunkka_tidal_wave": "Приливная волна",
+    "DOTA_Tooltip_Ability_kunkka_tidal_wave_Description": "Выпускает волну из-за спины Кункки. Она наносит урон и увлекает врагов за собой. Враги не могут атаковать, пока их несёт волна."
   }
 }

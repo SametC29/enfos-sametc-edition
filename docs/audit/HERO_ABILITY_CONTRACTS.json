@@ -5262,6 +5262,140 @@
           "hasParticle": false
         }
       ]
+    },
+    {
+      "id": "npc_dota_hero_kunkka",
+      "role": "Fighter",
+      "abilities": [
+        {
+          "slot": 1,
+          "id": "enfos_kunkka_torrent",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "kunkka_torrent",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "radius": "250",
+            "movespeed_bonus": "-40",
+            "slow_duration": "1 1.33 1.67 2 2.33 2.67 3 3.33 3.67 4",
+            "stun_duration": "1.4",
+            "delay": "1.6 1.6 1.6 1.6",
+            "torrent_damage": "110 133 157 180 203 227 250 273 297 320",
+            "percent_instant": "0",
+            "damage_tick_interval": "0.2",
+            "AbilityCooldown": "16 15.33 14.67 14 13.33 12.67 12 11.33 10.67 10"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 2,
+          "id": "enfos_kunkka_tidebringer",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AUTOCAST | DOTA_ABILITY_BEHAVIOR_ATTACK",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "kunkka_tidebringer",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "cleave_starting_width": "150",
+            "cleave_ending_width": "500 517 533 550 567 583 600 617 633 650",
+            "cleave_distance": "650 692 733 775 817 858 900 942 983 1025",
+            "damage_bonus": "35 47 58 70 82 93 105 117 128 140",
+            "cleave_damage": "150",
+            "movespeed_slow": "0",
+            "movespeed_slow_duration": "0",
+            "cooldown_reduction_per_hero_hit": "0.0",
+            "AbilityCooldown": "13 12 11 10 9 8 7 6 5 4",
+            "AbilityCharges": "0",
+            "AbilityChargeRestoreTime": "0",
+            "pierces_armor": "0"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 3,
+          "id": "enfos_kunkka_x_marks_the_spot",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "kunkka_x_marks_the_spot",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "duration": "3.0",
+            "allied_duration": "6.0",
+            "fow_range": "400",
+            "fow_duration": "5.94",
+            "ally_ms": "0",
+            "ally_armor": "0",
+            "rum_allies_radius": "0",
+            "buff_duration": "0",
+            "movespeed_bonus": "15",
+            "ghostship_absorb": "35"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 4,
+          "id": "enfos_kunkka_ghostship",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_DIRECTIONAL | DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "kunkka_ghostship",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "tooltip_delay": "3.1",
+            "ghostship_distance": "2000",
+            "ghostship_width": "450",
+            "stun_duration": "1.2",
+            "ghostship_speed": "650",
+            "rum_factor": "2",
+            "AbilityCooldown": "90 87.78 85.56 83.33 81.11 78.89 76.67 74.44 72.22 70",
+            "num_cannon_volleys": "3",
+            "base_cannon_rotation": "20",
+            "rotation_per_cannon": "12",
+            "initial_cannon_offset": "-150",
+            "distance_between_cannons": "75"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": true,
+          "hasParticle": false
+        },
+        {
+          "slot": 5,
+          "id": "enfos_kunkka_admirals_rum",
+          "maxLevel": 10,
+          "behavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+          "callbacks": [],
+          "implementationOwner": "NATIVE",
+          "nativeBaseClass": "kunkka_admirals_rum",
+          "engineAcceptance": "PENDING OWNER TEST",
+          "specials": {
+            "damage_threshold": "65",
+            "ghostship_absorb": "18",
+            "buff_duration": "5",
+            "movespeed_bonus": "8 8.75 9.5 10.25 11 11.75 12.5 13.25 14 15",
+            "AbilityCooldown": "50 48.33 46.67 45 43.33 41.67 40 38.33 36.67 35"
+          },
+          "unreferencedSpecials": [],
+          "legacyLuaSpecials": [],
+          "hasSound": false,
+          "hasParticle": false
+        }
+      ]
     }
   ]
 }

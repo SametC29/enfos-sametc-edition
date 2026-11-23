@@ -2054,6 +2054,23 @@
     "DOTA_Tooltip_Ability_enfos_mars_spear_shard_description": "长矛可以额外刺穿一个目标，并留下造成伤害和减速的火焰路径。",
     "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood_scepter_description": "竞技场持续更久，冷却更短。场内击杀会为盟友提供恢复和可叠加的攻击加成。",
     "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps": "无畏",
-    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps_Description": "附近波次生物数量占优时，生命恢复得到增强。"
+    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps_Description": "附近波次生物数量占优时，生命恢复得到增强。",
+    "npc_dota_hero_kunkka": "昆卡",
+    "DOTA_Tooltip_Ability_enfos_kunkka_torrent": "洪流",
+    "DOTA_Tooltip_Ability_enfos_kunkka_torrent_Description": "在延迟后引发水流爆发，造成{{torrent_damage}}点魔法伤害，将敌人抛向空中，随后使其减速。",
+    "DOTA_Tooltip_Ability_enfos_kunkka_tidebringer": "潮汐使者",
+    "DOTA_Tooltip_Ability_enfos_kunkka_tidebringer_Description": "强化一次攻击，增加{{damage_bonus}}点物理伤害，并对目标后方造成{{cleave_damage}}%分裂伤害。",
+    "DOTA_Tooltip_Ability_enfos_kunkka_x_marks_the_spot": "X标记",
+    "DOTA_Tooltip_Ability_enfos_kunkka_x_marks_the_spot_Description": "标记友方或敌方英雄或生物，并将其送回标记位置。可以提前发动回归。标记对敌方持续{{duration}}秒，对友方持续{{allied_duration}}秒。",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship": "幽灵船",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship_Description": "召唤幽灵船穿过战场，在撞击时对敌人造成伤害和眩晕，并给予途经的友方英雄{{rum_factor}}倍效果的朗姆酒。",
+    "DOTA_Tooltip_Ability_enfos_kunkka_admirals_rum": "朗姆酒",
+    "DOTA_Tooltip_Ability_enfos_kunkka_admirals_rum_Description": "敌方英雄、建筑或肉山造成伤害，使昆卡生命低于{{damage_threshold}}%时触发。获得{{movespeed_bonus}}%移动速度，并在{{buff_duration}}秒内延缓{{ghostship_absorb}}%所受伤害。延缓的伤害随后结算，但不会致死。普通波次生物的攻击不会触发此被动。",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship_scepter_description": "幽灵船召唤舰队，各艘船向敌人发射炮弹。",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship_shard_description": "获得潮汐之波，对敌人造成伤害并将其沿途拖动。",
+    "DOTA_Tooltip_Ability_kunkka_return": "回归",
+    "DOTA_Tooltip_Ability_kunkka_return_Description": "将被标记的单位送回X标记处。",
+    "DOTA_Tooltip_Ability_kunkka_tidal_wave": "潮汐之波",
+    "DOTA_Tooltip_Ability_kunkka_tidal_wave_Description": "从昆卡身后释放一道波浪，对敌人造成伤害并沿途拖动敌人。被拖动的敌人无法攻击。"
   }
 }

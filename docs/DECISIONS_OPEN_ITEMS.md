@@ -18,7 +18,12 @@ separate capped wave-creep regeneration-amplification modifier and the verified
 shield icon. The [dossier](heroes/mars/ABILITIES.md) records source and mocked
 lifecycle evidence. Full-source checks pass. All three heroes' actual native
 alias/upgrade behavior still needs owner Dota testing. Numerical seeds remain
-provisional. Kunkka remains queued as the fourth source unit.
+provisional. Kunkka is the fourth source unit, expanding47 to48 and ten Fighters.
+It keeps native Return/Tidal Wave, Scepter fleet/cannons and Rum, with BASIC X
+target metadata. Rum's automatic native trigger still excludes ordinary creeps;
+Ghostship remains its PvE buff path. All four source units and localized UI are
+implemented. Native C++ aliases/filter/ranks and actual VFX/SFX remain owner
+Dota acceptance gates. New match captures are still required for measured tuning.
 [Implementation and acceptance](audit/MATCH_SUMMARY_BALANCE_2026-11-23.md).
 
 ## 2026-10-25 owner starts four-hero expansion

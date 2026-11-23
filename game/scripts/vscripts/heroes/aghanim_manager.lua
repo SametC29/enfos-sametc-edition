@@ -31,6 +31,7 @@ local native_expansion_kits = {
     npc_dota_hero_gyrocopter = "enfos_gyro_flak_cannon",
     npc_dota_hero_life_stealer = "enfos_ls_infest",
     npc_dota_hero_mars = "enfos_mars_arena_of_blood",
+    npc_dota_hero_kunkka = "enfos_kunkka_ghostship",
 }
 
 local function owns_native_expansion_kit(hero)
@@ -222,6 +223,9 @@ function AghanimManager:UpdateHeroAghanimState(hero, role)
 	end
 	if owns_native_expansion_kit(hero) and hero:GetUnitName() == "npc_dota_hero_gyrocopter" and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
 		reconcile_native_upgrade(hero, "gyrocopter_side_gunner_spawn_ability", hasScepter)
+	end
+	if owns_native_expansion_kit(hero) and hero:GetUnitName() == "npc_dota_hero_kunkka" and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
+		reconcile_native_upgrade(hero, "kunkka_tidal_wave", hasShard)
 	end
 	if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(hero) then
 		require('abilities/heroes/dragon_knight/integration').ReconcileFireball(hero,hasShard)
@@ -474,6 +478,7 @@ function modifier_enfos_shard_upgrade:GetModifierHealthBonus()
 end
 
 function modifier_enfos_shard_upgrade:GetModifierAttackSpeedBonus_Constant()
+    if owns_native_expansion_kit(self.GetParent and self:GetParent()) then return 0 end
     if uses_dawnbreaker_upgrade(self.GetParent and self:GetParent(), "enfos_dawnbreaker_fire_wreath") then return 0 end
 	if self.role == "Fighter" then return 35 end
 	return 0

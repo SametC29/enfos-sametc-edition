@@ -2,9 +2,9 @@
 
 Her skill görevinde ilgili kahramanın **AGENTS.md** ve **ABILITIES.md** dosyalarını, ardından [ortak teknik rehberin](../HERO_ABILITY_REFERENCE.md) ilgili bölümünü oku. Root AGENTS.md bu okuma yükümlülüğünü paylaşılan Lua/KV/precache/localization değişiklikleri için de açıkça uygular.
 
-47 kahraman / 235 skill için envanter ve ayrı kabul kayıtları hazır. Native yuvalar kurulu Valve kaynağından çıkarıldı; her özel skill eşlemesi ve çalışma kanıtı ilgili dossier'de tutulur. PENDING oyun içi kayıtlar bilinçlidir: kaynak dosyası, VPK varlığı ve mock test, oyunda doğru çalışma iddiası değildir.
+48 kahraman / 240 skill için envanter ve ayrı kabul kayıtları hazır. Native yuvalar kurulu Valve kaynağından çıkarıldı; her özel skill eşlemesi ve çalışma kanıtı ilgili dossier'de tutulur. PENDING oyun içi kayıtlar bilinçlidir: kaynak dosyası, VPK varlığı ve mock test, oyunda doğru çalışma iddiası değildir.
 
-İlerleme hedefi için ortak seviye-50 XP/başlangıç sistemi ve 47 kahramanın tümünde beş yuvaya ait KV rütbe kapıları uygulandı. Q/W/E/pasif 1. seviyede açılır ve her seviyede rütbe kazanır; R 5. seviyede açılır ve her beş seviyede rütbe kazanır. Oyuncu puanı/HUD ve beceri davranışlarının Dota motorundaki kabulü canlı test bekler.
+İlerleme hedefi için ortak seviye-50 XP/başlangıç sistemi ve 48 kahramanın tümünde beş yuvaya ait KV rütbe kapıları uygulandı. Q/W/E/pasif 1. seviyede açılır ve her seviyede rütbe kazanır; R 5. seviyede açılır ve her beş seviyede rütbe kazanır. Oyuncu puanı/HUD ve beceri davranışlarının Dota motorundaki kabulü canlı test bekler.
 
 | Kahraman | Proje rolü | Çalışma talimatı | Skill referansı ve kabul kayıtları |
 | --- | --- | --- | --- |
@@ -55,6 +55,7 @@ Her skill görevinde ilgili kahramanın **AGENTS.md** ve **ABILITIES.md** dosyal
 | Gyrocopter | Carry | [AGENTS.md](gyrocopter/AGENTS.md) | [ABILITIES.md](gyrocopter/ABILITIES.md) |
 | Lifestealer | Carry | [AGENTS.md](life_stealer/AGENTS.md) | [ABILITIES.md](life_stealer/ABILITIES.md) |
 | Mars | Tank | [AGENTS.md](mars/AGENTS.md) | [ABILITIES.md](mars/ABILITIES.md) |
+| Kunkka | Fighter | [AGENTS.md](kunkka/AGENTS.md) | [ABILITIES.md](kunkka/ABILITIES.md) |
 
 ## Bakım
 

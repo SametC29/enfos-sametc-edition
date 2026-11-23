@@ -47,4 +47,5 @@ return {
   { id="npc_dota_hero_gyrocopter", name="Gyrocopter", role="Carry", primary="DOTA_ATTRIBUTE_AGILITY", abilities={"enfos_gyro_rocket_barrage","enfos_gyro_homing_missile","enfos_gyro_flak_cannon","enfos_gyro_call_down","enfos_gyro_afterburner"} },
   { id="npc_dota_hero_life_stealer", name="Lifestealer", role="Carry", primary="DOTA_ATTRIBUTE_STRENGTH", abilities={"enfos_ls_rage","enfos_ls_open_wounds","enfos_ls_feast","enfos_ls_infest","enfos_ls_ghoul_frenzy"} },
   { id="npc_dota_hero_mars", name="Mars", role="Tank", primary="DOTA_ATTRIBUTE_STRENGTH", abilities={"enfos_mars_spear","enfos_mars_gods_rebuke","enfos_mars_bulwark","enfos_mars_arena_of_blood","enfos_mars_dauntless"} },
+  { id="npc_dota_hero_kunkka", name="Kunkka", role="Fighter", primary="DOTA_ATTRIBUTE_STRENGTH", abilities={"enfos_kunkka_torrent","enfos_kunkka_tidebringer","enfos_kunkka_x_marks_the_spot","enfos_kunkka_ghostship","enfos_kunkka_admirals_rum"} },
 }

@@ -2054,6 +2054,23 @@
     "DOTA_Tooltip_Ability_enfos_mars_spear_shard_description": "Spear can impale another target and leaves a burning trail that damages and slows enemies.",
     "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood_scepter_description": "Arena lasts longer and has a shorter cooldown. Arena kills restore allies’ health and mana and grant stacking attack damage.",
     "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps": "Dauntless",
-    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps_Description": "Health regeneration amplified while outnumbered by nearby wave creatures."
+    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps_Description": "Health regeneration amplified while outnumbered by nearby wave creatures.",
+    "npc_dota_hero_kunkka": "Kunkka",
+    "DOTA_Tooltip_Ability_enfos_kunkka_torrent": "Torrent",
+    "DOTA_Tooltip_Ability_enfos_kunkka_torrent_Description": "Calls a delayed eruption that deals {{torrent_damage}} magical damage, throws enemies into the air and slows them afterward.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_tidebringer": "Tidebringer",
+    "DOTA_Tooltip_Ability_enfos_kunkka_tidebringer_Description": "Empowers an attack with {{damage_bonus}} bonus physical damage and a {{cleave_damage}}% cleave behind its target.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_x_marks_the_spot": "X Marks the Spot",
+    "DOTA_Tooltip_Ability_enfos_kunkka_x_marks_the_spot_Description": "Marks an allied or enemy hero or creature and returns it to the marked position. Return can be triggered early. The mark lasts {{duration}} seconds on enemies and {{allied_duration}} seconds on allies.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship": "Ghostship",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship_Description": "Sends a ghostly ship through the battle. It damages and stuns enemies at impact and gives allied heroes a {{rum_factor}}x-strength dose of Admiral’s Rum.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_admirals_rum": "Admiral’s Rum",
+    "DOTA_Tooltip_Ability_enfos_kunkka_admirals_rum_Description": "Damage from enemy heroes, buildings or Roshan that leaves Kunkka below {{damage_threshold}}% health triggers Rum. It grants {{movespeed_bonus}}% movement speed and delays {{ghostship_absorb}}% of incoming damage for {{buff_duration}} seconds. Delayed damage is repaid without killing the affected hero. Ordinary wave attacks do not trigger this passive.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship_scepter_description": "Ghostship summons a fleet whose ships fire cannonballs at enemies.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship_shard_description": "Grants Tidal Wave, which damages and drags enemies along its path.",
+    "DOTA_Tooltip_Ability_kunkka_return": "Return",
+    "DOTA_Tooltip_Ability_kunkka_return_Description": "Returns the marked unit to the X.",
+    "DOTA_Tooltip_Ability_kunkka_tidal_wave": "Tidal Wave",
+    "DOTA_Tooltip_Ability_kunkka_tidal_wave_Description": "Releases a wave from behind Kunkka that damages and drags enemies along its path. Dragged enemies cannot attack."
   }
 }

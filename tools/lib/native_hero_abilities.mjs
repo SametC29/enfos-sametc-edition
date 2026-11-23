@@ -9,6 +9,11 @@
 // Storm source: docs/audit/STORM_SPIRIT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 // Dragon Knight source: docs/audit/DRAGON_KNIGHT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 export const nativeHeroAbilities = new Map([
+  ['enfos_kunkka_torrent', 'kunkka_torrent'],
+  ['enfos_kunkka_tidebringer', 'kunkka_tidebringer'],
+  ['enfos_kunkka_x_marks_the_spot', 'kunkka_x_marks_the_spot'],
+  ['enfos_kunkka_ghostship', 'kunkka_ghostship'],
+  ['enfos_kunkka_admirals_rum', 'kunkka_admirals_rum'],
   ['enfos_mars_spear', 'mars_spear'],
   ['enfos_mars_gods_rebuke', 'mars_gods_rebuke'],
   ['enfos_mars_bulwark', 'mars_bulwark'],

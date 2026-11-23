@@ -2,12 +2,12 @@
 
 Owner requested the match summary and match-data balance work before the next
 four-hero expansion. The starting source roster was44. This record covers the
-first two features and the subsequent candidate discovery. The first expansion
-source units are [Gyrocopter](../heroes/gyrocopter/ABILITIES.md) and
-[Lifestealer](../heroes/life_stealer/ABILITIES.md), bringing the roster to46.
-Their engine acceptance remains pending. Mars and Kunkka remain queued.
-Mars has a [source-backed pre-implementation dossier](../heroes/mars/ABILITIES.md)
-covering the hero-only innate conversion and missing dedicated icon.
+first two features and the subsequent four-hero source expansion:
+[Gyrocopter](../heroes/gyrocopter/ABILITIES.md),
+[Lifestealer](../heroes/life_stealer/ABILITIES.md),
+[Mars](../heroes/mars/ABILITIES.md) and
+[Kunkka](../heroes/kunkka/ABILITIES.md). The roster now contains48 source-integrated
+heroes. Their actual engine acceptance remains pending.
 
 ## Source and research
 
@@ -97,10 +97,10 @@ malformed or unsupported reports do not become balance samples.
    Analyze cohorts and use repeated observed pressure to justify balance edits.
 
 SOURCE_REVIEW implemented. AUTOMATED_VALIDATION passed.
-OWNER_RUNTIME pending. Numerical retuning and the full four-hero expansion
-remain open.
+OWNER_RUNTIME pending. Numerical retuning and four-hero engine acceptance remain
+open. Source integration of all four additions is implemented.
 
-## Four-hero expansion, source integration in progress
+## Four-hero expansion, source integration implemented
 
 The initial role inventory was Tank9/Fighter9/Carry8/Mage9/Support9. The suggested
 Lifestealer/Carry, Gyrocopter/Carry, Mars/Tank and Kunkka/Fighter would produce
@@ -110,19 +110,39 @@ steering. At discovery all four were absent from the enabled roster.
 
 Their installed build6989 sources were read directly from
 `scripts/npc/heroes/npc_dota_hero_<id>.txt` in `pak01_dir.vpk` on November23.
-This is preliminary identifier/dependency evidence, before per-ability
-classification and implementation.
+Discovery supplied identifier/dependency evidence before each hero's separate
+classification and implementation unit.
 
 Gyrocopter and Lifestealer are source-integrated as heroes45 and46. Mars is
 source-integrated as hero47, with five native aliases, bounded wave-creep
 Dauntless amplification, four-language presentation and native upgrade ownership.
 Its three focused tests and the full suite pass with zero failed checks. Existing
-native-upgrade regressions also pass. The role totals are now10 Tank,9 Fighter,
-10 Carry,9 Mage and9 Support. Kunkka/Fighter is the remaining planned addition.
+native-upgrade regressions also pass.
+Kunkka is now source-integrated as hero48, with the native Return and consumed-
+Shard Tidal Wave auxiliaries, current Scepter fleet/cannons and four-language
+presentation. X adds BASIC targeting metadata. Actual native filter and alias
+links remain owner pending. Rum retains its native hero/building/Roshan trigger
+and Ghostship path; ordinary wave attacks do not trigger it. No copied delayed-
+damage or teleport implementation was added. Its three focused tests and the
+combined104 content/expansion regressions pass.
+
+The final `npm run check` on the48-hero source passes with zero failed checks,
+including Lua mocks, rank gates, selection/localization, expansion lifecycle,
+the wave-pressure audit and all12 installed native Boss-kit source audits.
+The initial full run caught missing Kunkka native-helper reference validation;
+exact hero/slot/source checks fixed that omission before the final run. No Dota
+process was running, and the available console log was still dated October2.
+There are no new engine or real match measurements to certify.
+
+Final source roles:10 Tank,10 Fighter,10 Carry,9 Mage and9 Support. All240 primary
+slots expose ten ranks and the shared match-only/free-passive progression gates.
 These are source milestones. Actual Dota/VConsole acceptance remains pending
 for the new heroes, as does measured numerical tuning from fresh match logs.
 
-| Candidate | Verified native entry points | Follow-up evidence needed |
+The following table preserves initial discovery leads. Current source decisions
+and remaining runtime gates are in the linked hero dossiers.
+
+| Candidate | Verified native entry points | Initial follow-up leads |
 | --- | --- | --- |
 | `life_stealer` | Rage, Open Wounds, Feast, Infest, Ghoul Frenzy. Infest declares CUSTOM target type/team and has Consume/Control helpers. | Exact host validity, Boss interaction, helper swaps, percentage damage and match-local Feast health growth. Ghoul Frenzy is a hidden native innate with hero-level scaling. |
 | `gyrocopter` | Rocket Barrage, Homing Missile, Flak Cannon, Call Down, Afterburner. Flak declares the Scepter Side Gunner helper. | Ten-rank Afterburner conversion, missile Shard lookup, Side Gunner ownership and additional Lock On/native innate dependencies. Installed Call Down declares three strikes. |

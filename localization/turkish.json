@@ -2051,6 +2051,23 @@
     "DOTA_Tooltip_Ability_enfos_mars_spear_shard_description": "Mızrak ek bir hedefe saplanabilir ve düşmanları yakan, yavaşlatan bir iz bırakır.",
     "DOTA_Tooltip_Ability_enfos_mars_arena_of_blood_scepter_description": "Arena daha uzun sürer ve bekleme süresi kısalır. Arena içindeki öldürmeler müttefiklerin canını ve manasını yeniler, biriken saldırı hasarı sağlar.",
     "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps": "Yılmaz",
-    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps_Description": "Yakındaki dalga yaratıkları sayıca üstünken can yenilenmesi artar."
+    "DOTA_Tooltip_modifier_enfos_mars_dauntless_creeps_Description": "Yakındaki dalga yaratıkları sayıca üstünken can yenilenmesi artar.",
+    "npc_dota_hero_kunkka": "Kunkka",
+    "DOTA_Tooltip_Ability_enfos_kunkka_torrent": "Tazyik",
+    "DOTA_Tooltip_Ability_enfos_kunkka_torrent_Description": "Gecikmeli bir su patlaması çağırır. {{torrent_damage}} büyü hasarı verir, düşmanları havaya savurur ve ardından yavaşlatır.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_tidebringer": "Gelgit Getiren",
+    "DOTA_Tooltip_Ability_enfos_kunkka_tidebringer_Description": "Bir saldırıyı {{damage_bonus}} ek fiziksel hasarla güçlendirir ve hedefin arkasına %{{cleave_damage}} yarma hasarı verir.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_x_marks_the_spot": "X İşareti",
+    "DOTA_Tooltip_Ability_enfos_kunkka_x_marks_the_spot_Description": "Dost veya düşman kahramanı ya da yaratığı işaretler ve işaretli konuma geri döndürür. Dönüş erkenden tetiklenebilir. İşaret düşmanlarda {{duration}}, dostlarda {{allied_duration}} saniye sürer.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship": "Hayalet Gemi",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship_Description": "Savaş alanından geçen bir hayalet gemi gönderir. Çarpışmada düşmanlara hasar verip sersemletir ve dost kahramanlara {{rum_factor}} kat güçlü Amiral’in Romu verir.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_admirals_rum": "Amiral’in Romu",
+    "DOTA_Tooltip_Ability_enfos_kunkka_admirals_rum_Description": "Düşman kahraman, bina veya Roshan hasarı Kunkka’yı %{{damage_threshold}} canın altına düşürürse Rom tetiklenir. {{buff_duration}} saniyeliğine %{{movespeed_bonus}} hareket hızı verir ve gelen hasarın %{{ghostship_absorb}} kadarını erteler. Ertelenen hasar etkilenen kahramanı öldürmeden geri alınır. Normal dalga saldırıları bu pasifi tetiklemez.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship_scepter_description": "Hayalet Gemi, düşmanlara top atışı yapan gemilerden oluşan bir filo çağırır.",
+    "DOTA_Tooltip_Ability_enfos_kunkka_ghostship_shard_description": "Düşmanlara hasar verip onları sürükleyen Gelgit Dalgası yeteneğini kazandırır.",
+    "DOTA_Tooltip_Ability_kunkka_return": "Dönüş",
+    "DOTA_Tooltip_Ability_kunkka_return_Description": "İşaretli birimi X işaretine geri döndürür.",
+    "DOTA_Tooltip_Ability_kunkka_tidal_wave": "Gelgit Dalgası",
+    "DOTA_Tooltip_Ability_kunkka_tidal_wave_Description": "Kunkka’nın arkasından bir dalga çıkarır. Düşmanlara hasar verir ve onları yolu boyunca sürükler. Sürüklenen düşmanlar saldıramaz."
   }
 }
