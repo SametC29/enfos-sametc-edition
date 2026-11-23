@@ -30,6 +30,12 @@ Spectre is source-integrated as hero55 with current W Shadow Step/R Haunt layout
 native Reality, E Shard/R Scepter and ten-rank Desolate. Haunt remains hero-only;
 Dagger/Shadow Step BASIC targeting and native illusion links remain owner gates.
 Focused/full source checks pass. The roster now has11 heroes per role.
+Winter Wyvern is source-integrated as hero56. QWER stay native. Native Edda
+grants an extra maximum ability rank, so the agent replaces only D with original
+match-local2..25% base-intellect knowledge, no item/extra ranks/account state.
+Server-only base-stat reads use replicated cached modifier data. Focused/final
+full checks pass; owner runtime remains deferred. Final roles:11 Tank/Fighter/
+Carry/Mage and12 Support. All eight source additions are implemented.
 
 ## 2026-11-23 match summary, measured balance, then four more heroes
 

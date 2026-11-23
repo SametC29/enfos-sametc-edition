@@ -9,6 +9,10 @@
 // Storm source: docs/audit/STORM_SPIRIT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 // Dragon Knight source: docs/audit/DRAGON_KNIGHT_NATIVE_SOURCE_2026-10-04.json (build 6943).
 export const nativeHeroAbilities = new Map([
+  ['enfos_ww_arctic_burn', 'winter_wyvern_arctic_burn'],
+  ['enfos_ww_splinter_blast', 'winter_wyvern_splinter_blast'],
+  ['enfos_ww_cold_embrace', 'winter_wyvern_cold_embrace'],
+  ['enfos_ww_winters_curse', 'winter_wyvern_winters_curse'],
   ['enfos_spectre_spectral_dagger', 'spectre_spectral_dagger'],
   ['enfos_spectre_shadow_step', 'spectre_shadow_step'],
   ['enfos_spectre_dispersion', 'spectre_dispersion'],

@@ -21,39 +21,36 @@ KV roster and their native hero files were found in installed build6989.
 | 5 | Queen of Pain | `npc_dota_hero_queenofpain` | Mage | Source integrated, automated checks passed, owner runtime pending |
 | 6 | Disruptor | `npc_dota_hero_disruptor` | Support | Source integrated, automated checks passed, owner runtime pending |
 | 7 | Spectre | `npc_dota_hero_spectre` | Carry | Source integrated, automated checks passed, owner runtime pending |
-| 8 | Winter Wyvern | `npc_dota_hero_winter_wyvern` | Support | Queued |
+| 8 | Winter Wyvern | `npc_dota_hero_winter_wyvern` | Support | Source integrated, automated checks passed, owner runtime pending |
 
-Final planned role totals:11 Tank,11 Fighter,11 Carry,11 Mage,12 Support.
+Final source role totals:11 Tank,11 Fighter,11 Carry,11 Mage,12 Support.
 Native attribute identity is preserved independently of the Enfos class.
 
-Current source milestone55:11 heroes per role.
-Death Prophet has five native ten-rank aliases, native Shard/Scepter ownership,
-four-language presentation and verified resource precache. Its three focused
-regressions and full `npm run check` pass with zero failed checks. Native C++
-aliases/ranks, VFX/SFX and all owner engine acceptance remain pending.
-Abaddon adds the50th source hero with current Q Scepter and W Shard, independent
-ten-rank Withering Mist and native shields/curse/ultimate. Its three focused
-tests and final full checks pass with zero failures. Actual Dota is pending.
-Magnus adds the51st source hero, including native Horn Toss, current Skewer Shard
-and ten-rank Solid Core. Its focused and full checks pass with zero failures.
-Actual native creep dragging, rank refresh, resources and engine acceptance are
-pending owner tests.
-Bloodseeker adds the52nd source hero, preserving native kill healing, hero-only
-Thirst, BASIC-target Rupture and current Q Shard/R Scepter. Focused/full checks
-pass with zero failures. Four additions remain: Queen of Pain, Disruptor,
-Spectre and Winter Wyvern. All runtime acceptance stays pending.
-Queen of Pain adds the53rd source hero with current Succubus, native Scream's
-nonlethal hero reflection, Q Scepter/W Shard and a verified lifesteal icon fallback.
-Focused and full checks pass with zero failures. Three additions remain:
-Disruptor, Spectre and Winter Wyvern. Actual engine acceptance stays pending.
-Disruptor adds the54th source hero with current Field/Fence Shard, native Storm
-item mute and ten-rank Repulsion. Glimpse adds BASIC targeting metadata with
-actual creep history explicitly pending. Focused/full checks pass with zero
-failures. Spectre and Winter Wyvern remain; actual Dota acceptance is deferred.
-Spectre adds the55th source hero with native Shadow Step/Haunt/Reality and
-paid Desolate. Dagger/Shadow Step BASIC metadata needs actual creature tests.
-Focused/full checks pass with zero failures. Winter Wyvern is the final queued
-addition. Actual Dota acceptance remains deferred.
+Current source milestone56: all eight additions are implemented in sequence.
+Their dossiers preserve each pre-mutation classification, installed build/hash,
+resource evidence and separate owner runtime ledger. Twenty-five focused new
+regressions cover current native metadata, source-specific lifecycle boundaries,
+upgrade ownership and localized presentation. The final full `npm run check`
+passes with zero failed checks, including existing hero regressions, all ten
+rank passes, wave-pressure and12 installed native Boss source audits.
+
+The280-slot inventory records177 Lua mocked passes and103 native slots pending
+owner Dota, with no failures. All179 owned modifier smoke checks pass. These
+counts do not certify engine behavior. Initial integration fixes supplied the
+mock's verified server base-intellect API and conformed the new Edda declaration
+to the existing structural validator. No passing test was used as Dota evidence.
+
+Important boundaries: Magnus Skewer, Disruptor Glimpse and Spectre's targeted
+Dagger/Shadow Step add BASIC metadata, with actual C++ creature paths pending.
+Bloodseeker Thirst and Spectre Haunt retain native hero scope. Queen of Pain uses
+a verified native lifesteal icon because Succubus has no dedicated installed
+spell icon. Winter Wyvern keeps four native spells; its native Edda consumable's
+extra rank violates the ten-rank contract, so only D is replaced with original
+match-local2..25% base-intellect knowledge. It grants no item or extra ranks.
+Current native Shard/Scepter owners replace stale-tooltip assumptions throughout.
+
+Owner Dota acceptance and fresh schema-1 match measurements remain deferred.
+Numerical retuning is still open. No deployment, Workshop upload or remote push.
 
 ## Acceptance
 

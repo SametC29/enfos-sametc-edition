@@ -2168,6 +2168,19 @@
     "DOTA_Tooltip_Ability_enfos_spectre_haunt_scepter_description": "首次对鬼影重重幻象使用降临时，恐惧并减速附近敌人。同时降低鬼影重重的冷却时间。",
     "DOTA_Tooltip_Ability_enfos_spectre_dispersion_shard_description": "折射可以主动开启，暂时提高吸收和反射伤害。",
     "DOTA_Tooltip_Ability_spectre_reality": "降临",
-    "DOTA_Tooltip_Ability_spectre_reality_Description": "前往暗影步或鬼影重重的幻象并摧毁它。被缠绕时无法使用。"
+    "DOTA_Tooltip_Ability_spectre_reality_Description": "前往暗影步或鬼影重重的幻象并摧毁它。被缠绕时无法使用。",
+    "npc_dota_hero_winter_wyvern": "寒冬飞龙",
+    "DOTA_Tooltip_Ability_enfos_ww_arctic_burn": "严寒烧灼",
+    "DOTA_Tooltip_Ability_enfos_ww_arctic_burn_Description": "进入飞行状态，攻击距离增加，并施加减速灼烧，根据敌人当前生命造成伤害。",
+    "DOTA_Tooltip_Ability_enfos_ww_splinter_blast": "碎裂冲击",
+    "DOTA_Tooltip_Ability_enfos_ww_splinter_blast_Description": "向友方或敌方单位发射冰块。主要目标不受影响，附近敌人受到{{damage}}点魔法伤害并减速。",
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace": "极寒之拥",
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_Description": "将友军冻结在冰茧中{{duration}}秒，阻挡物理伤害，并每秒恢复固定生命及最大生命的一定比例。",
+    "DOTA_Tooltip_Ability_enfos_ww_winters_curse": "寒冬诅咒",
+    "DOTA_Tooltip_Ability_enfos_ww_winters_curse_Description": "冻结一名敌人，迫使其附近友军攻击它。受诅咒单位抵御敌方伤害，但寒冬飞龙及其控制单位的伤害除外。持续时间随附近单位增加，最多{{max_duration}}秒。",
+    "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda": "古龙埃达",
+    "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda_Description": "古老知识在本场比赛中提供相当于基础智力{{base_intellect_pct}}%的额外智力。不会给予物品或额外技能等级。死亡和破坏期间仍保留知识。",
+    "DOTA_Tooltip_Ability_enfos_ww_arctic_burn_scepter_description": "严寒烧灼变为切换技能，开启时每秒消耗魔法并提高移动速度。",
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_shard_description": "降低极寒之拥的冷却时间，友军离开冰茧后获得额外攻击力。"
   }
 }

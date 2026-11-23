@@ -2168,6 +2168,19 @@
     "DOTA_Tooltip_Ability_enfos_spectre_haunt_scepter_description": "The first Reality used on a Haunt illusion fears and slows nearby enemies. Also reduces Haunt’s cooldown.",
     "DOTA_Tooltip_Ability_enfos_spectre_dispersion_shard_description": "Dispersion can be activated to temporarily increase its absorption and reflected damage.",
     "DOTA_Tooltip_Ability_spectre_reality": "Reality",
-    "DOTA_Tooltip_Ability_spectre_reality_Description": "Travels to a Shadow Step or Haunt illusion, destroying it. Cannot be used while rooted."
+    "DOTA_Tooltip_Ability_spectre_reality_Description": "Travels to a Shadow Step or Haunt illusion, destroying it. Cannot be used while rooted.",
+    "npc_dota_hero_winter_wyvern": "Winter Wyvern",
+    "DOTA_Tooltip_Ability_enfos_ww_arctic_burn": "Arctic Burn",
+    "DOTA_Tooltip_Ability_enfos_ww_arctic_burn_Description": "Takes flight and empowers attacks with extra range and a slowing burn based on the enemy’s current health.",
+    "DOTA_Tooltip_Ability_enfos_ww_splinter_blast": "Splinter Blast",
+    "DOTA_Tooltip_Ability_enfos_ww_splinter_blast_Description": "Launches ice at an allied or enemy unit. The primary target is unaffected; nearby enemies take {{damage}} magical damage from splinters and are slowed.",
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace": "Cold Embrace",
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_Description": "Freezes an ally in a cocoon for {{duration}} seconds, blocking physical damage and healing a flat amount plus a percentage of maximum health each second.",
+    "DOTA_Tooltip_Ability_enfos_ww_winters_curse": "Winter’s Curse",
+    "DOTA_Tooltip_Ability_enfos_ww_winters_curse_Description": "Freezes an enemy and forces nearby allies of that enemy to attack it. Cursed units resist enemy damage except from Winter Wyvern and her controlled units. Duration grows with nearby units, up to {{max_duration}} seconds.",
+    "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda": "Eldwurm’s Edda",
+    "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda_Description": "Ancient knowledge grants {{base_intellect_pct}}% of base Intelligence as bonus Intelligence during this match. Does not grant an item or extra ability ranks. Knowledge remains through death and Break.",
+    "DOTA_Tooltip_Ability_enfos_ww_arctic_burn_scepter_description": "Arctic Burn becomes a toggle that drains mana each second and increases movement speed.",
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_shard_description": "Cold Embrace has a shorter cooldown and grants bonus attack damage when the ally emerges."
   }
 }

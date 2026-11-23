@@ -55,4 +55,5 @@ return {
   { id="npc_dota_hero_queenofpain", name="Queen of Pain", role="Mage", primary="DOTA_ATTRIBUTE_INTELLECT", abilities={"enfos_qop_shadow_strike","enfos_qop_blink","enfos_qop_scream_of_pain","enfos_qop_sonic_wave","enfos_qop_succubus"} },
   { id="npc_dota_hero_disruptor", name="Disruptor", role="Support", primary="DOTA_ATTRIBUTE_INTELLECT", abilities={"enfos_disruptor_thunder_strike","enfos_disruptor_glimpse","enfos_disruptor_kinetic_field","enfos_disruptor_static_storm","enfos_disruptor_electromagnetic_repulsion"} },
   { id="npc_dota_hero_spectre", name="Spectre", role="Carry", primary="DOTA_ATTRIBUTE_AGILITY", abilities={"enfos_spectre_spectral_dagger","enfos_spectre_shadow_step","enfos_spectre_dispersion","enfos_spectre_haunt","enfos_spectre_desolate"} },
+  { id="npc_dota_hero_winter_wyvern", name="Winter Wyvern", role="Support", primary="DOTA_ATTRIBUTE_INTELLECT", abilities={"enfos_ww_arctic_burn","enfos_ww_splinter_blast","enfos_ww_cold_embrace","enfos_ww_winters_curse","enfos_ww_eldwurms_edda"} },
 }

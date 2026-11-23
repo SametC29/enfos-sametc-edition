@@ -9,6 +9,7 @@ require('abilities/heroes/ursa/d')
 require('abilities/heroes/ursa/e')
 require('abilities/heroes/tidehunter/d')
 require('abilities/heroes/mars/integration')
+require('abilities/heroes/winter_wyvern/d')
 local Helpers = require('abilities/shared/pve_helpers')
 local value, enemies, is_boss, get_int, damage = Helpers.value, Helpers.enemies, Helpers.is_boss, Helpers.get_int, Helpers.damage
 

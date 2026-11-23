@@ -9952,4 +9952,216 @@
 		"RequiredLevel" "1"
 		"LevelsBetweenUpgrades" "1"
 	}
+	"enfos_ww_arctic_burn"
+	{
+		"BaseClass" "winter_wyvern_arctic_burn"
+		"AbilityTextureName" "winter_wyvern_arctic_burn"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilitySound" "Hero_WinterWyvern.ArcticBurn.Cast"
+		"SpellDispellableType" "SPELL_DISPELLABLE_NO"
+		"HasScepterUpgrade" "1"
+		"AbilityCastPoint" "0.0 0.0 0.0 0.0"
+		"AbilityCooldown" "29 28 27 26 25 24 23 22 21 20"
+		"AbilityManaCost" "100 102 103 105 107 108 110 112 113 115"
+		"AbilityValues"
+		{
+			"duration" "7 7.33 7.67 8 8.33 8.67 9 9.33 9.67 10"
+			"attack_range_bonus" "250 258 267 275 283 292 300 308 317 325"
+			"percent_damage" "4 4.67 5.33 6 6.67 7.33 8 8.67 9.33 10"
+			"tick_rate" "0.5"
+			"damage_duration"
+			{
+				"value" "3.0"
+				"CalculateSpellDamageTooltip" "0"
+				"DamageTypeTooltip" "DAMAGE_TYPE_NONE"
+				"special_bonus_unique_winter_wyvern_6" "+3"
+			}
+			"move_slow"
+			{
+				"value" "15 16.67 18.33 20 21.67 23.33 25 26.67 28.33 30"
+				"special_bonus_unique_winter_wyvern_1" "+10"
+			}
+			"projectile_speed_bonus" "500"
+			"tree_destruction_radius"
+			{
+				"value" "175"
+				"affected_by_aoe_increase" "1"
+			}
+			"attack_point" "0.1"
+			"max_attacks" "5"
+			"mana_cost_scepter"
+			{
+				"special_bonus_scepter" "20"
+			}
+			"movement_scepter"
+			{
+				"special_bonus_scepter" "25"
+			}
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_1"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_ww_splinter_blast"
+	{
+		"BaseClass" "winter_wyvern_splinter_blast"
+		"AbilityTextureName" "winter_wyvern_splinter_blast"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_BOTH"
+		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType" "DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType" "SPELL_DISPELLABLE_YES"
+		"FightRecapLevel" "1"
+		"AbilityCastRange" "1150"
+		"AbilityCastPoint" "0.3 0.3 0.3 0.3"
+		"AbilityCooldown" "6"
+		"AbilityManaCost" "105 108 112 115 118 122 125 128 132 135"
+		"AbilityValues"
+		{
+			"projectile_speed" "1200"
+			"projectile_max_time" "1.0"
+			"split_radius"
+			{
+				"value" "500"
+				"affected_by_aoe_increase" "1"
+				"special_bonus_unique_winter_wyvern_2" "+175"
+			}
+			"bonus_movespeed" "-27 -28 -29 -30 -31 -32 -33 -34 -35 -36"
+			"movespeed_slow_tooltip" "27 28 29 30 31 32 33 34 35 36"
+			"slow_duration" "4.0"
+			"secondary_projectile_speed" "1000"
+			"damage"
+			{
+				"value" "80 107 133 160 187 213 240 267 293 320"
+				"special_bonus_unique_winter_wyvern_7" "+90"
+			}
+			"stun_duration"
+			{
+				"value" "0"
+				"special_bonus_unique_winter_wyvern_4" "+1"
+			}
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_2"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_ww_cold_embrace"
+	{
+		"BaseClass" "winter_wyvern_cold_embrace"
+		"AbilityTextureName" "winter_wyvern_cold_embrace"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_CREEP"
+		"SpellImmunityType" "SPELL_IMMUNITY_ALLIES_YES"
+		"SpellDispellableType" "SPELL_DISPELLABLE_NO"
+		"FightRecapLevel" "1"
+		"AbilitySound" "Hero_Winter_Wyvern.ColdEmbrace"
+		"HasShardUpgrade" "1"
+		"AbilityCastRange" "850 867 883 900 917 933 950 967 983 1000"
+		"AbilityCastPoint" "0.3 0.3 0.3 0.3"
+		"AbilityCooldown" "24 23 22 21 20 19 18 17 16 15"
+		"AbilityManaCost" "50 53 57 60 63 67 70 73 77 80"
+		"AbilityValues"
+		{
+			"duration" "4.0"
+			"heal_additive"
+			{
+				"value" "32 35 37 40 43 45 48 51 53 56"
+				"special_bonus_unique_winter_wyvern_5" "+15"
+			}
+			"heal_percentage" "1.5 1.83 2.17 2.5 2.83 3.17 3.5 3.83 4.17 4.5"
+			"shard_cooldown_reduction"
+			{
+				"special_bonus_shard" "4.0"
+			}
+			"shard_splinter_range"
+			{
+				"value" "0"
+			}
+			"tick_interval" "0.25"
+			"can_target_buildings"
+			{
+				"special_bonus_facet_winter_wyvern_winterproof" "=1"
+			}
+			"damage_buff_pct"
+			{
+				"special_bonus_shard" "=60"
+			}
+			"damage_buff_duration"
+			{
+				"special_bonus_shard" "=6.0"
+			}
+		}
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_3"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+	}
+	"enfos_ww_winters_curse"
+	{
+		"BaseClass" "winter_wyvern_winters_curse"
+		"AbilityTextureName" "winter_wyvern_winters_curse"
+		"AbilityType" "DOTA_ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_DONT_PROC_OTHER_ABILITIES"
+		"AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType" "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_CREEP"
+		"AbilityUnitTargetFlags" "DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"
+		"SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_YES"
+		"FightRecapLevel" "2"
+		"AbilitySound" "Hero_WinterWyvern.WintersCurse.Target"
+		"AbilityCastRange" "800"
+		"AbilityCastPoint" "0.3 0.3 0.3 0.3"
+		"AbilityCastAnimation" "ACT_DOTA_CAST_ABILITY_4"
+		"AbilityCooldown" "100 98 96 93 91 89 87 84 82 80"
+		"AbilityManaCost" "150 161 172 183 194 206 217 228 239 250"
+		"AbilityValues"
+		{
+			"radius"
+			{
+				"value" "525"
+				"affected_by_aoe_increase" "1"
+			}
+			"damage_reduction" "100"
+			"bonus_attack_speed"
+			{
+				"value" "50 53 57 60 63 67 70 73 77 80"
+				"special_bonus_unique_winter_wyvern_3" "+60"
+			}
+			"duration" "2"
+			"max_duration" "6"
+			"bonus_duration_per_hero" "1.5"
+			"bonus_duration_per_creep" "0.5"
+			"transfer_on_death"
+			{
+				"value" "0"
+			}
+			"transfer_duration_pct"
+			{
+				"value" "0"
+			}
+		}
+		"MaxLevel" "10"
+		"RequiredLevel" "5"
+		"LevelsBetweenUpgrades" "5"
+	}
+	"enfos_ww_eldwurms_edda"
+	{
+		"BaseClass" "ability_lua"
+		"ScriptFile" "abilities/heroes/winter_wyvern/d"
+		"AbilityTextureName" "winter_wyvern_eldwurms_edda"
+		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel" "10"
+		"RequiredLevel" "1"
+		"LevelsBetweenUpgrades" "1"
+		"IsBreakable" "0"
+		"AbilityValues"
+		{
+			"base_intellect_pct" "2 4.56 7.11 9.67 12.22 14.78 17.33 19.89 22.44 25"
+		}
+	}
 }

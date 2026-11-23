@@ -2168,6 +2168,19 @@
     "DOTA_Tooltip_Ability_enfos_spectre_haunt_scepter_description": "Первое применение Реальности к призраку Преследования пугает и замедляет ближайших врагов. Также уменьшает перезарядку Преследования.",
     "DOTA_Tooltip_Ability_enfos_spectre_dispersion_shard_description": "Рассеивание можно активировать для временного усиления поглощения и отражения урона.",
     "DOTA_Tooltip_Ability_spectre_reality": "Реальность",
-    "DOTA_Tooltip_Ability_spectre_reality_Description": "Перемещает к иллюзии Теневого шага или Преследования, уничтожая её. Нельзя применять под привязкой."
+    "DOTA_Tooltip_Ability_spectre_reality_Description": "Перемещает к иллюзии Теневого шага или Преследования, уничтожая её. Нельзя применять под привязкой.",
+    "npc_dota_hero_winter_wyvern": "Зимняя виверна",
+    "DOTA_Tooltip_Ability_enfos_ww_arctic_burn": "Арктический ожог",
+    "DOTA_Tooltip_Ability_enfos_ww_arctic_burn_Description": "Взлетает и усиливает атаки дополнительной дальностью и замедляющим ожогом, зависящим от текущего здоровья врага.",
+    "DOTA_Tooltip_Ability_enfos_ww_splinter_blast": "Ледяные осколки",
+    "DOTA_Tooltip_Ability_enfos_ww_splinter_blast_Description": "Посылает лёд в союзное или вражеское существо. Первичная цель не страдает; ближайшие враги получают {{damage}} магического урона осколками и замедляются.",
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace": "Холодные объятия",
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_Description": "Замораживает союзника в коконе на {{duration}} сек., блокируя физический урон и исцеляя каждую секунду на фиксированное значение и процент максимального здоровья.",
+    "DOTA_Tooltip_Ability_enfos_ww_winters_curse": "Проклятие зимы",
+    "DOTA_Tooltip_Ability_enfos_ww_winters_curse_Description": "Замораживает врага и заставляет его ближайших союзников атаковать его. Проклятые существа защищены от вражеского урона, кроме урона Зимней виверны и подконтрольных ей существ. Длительность растёт с числом ближайших существ, до {{max_duration}} сек.",
+    "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda": "Эдда древнего дракона",
+    "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda_Description": "Древние знания дают дополнительный интеллект в размере {{base_intellect_pct}}% базового интеллекта на этот матч. Не дают предметов или дополнительных уровней способностей. Знания сохраняются при смерти и истощении.",
+    "DOTA_Tooltip_Ability_enfos_ww_arctic_burn_scepter_description": "Арктический ожог становится переключаемым, расходует ману каждую секунду и увеличивает скорость передвижения.",
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_shard_description": "Сокращает перезарядку Холодных объятий и даёт союзнику дополнительный урон атаки после выхода из кокона."
   }
 }

@@ -2165,6 +2165,19 @@
     "DOTA_Tooltip_Ability_enfos_spectre_haunt_scepter_description": "Musallat illüzyonuna ilk Gerçeklik kullanımında yakındaki düşmanları korkutup yavaşlatır. Musallat’ın bekleme süresini de azaltır.",
     "DOTA_Tooltip_Ability_enfos_spectre_dispersion_shard_description": "Dağılım, emilen ve yansıtılan hasarı geçici olarak artırmak için etkinleştirilebilir.",
     "DOTA_Tooltip_Ability_spectre_reality": "Gerçeklik",
-    "DOTA_Tooltip_Ability_spectre_reality_Description": "Gölge Adımı veya Musallat illüzyonuna gider ve onu yok eder. Köklenmişken kullanılamaz."
+    "DOTA_Tooltip_Ability_spectre_reality_Description": "Gölge Adımı veya Musallat illüzyonuna gider ve onu yok eder. Köklenmişken kullanılamaz.",
+    "npc_dota_hero_winter_wyvern": "Kış Ejderi",
+    "DOTA_Tooltip_Ability_enfos_ww_arctic_burn": "Kutup Yanığı",
+    "DOTA_Tooltip_Ability_enfos_ww_arctic_burn_Description": "Uçuşa geçer. Saldırılarına ek menzil ve düşmanın mevcut canına göre hasar veren, yavaşlatıcı bir yanık kazandırır.",
+    "DOTA_Tooltip_Ability_enfos_ww_splinter_blast": "Parçalanan Buz",
+    "DOTA_Tooltip_Ability_enfos_ww_splinter_blast_Description": "Dost veya düşman birime buz gönderir. İlk hedef etkilenmez; yakındaki düşmanlar parçalardan {{damage}} büyü hasarı alır ve yavaşlar.",
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace": "Soğuk Kucaklama",
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_Description": "Bir dostu {{duration}} saniyeliğine kozada dondurur. Fiziksel hasarı engeller ve her saniye sabit miktar ile azami canın bir yüzdesi kadar iyileştirir.",
+    "DOTA_Tooltip_Ability_enfos_ww_winters_curse": "Kış Laneti",
+    "DOTA_Tooltip_Ability_enfos_ww_winters_curse_Description": "Bir düşmanı dondurur ve yakındaki dostlarını ona saldırmaya zorlar. Lanetli birimler, Kış Ejderi ve onun kontrolündeki birimler dışındaki düşmanların hasarına dirençlidir. Süre yakındaki birimlerle artar ve {{max_duration}} saniyeyi aşmaz.",
+    "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda": "Kadim Ejderin Eddası",
+    "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda_Description": "Kadim bilgi, bu maç boyunca temel zekânın %{{base_intellect_pct}} kadarı ek zekâ verir. Eşya veya ek yetenek rütbesi vermez. Bilgi ölüm ve Kırılma boyunca korunur.",
+    "DOTA_Tooltip_Ability_enfos_ww_arctic_burn_scepter_description": "Kutup Yanığı açılıp kapatılabilir hâle gelir; açıkken her saniye mana tüketir ve hareket hızını artırır.",
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_shard_description": "Soğuk Kucaklama’nın bekleme süresi kısalır. Dost kozadan çıktığında ek saldırı hasarı kazanır."
   }
 }
