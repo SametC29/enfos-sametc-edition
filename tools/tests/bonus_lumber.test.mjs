@@ -8,6 +8,9 @@ function lua(body) {
   const setup = `
 package.path='game/scripts/vscripts/?.lua;'..package.path
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
+function Time() return 0 end
+DOTA_GAMERULES_STATE_POST_GAME=8
+GameRules={State_Get=function() return 7 end,IsGamePaused=function() return false end}
 DOTA_CONNECTION_STATE_CONNECTED=2
 DOTA_ModifyGold_SellConsumable=1;DOTA_ModifyGold_PurchaseConsumable=2
 local gold,heroes,tables={},{},{}

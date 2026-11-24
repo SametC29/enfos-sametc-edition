@@ -447,6 +447,10 @@ check('native hero selection acknowledgement and setup lifetime', () => {
  const result=spawnSync(process.execPath,['--test','tools/tests/hero_selection_ack.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
+check('Ascended interrupted replacement and exact-item recovery', () => {
+ const result=spawnSync(process.execPath,['--test','tools/tests/ascended_recovery.test.mjs'],{encoding:'utf8'});
+ if(result.status!==0)throw Error(result.stderr||result.stdout);
+});
 check('match hero level progression',()=>{
  const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','tests/match_levels.lua'],{cwd:root,encoding:'utf8'});
  if(r.status!==0||r.stderr||!r.stdout.includes('Match hero level progression tests passed'))throw Error(r.stderr||r.stdout);

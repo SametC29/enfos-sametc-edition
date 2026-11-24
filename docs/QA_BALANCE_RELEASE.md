@@ -50,6 +50,11 @@ Assert:
 - duplicate policy,
 - effect stack policy,
 - Boss cap policy where necessary.
+- interrupted replacement and refused/throwing rollback preserve the original
+  item handle, charges and cooldown without Lumber charge; recovery is bounded,
+  respects owner/phase, waits for inventory capacity and cannot duplicate either
+  item or an in-flight purchase. Verify all30ordinary upgrades/slots in source
+  and representative native items in owner Dota separately.
 
 ## 5. Economy simulator
 Inputs:

@@ -115,8 +115,23 @@ The approved compiled map still contains retired wood TreeShop/CourierZone I/O.
 at startup; two entity-script retirement adapters resolve pre-Activate loads.
 Native `trigger_shop` and Ascended access are preserved. Owner confirms market
 functionality; runtime log confirms three retired triggers and cleared related
-errors. Separate Ascended transaction coverage remains unspecified; see
+errors. Ascended interrupted-replacement recovery is source-tested separately
+under A009 of the whole-code audit; actual native transaction acceptance remains
+pending. See
 [retirement evidence](audit/RETIRED_MAP_TRIGGERS_2026-10-04.md).
+
+Ascended replacement rollback (2026-11-24): the existing shop retains one
+match-local original/replacement record per valid player before detaching the
+base item. A rejected/throwing delivery cleans the replacement before restoring
+the exact original handle, charges and running native cooldown. If rollback is
+also refused, the record remains and other upgrades wait. The existing player
+thinker retries restoration at most once per server-time second, respecting
+pause, death and terminal state. Recovery requires the original selected hero;
+it never recreates an item or redirects it to a replacement hero. Service
+reinitialization preserves outstanding records. A full inventory retains the
+item until capacity returns. Stash auto-delivery can subsequently move a restored
+item under its existing policy. Permanent original-handle loss/hero replacement
+requires diagnosis; it is not disguised as a fabricated refund or duplicate item.
 
 `DotaCompatibilityAudit`
 - base item IDs,

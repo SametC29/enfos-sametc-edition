@@ -33,7 +33,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 follow reward/price/refund and restricted-currency paths | Broader boundary/transaction/reentrancy review and actual native behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | Prior audit read; baseline checks | Re-read all current ownership, rollback, inventory/charge and exploit boundaries |
+| Normal shop, Ascended catalog, Blessing and sellback | A009 rejected/throwing replacement rollback and original-item recovery repaired; A003 refund provenance retained | Remaining Blessing consumption, ownership/normal shop, commit/transport failures and native acceptance |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Baseline checks only | Full initialization/restore/point flow and owner HUD acceptance |
@@ -560,3 +560,83 @@ this repair preserves guards on custom requests and reports observed native
 state rather than silently replacing an already selected hero. Native names
 outside the approved roster are not confirmed. These remaining gates prevent
 claiming global native selection/duplicate/reconnect acceptance from mocks alone.
+
+## A009 — P1: failed Ascended rollback leaves the base item untracked
+
+**Cause/impact.** Ordinary Ascended upgrades detached the base before adding the
+replacement. A refused/throwing replacement ran an unguarded `AddItem(base)`
+rollback and returnedfailure without checking ownership. If that rollback also
+failed, the source item was no longer in inventory or retained by a recovery
+record. A thrown rollback escaped the handler. Existing rollback tests covered
+only a base-specific successful re-add; the restricted-Lumber test's broader
+`rejectAdd` fixture checked balances and manually restored its base for retry,
+so it did not detect the missing item. A refused `TakeItem` also went unchecked.
+
+Five of6initial tests failed before source repair (same-base reentry was already
+rejected by the existing missing-base check):
+`%TEMP%/enfos-ascended-recovery-before-2026-11-24.log`. This is deterministic
+production-module fault injection, not a measured native fault incidence.
+
+**Repair.** The existing shop records the exact base handle, original hero/slot
+and staged replacement before native detachment. It verifies that `TakeItem`
+actually detached the base. Native detach/add/slot/state-copy failures enter the
+same rollback path. That path retires the replacement before re-adding the exact
+original; it observes actual ownership even when a native add accepts then
+raises. A refused/throwing cleanup or restore retains the record instead of
+forgetting an item. No new item is created during recovery, and successful
+rollback does not charge ordinary or restricted Lumber.
+
+The existing game-mode player loop invokes recovery, with at most one native
+retry per server-time second per pending player, pause/death/post-game guards
+and no new thinker/global unit scan. A record reserves that player's upgrade
+path while delivery/recovery is active, including another base/upgrade attempting
+reentry. It holds at most one original/replacement pair per valid player. A full
+inventory waits for capacity; a temporarily occupied original slot is swapped
+without deleting its occupant. Restored ownership is verified and the record
+clears once. An already externally returned original can be recognized without
+waiting another interval. Reinitializing the service preserves pending records.
+Recovery cannot inject the item into a different selected hero. Rollback logs
+identify the failing stage and native error; unresolved recovery logs retain an
+error detail instead of swallowing the caught exception. A persistent block logs
+once and a later successful restore logs its actual slot.
+
+Normal successful upgrades still consume the base, copy its current cooldown
+and primary/secondary charges, debit bonus Lumber first, and attach A003 refund
+provenance. No item stats, native classes, prices, catalog entries, Blessing
+modifiers, sellback rules, heroes/skills, resources or visible strings changed.
+The existing stash auto-delivery may move the restored item after recovery,
+under its normal policy; exact-slot recovery is not a permanent stash lock.
+
+The new `tools/tests/ascended_recovery.test.mjs` suite has11tests: refused and
+throwing rollback, accepted-then-throwing add, refused detach, retained state on
+Init, original slot/charges/cooldown, repeated ticks, pause/death/post-game,
+wrong selected hero, cleanup failure, same/different-base reentry, full inventory
+and450cases covering all30ordinary upgrades in all15slots. These tests invoke
+actual Shop and, for tick recovery, actual `EnfosSametC:OnThink`; native boundaries
+are mocked. Combined with the existing restricted-currency/economy tests,
+26tests pass: `%TEMP%/enfos-ascended-recovery-after-2026-11-24.log`.
+The restricted-currency fixture now supplies the existing server time/phase
+APIs needed by deferred recovery. It continues to assert its original balances,
+426funding/refund combinations and no bonus laundering. The new suite is in
+top-level checks. Final full `npm run check` passes with exit0/zero failures after
+all runtime/test edits, including the full-inventory case, pending POST_GAME
+assertion and failure-stage diagnostics:
+`%TEMP%/enfos-all-code-audit-2026-11-24-ascended-recovery-final.log`.
+No resource compilation is needed for server/test changes.
+
+**Research and remaining gates.** Current MCP confirms `TakeItem` removes and
+returns the passed handle, and `AddItem` accepts/returns an item. The existing
+native `Time`/pause APIs are reused from A004/A008. Valve's TakeItem page
+returned403; the current [ModDota API](https://docs.moddota.com/lua_server/) was
+consulted. Reference-library `TakeItem` search found no matches. No external
+code/assets or speculative item recreation/world-drop API was imported.
+
+Owner Dota/VConsole acceptance remains pending: rejected insertion/restoration,
+native handle lifetime, charged items (Locket/Bearing), cooldown-bearing items,
+full inventory/stash, death/reconnect and retry performance. An original handle
+destroyed externally or the original hero permanently replaced cannot be safely
+recreated here; its unresolved record remains visible in logs and blocks another
+upgrade pending diagnosis. Native item recipe/slot/cleanup behavior is not
+certified by mocks. Blessing consumption, later commit/transport exceptions and
+broader native shop/ownership policy remain separate audit work, not completed
+by this ordinary-replacement repair. Contributor Lich files remain untouched.

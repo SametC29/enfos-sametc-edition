@@ -77,6 +77,9 @@ end
 --------------------------------------------------------------------------------
 function AscendedShop:Init(economyManager)
 	self.economyManager = economyManager
+	-- One in-flight original/replacement pair per player, match-local only.
+	-- Reinitializing this service must not forget a detached original item.
+	self.pendingRestorations = self.pendingRestorations or {}
 	self:RegisterEventHandlers()
 	self:SyncCatalogNetTable()
 	Log:Info("ascended_shop", "AscendedShop service initialized with %d items.", #self.ITEMS)
@@ -132,6 +135,61 @@ function AscendedShop:HasAscendedCopy(hero, ascendedId)
 	return item ~= nil
 end
 
+local function itemSlot(hero, item)
+	for slot=0,14 do if hero:GetItemInSlot(slot)==item then return slot end end
+	return -1
+end
+
+-- Retry through the existing game-mode thinker, never by recreating an item.
+-- Immediate rollback can run once inside the failed transaction; later attempts
+-- are paced and cannot reenter another purchase/recovery for this player.
+function AscendedShop:RecoverPendingItem(playerId, hero, immediate)
+	local pending = self.pendingRestorations and self.pendingRestorations[playerId]
+	if not pending or pending.phase~="restoring" or pending.busy then return false end
+	if not hero or hero:IsNull() or hero~=pending.hero
+		or PlayerResource:GetSelectedHeroEntity(playerId)~=hero then return false end
+	if not immediate then
+		if not hero:IsAlive() or GameRules:IsGamePaused()
+			or GameRules:State_Get()>=DOTA_GAMERULES_STATE_POST_GAME then return false end
+		if Time()<(pending.nextRetryAt or 0)
+			and (pending.replacement or itemSlot(hero,pending.item)<0) then return false end
+	end
+	pending.busy=true
+	local item=pending.item
+	local ok, restored=pcall(function()
+		local replacement=pending.replacement
+		if replacement then
+			if not replacement.IsNull or not replacement:IsNull() then UTIL_Remove(replacement) end
+			if itemSlot(hero,replacement)>=0 then return false end
+			pending.replacement=nil
+		end
+		if item:IsNull() then return false end
+		local slot=itemSlot(hero,item)
+		if slot<0 then
+			-- A native call can accept the item then raise; inspect ownership even
+			-- when it throws, rather than discarding this exact handle again.
+			pcall(hero.AddItem,hero,item)
+			slot=itemSlot(hero,item)
+		end
+		if slot<0 then return false end
+		if slot~=pending.slot then pcall(hero.SwapItems,hero,slot,pending.slot) end
+		return itemSlot(hero,item)>=0
+	end)
+	pending.busy=false
+	if ok and restored then
+		self.pendingRestorations[playerId]=nil
+		Log:Info("ascended_shop","Original item recovered: player=%d slot=%d",playerId,itemSlot(hero,item))
+		return true
+	end
+	pending.nextRetryAt=Time()+1
+	if not pending.logged then
+		pending.logged=true
+		Log:Error("ascended_shop","Original item recovery pending: player=%d slot=%d reason=%s",
+			playerId,pending.slot,tostring(ok and "not_restored" or restored))
+	end
+	return false
+end
+
 --------------------------------------------------------------------------------
 -- Upgrade Eligibility Check
 --------------------------------------------------------------------------------
@@ -147,6 +205,10 @@ function AscendedShop:CanUpgrade(playerId, ascendedId)
 	local hero = PlayerResource:GetSelectedHeroEntity(playerId)
 	if not hero or hero:IsNull() or not hero:IsAlive() then
 		return false, "hero_unavailable"
+	end
+	if self.pendingRestorations and self.pendingRestorations[playerId] then
+		self:RecoverPendingItem(playerId,hero)
+		if self.pendingRestorations[playerId] then return false,"item_creation_failed" end
 	end
 
 	-- 1. Restriction: One identical Ascended copy per hero
@@ -210,23 +272,35 @@ function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
 
 	local newItem=CreateItem(ascendedId,hero,hero)
 	if not newItem then return false,"item_creation_failed" end
-	hero:TakeItem(baseItem)
-	local ok=pcall(function() hero:AddItem(newItem) end)
-	local actualSlot=-1
-	for i=0,14 do if hero:GetItemInSlot(i)==newItem then actualSlot=i end end
-	if not ok or actualSlot<0 then
-		UTIL_Remove(newItem)
-		hero:AddItem(baseItem)
-		for i=0,14 do if hero:GetItemInSlot(i)==baseItem and i~=slot then hero:SwapItems(i,slot);break end end
+	self.pendingRestorations=self.pendingRestorations or {}
+	local pending={hero=hero,item=baseItem,slot=slot,replacement=newItem,phase="upgrading"}
+	self.pendingRestorations[playerId]=pending
+	local stage="detach"
+	local ok, delivered=pcall(function()
+		hero:TakeItem(baseItem)
+		if itemSlot(hero,baseItem)>=0 then return false end
+		stage="add"
+		hero:AddItem(newItem)
+		local actualSlot=itemSlot(hero,newItem)
+		if actualSlot<0 then return false end
+		stage="slot_and_state"
+		if actualSlot~=slot then hero:SwapItems(actualSlot,slot) end
+		if baseItem.GetCooldownTimeRemaining then newItem:StartCooldown(baseItem:GetCooldownTimeRemaining()) end
+		if baseItem.GetCurrentCharges and newItem.SetCurrentCharges then newItem:SetCurrentCharges(baseItem:GetCurrentCharges()) end
+		if baseItem.GetSecondaryCharges and newItem.SetSecondaryCharges then newItem:SetSecondaryCharges(baseItem:GetSecondaryCharges()) end
+		return true
+	end)
+	if not ok or not delivered then
+		pending.phase="restoring"
+		Log:Warn("ascended_shop","Upgrade rollback: player=%d item=%s stage=%s reason=%s",
+			playerId,ascendedId,stage,tostring(ok and "not_delivered" or delivered))
+		self:RecoverPendingItem(playerId,hero,true)
 		return false,"item_creation_failed"
 	end
-	if actualSlot~=slot then hero:SwapItems(actualSlot,slot) end
-	if baseItem.GetCooldownTimeRemaining then newItem:StartCooldown(baseItem:GetCooldownTimeRemaining()) end
-    if baseItem.GetCurrentCharges and newItem.SetCurrentCharges then newItem:SetCurrentCharges(baseItem:GetCurrentCharges()) end
-    if baseItem.GetSecondaryCharges and newItem.SetSecondaryCharges then newItem:SetSecondaryCharges(baseItem:GetSecondaryCharges()) end
 	UTIL_Remove(baseItem)
 	local _, bonusSpent = self.economyManager:ModifyLumber(playerId,-entry.lumber,"ascended_upgrade_"..ascendedId,true)
 	newItem.enfosAscendedBonusLumberSpent = bonusSpent or 0
+	self.pendingRestorations[playerId]=nil
 
 	-- Audio & Visual feedback
 	if hero.EmitSound then

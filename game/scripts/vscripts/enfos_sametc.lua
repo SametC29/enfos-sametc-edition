@@ -185,6 +185,7 @@ function EnfosSametC:OnThink()
 	-- Direct-to-inventory purchasing: auto-transfer stash items into inventory/backpack
 	for playerId, hero in pairs(self.playerHeroes) do
 		if hero and not hero:IsNull() and hero:IsAlive() then
+			require("economy/ascended_shop"):RecoverPendingItem(playerId,hero)
 			require("waves/rewards"):FlushXP(playerId)
 			-- Selection can become authoritative after npc_spawned; report once when ready.
 			require("heroes/health").OnSpawn(hero)
