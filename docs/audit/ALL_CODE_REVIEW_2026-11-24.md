@@ -39,7 +39,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Match level50,49 points, free passive and hidden talents | Baseline checks only | Full initialization/restore/point flow and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | Discovery only in this new goal | Read each dossier/guideline, classify changes, native/resource/lifetime review |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
-| Map entities, portals, arena separation and direct inventory delivery | Discovery only | Inspect current authored dependencies and lifecycle; no map rebuild |
+| Map entities, portals, arena separation and direct inventory delivery | A015 map I/O/source audit and legacy portal adapter repaired; hash-bound entity/resource inventory | Four unresolved NPC IDs/seven custom particle paths; recursive dependencies, navigation/arena separation and actual owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Boon vote partial review | Every active panel, reconnect, visibility/input and translations |
 | Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; report call-flow read | Remaining partial/end-state, scoreboard and statistical interpretation boundaries |
 | Tooling, validators, compatibility and release packaging | A011 native item reader/generator/recipe audit and A012 stale generated tooltip cleanup repaired; native6993 item drift reviewed | Remaining tools, roster assumptions, misleading gates and release correctness; engine acceptance remains open |
@@ -1013,3 +1013,87 @@ elimination/POST_GAME; inspect VConsole and balances. No Dota control or runtime
 acceptance is claimed. Request identity, rate limiting, repeated initialization,
 reconnect balance preservation and mid-transaction native failures remain
 separate review work. This is not a claim that the whole economy is complete.
+
+## A015 — P2: eight compiled-map portal triggers call a missing script
+
+**Evidence/cause.** The approved `game/maps/enfos.vpk` SHA256 is unchanged:
+`b1fa84fd3d14becfd0fc29e6fec16e0ca6115837090bc72bf6bca2f06ba4fa51`.
+Its previously decoded5361-entity snapshot was rechecked against its stored
+SHA256 `5a30cf2b18348d85f013ecbd82307b88ddf16b7921fc1e1eee71c17b3e2d36c9`.
+All11 script-bound entities and14 output connections were inspected: one old
+wood area, two courier areas and eight portals. The latter still bind
+`teleport.lua` and `tp1`–`tp8`, but that script was absent from the addon, selected
+map VPK (291entries/noLua) and installed native VPK. Modern portal behavior is
+already provided by `map/portals`' bounded0.15s player thinker, so loading the
+map can report missing-script/unresolved-callback errors independently of
+whether its modern portals work. [Eight exact bindings and their coordinates](LEGACY_PORTAL_MAP_BINDINGS_2026-11-24.json)
+match the current Lua entrances within1unit on each axis.
+
+**Reproduction/research.** Two new real-Lua checks fail before the fix: missing
+pre-Activate script and zero retired portal areas (4other cases pass):
+`%TEMP%/enfos-legacy-portals-before-2026-11-24.log`.
+MCP `vpk_find` confirms no native `scripts/vscripts/teleport.lua`; local map VPK
+inspection confirms no embedded Lua. Installed APIs confirm exact-name
+`CEntities:FindAllByName`, native shop trigger creation and hero-class
+`SetRespawnPosition`. Valve's
+[trigger Lua page](https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Scripting/Simple_Trigger_that_calls_Lua)
+returned403; reference-library `CallScriptFunction` search found no matches.
+The existing owner-verified retirement adapters provide the project pattern;
+no reference gameplay code/assets are imported.
+
+**Repair.** Add one compatibility `teleport.lua` exposing the eight named
+callbacks before Activate. Each retires only its exact allowed `trigger_dota`
+entity through the existing shared adapter; it never teleports the activator.
+Extend that adapter's exact-name startup list with the eight names and their
+known `[PR#]` forms (20bounded lookups total). Modern teleport positions, team,
+alive/illusion/channel/root/stun checks, cooldown/exit hysteresis and sound remain
+unchanged. Native shops, portal visual entities and unrelated triggers remain
+untouched. No new recurring scans, extra portal implementation, geometry/nav
+build, placement change or map hash change. The historical three-trigger owner
+confirmation remains historical; the expanded removal set has no owner runtime
+confirmation yet.
+
+**Verification.** Seven focused retirement/binding/fountain cases pass:
+`%TEMP%/enfos-legacy-portals-after-2026-11-24.log`.
+Coverage includes both name forms/all eight callbacks before Activate, missing
+scope, hero/shop/visual/client exclusion, repeat removal/init, exact current
+entrance correspondence, approved map hash and existing retirement startup order.
+`node tools/check_map.mjs` confirms all10 map/theme dependencies are unchanged.
+Full `npm run check` passes with exit0/zero failed checks, including existing
+modern portal, hero spawn, native shop, inventory, fountain and hero regressions,
+wave pressure and native Boss preparation/resource checks:
+`%TEMP%/enfos-all-code-audit-2026-11-24-legacy-portals.log`.
+
+**Broader semantic reading.** `map/portals`, `map/hero_spawns`, `economy/native_shop`,
+the main spawn/update/order paths and direct stash/backpack swapping were traced.
+Spawn searches are bounded around authored bases; repeat lane spawns retain their
+position; shop triggers are reused per player/elevation; direct inventory delivery
+uses same-hero native swaps. `lib/inventory_transfer` has only an unused main-file
+import and legacy test callers, not a live courier-delivery path; its hypothetical
+rollback behavior is not used to claim current shop safety. Existing source tests
+cover all eight modern portals/team/bounce, six spawn markers/navigation rejection,
+shop reuse/elevation and stash/backpack capacity. No new gameplay defect is claimed
+in those reviewed paths merely because native calls can theoretically fail.
+
+**Owner/runtime gates.** Fully reload the new script, check startup and walk all
+eight entrances in both directions: no missing `teleport.lua`/`tpN` callbacks,
+no duplicate or cross-team teleport, normal bounce suppression and native shops
+still work. Expanded retirement count can be11 on this map if no area was already
+retired by an earlier callback. Native deletion timing, traversal, clear-space,
+elevations and crowded lanes are not certified by source tests.
+
+## Map dependency follow-up — OPEN, not repaired by A015
+
+[The hash-bound source inventory](MAP_ENTITY_SOURCE_REVIEW_2026-11-24.json)
+classifies5361 decoded entities. Of79 distinct direct `resource_name` paths,
+31resolve in the selected map VPK and41in installed Valve data;7custom particle
+paths are absent from those archives and loose addon output/source. It also
+records six NPC instances: both authored fountains resolve, while four IDs
+(`npc_tree_shop_keeper`, `npc_tree_shop_keeper_dire`, `npc_tp_radiant`,
+`npc_tp_dire`) have no authored definition or direct native unit match/includes.
+The two `ent_dota_shop` display labels are not NPC-definition IDs and are tracked
+separately. These are source dependency gaps requiring a separate focused repair
+and owner runtime verification. No original-game particle or unit implementation
+is copied as a shortcut. This direct-path scan does not cover recursive
+particle/model dependencies, navigation or visual acceptance, and the map audit
+remains open. Byte-identical geometry alone does not establish bug-free pathing.

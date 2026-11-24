@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "date": "2026-11-24",
+  "map": "game/maps/enfos.vpk",
+  "mapSha256": "b1fa84fd3d14becfd0fc29e6fec16e0ca6115837090bc72bf6bca2f06ba4fa51",
+  "entityResource": "maps/enfos/entities/default_ents.vents_c",
+  "entityDumpSha256": "5a30cf2b18348d85f013ecbd82307b88ddf16b7921fc1e1eee71c17b3e2d36c9",
+  "extractionTool": "Source2Viewer-CLI 19.2",
+  "entityRecords": 5361,
+  "classes": {
+    "worldspawn": 1,
+    "info_player_start_dota": 6,
+    "ent_dota_shop": 4,
+    "npc_dota_base": 4,
+    "info_target": 60,
+    "trigger_shop": 5,
+    "trigger_dota": 11,
+    "env_global_light": 1,
+    "ent_dota_game_events": 1,
+    "env_deferred_light": 1460,
+    "dota_world_particle_system": 852,
+    "prop_dynamic_client_fadeout": 48,
+    "ambient_creatures": 205,
+    "ent_dota_tree": 2596,
+    "path_corner": 51,
+    "info_particle_system": 29,
+    "trigger_multiple": 15,
+    "dota_minimap_boundary": 2,
+    "npc_dota_building": 2,
+    "filter_dota": 1,
+    "prop_dynamic": 6,
+    "world_bounds": 1
+  },
+  "scriptBindings": [
+    {
+      "sourceId": 22,
+      "script": "wood_system.lua",
+      "outputs": [
+        "@OnStartTouch RunScriptCode !self TreeShop_OnStartTouch(this, activator)",
+        "@OnEndTouch RunScriptCode !self TreeShop_OnEndTouch(this, activator)"
+      ]
+    },
+    {
+      "sourceId": 97,
+      "script": "teleport.lua",
+      "outputs": [
+        "@OnStartTouch CallScriptFunction [PR#]tp_two tp2"
+      ]
+    },
+    {
+      "sourceId": 101,
+      "script": "teleport.lua",
+      "outputs": [
+        "@OnStartTouch CallScriptFunction [PR#]tp_three tp3"
+      ]
+    },
+    {
+      "sourceId": 107,
+      "script": "teleport.lua",
+      "outputs": [
+        "@OnStartTouch CallScriptFunction [PR#]tp_four tp4"
+      ]
+    },
+    {
+      "sourceId": 111,
+      "script": "teleport.lua",
+      "outputs": [
+        "@OnStartTouch CallScriptFunction [PR#]tp_five tp5"
+      ]
+    },
+    {
+      "sourceId": 117,
+      "script": "teleport.lua",
+      "outputs": [
+        "@OnStartTouch CallScriptFunction [PR#]tp_seven tp7"
+      ]
+    },
+    {
+      "sourceId": 121,
+      "script": "teleport.lua",
+      "outputs": [
+        "@OnStartTouch CallScriptFunction [PR#]tp_eight tp8"
+      ]
+    },
+    {
+      "sourceId": 128,
+      "script": "teleport.lua",
+      "outputs": [
+        "@OnStartTouch CallScriptFunction [PR#]tp_six tp6"
+      ]
+    },
+    {
+      "sourceId": 138,
+      "script": "teleport.lua",
+      "outputs": [
+        "@OnStartTouch CallScriptFunction [PR#]tp_first tp1"
+      ]
+    },
+    {
+      "sourceId": 140,
+      "script": "courier_safe_zone.lua",
+      "outputs": [
+        "@OnStartTouch CallScriptFunction [PR#]courier_safe_zone CourierZone_Enter",
+        "@OnEndTouch CallScriptFunction [PR#]courier_safe_zone CourierZone_Leave"
+      ]
+    },
+    {
+      "sourceId": 141,
+      "script": "courier_safe_zone.lua",
+      "outputs": [
+        "@OnStartTouch CallScriptFunction [PR#]courier_safe_zone CourierZone_Enter",
+        "@OnEndTouch CallScriptFunction [PR#]courier_safe_zone CourierZone_Leave"
+      ]
+    }
+  ],
+  "unitEntities": [
+    {
+      "dumpIndex": 8,
+      "sourceId": 8,
+      "classname": "npc_dota_base",
+      "unit": "npc_tree_shop_keeper",
+      "authoredDefinition": false,
+      "nativeLookup": "MCP base_kv_entry units found=false, bases=[]",
+      "origin": [
+        10558.994141,
+        833.015625,
+        258.25
+      ]
+    },
+    {
+      "dumpIndex": 12,
+      "sourceId": 12,
+      "classname": "npc_dota_base",
+      "unit": "npc_tree_shop_keeper_dire",
+      "authoredDefinition": false,
+      "nativeLookup": "MCP base_kv_entry units found=false, bases=[]",
+      "origin": [
+        -5031.742188,
+        896,
+        260.135223
+      ]
+    },
+    {
+      "dumpIndex": 5247,
+      "sourceId": 86,
+      "classname": "npc_dota_base",
+      "unit": "npc_dota_custom_fountain",
+      "authoredDefinition": true,
+      "nativeLookup": "not needed: authored",
+      "origin": [
+        -7768.491211,
+        -2388.374023,
+        128.000122
+      ]
+    },
+    {
+      "dumpIndex": 5248,
+      "sourceId": 87,
+      "classname": "npc_dota_base",
+      "unit": "npc_dota_custom_fountain",
+      "authoredDefinition": true,
+      "nativeLookup": "not needed: authored",
+      "origin": [
+        7716.493164,
+        -2386.61792,
+        128.339386
+      ]
+    },
+    {
+      "dumpIndex": 5294,
+      "sourceId": 133,
+      "classname": "npc_dota_building",
+      "unit": "npc_tp_radiant",
+      "authoredDefinition": false,
+      "nativeLookup": "MCP base_kv_entry units found=false, bases=[]",
+      "origin": [
+        7731.672852,
+        -4608.555176,
+        512.339355
+      ]
+    },
+    {
+      "dumpIndex": 5295,
+      "sourceId": 134,
+      "classname": "npc_dota_building",
+      "unit": "npc_tp_dire",
+      "authoredDefinition": false,
+      "nativeLookup": "MCP base_kv_entry units found=false, bases=[]",
+      "origin": [
+        -7695.826172,
+        -4291.131348,
+        384
+      ]
+    }
+  ],
+  "directResources": {
+    "count": 79,
+    "resolved": {
+      "looseAddon": 0,
+      "mapVpk": 31,
+      "valveVpk": 41
+    },
+    "missing": [
+      {
+        "path": "particles/custom/healing_aura_dire/healing_aura_dire_main.vpcf",
+        "compiled": "particles/custom/healing_aura_dire/healing_aura_dire_main.vpcf_c",
+        "authoredSourcePresent": false
+      },
+      {
+        "path": "particles/underlord_portal_custom3.vpcf",
+        "compiled": "particles/underlord_portal_custom3.vpcf_c",
+        "authoredSourcePresent": false
+      },
+      {
+        "path": "particles/underlord_portal_custom.vpcf",
+        "compiled": "particles/underlord_portal_custom.vpcf_c",
+        "authoredSourcePresent": false
+      },
+      {
+        "path": "particles/underlord_customql.vpcf",
+        "compiled": "particles/underlord_customql.vpcf_c",
+        "authoredSourcePresent": false
+      },
+      {
+        "path": "particles/underlord_customu.vpcf",
+        "compiled": "particles/underlord_customu.vpcf_c",
+        "authoredSourcePresent": false
+      },
+      {
+        "path": "particles/underlord_customt.vpcf",
+        "compiled": "particles/underlord_customt.vpcf_c",
+        "authoredSourcePresent": false
+      },
+      {
+        "path": "particles/underlord_customy.vpcf",
+        "compiled": "particles/underlord_customy.vpcf_c",
+        "authoredSourcePresent": false
+      }
+    ]
+  },
+  "runtime": "PENDING OWNER DOTA",
+  "limits": [
+    "Hash-bound decoded snapshot; no navigation or render acceptance.",
+    "Direct resource_name fields only; no recursive particle/model dependency closure.",
+    "Checked loose addon, selected map VPK and installed Valve pak01; no reference addon mount assumed.",
+    "Four unresolved map unit IDs and seven missing custom particle paths need a separate repair before map acceptance."
+  ],
+  "shopLabels": [
+    {
+      "dumpIndex": 7,
+      "sourceId": 7,
+      "classname": "ent_dota_shop",
+      "unit": "Лавка",
+      "origin": [
+        -10734.443359,
+        929.037354,
+        260.135468
+      ],
+      "note": "mapunitname is a native shop display label, not an NPC unit-definition ID"
+    },
+    {
+      "dumpIndex": 11,
+      "sourceId": 11,
+      "classname": "ent_dota_shop",
+      "unit": "Лавка",
+      "origin": [
+        -6002.0625,
+        -5110.435059,
+        384
+      ],
+      "note": "mapunitname is a native shop display label, not an NPC unit-definition ID"
+    }
+  ],
+  "installedBuild": "ClientVersion=6993\r\nServerVersion=6993\r\nProductName=dota2_workshop\r\nappID=570\r\nServerAppID=373310\r\nCustomGameServerAppID=471280\r\nToolsAppID=316570\r\nSourceRevision=11269454\r\nVersionDate=Nov 23 2026\r\nVersionTime=16:01:57"
+}

@@ -120,6 +120,15 @@ under A009 of the whole-code audit; actual native transaction acceptance remains
 pending. See
 [retirement evidence](audit/RETIRED_MAP_TRIGGERS_2026-10-04.md).
 
+The2026-11-24 source audit additionally finds eight old portal `trigger_dota`
+bindings to missing `teleport.lua`/`tp1`–`tp8`. A compatibility adapter and exact-
+name retirement extend the existing startup boundary; `map/portals` remains the
+single gameplay implementation and visuals/native shops are preserved. The
+approved compiled map is unchanged. This expanded set needs owner Dota proof;
+the earlier three-trigger confirmation does not certify it. See whole-code
+audit A015 and its hash-bound map dependency inventory, which also leaves four
+NPC IDs and seven custom particle paths unresolved for the next repair.
+
 Ascended replacement rollback (2026-11-24): the existing shop retains one
 match-local original/replacement record per valid player before detaching the
 base item. A rejected/throwing delivery cleans the replacement before restoring

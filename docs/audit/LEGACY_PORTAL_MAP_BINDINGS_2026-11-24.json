@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "date": "2026-11-24",
+  "map": "game/maps/enfos.vpk",
+  "mapSha256": "b1fa84fd3d14becfd0fc29e6fec16e0ca6115837090bc72bf6bca2f06ba4fa51",
+  "entityResource": "maps/enfos/entities/default_ents.vents_c",
+  "entityDumpSha256": "5a30cf2b18348d85f013ecbd82307b88ddf16b7921fc1e1eee71c17b3e2d36c9",
+  "extractionTool": "Source2Viewer-CLI 19.2",
+  "entityRecords": 5361,
+  "entities": [
+    {
+      "dumpIndex": 5299,
+      "sourceId": 138,
+      "name": "[PR#]tp_first",
+      "classname": "trigger_dota",
+      "origin": [
+        9243.331055,
+        -3200,
+        683.254639
+      ],
+      "script": "teleport.lua",
+      "callback": "tp1"
+    },
+    {
+      "dumpIndex": 5258,
+      "sourceId": 97,
+      "name": "[PR#]tp_two",
+      "classname": "trigger_dota",
+      "origin": [
+        11563.833984,
+        911.953247,
+        320
+      ],
+      "script": "teleport.lua",
+      "callback": "tp2"
+    },
+    {
+      "dumpIndex": 5262,
+      "sourceId": 101,
+      "name": "[PR#]tp_three",
+      "classname": "trigger_dota",
+      "origin": [
+        6110.646484,
+        -3133.281494,
+        722.485596
+      ],
+      "script": "teleport.lua",
+      "callback": "tp3"
+    },
+    {
+      "dumpIndex": 5268,
+      "sourceId": 107,
+      "name": "[PR#]tp_four",
+      "classname": "trigger_dota",
+      "origin": [
+        3831.129883,
+        851.228516,
+        338.485657
+      ],
+      "script": "teleport.lua",
+      "callback": "tp4"
+    },
+    {
+      "dumpIndex": 5272,
+      "sourceId": 111,
+      "name": "[PR#]tp_five",
+      "classname": "trigger_dota",
+      "origin": [
+        -6122.803711,
+        -2931.651611,
+        594.485474
+      ],
+      "script": "teleport.lua",
+      "callback": "tp5"
+    },
+    {
+      "dumpIndex": 5289,
+      "sourceId": 128,
+      "name": "[PR#]tp_six",
+      "classname": "trigger_dota",
+      "origin": [
+        -4069.834961,
+        950.078979,
+        338.485565
+      ],
+      "script": "teleport.lua",
+      "callback": "tp6"
+    },
+    {
+      "dumpIndex": 5278,
+      "sourceId": 117,
+      "name": "[PR#]tp_seven",
+      "classname": "trigger_dota",
+      "origin": [
+        -9275.555664,
+        -3064.320068,
+        594.485596
+      ],
+      "script": "teleport.lua",
+      "callback": "tp7"
+    },
+    {
+      "dumpIndex": 5282,
+      "sourceId": 121,
+      "name": "[PR#]tp_eight",
+      "classname": "trigger_dota",
+      "origin": [
+        -11566.594727,
+        829.447632,
+        338.485565
+      ],
+      "script": "teleport.lua",
+      "callback": "tp8"
+    }
+  ],
+  "behavior": "Retire only exact legacy trigger_dota bindings; map/portals remains the sole teleport implementation.",
+  "runtime": "PENDING OWNER DOTA"
+}

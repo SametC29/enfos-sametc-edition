@@ -230,6 +230,14 @@ After major Dota update verify:
 - TP,
 - relevant API/events/modifiers.
 
+Approved compiled-map compatibility: verify every VScript/I/O binding, including
+the eight legacy `teleport.lua`/`tp1`–`tp8` callbacks before Activate, exact-name
+retirement, modern team-specific portal behavior and preserved native shops.
+Bind decoded dependency evidence to the actual map hash. Source checks must not
+silently accept absent NPC definitions or direct particle paths. Inspect startup/
+touch errors and actual navigation/VFX separately in owner Dota. See whole-code
+audit A015 and `audit/MAP_ENTITY_SOURCE_REVIEW_2026-11-24.json` for remaining gaps.
+
 ## 14. Git/release
 Each logical unit:
 status → safe sync → focused change → tests → diff → docs → atomic commit → push.

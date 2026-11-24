@@ -5,6 +5,12 @@ local names = {
 	"treeshopradiant", "[PR#]treeshopradiant",
 	"courier_safe_zone", "[PR#]courier_safe_zone",
 }
+-- Portal gameplay is implemented once by map/portals. These compiled-map I/O
+-- areas still bind the removed teleport.lua/tp1..tp8 reference implementation.
+for _, name in ipairs({"tp_first", "tp_two", "tp_three", "tp_four", "tp_five", "tp_six", "tp_seven", "tp_eight"}) do
+	names[#names + 1] = name
+	names[#names + 1] = "[PR#]" .. name
+end
 local allowed = {}
 for _, name in ipairs(names) do allowed[name] = true end
 

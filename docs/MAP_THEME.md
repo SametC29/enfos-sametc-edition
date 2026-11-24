@@ -4,7 +4,7 @@ This document describes the automated map theme pipeline for Enfos Team Survival
 
 ## Purpose & Strategy
 
-Following user direction, the map layout, navigation hulls, and walkable elevations of authentic Enfos Survival (Workshop ID `3591082091`) are strictly preserved. To avoid decompiler incompatibilities (`VCS file version 71`) and ensure 100% bug-free pathing without broken ramps or cliffs, the geometry VPK is preserved byte-identical while visual materials, road blends, and tree foliage are transformed to the **Autumn Forest & Stone Paths** theme.
+Following user direction, the map layout, navigation hulls, and walkable elevations of authentic Enfos Survival (Workshop ID `3591082091`) are preserved. To avoid decompiler incompatibilities (`VCS file version 71`) and reduce the risk of altering ramps or cliffs, the geometry VPK stays byte-identical while visual materials, road blends, and tree foliage use the **Autumn Forest & Stone Paths** theme. Hash checks establish that preservation; pathing, navigation and resource behavior still require engine verification.
 
 ## Architecture
 

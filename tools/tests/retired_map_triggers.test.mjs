@@ -39,7 +39,7 @@ Entities={FindAllByName=function(self,name)
  return {}
 end}
 server=false;assert(retired:Init()==0 and queries==0)
-server=true;assert(retired:Init()==4 and queries==4 and #removed==4)
+server=true;assert(retired:Init()==4 and queries==20 and #removed==4)
 assert(not retired:Remove(shop) and not retired:Remove(dire) and not retired:Remove(unrelated))
 assert(retired:Init()==0 and #removed==4) -- pending native deletion/reload is idempotent
 `));
@@ -66,4 +66,51 @@ test('retirement evidence is bound to the approved compiled map and initialized 
   assert.equal(evidence.preserved.classname,'trigger_shop');
   const source=fs.readFileSync('game/scripts/vscripts/enfos_sametc.lua','utf8');
   assert.ok(source.indexOf('require("map/retired_triggers"):Init()')<source.indexOf('require("economy/native_shop"):Init()'));
+});
+
+test('all eight legacy portal script callbacks load before Activate and retire only their exact trigger',()=>lua(`
+dofile('game/scripts/vscripts/teleport.lua')
+local names={'tp_first','tp_two','tp_three','tp_four','tp_five','tp_six','tp_seven','tp_eight'}
+local hero=entity('hero','npc_dota_hero_luna')
+for index,name in ipairs(names) do
+ local callback=_G['tp'..index];assert(type(callback)=='function')
+ for _,prefix in ipairs({'','[PR#]'}) do
+  this=entity(prefix..name);local trigger=this
+  callback({activator=hero});callback({activator=hero})
+  assert(removed[#removed]==trigger and #removed==(index-1)*2+(prefix=='' and 1 or 2))
+ end
+ this=hero;callback({activator=hero})
+ this=entity(name,'trigger_shop');callback({activator=hero})
+ this=nil;callback()
+end
+assert(#removed==16)
+this=entity('tp_first');server=false;tp1();assert(#removed==16)
+`));
+
+test('startup removes eight old portal areas without touching their visual or native shop entities',()=>lua(`
+local names={'tp_first','tp_two','tp_three','tp_four','tp_five','tp_six','tp_seven','tp_eight'}
+local legacy={};for _,name in ipairs(names) do legacy[name]=entity(name) end
+local visual=entity('tp_first','info_particle_system')
+local shop=entity('tp_two','trigger_shop')
+Entities={FindAllByName=function(_,name)
+ if legacy[name] then return {legacy[name],visual,shop} end
+ return {}
+end}
+assert(retired:Init()==8 and #removed==8)
+assert(retired:Init()==0 and #removed==8)
+assert(not retired:Remove(visual) and not retired:Remove(shop))
+`));
+
+test('portal binding evidence matches the approved map and all eight current teleport entrances',()=>{
+  const data=JSON.parse(fs.readFileSync('docs/audit/LEGACY_PORTAL_MAP_BINDINGS_2026-11-24.json','utf8'));
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(data.map)).digest('hex'),data.mapSha256);
+  assert.equal(data.entities.length,8);
+  assert.deepEqual(data.entities.map(e=>e.callback),['tp1','tp2','tp3','tp4','tp5','tp6','tp7','tp8']);
+  const source=fs.readFileSync('game/scripts/vscripts/map/portals.lua','utf8');
+  const from=[...source.matchAll(/from=Vector\(([^)]+)\)/g)].map(m=>m[1].split(',').map(Number));
+  assert.equal(from.length,8);
+  for(const [index,e] of data.entities.entries()) {
+    assert.equal(e.script,'teleport.lua');assert.equal(e.classname,'trigger_dota');
+    assert.ok(e.origin.every((v,axis)=>Math.abs(v-from[index][axis])<1),e.name);
+  }
 });
