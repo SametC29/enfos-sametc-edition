@@ -203,6 +203,7 @@ function EnfosSametC:OnGameRulesStateChange()
 	local state = GameRules:State_Get()
 	Log:Info("system", "Game state changed to: %d", state)
 	if state >= DOTA_GAMERULES_STATE_POST_GAME then
+		require("boons/boon_manager"):EndMatch()
 		require("stats/match_report"):Finish("ended", 0)
 	end
 end

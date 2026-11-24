@@ -31,7 +31,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | Partial call-flow reading | Every death/leak/removal/transition and defender-count edge |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
-| Boon/Pact voting | A001 repaired; A002 four economy effects integrated | Post-game lifecycle, empty pools, remaining advertised effects |
+| Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 follow reward/price/refund and restricted-currency paths | Broader boundary/transaction/reentrancy review and actual native behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | Prior audit read; baseline checks | Re-read all current ownership, rollback, inventory/charge and exploit boundaries |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
@@ -319,3 +319,47 @@ Current spell and main constraint specify5allies, while the Mastery definition
 and all four locale descriptions say+2 (the older design list says+1). The source
 still summons5; the owner was asked to choose5baseline/7with Mastery or retain5
 and define a different Boon effect. No count change is made without that answer.
+
+## A005 — P2: late Boon callbacks mutate a terminal match
+
+The A001 queue fix preserved earned votes during play, but the existing vote
+timer and mutation entry points did not check terminal match state. Advancing
+the actual Lua module to POST_GAME and firing its timer still granted a Boon
+and could open a queued vote. LifeCore's zero-Life result could precede the
+native phase change, so a phase-only test would miss another terminal window.
+Six initial tests failed before repair:
+`%TEMP%/enfos-boon-lifecycle-before-2026-11-24.log`.
+
+Existing BoonManager now has one idempotent `EndMatch` boundary. LifeCore calls
+it on its authoritative terminal result, before the winner transition. The
+existing game-state listener calls it for native/external POST_GAME transitions.
+Timer callbacks and all Boon mutation entry points independently observe the
+native terminal phase, covering callback ordering before that listener runs.
+Cleanup clears both active sessions and both queues while preserving earned
+stacks/history. Old timer callbacks returnnil and cannot open another vote;
+there is no guessed native timer-cancellation API or new polling system.
+
+Both authoritative sessions are closed before optional UI writes. Individual
+net-table failures are caught only at this terminal publication boundary, so
+they cannot block LifeCore's winner or retain queued gameplay work. A partially
+initialized Boon service is safe to end. The wave scheduler's `VICTORY` marker
+alone is deliberately not treated as a native terminal result: the earned
+wave60vote still resolves while the match remains active.
+
+Eight focused lifecycle tests pass, plus the four vote and six mana tests
+(18combined): `%TEMP%/enfos-boon-lifecycle-after-2026-11-24.log`. They cover
+POST_GAME callback ordering, all late mutation entry points, immediate zero-Life
+termination before native phase change, the real game-state handler, failed UI
+transport without winner interruption, preserved prior history, the final Boss
+vote and incomplete optional initialization.
+Final full `npm run check` passes with exit0/zero failures:
+`%TEMP%/enfos-all-code-audit-2026-11-24-boon-lifecycle.log`. MCP confirms
+`CDOTAGameRules:State_Get` returns `DOTA_GameState`; existing A001/A004 callback
+and state API evidence is reused. No external code/assets or new native API was
+introduced. There are no visible strings, modifier or resource changes here.
+
+Owner Dota acceptance remains pending: eliminate a team during a vote with
+another vote queued, inspect UI closure, winner and VConsole, and confirm no
+late payout after native POST_GAME. This closes the previously recorded Boon
+terminal-cleanup source defect, not all match-end/mode decisions or the whole
+codebase audit. No Workshop publication or remote Git push was performed.

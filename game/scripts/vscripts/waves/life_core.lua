@@ -155,6 +155,9 @@ function LifeCore:CheckGameOver()
 
 	local goodLife = self.life[DOTA_TEAM_GOODGUYS or 2] or 0
 	local badLife = self.life[DOTA_TEAM_BADGUYS or 3] or 0
+	if goodLife <= 0 or badLife <= 0 then
+		require("boons/boon_manager"):EndMatch()
+	end
 
 	if goodLife <= 0 and badLife <= 0 then
 		-- Draw (extremely rare)

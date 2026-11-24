@@ -77,6 +77,7 @@ function BoonManager:Init(waveManager, economyManager, spellbringerService)
 	self.activeVotes = { [2] = nil, [3] = nil }
 	self.pendingVotes = { [2] = {}, [3] = {} }
 	self.voteWaves = { [2] = {}, [3] = {} }
+	self.finished = false
 
 	for _, team in ipairs({ 2, 3 }) do
 		for _, b in ipairs(self.DEFINITIONS) do
@@ -107,6 +108,26 @@ end
 
 function BoonManager:HasBoon(team, boonId)
 	return self:GetStackCount(team, boonId) > 0
+end
+
+function BoonManager:EndMatch()
+	if self.finished then return end
+	self.finished = true
+	if not self.activeVotes then return end
+	self.activeVotes = { [2] = nil, [3] = nil }
+	self.pendingVotes = { [2] = {}, [3] = {} }
+	-- Close both authoritative sessions before optional UI publication. A failed
+	-- net-table write must not interrupt LifeCore's winner or retain queued work.
+	for _, team in ipairs({2, 3}) do
+		local ok, err = pcall(self.SyncNetTable, self, team)
+		if not ok then Log:Warn("boon_manager", "Could not publish ended vote state: %s", tostring(err)) end
+	end
+end
+
+function BoonManager:StopIfFinished()
+	if not self.finished and GameRules and GameRules.State_Get and DOTA_GAMERULES_STATE_POST_GAME
+		and GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME then self:EndMatch() end
+	return self.finished == true
 end
 
 --------------------------------------------------------------------------------
@@ -197,6 +218,7 @@ end
 -- Start 2-Card Vote Session
 --------------------------------------------------------------------------------
 function BoonManager:StartVote(team, waveNumber)
+	if self:StopIfFinished() then return false end
 	if team ~= 2 and team ~= 3 then return false end
 	if type(waveNumber) ~= "number" or waveNumber ~= waveNumber
 		or waveNumber < 5 or waveNumber > 60 or waveNumber % 5 ~= 0 then return false end
@@ -214,6 +236,7 @@ end
 -- Internal: candidates are generated only when the queued vote actually opens,
 -- so earlier rewards and stack caps are reflected in the new choices.
 function BoonManager:OpenVote(team, waveNumber)
+	if self:StopIfFinished() then return false end
 	local card1, card2 = self:GenerateTwoCandidates(team, waveNumber)
 	if not card1 or not card2 then
 		Log:Warn("boon_manager", "Team %d has no available boon candidates for Wave %d", team, waveNumber)
@@ -241,6 +264,7 @@ function BoonManager:OpenVote(team, waveNumber)
 	if GameRules and GameRules.GetGameModeEntity and GameRules:GetGameModeEntity() then
 		local vote = self.activeVotes[team]
 		GameRules:GetGameModeEntity():SetContextThink(vote.timerName, function()
+			if self:StopIfFinished() then return nil end
 			if self.activeVotes[team] ~= vote then return nil end
 			if GameRules.GetGameTime then
 				local remaining = vote.expiresAt - GameRules:GetGameTime()
@@ -258,6 +282,7 @@ end
 -- Cast Player Vote
 --------------------------------------------------------------------------------
 function BoonManager:CastVote(playerId, cardIndex, waveNumber)
+	if self:StopIfFinished() then return false end
 	if type(playerId) ~= "number" or playerId ~= math.floor(playerId)
 		or not PlayerResource:IsValidPlayerID(playerId) then return false end
 	if cardIndex ~= 1 and cardIndex ~= 2 then return false end
@@ -283,6 +308,7 @@ end
 -- Resolve Vote & Apply Winner
 --------------------------------------------------------------------------------
 function BoonManager:ResolveVote(team, expectedVote)
+	if self:StopIfFinished() then return nil end
 	local activeVote = self.activeVotes[team]
 	if not activeVote or activeVote.resolving or (expectedVote and activeVote ~= expectedVote) then return nil end
 	activeVote.resolving = true
@@ -336,6 +362,7 @@ end
 -- Apply Boon to Team
 --------------------------------------------------------------------------------
 function BoonManager:ApplyBoon(team, boonId, waveNumber)
+	if self:StopIfFinished() then return false end
 	local def = self.LOOKUP[boonId]
 	if not def then return false end
 

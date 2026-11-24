@@ -19,6 +19,15 @@ source, including item-refund provenance, restricted conversion/transfer and
 four-language presentation. Automated checks pass; owner Dota acceptance remains
 pending. The four other economy Boon integrations are recorded in A002.
 
+### Pending owner choice — Reinforcement Mastery count
+
+The actual Future Reinforcements service and main constraint specify5allies.
+Mastery's current definition and four locale descriptions say+2; the historical
+design list says+1. The owner has been asked to choose5baseline/7with Mastery or
+retain5and choose another Boon effect. Keep the existing5until a reply resolves
+this material difference. This does not block other Spellbringer/Boon repairs.
+A004 records the implemented mana Boons/Pact; A005 records terminal cleanup.
+
 ## 2026-11-23 owner extends roster48 to56 and defers playtests
 
 Owner confirms the48-hero version has not been tested and explicitly requests
