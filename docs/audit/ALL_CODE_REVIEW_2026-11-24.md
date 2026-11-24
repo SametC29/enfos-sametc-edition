@@ -39,10 +39,10 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Match level50,49 points, free passive and hidden talents | Baseline checks only | Full initialization/restore/point flow and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | Discovery only in this new goal | Read each dossier/guideline, classify changes, native/resource/lifetime review |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
-| Map entities, portals, arena separation and direct inventory delivery | A015 map I/O/portal adapter and A016 four missing NPC definitions repaired in source; hash-bound entity/resource inventory | Seven custom particle paths; NPC/TP engine acceptance, recursive dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
+| Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Boon vote partial review | Every active panel, reconnect, visibility/input and translations |
 | Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; report call-flow read | Remaining partial/end-state, scoreboard and statistical interpretation boundaries |
-| Tooling, validators, compatibility and release packaging | A011 native item reader/generator/recipe audit and A012 stale generated tooltip cleanup repaired; native6993 item drift reviewed | Remaining tools, roster assumptions, misleading gates and release correctness; engine acceptance remains open |
+| Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired | Remaining tools, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
 
 ## A001 — P2: overlapping Boss kills lose or prematurely resolve Boon votes
@@ -1144,3 +1144,77 @@ arrival for both teams and rejection of neutral merchant scenery. Native TP audi
 visuals, hidden anchor model/collision, targeting and exact building behavior
 are not established by KV/mocks. Seven particle-path gaps remain separate work;
 the map and whole-code audit remain OPEN. No Workshop/live promotion or remote push.
+
+## A017 — P2: missing map particles and a release filter that silently excludes them
+
+**Cause/flow.** Seven absent direct particle paths at nine static map placements
+survive in the approved compiled map. Several reference roots have further custom
+children, so copying the roots would not close the graph. The existing theme
+builder only produced map/overview/material dependencies; its integrity checker
+did not compare current config or require every configured output. Separately,
+`prepare_workshop_release.mjs` allowed `.vpcf_c` but omitted `particles/` from its
+folder filter, silently dropping any loose compiled effect. Thus local file
+creation alone would not repair delivery.
+
+**Research/provenance.** [Role classification, current native choices and rejected incompatible candidates](../reference-analysis/MAP_PARTICLE_COMPATIBILITY_2026-11-24.md)
+record the reference-only inspection and native-first repair. The original seven
+custom resources were not copied. Current Valve6993 counterparts were decoded
+and inspected, including29 reachable native particles and their direct compiled
+references. All resolve; explicit CP indices found are0, no sound operator class
+found. [Compatibility evidence](MAP_PARTICLE_COMPATIBILITY_2026-11-24.json)
+records each native source/hash/size, graph and limitations. Valve's
+[Particle Editor page](https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Particles/Particle_Editor)
+returned403. Reference-library lookup found one World of Dota emblem reference
+to a different Underlord effect; it was not a map-compatibility implementation
+and no third-party custom-game code/assets were imported. The existing project material-alias pipeline
+is extended rather than creating a second asset system.
+
+**Before-repair evidence.** Six file/pipeline fixtures fail on the old tools:
+generation drops aliases, `--check` rewrites instead of validating, late invalid/
+missing aliases are ignored, integrity accepts stale/omitted outputs and package
+assembly drops the particle. Log:
+`%TEMP%/enfos-map-particle-pipeline-before-2026-11-24.log`.
+The actual map-particle closure case also fails before config/build (zero aliases
+for seven paths): `%TEMP%/enfos-map-particle-closure-before-2026-11-24.log`.
+A separate changed-reference-geometry fixture fails before adding the hash gate:
+`%TEMP%/enfos-map-geometry-guard-before-2026-11-24.log`.
+
+**Repair.** Version2 theme config maps the seven legacy paths to role-appropriate
+current Valve binaries. The builder stages all source reads, validates alias
+types/paths and all output targets/uniqueness, pins the approved geometry SHA256,
+then writes individual atomic outputs and manifest. Read-only `--check` reports
+stale/missing derivatives without writes; exit1/JSON is drift, source-validation
+errors are distinct stderr failures. Integrity now binds config SHA256, exact
+configured output membership, approved geometry and every local output hash.
+The complete actual dependency check is now part of `npm run check`, alongside
+the isolated pipeline fixtures.
+The release folder allowlist includes compiled particles. No actual production
+release preparation/upload is performed; package coverage uses owned fixtures.
+
+All10 prior map/theme dependencies remain byte-identical. Only7 generated aliases
+are added, with six distinct Valve sources; the tracked config/manifest make them
+reproducible. Map geometry is not compiled or altered. No map placement, hero,
+ability, gameplay radius/heal rate, UI text, recurring thinker or Lua particle
+handle is changed. The original A015 dependency snapshot remains historical;
+current79direct paths resolve as7loose addon/31map VPK/41Valve VPK. This does not
+establish transitive shader/material/model closure or reference-art parity.
+
+**Source verification.** All8 current generation/config/geometry/package/actual
+path tests pass: `%TEMP%/enfos-map-particles-guarded-final-2026-11-24.log`.
+Actual `build_map_theme --check` returns0 with17outputs/no drift;
+`check_map` confirms all17 dependencies/config and approved geometry. A native
+byte comparison verifies every alias against its installed source. The earlier
+ten-file manifest is compared against live files and all hashes remain unchanged.
+Seven protected contributor files are unchanged.
+The final full `npm run check` passes with exit0/zero failed checks, including
+the actual17-output/config/geometry gate, eight particle pipeline cases, NPC/
+portal/fountain/hero regressions, wave pressure and native Boss source/mock
+checks: `%TEMP%/enfos-all-code-audit-2026-11-24-map-particles-delivery.log`.
+
+**Owner runtime pending.** Cold-load the addon so new native aliases are read.
+Inspect the fountain marker, three missing-side lane portals and five base
+component placements: actual shape/colour/height/scale, implicit CP defaults,
+alpha/clutter, loops/cleanup, native children, sound and frame time. Require no
+missing root/child/material warnings in VConsole. Static file/graph checks are not
+rendering or packaging-to-engine proof. Broader map/navigation, NPC/TP and whole-
+code acceptance remain OPEN; no live promotion, Workshop upload or remote push.

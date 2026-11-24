@@ -1,9 +1,9 @@
 {
-  "version": 1,
+  "version": 2,
   "referenceTitle": "Enfos survival",
   "workshopId": "3591082091",
   "theme": "autumn-forest-stone-paths",
-  "configSha256": "67b0a5a4993eab544f911f905405b613ac97eabca82d91775c9a357a59b2d3fe",
+  "configSha256": "ccc5dcf22d22bb9f232c018925a34db1fc9878c183176d7a482e04990f6acfaa",
   "files": [
     {
       "path": "maps/enfos.vpk",
@@ -44,6 +44,41 @@
       "path": "materials/overlays/leaves_white000.vmat_c",
       "source": "materials/overlays/leaves_fall000.vmat_c",
       "sha256": "396e355f2bd475a48488ce84a091934342745c0af15ae92602f1beb58d65b313"
+    },
+    {
+      "path": "particles/custom/healing_aura_dire/healing_aura_dire_main.vpcf_c",
+      "source": "particles/world_fountain_of_life/fol_ambient_lrg_rings.vpcf_c",
+      "sha256": "41678a6b35e9952e30a00dfc13e195bc7e79341dc9212ea4ec638f6950e20e75"
+    },
+    {
+      "path": "particles/underlord_portal_custom3.vpcf_c",
+      "source": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal.vpcf_c",
+      "sha256": "0ededca836c36e0cda1aae2e29fdbb3101ff8def096252d5f34cf0b66c54492c"
+    },
+    {
+      "path": "particles/underlord_portal_custom.vpcf_c",
+      "source": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson.vpcf_c",
+      "sha256": "dfe551f512500a9dd412ac179e4d50a185c65c8159d6e38cb1d9c12a22cce7f5"
+    },
+    {
+      "path": "particles/underlord_customql.vpcf_c",
+      "source": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_outer_swirl.vpcf_c",
+      "sha256": "8d6e2e92fae9b66529e48f7b433a6b3588435e00faa395e4c5f254cb2460a707"
+    },
+    {
+      "path": "particles/underlord_customu.vpcf_c",
+      "source": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_warp.vpcf_c",
+      "sha256": "177489533d26a4ae3c151ee08323c23398174a74442eab7bf931764e4034b0de"
+    },
+    {
+      "path": "particles/underlord_customt.vpcf_c",
+      "source": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_outer_swirl.vpcf_c",
+      "sha256": "8d6e2e92fae9b66529e48f7b433a6b3588435e00faa395e4c5f254cb2460a707"
+    },
+    {
+      "path": "particles/underlord_customy.vpcf_c",
+      "source": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_electric.vpcf_c",
+      "sha256": "8ce95ff209ccd9a613a16a93f558317c3ccd104350f8baf3093fe96d2a7eac13"
     },
     {
       "path": "maps/jungle_assets/trees/kapok/kapok_leaves.vmat_c",

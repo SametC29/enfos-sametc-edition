@@ -335,6 +335,11 @@ check('isolated hero test room', () => {
   const result=spawnSync(process.execPath,['--test','tools/tests/hero_test_room.test.mjs','tools/tests/tidehunter_shard_guard.test.mjs'],{encoding:'utf8'});
   if(result.status!==0)throw new Error(result.stderr||result.stdout);
 });
+check('approved map/theme configuration and complete compiled dependencies', () => {
+  const result=spawnSync(process.execPath,['tools/check_map.mjs'],{encoding:'utf8'});
+  if(result.status!==0 || result.stderr)throw Error(result.stderr||result.stdout);
+  console.log(result.stdout.trim());
+});
 check('Expansion hero upgrade ownership and lifecycle', () => {
   const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs', 'tools/tests/gyrocopter_native.test.mjs', 'tools/tests/lifestealer_native.test.mjs', 'tools/tests/mars_native.test.mjs', 'tools/tests/kunkka_native.test.mjs', 'tools/tests/death_prophet_native.test.mjs', 'tools/tests/abaddon_native.test.mjs', 'tools/tests/magnus_native.test.mjs', 'tools/tests/bloodseeker_native.test.mjs', 'tools/tests/queenofpain_native.test.mjs', 'tools/tests/disruptor_native.test.mjs', 'tools/tests/spectre_native.test.mjs', 'tools/tests/winter_wyvern.test.mjs'], { encoding: 'utf8' });
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
@@ -495,8 +500,8 @@ check('hero instructions, current references and skill evidence ledgers', () => 
   console.log(result.stdout);
   if (result.status !== 0 || result.stderr) throw new Error(result.stderr || result.stdout);
 });
-check('retired compiled-map TreeShop and CourierZone compatibility', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/retired_map_triggers.test.mjs','tools/tests/map_units.test.mjs'], { stdio: 'inherit' });
+check('compiled-map compatibility and particle dependency pipeline', () => {
+  const result = spawnSync(process.execPath, ['--test', 'tools/tests/retired_map_triggers.test.mjs','tools/tests/map_units.test.mjs','tools/tests/map_particle_build.test.mjs'], { stdio: 'inherit' });
   if (result.status !== 0) throw new Error('Retired map trigger regressions failed');
 });
 check('Shadow Fiend reviewed native ability contracts', () => {

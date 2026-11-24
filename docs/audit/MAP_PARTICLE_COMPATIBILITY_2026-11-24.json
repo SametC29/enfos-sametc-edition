@@ -1,0 +1,876 @@
+{
+  "schema": 1,
+  "date": "2026-11-24",
+  "map": "game/maps/enfos.vpk",
+  "mapSha256": "b1fa84fd3d14becfd0fc29e6fec16e0ca6115837090bc72bf6bca2f06ba4fa51",
+  "entityDumpSha256": "5a30cf2b18348d85f013ecbd82307b88ddf16b7921fc1e1eee71c17b3e2d36c9",
+  "installedBuild": "ClientVersion=6993\r\nServerVersion=6993\r\nProductName=dota2_workshop\r\nappID=570\r\nServerAppID=373310\r\nCustomGameServerAppID=471280\r\nToolsAppID=316570\r\nSourceRevision=11269454\r\nVersionDate=Nov 23 2026\r\nVersionTime=16:01:57",
+  "aliases": [
+    {
+      "output": "particles/custom/healing_aura_dire/healing_aura_dire_main.vpcf_c",
+      "source": "particles/world_fountain_of_life/fol_ambient_lrg_rings.vpcf_c",
+      "sha256": "41678a6b35e9952e30a00dfc13e195bc7e79341dc9212ea4ec638f6950e20e75",
+      "size": 3897
+    },
+    {
+      "output": "particles/underlord_portal_custom3.vpcf_c",
+      "source": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal.vpcf_c",
+      "sha256": "0ededca836c36e0cda1aae2e29fdbb3101ff8def096252d5f34cf0b66c54492c",
+      "size": 3062
+    },
+    {
+      "output": "particles/underlord_portal_custom.vpcf_c",
+      "source": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson.vpcf_c",
+      "sha256": "dfe551f512500a9dd412ac179e4d50a185c65c8159d6e38cb1d9c12a22cce7f5",
+      "size": 3189
+    },
+    {
+      "output": "particles/underlord_customql.vpcf_c",
+      "source": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_outer_swirl.vpcf_c",
+      "sha256": "8d6e2e92fae9b66529e48f7b433a6b3588435e00faa395e4c5f254cb2460a707",
+      "size": 3163
+    },
+    {
+      "output": "particles/underlord_customu.vpcf_c",
+      "source": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_warp.vpcf_c",
+      "sha256": "177489533d26a4ae3c151ee08323c23398174a74442eab7bf931764e4034b0de",
+      "size": 3948
+    },
+    {
+      "output": "particles/underlord_customt.vpcf_c",
+      "source": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_outer_swirl.vpcf_c",
+      "sha256": "8d6e2e92fae9b66529e48f7b433a6b3588435e00faa395e4c5f254cb2460a707",
+      "size": 3163
+    },
+    {
+      "output": "particles/underlord_customy.vpcf_c",
+      "source": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_electric.vpcf_c",
+      "sha256": "8ce95ff209ccd9a613a16a93f558317c3ccd104350f8baf3093fe96d2a7eac13",
+      "size": 3411
+    }
+  ],
+  "nativeParticleGraph": [
+    {
+      "path": "particles/world_fountain_of_life/fol_ambient_lrg_rings.vpcf_c",
+      "sha256": "41678a6b35e9952e30a00dfc13e195bc7e79341dc9212ea4ec638f6950e20e75",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_CreateWithinSphereTransform",
+        "C_INIT_PositionOffset",
+        "C_OP_Decay",
+        "C_OP_SetFloat",
+        "C_OP_SetVec",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_LerpEndCapScalar",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 24,
+      "resources": [
+        "materials/particle/particle_ring_wavy.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal.vpcf_c",
+      "sha256": "0ededca836c36e0cda1aae2e29fdbb3101ff8def096252d5f34cf0b66c54492c",
+      "classes": [
+        "CParticleSystemDefinition"
+      ],
+      "explicitControlPointIndices": [],
+      "maxParticles": 0,
+      "resources": [
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_ground_shadow.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_galaxies.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_dark_swirl_01.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_dark_swirl_02.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_dark_swirl_03.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_ambient_light.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_outer_swirl.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_nebula_gas.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_electric.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_warp.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_ring_outer.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_core_dark.vpcf"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson.vpcf_c",
+      "sha256": "dfe551f512500a9dd412ac179e4d50a185c65c8159d6e38cb1d9c12a22cce7f5",
+      "classes": [
+        "CParticleSystemDefinition"
+      ],
+      "explicitControlPointIndices": [],
+      "maxParticles": 0,
+      "resources": [
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_ground_shadow.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_galaxies.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_dark_swirl_01.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_dark_swirl_02.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_dark_swirl_03.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_ambient_light.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_outer_swirl.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_nebula_gas.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_electric.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_warp.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_ring_outer.vpcf",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_core_dark.vpcf"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_outer_swirl.vpcf_c",
+      "sha256": "8d6e2e92fae9b66529e48f7b433a6b3588435e00faa395e4c5f254cb2460a707",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_CreateWithinSphere",
+        "C_INIT_InitFloat",
+        "C_INIT_PositionOffset",
+        "C_OP_Decay",
+        "C_OP_BasicMovement",
+        "C_OP_InterpolateRadius",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_PositionLock",
+        "C_OP_ColorInterpolate",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 4,
+      "resources": [
+        "materials/particle/smoke_spiral01.vtex",
+        "materials/particle/windranger/windranger_arcana/windranger_arcana_wind_swoop.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_warp.vpcf_c",
+      "sha256": "177489533d26a4ae3c151ee08323c23398174a74442eab7bf931764e4034b0de",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_CreateWithinSphere",
+        "C_INIT_RandomColor",
+        "C_INIT_PositionOffset",
+        "C_OP_Decay",
+        "C_OP_PositionLock",
+        "C_OP_SpinUpdate",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_SetFloat",
+        "C_OP_ColorInterpolate",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 8,
+      "resources": [
+        "materials/particle/tile/tile_distortion/tile_distortion_01.vtex",
+        "materials/particle/particle_ring_thicksoft_mod_bright.vtex",
+        "materials/particle/tile/tile_electric_01.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_electric.vpcf_c",
+      "sha256": "8ce95ff209ccd9a613a16a93f558317c3ccd104350f8baf3093fe96d2a7eac13",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_OP_NoiseEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_CreateWithinSphere",
+        "C_INIT_RandomColor",
+        "C_INIT_PositionOffset",
+        "C_OP_Decay",
+        "C_OP_PositionLock",
+        "C_OP_SpinUpdate",
+        "C_OP_BasicMovement",
+        "C_OP_ColorInterpolate",
+        "C_OP_InterpolateRadius",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 8,
+      "resources": [
+        "particles/models/items/luna/essence_of_the_dark_moon_mount/essence_of_the_dark_moon_mount_horns_fx.vsnap",
+        "materials/particle/electrical_arc3/electrical_arc3.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_ground_shadow.vpcf_c",
+      "sha256": "c8f1743c4a00c2ceb00e41bbaa05d16feb25caa7e2b527bc2a6476594b5a2688",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_CreateWithinSphere",
+        "C_INIT_RandomColor",
+        "C_INIT_PositionPlaceOnGround",
+        "C_OP_Decay",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 8,
+      "resources": [
+        "materials/particle/dirt/ground_decay/ground_decay01.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_galaxies.vpcf_c",
+      "sha256": "ed2b10792fe2ed8f97d742c241ec5ecd715fc7fa57549fb578dc212550f514ca",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_InstantaneousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_RingWave",
+        "C_INIT_RandomSequence",
+        "C_INIT_PositionOffset",
+        "C_INIT_RandomYawFlip",
+        "C_INIT_RandomColor",
+        "C_OP_Decay",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_InterpolateRadius",
+        "C_OP_FadeInSimple",
+        "C_OP_BasicMovement",
+        "C_OP_SpinUpdate",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_MovementRotateParticleAroundAxis",
+        "C_OP_PositionLock",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 4,
+      "resources": [
+        "materials/particle/space/soft_galaxy/soft_galaxy.vtex",
+        "materials/particle/tile/tile_noise_gaussian.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_dark_swirl_01.vpcf_c",
+      "sha256": "079411345dd4751524af06bc869db6bc3fc5d80d3316bb385b814a5d19f4a03e",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_RingWave",
+        "C_INIT_RemapParticleCountToScalar",
+        "C_INIT_PositionOffset",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_Decay",
+        "C_OP_BasicMovement",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_PositionLock",
+        "C_OP_InterpolateRadius",
+        "C_OP_ColorInterpolate",
+        "C_OP_RenderRopes"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 16,
+      "resources": [
+        "materials/particle/beam_generic_7.vtex",
+        "materials/particle/beam_jagged_01.vtex",
+        "materials/particle/void/beam_void.vtex",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_swirl_emissive.vpcf"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_dark_swirl_02.vpcf_c",
+      "sha256": "d50f4d953803a39a4c0d38264063b7a9a90028e50eccb11e7f2ad0797cba12e2",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_RingWave",
+        "C_INIT_RemapParticleCountToScalar",
+        "C_INIT_PositionOffset",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_Decay",
+        "C_OP_BasicMovement",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_PositionLock",
+        "C_OP_InterpolateRadius",
+        "C_OP_ColorInterpolate",
+        "C_OP_RenderRopes"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 16,
+      "resources": [
+        "materials/particle/beam_generic_7.vtex",
+        "materials/particle/beam_jagged_01.vtex",
+        "materials/particle/void/beam_void.vtex",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_swirl_emissive.vpcf"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_dark_swirl_03.vpcf_c",
+      "sha256": "9a500e0d220d67d21eee99047528877537b1fcaf6989242e72f858ade0f148b6",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_RingWave",
+        "C_INIT_RemapParticleCountToScalar",
+        "C_INIT_PositionOffset",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_Decay",
+        "C_OP_BasicMovement",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_PositionLock",
+        "C_OP_InterpolateRadius",
+        "C_OP_ColorInterpolate",
+        "C_OP_RenderRopes"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 16,
+      "resources": [
+        "materials/particle/beam_generic_7.vtex",
+        "materials/particle/beam_jagged_01.vtex",
+        "materials/particle/void/beam_void.vtex",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_swirl_emissive.vpcf"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_ambient_light.vpcf_c",
+      "sha256": "50079fb175a89e825af61c20af916588cad657f4380b9ad82f366b592ebd60a8",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_CreateWithinSphere",
+        "C_INIT_InitFloat",
+        "C_INIT_PositionOffset",
+        "C_OP_PositionLock",
+        "C_OP_Decay",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_Noise",
+        "C_OP_ClampScalar",
+        "C_OP_RenderDeferredLight"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 4,
+      "resources": [
+        "materials/particle/particle_flares/aircraft_red.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_nebula_gas.vpcf_c",
+      "sha256": "5a3fdcbc081ac94751c641b57f8c2eef1133d3b61e3e085b58c9bda01fd5f487",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_CreateWithinSphere",
+        "C_INIT_InitialVelocityNoise",
+        "C_INIT_RandomSequence",
+        "C_INIT_RandomColor",
+        "C_INIT_PositionOffset",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_Decay",
+        "C_OP_BasicMovement",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_InterpolateRadius",
+        "C_OP_SetFloat",
+        "C_OP_PositionLock",
+        "C_OP_MovementRotateParticleAroundAxis",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 36,
+      "resources": [
+        "materials/particle/tile/tile_noise_gaussian.vtex",
+        "materials/particle/smoke/nebula/smoke_nebula.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_ring_outer.vpcf_c",
+      "sha256": "b653bda9c1e2e647d2045098a420e8a0c4dbe9d40165372eae30ae75ff849cd4",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_InstantaneousEmitter",
+        "C_INIT_CreateWithinSphere",
+        "C_INIT_InitFloat",
+        "C_INIT_PositionOffset",
+        "C_OP_BasicMovement",
+        "C_OP_FadeInSimple",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_RampScalarLinear",
+        "C_OP_AlphaDecay",
+        "C_OP_PositionLock",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 4,
+      "resources": [
+        "materials/particle/particle_ring_pulled.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_core_dark.vpcf_c",
+      "sha256": "e6d2c5029e54d5469d5c7e645dad9525c87451d08ce9a77e2a0609e686eb3cbb",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_CreateWithinSphere",
+        "C_INIT_InitFloat",
+        "C_INIT_PositionOffset",
+        "C_OP_BasicMovement",
+        "C_OP_Decay",
+        "C_OP_InterpolateRadius",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_PositionLock",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 8,
+      "resources": [
+        "materials/particle/particle_glow_08.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_ground_shadow.vpcf_c",
+      "sha256": "25d3b07b8e6a5a23001b3d14abfa02db9f7583e1c3d9f7ccd2230e83f4375bf1",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_CreateWithinSphereTransform",
+        "C_INIT_RandomColor",
+        "C_INIT_PositionPlaceOnGround",
+        "C_OP_Decay",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 8,
+      "resources": [
+        "materials/particle/dirt/ground_decay/ground_decay01.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_galaxies.vpcf_c",
+      "sha256": "91394691a495226eb969d181c8619a93eeb521523fe59915c0913a472a69a56d",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_InstantaneousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_RingWave",
+        "C_INIT_RandomSequence",
+        "C_INIT_PositionOffset",
+        "C_INIT_RandomYawFlip",
+        "C_INIT_RandomColor",
+        "C_OP_Decay",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_InterpolateRadius",
+        "C_OP_FadeInSimple",
+        "C_OP_BasicMovement",
+        "C_OP_SpinUpdate",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_MovementRotateParticleAroundAxis",
+        "C_OP_PositionLock",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 4,
+      "resources": [
+        "materials/particle/space/soft_galaxy/soft_galaxy.vtex",
+        "materials/particle/tile/tile_noise_gaussian.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_dark_swirl_01.vpcf_c",
+      "sha256": "50f19e982e112d68ca03c855a57ae0e74226941a986d4db9f2925b8aee483853",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_RingWave",
+        "C_INIT_RemapParticleCountToScalar",
+        "C_INIT_PositionOffset",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_Decay",
+        "C_OP_BasicMovement",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_PositionLock",
+        "C_OP_InterpolateRadius",
+        "C_OP_ColorInterpolate",
+        "C_OP_RenderRopes"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 16,
+      "resources": [
+        "materials/particle/beam_generic_7.vtex",
+        "materials/particle/beam_jagged_01.vtex",
+        "materials/particle/void/beam_void.vtex",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_swirl_emissive.vpcf"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_dark_swirl_02.vpcf_c",
+      "sha256": "f433a0c17c94f07fdcb7273728c438c7f5756bf138c07ee8f2daff8bcef23486",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_RingWave",
+        "C_INIT_RemapParticleCountToScalar",
+        "C_INIT_PositionOffset",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_Decay",
+        "C_OP_BasicMovement",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_PositionLock",
+        "C_OP_InterpolateRadius",
+        "C_OP_ColorInterpolate",
+        "C_OP_RenderRopes"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 16,
+      "resources": [
+        "materials/particle/beam_generic_7.vtex",
+        "materials/particle/beam_jagged_01.vtex",
+        "materials/particle/void/beam_void.vtex",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_swirl_emissive.vpcf"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_dark_swirl_03.vpcf_c",
+      "sha256": "0ac1d0992bb7532b5b6c3d6be2be200220e06b368ba18a11091be0dfdcdb7ff9",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_RingWave",
+        "C_INIT_RemapParticleCountToScalar",
+        "C_INIT_PositionOffset",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_Decay",
+        "C_OP_BasicMovement",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_PositionLock",
+        "C_OP_InterpolateRadius",
+        "C_OP_ColorInterpolate",
+        "C_OP_RenderRopes"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 16,
+      "resources": [
+        "materials/particle/beam_generic_7.vtex",
+        "materials/particle/beam_jagged_01.vtex",
+        "materials/particle/void/beam_void.vtex",
+        "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_swirl_emissive.vpcf"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_ambient_light.vpcf_c",
+      "sha256": "b69758a7089ab05ec1517ff9d0640acd2e19f384ff4e85be498bdcadc6012c31",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_CreateWithinSphereTransform",
+        "C_INIT_InitFloat",
+        "C_INIT_PositionOffset",
+        "C_OP_PositionLock",
+        "C_OP_Decay",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_Noise",
+        "C_OP_ClampScalar",
+        "C_OP_RenderDeferredLight"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 4,
+      "resources": [
+        "materials/particle/particle_flares/aircraft_red.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_outer_swirl.vpcf_c",
+      "sha256": "2f50fa663b461143534a599fd9da3074d47455146f81d8b69615d79a2d77035c",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_CreateWithinSphereTransform",
+        "C_INIT_InitFloat",
+        "C_INIT_PositionOffset",
+        "C_OP_Decay",
+        "C_OP_BasicMovement",
+        "C_OP_InterpolateRadius",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_PositionLock",
+        "C_OP_ColorInterpolate",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 4,
+      "resources": [
+        "materials/particle/smoke_spiral01.vtex",
+        "materials/particle/windranger/windranger_arcana/windranger_arcana_wind_swoop.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_nebula_gas.vpcf_c",
+      "sha256": "bfb7886ab83d341c5d5cc5aed20af93c40fed8c2d887c47262bb9bd4182837d4",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_CreateWithinSphereTransform",
+        "C_INIT_InitialVelocityNoise",
+        "C_INIT_RandomSequence",
+        "C_INIT_RandomColor",
+        "C_INIT_PositionOffset",
+        "C_OP_EndCapTimedDecay",
+        "C_OP_Decay",
+        "C_OP_BasicMovement",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_InterpolateRadius",
+        "C_OP_SetFloat",
+        "C_OP_PositionLock",
+        "C_OP_MovementRotateParticleAroundAxis",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 36,
+      "resources": [
+        "materials/particle/tile/tile_noise_gaussian.vtex",
+        "materials/particle/smoke/nebula/smoke_nebula.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_electric.vpcf_c",
+      "sha256": "fa6095df552f978f4ab6a6023fec120ca8bfbe996cc80154448a5cc8ba44b5f8",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_OP_NoiseEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_CreateWithinSphereTransform",
+        "C_INIT_RandomColor",
+        "C_INIT_PositionOffset",
+        "C_OP_Decay",
+        "C_OP_PositionLock",
+        "C_OP_SpinUpdate",
+        "C_OP_BasicMovement",
+        "C_OP_ColorInterpolate",
+        "C_OP_InterpolateRadius",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 8,
+      "resources": [
+        "particles/models/items/luna/essence_of_the_dark_moon_mount/essence_of_the_dark_moon_mount_horns_fx.vsnap",
+        "materials/particle/electrical_arc3/electrical_arc3.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_warp.vpcf_c",
+      "sha256": "512791f7ffd2d07d6419198e0c8021828d7d2394cc4cf364c3c35b0dc99a0cea",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_CreateWithinSphereTransform",
+        "C_INIT_RandomColor",
+        "C_INIT_PositionOffset",
+        "C_OP_Decay",
+        "C_OP_PositionLock",
+        "C_OP_SpinUpdate",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_SetFloat",
+        "C_OP_ColorInterpolate",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 8,
+      "resources": [
+        "materials/particle/tile/tile_distortion/tile_distortion_01.vtex",
+        "materials/particle/particle_ring_thicksoft_mod_bright.vtex",
+        "materials/particle/tile/tile_electric_01.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_ring_outer.vpcf_c",
+      "sha256": "36b5dcf762aab04bdbdcebe1ec5f820e0fd9c3b1edfb5be818b2ff9f2ab82588",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_InstantaneousEmitter",
+        "C_INIT_CreateWithinSphereTransform",
+        "C_INIT_InitFloat",
+        "C_INIT_PositionOffset",
+        "C_OP_BasicMovement",
+        "C_OP_FadeInSimple",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_RampScalarLinear",
+        "C_OP_AlphaDecay",
+        "C_OP_PositionLock",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 4,
+      "resources": [
+        "materials/particle/particle_ring_pulled.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_core_dark.vpcf_c",
+      "sha256": "4022ebf360e5c517478f9e9e5cbf7cb2bef705cb20a8ef693efaa7d89e2fb8c0",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_CreateWithinSphereTransform",
+        "C_INIT_InitFloat",
+        "C_INIT_PositionOffset",
+        "C_OP_BasicMovement",
+        "C_OP_Decay",
+        "C_OP_InterpolateRadius",
+        "C_OP_FadeInSimple",
+        "C_OP_FadeOutSimple",
+        "C_OP_RampScalarLinearSimple",
+        "C_OP_PositionLock",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 8,
+      "resources": [
+        "materials/particle/particle_glow_08.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_swirl_emissive.vpcf_c",
+      "sha256": "88450cfb48e7e609fa890e71c6c9238ff4a8d7463c42e015a3d8be6db2ce0dba",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_CreateFromParentParticles",
+        "C_OP_Decay",
+        "C_OP_BasicMovement",
+        "C_OP_InheritFromParentParticlesV2",
+        "C_OP_FadeOutSimple",
+        "C_OP_InterpolateRadius",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 32,
+      "resources": [
+        "materials/particle/spark_glow_02.vtex"
+      ]
+    },
+    {
+      "path": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson_swirl_emissive.vpcf_c",
+      "sha256": "99df178c9c60e96b82e19dc977813d530f73a9ffdb0b603b7722936bfe3ed7b0",
+      "classes": [
+        "CParticleSystemDefinition",
+        "C_OP_ContinuousEmitter",
+        "C_INIT_InitFloat",
+        "C_INIT_CreateFromParentParticles",
+        "C_OP_Decay",
+        "C_OP_BasicMovement",
+        "C_OP_InheritFromParentParticlesV2",
+        "C_OP_FadeOutSimple",
+        "C_OP_InterpolateRadius",
+        "C_OP_RenderSprites"
+      ],
+      "explicitControlPointIndices": [
+        0
+      ],
+      "maxParticles": 32,
+      "resources": [
+        "materials/particle/spark_glow_02.vtex"
+      ]
+    }
+  ],
+  "nativeGraphUnresolved": [],
+  "directMapResources": {
+    "count": 79,
+    "resolved": {
+      "looseAddon": 7,
+      "mapVpk": 31,
+      "valveVpk": 41
+    }
+  },
+  "protectedMapDependencies": 17,
+  "runtime": "PENDING OWNER DOTA",
+  "limits": [
+    "Aliases are current Valve counterparts, not copies of reference custom particle definitions or exact appearance parity.",
+    "Particle child references and direct compiled resources checked; no shader/material/texture transitive/render acceptance.",
+    "Source CP/emitter/particle bounds do not establish actual visual placement, colour, cleanup or performance."
+  ]
+}

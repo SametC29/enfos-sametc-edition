@@ -31,7 +31,7 @@ function walk(dir) {
     if (entry.isDirectory()) { walk(absolute); continue; }
     const relative = path.relative(path.join(root, 'game'), absolute).replaceAll('\\', '/');
     if (/^maps\/enfos_test(?:[./_]|$)/.test(relative)) continue;
-    if (relative !== 'addoninfo.txt' && !/^(maps|materials|panorama|resource|scripts)\//.test(relative)) continue;
+    if (relative !== 'addoninfo.txt' && !/^(maps|materials|particles|panorama|resource|scripts)\//.test(relative)) continue;
     if (!allowed.has(path.extname(relative))) continue;
     if (!/^[a-z0-9_./-]+$/.test(relative)) throw new Error('Unexpected archive path: ' + relative);
     let data = fs.readFileSync(absolute);

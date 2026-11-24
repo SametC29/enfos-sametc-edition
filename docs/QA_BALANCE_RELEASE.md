@@ -242,6 +242,14 @@ shop labels classified separately. Four compatibility fixtures have no authored
 combat/reward/shop abilities. Verify their teams, models, native invulnerability,
 noncombat behavior and both native TP anchor targets in owner Dota after a full
 KV reload. Source regression: `tools/tests/map_units.test.mjs`; see audit A016.
+Particle dependency delivery: `build_map_theme --check` must be read-only and
+detect missing/stale aliases; invalid late inputs or changed reference geometry
+must abort before rewriting approved files. Integrity binds config, complete
+output membership and hashes. Fixture release assembly must include compiled
+particles with exact bytes. Source tests: `tools/tests/map_particle_build.test.mjs`.
+Current seven aliases/29native particle nodes close the79direct map paths; see
+audit A017 for limits. Cold-load/VConsole, nine-placement visual/audio/cleanup
+and dense-wave performance checks remain owner runtime gates.
 
 ## 14. Git/release
 Each logical unit:

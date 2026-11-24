@@ -1,8 +1,9 @@
 {
-  "version": 1,
+  "version": 2,
   "workshopId": "3591082091",
   "referenceTitle": "Enfos survival",
   "map": "enfos",
+  "approvedMapSha256": "b1fa84fd3d14becfd0fc29e6fec16e0ca6115837090bc72bf6bca2f06ba4fa51",
   "theme": "autumn-forest-stone-paths",
   "materials": {
     "materials/blends/mod_mines_path_000.vmat_c": "materials/blends/mod_radiant_autumn_path_000.vmat_c",
@@ -10,6 +11,15 @@
     "maps/jungle_assets/blends/radiant_jungle_01.vmat_c": "materials/blends/mod_radiant_autumn_000.vmat_c",
     "materials/blends/mod_dire_rockwall_000.vmat_c": "materials/blends/rockwalls_radiant_fall.vmat_c",
     "materials/overlays/leaves_white000.vmat_c": "materials/overlays/leaves_fall000.vmat_c"
+  },
+  "particleAliases": {
+    "particles/custom/healing_aura_dire/healing_aura_dire_main.vpcf_c": "particles/world_fountain_of_life/fol_ambient_lrg_rings.vpcf_c",
+    "particles/underlord_portal_custom3.vpcf_c": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal.vpcf_c",
+    "particles/underlord_portal_custom.vpcf_c": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_crimson.vpcf_c",
+    "particles/underlord_customql.vpcf_c": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_outer_swirl.vpcf_c",
+    "particles/underlord_customu.vpcf_c": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_warp.vpcf_c",
+    "particles/underlord_customt.vpcf_c": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_outer_swirl.vpcf_c",
+    "particles/underlord_customy.vpcf_c": "particles/econ/items/underlord/underlord_2021_immortal/underlord_2021_immortal_portal_electric.vpcf_c"
   },
   "tints": {
     "maps/jungle_assets/trees/kapok/kapok_leaves.vmat_c": [1.8, 0.65, 0.12],

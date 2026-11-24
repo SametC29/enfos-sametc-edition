@@ -9,6 +9,9 @@ Following user direction, the map layout, navigation hulls, and walkable elevati
 ## Architecture
 
 1. **Configuration**: `content/map-theme.json`
+   - Version2 pins the approved geometry SHA256 and supplies seven native particle
+     aliases for missing legacy map paths. Their roles and provenance are in
+     `docs/reference-analysis/MAP_PARTICLE_COMPATIBILITY_2026-11-24.md`.
    - Defines target materials and color tints:
      - Mines/destruction roads mapped to `mod_radiant_autumn_path_000.vmat_c`.
      - Jungle blends mapped to `mod_radiant_autumn_000.vmat_c`.
@@ -21,13 +24,23 @@ Following user direction, the map layout, navigation hulls, and walkable elevati
    - Reads the reference VPK from Steam workshop content.
    - Extracts base map geometry only as `maps/enfos.vpk`. The duplicate
      `enfos_sametc.vpk` was removed on 2026-09-27; the addon remains `enfos_sametc`.
-   - Copies overview assets and applies autumn materials and color tints.
+   - Copies overview assets, applies autumn materials/color tints and creates the
+     configured native particle aliases. Reference geometry drift aborts before
+     writes; no placeholder map compilation occurs.
    - Writes atomic manifest to `game/map-theme-build.json`.
 
 ## Usage
 
 ```powershell
 node tools/build_map_theme.mjs
+node tools/build_map_theme.mjs --check
+node tools/check_map.mjs
 ```
 
 All generated assets are placed under `game/` and verified with `node tools/checks.mjs`.
+The read-only builder check returns0 for no drift or1 with a JSON change list.
+Missing/invalid sources fail before output writes. Integrity requires the current
+config hash, all17 expected outputs exactly once, approved geometry and output
+hashes. The release assembler includes `particles/`; generating dependencies is
+separate from publishing. Native alias loading, visual fidelity and performance
+still require owner Dota acceptance.
