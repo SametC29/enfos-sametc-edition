@@ -1,5 +1,11 @@
 # Necrophos — first expansion hero
 
+Shared acquisition note,2026-11-24: Necrophos is a source pilot for the [A010
+Blessing transaction repair](../../audit/ALL_CODE_REVIEW_2026-11-24.md). Physical
+and consumed Scepter recognition/Mage routing are mock-checked; native aura or
+Scythe upgrade execution is not covered. Existing per-skill classifications and
+pending engine, upgrade, VFX/SFX and reconnect gates remain unchanged.
+
 Status: IMPLEMENTED BUT NOT ENGINE-VERIFIED. Necrophos is registered as a Mage with five ten-rank abilities and native Death Seeker as his Shard ability.
 
 <!-- BEGIN GENERATED INVENTORY -->

@@ -55,6 +55,9 @@ Assert:
   respects owner/phase, waits for inventory capacity and cannot duplicate either
   item or an in-flight purchase. Verify all30ordinary upgrades/slots in source
   and representative native items in owner Dota separately.
+- Blessing Shop/item consumption observes actual item removal, charges once,
+  rejects duplicate permanent state and rolls back only the fresh grant on
+  refusal; failed cleanup remains tracked and is retried with pause/end guards.
 
 ## 5. Economy simulator
 Inputs:

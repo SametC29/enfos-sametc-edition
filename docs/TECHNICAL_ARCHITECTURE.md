@@ -133,6 +133,18 @@ item until capacity returns. Stash auto-delivery can subsequently move a restore
 item under its existing policy. Permanent original-handle loss/hero replacement
 requires diagnosis; it is not disguised as a fabricated refund or duplicate item.
 
+Blessing consumption (2026-11-24): both Shop conversion and item use call
+`AghanimManager:ConsumeBlessing`. It reserves the hero, grants the existing
+permanent state, and observes native item removal before committing payment or
+success feedback. A retained item rolls back only the new flags; an error raised
+after actual consumption does not skip the Shop's debit. Existing consumed state
+rejects another consumable. Refused modifier cleanup retains a per-hero rollback
+record and blocks further Ascended work; the existing one-second Aghanim thinker
+retries on live, unpaused heroes and stops at POST_GAME. No additional timer or
+item recreation is used. Native deletion/rollback and hero upgrade acceptance
+remain owner Dota gates; the retained-stat values and native item classes are
+unchanged. See A010 in the whole-code audit.
+
 `DotaCompatibilityAudit`
 - base item IDs,
 - relevant APIs,

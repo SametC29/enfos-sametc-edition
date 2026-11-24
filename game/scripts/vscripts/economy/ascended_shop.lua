@@ -206,6 +206,7 @@ function AscendedShop:CanUpgrade(playerId, ascendedId)
 	if not hero or hero:IsNull() or not hero:IsAlive() then
 		return false, "hero_unavailable"
 	end
+	if hero.enfosBlessingTransaction then return false,"item_creation_failed" end
 	if self.pendingRestorations and self.pendingRestorations[playerId] then
 		self:RecoverPendingItem(playerId,hero)
 		if self.pendingRestorations[playerId] then return false,"item_creation_failed" end
@@ -249,10 +250,9 @@ function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
 	-- Special handling for Aghanim's Blessing: immediately consume to free slot
 	if ascendedId == "item_ascended_aghanims_blessing" then
 		local AghanimManager = require("heroes/aghanim_manager")
-		if not AghanimManager:ApplyBlessing(hero) then
+		if not AghanimManager:ConsumeBlessing(hero,baseItem) then
 			return false, "item_creation_failed"
 		end
-		hero:RemoveItem(baseItem)
 		self.economyManager:ModifyLumber(playerId,-entry.lumber,"ascended_upgrade_"..ascendedId,true)
 		local heroName = hero.GetUnitName and hero:GetUnitName() or ""
 		local role = hero.heroRole or AghanimManager:DetectHeroRole(heroName)

@@ -1,5 +1,11 @@
 # Sven: ability evidence dossier
 
+Shared acquisition note,2026-11-24: Sven is a source pilot for the [A010 Blessing
+transaction repair](../../audit/ALL_CODE_REVIEW_2026-11-24.md). Physical and consumed
+Scepter recognition/Tank routing are mock-checked; hero upgrade execution is not
+covered by that fixture. Existing per-skill classifications and all pending
+runtime/VFX/SFX/upgrade gates remain unchanged.
+
 This dossier starts UNASSESSED/PENDING. It is a work reference, not proof that the kit works. The existing [structural inventory](../../audit/HERO_ABILITY_CONTRACTS.json) remains the source for static audit candidates.
 
 <!-- BEGIN GENERATED INVENTORY -->

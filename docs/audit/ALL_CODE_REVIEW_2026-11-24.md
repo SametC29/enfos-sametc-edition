@@ -33,7 +33,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 follow reward/price/refund and restricted-currency paths | Broader boundary/transaction/reentrancy review and actual native behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | A009 rejected/throwing replacement rollback and original-item recovery repaired; A003 refund provenance retained | Remaining Blessing consumption, ownership/normal shop, commit/transport failures and native acceptance |
+| Normal shop, Ascended catalog, Blessing and sellback | A009 original-item recovery and A010 common Blessing consumption repaired; A003 refund provenance retained | Ownership/normal shop, later commit/transport failures, native deletion/rollback acceptance |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Baseline checks only | Full initialization/restore/point flow and owner HUD acceptance |
@@ -640,3 +640,98 @@ upgrade pending diagnosis. Native item recipe/slot/cleanup behavior is not
 certified by mocks. Blessing consumption, later commit/transport exceptions and
 broader native shop/ownership policy remain separate audit work, not completed
 by this ordinary-replacement repair. Contributor Lich files remain untouched.
+
+## A010 — P1: unchecked Blessing consumption retains the item or loses its payment boundary
+
+Pre-change classification: KEEP both existing consumed-modifier effects,
+native Scepter/Blessing routing, +10attributes/+175HP/+175mana,40Lumber price,
+sounds/particles and every hero skill. Repair only the shared grant/consume
+transaction and failed-grant cleanup. Neither current entry point checks
+`RemoveItem` ownership after granting permanent state. Shared guidelines/reference
+and Sven/Luna/Necrophos dossiers were read contextually; these three are source
+pilots for unchanged custom/native/expansion Scepter recognition, not individual
+hero rollout or runtime acceptance. No Lich WIP or ability/KV/precache edits.
+Installed6993 native item entries confirm Scepter's10/175/175base values;
+native Blessing remains passive in the shipped entry. Project consumed flags
+and Enfos retained-stat policy are preserved, not inferred from that native KV.
+This is a shared acquisition/lifecycle repair, not a new ability classification
+or rollout of the three pilot kits. All prior per-skill classifications remain.
+
+**Cause/impact.** The Shop granted both permanent modifiers, called the void
+`RemoveItem` without observing its result, then charged40Lumber and reported
+success. A refused call retained Scepter and the new permanent state together.
+A thrown call before deletion retained effects without payment; a throw after
+deletion skipped payment despite consumed Scepter. The item callback separately
+granted effects, played feedback/updated upgrades, and removed itself last,
+also without verifying consumption. It would destroy another consumable when
+permanent state was already present. Existing tests covered rejected modifier
+grant, not rejected consumption after a successful grant.
+
+Seven of9initial production-module tests failed before repair (normal three-
+pilot recognition and rejected-modifier grant were already passing):
+`%TEMP%/enfos-blessing-consumption-before-2026-11-24.log`. These are explicit
+native-boundary fault injections and event/reentry arrangements, not evidence
+that these native failures have occurred in a real match.
+
+**Repair.** Both paths now call the existing Aghanim service's shared
+`ConsumeBlessing`. It accepts only an owned Scepter/Ascended Blessing handle,
+rejects already-consumed state, and reserves the hero before installing the
+existing flags. Only after a successful grant does it call native removal.
+Observed loss of ownership commits the consume, including a native error raised
+after removal; retained ownership rolls back only this attempt's fresh flags.
+Failure leaves the original item/funding untouched and sends no success feedback.
+The Shop debits normal/restricted Lumber only after committed consumption; the
+item callback does not add a second Shop charge. Reentry cannot consume/pay twice.
+
+If removal of a newly granted modifier is refused or raises, the hero retains a
+bounded rollback record. Other Ascended transactions wait, and the existing
+one-second Aghanim thinker retries cleanup before normal upgrade reconciliation.
+Its existing loop now observes pause and returnsnil at native POST_GAME. Dead
+heroes wait until the existing alive loop resumes. Prior permanent state is
+never removed: either known consumed flag rejects a duplicate before any grant.
+There is no new timer, global entity scan, recreated item or account state.
+Persistent native rollback refusal remains explicitly pending with one error
+log, rather than pretending all effects disappeared. Ordinary-replacement A009
+recovery and its charge/refund provenance remain separate and preserved.
+
+`tools/tests/blessing_consumption.test.mjs` adds12tests: both consumption routes,
+refused/throwing calls before and after removal, duplicate state, reentry,
+pending modifier cleanup, other-upgrade reservation, ownership/item-kind checks,
+pause/death/post-game, the3source pilots and30refusal/retry cases covering both
+routes in all15owned slots. Together with restricted currency and original-item
+recovery,33tests pass:
+`%TEMP%/enfos-blessing-consumption-after-2026-11-24.log`. The suite is part of
+top-level checks. Pilot recognition/role routing is a source proof only; the
+fixture does not execute each hero's C++ Scepter effect or certify its skill kit.
+Final full `npm run check` passes with exit0/zero failures after final runtime
+and test edits: `%TEMP%/enfos-all-code-audit-2026-11-24-blessing-consumption.log`.
+Pilot dossier notes preserve all prior classifications and owner/runtime statuses.
+No new assets, KV or UI source require resource compilation.
+
+**Research.** MCP confirms `CDOTA_BaseNPC:RemoveItem` returnsnil and documents
+removal/deletion, so no boolean return value was invented. The two native item
+entries were read from installed6993 / SourceRevision11269454 with MCP's native
+entry reader; Scepter reports4200Gold and10/175/175base stats, native Blessing
+reports5800Gold and PASSIVE behavior. No normal native item or price is changed.
+The existing project consumed-modifier definitions and retained-stat policy are
+the authority for Enfos's custom purchase, not a guess from that passive KV.
+Valve's RemoveItem page returned403; the current
+[ModDota API](https://docs.moddota.com/lua_server/) was consulted. Reference-library
+`ultimate_scepter_consumed` search found no matches. No external code/assets were
+copied, and existing particles/sounds/links are unchanged.
+
+**Owner Dota pending.** Confirm synchronous native removal/deletion semantics,
+grant/rollback modifier lifetime and retained native Scepter state on Sven,
+Luna and Necrophos; inspect damaged HP/mana, rejected/late calls, death, pause,
+reconnect and VConsole, then continue individual hero acceptance. Native event
+side effects and ability/VFX/SFX behavior cannot be established from mocks.
+An unresolved native cleanup can retain effects until the API recovers; the
+record/log and blocked new transactions explicitly expose this condition.
+No runtime acceptance or whole-code completion is claimed.
+
+**Separate tooling lead.** Strict project `parseKV` rejects the current native
+`scripts/npc/items.txt` for duplicate `ItemPurchasable`. The Ascended generator
+calls that same parser on native data, whereas MCP's native entry reader succeeds.
+Keep local-project duplicate validation strict; inspect native-reader compatibility
+in the tooling pass rather than silently weakening project validation or changing
+all generated items during this transaction repair.

@@ -70,6 +70,10 @@ local AghanimManager = {
 	activeScepters = {}, -- [heroEntIndex] = true
 	activeShards = {},   -- [heroEntIndex] = true
 }
+local BLESSING_MODIFIERS = {
+	"modifier_item_ascended_aghanims_blessing_consumed",
+	"modifier_item_ultimate_scepter_consumed",
+}
 
 -- 40-Hero Role Mapping
 AghanimManager.HERO_ROLES = {}
@@ -129,10 +133,14 @@ function AghanimManager:Init()
 
 	if GameRules and GameRules.GetGameModeEntity and GameRules:GetGameModeEntity() then
 		GameRules:GetGameModeEntity():SetContextThink("AghanimManagerPeriodicThink", function()
+			if GameRules.State_Get and DOTA_GAMERULES_STATE_POST_GAME
+				and GameRules:State_Get()>=DOTA_GAMERULES_STATE_POST_GAME then return nil end
+			if GameRules.IsGamePaused and GameRules:IsGamePaused() then return 1.0 end
 			if PlayerResource then
 				for playerId = 0, (DOTA_MAX_TEAM_PLAYERS or 24)-1 do
 					local hero = PlayerResource:GetSelectedHeroEntity(playerId)
 					if hero and not hero:IsNull() and hero:IsAlive() then
+						self:RecoverBlessingTransaction(hero)
 						local heroName = hero.GetUnitName and hero:GetUnitName() or ""
 						local role = hero.heroRole or self:DetectHeroRole(heroName)
 						self:UpdateHeroAghanimState(hero, role)
@@ -150,7 +158,7 @@ function AghanimManager:ApplyBlessing(hero)
 		return false
 	end
 	local added = {}
-	for _, name in ipairs({"modifier_item_ascended_aghanims_blessing_consumed", "modifier_item_ultimate_scepter_consumed"}) do
+	for _, name in ipairs(BLESSING_MODIFIERS) do
 		if not hero:HasModifier(name) then
 			added[#added + 1] = name
 			local ok = pcall(hero.AddNewModifier, hero, hero, nil, name, {})
@@ -163,6 +171,68 @@ function AghanimManager:ApplyBlessing(hero)
 		end
 	end
 	return true
+end
+
+-- Roll back only this attempted grant. If native modifier removal is refused,
+-- retain the per-hero reservation and retry in the existing one-second thinker.
+function AghanimManager:RecoverBlessingTransaction(hero)
+	if not hero or hero:IsNull() then return false end
+	local transaction=hero.enfosBlessingTransaction
+	if not transaction or transaction.phase~="rollback" or transaction.busy then return false end
+	transaction.busy=true
+	local complete=true
+	for _, name in ipairs(transaction.modifiers) do
+		if hero:HasModifier(name) then
+			local ok,err=pcall(hero.RemoveModifierByName,hero,name)
+			if not ok then transaction.reason=tostring(err) end
+			if hero:HasModifier(name) then complete=false end
+		end
+	end
+	transaction.busy=false
+	if complete then
+		hero.enfosBlessingTransaction=nil
+		return true
+	end
+	if not transaction.logged then
+		transaction.logged=true
+		Log:Error("aghanim_manager","Blessing rollback pending: reason=%s",tostring(transaction.reason or "modifier_retained"))
+	end
+	return false
+end
+
+local function owns_blessing_item(hero,item)
+	for slot=0,14 do if hero:GetItemInSlot(slot)==item then return true end end
+	return false
+end
+
+-- Shared by the Shop's Scepter conversion and the consumable item callback.
+-- A void RemoveItem call is committed only after actual ownership disappears.
+function AghanimManager:ConsumeBlessing(hero,item)
+	if not hero or hero:IsNull() or not item or item:IsNull() or hero.enfosBlessingTransaction then return false end
+	local name=item:GetAbilityName()
+	if name~="item_ultimate_scepter" and name~="item_ascended_aghanims_blessing" then return false end
+	if not owns_blessing_item(hero,item) then return false end
+	for _, modifier in ipairs(BLESSING_MODIFIERS) do
+		if hero:HasModifier(modifier) then return false end
+	end
+	local transaction={phase="granting",modifiers=BLESSING_MODIFIERS}
+	hero.enfosBlessingTransaction=transaction
+	local ok,granted=pcall(self.ApplyBlessing,self,hero)
+	if ok and granted then
+		transaction.phase="consuming"
+		local removed,err=pcall(hero.RemoveItem,hero,item)
+		if not owns_blessing_item(hero,item) then
+			hero.enfosBlessingTransaction=nil
+			return true
+		end
+		transaction.reason=removed and "item_retained" or tostring(err)
+	else
+		transaction.reason=ok and "grant_rejected" or tostring(granted)
+	end
+	transaction.phase="rollback"
+	Log:Warn("aghanim_manager","Blessing transaction rejected: item=%s reason=%s",name,transaction.reason)
+	self:RecoverBlessingTransaction(hero)
+	return false
 end
 
 function AghanimManager:HasScepter(hero)

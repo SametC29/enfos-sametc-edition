@@ -14,7 +14,7 @@ function item_ascended_aghanims_blessing:OnSpellStart()
 	local caster = self:GetCaster()
 	if not caster or caster:IsNull() or not caster:IsRealHero() then return end
 
-	if not AghanimManager:ApplyBlessing(caster) then return end
+	if not AghanimManager:ConsumeBlessing(caster,self) then return end
 
 	-- Sound & particles
 	caster:EmitSound("DOTA_Item.Refresher.Activate")
@@ -26,6 +26,4 @@ function item_ascended_aghanims_blessing:OnSpellStart()
 	local heroName = caster.GetUnitName and caster:GetUnitName() or ""
 	local role = caster.heroRole or AghanimManager:DetectHeroRole(heroName)
 	AghanimManager:UpdateHeroAghanimState(caster, role)
-
-	caster:RemoveItem(self)
 end

@@ -1,5 +1,11 @@
 # Luna: ability evidence dossier
 
+Shared acquisition note,2026-11-24: Luna is a source pilot for the [A010 Blessing
+transaction repair](../../audit/ALL_CODE_REVIEW_2026-11-24.md). Physical and consumed
+Scepter recognition/Carry routing are mock-checked; native Eclipse upgrade
+execution is not covered. Prior owner WORKING status and per-skill classifications
+remain unchanged; this shared transaction's new Dota acceptance is pending.
+
 This dossier starts UNASSESSED/PENDING. It is a work reference, not proof that the kit works. The existing [structural inventory](../../audit/HERO_ABILITY_CONTRACTS.json) remains the source for static audit candidates.
 
 <!-- BEGIN GENERATED INVENTORY -->

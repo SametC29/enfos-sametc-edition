@@ -448,7 +448,7 @@ check('native hero selection acknowledgement and setup lifetime', () => {
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('Ascended interrupted replacement and exact-item recovery', () => {
- const result=spawnSync(process.execPath,['--test','tools/tests/ascended_recovery.test.mjs'],{encoding:'utf8'});
+ const result=spawnSync(process.execPath,['--test','tools/tests/ascended_recovery.test.mjs','tools/tests/blessing_consumption.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('match hero level progression',()=>{
