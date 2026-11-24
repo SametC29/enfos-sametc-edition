@@ -3961,5 +3961,9 @@
 		"npc_dota_hero_witch_doctor_hype" "辅助角色的巫毒医生。它用在敌人之间弹跳的麻痹桶、维持团队的治疗光环以及致命的图腾改变了战斗进程。"
 		"npc_dota_hero_zuus" "Zeus"
 		"npc_dota_hero_zuus_hype" "法师角色的闪电之神。他用链弧闪电、天上的闪电和席卷整条车道的愤怒将敌人化为灰烬。"
+		"npc_tp_dire" "夜魇传送点"
+		"npc_tp_radiant" "天辉传送点"
+		"npc_tree_shop_keeper" "商人"
+		"npc_tree_shop_keeper_dire" "商人"
 	}
 }

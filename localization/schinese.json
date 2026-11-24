@@ -2155,6 +2155,10 @@
     "DOTA_Tooltip_Ability_item_ascended_stormfather_Note3": "幻象的攻击不会触发连环闪电。",
     "DOTA_Tooltip_Ability_item_ascended_chronocore_bonus_intellect": "+$int",
     "DOTA_Tooltip_Ability_item_ascended_chronocore_spell_amp": "%+技能增强",
-    "DOTA_Tooltip_Ability_item_ascended_chronocore_mana_regen_multiplier": "%+魔法恢复增强"
+    "DOTA_Tooltip_Ability_item_ascended_chronocore_mana_regen_multiplier": "%+魔法恢复增强",
+    "npc_tree_shop_keeper": "商人",
+    "npc_tree_shop_keeper_dire": "商人",
+    "npc_tp_radiant": "天辉传送点",
+    "npc_tp_dire": "夜魇传送点"
   }
 }

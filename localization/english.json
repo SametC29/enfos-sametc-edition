@@ -2155,6 +2155,10 @@
     "DOTA_Tooltip_Ability_item_ascended_stormfather_Note3": "Chain Lightning does not trigger off of attacks from illusions.",
     "DOTA_Tooltip_Ability_item_ascended_chronocore_bonus_intellect": "+$int",
     "DOTA_Tooltip_Ability_item_ascended_chronocore_spell_amp": "%+Spell Amplification",
-    "DOTA_Tooltip_Ability_item_ascended_chronocore_mana_regen_multiplier": "%+Mana Regen Amplification"
+    "DOTA_Tooltip_Ability_item_ascended_chronocore_mana_regen_multiplier": "%+Mana Regen Amplification",
+    "npc_tree_shop_keeper": "Merchant",
+    "npc_tree_shop_keeper_dire": "Merchant",
+    "npc_tp_radiant": "Radiant Teleport Point",
+    "npc_tp_dire": "Dire Teleport Point"
   }
 }

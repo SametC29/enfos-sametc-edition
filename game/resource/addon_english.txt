@@ -3961,5 +3961,9 @@
 		"npc_dota_hero_witch_doctor_hype" "The voodoo physician of the Support role. It changes the course of the battle with its paralyzing barrel that bounces between enemies, its healing aura that sustains its team, and its deadly totem."
 		"npc_dota_hero_zuus" "Zeus"
 		"npc_dota_hero_zuus_hype" "The thunder god of the Mage role. He turns enemies to ashes with chain arc lightning, bolts of lightning from the sky, and wrath that strikes the entire lane."
+		"npc_tp_dire" "Dire Teleport Point"
+		"npc_tp_radiant" "Radiant Teleport Point"
+		"npc_tree_shop_keeper" "Merchant"
+		"npc_tree_shop_keeper_dire" "Merchant"
 	}
 }

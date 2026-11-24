@@ -237,6 +237,11 @@ Bind decoded dependency evidence to the actual map hash. Source checks must not
 silently accept absent NPC definitions or direct particle paths. Inspect startup/
 touch errors and actual navigation/VFX separately in owner Dota. See whole-code
 audit A015 and `audit/MAP_ENTITY_SOURCE_REVIEW_2026-11-24.json` for remaining gaps.
+All six map NPC instances must resolve against current definitions, with native
+shop labels classified separately. Four compatibility fixtures have no authored
+combat/reward/shop abilities. Verify their teams, models, native invulnerability,
+noncombat behavior and both native TP anchor targets in owner Dota after a full
+KV reload. Source regression: `tools/tests/map_units.test.mjs`; see audit A016.
 
 ## 14. Git/release
 Each logical unit:

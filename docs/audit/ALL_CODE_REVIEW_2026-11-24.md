@@ -39,7 +39,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Match level50,49 points, free passive and hidden talents | Baseline checks only | Full initialization/restore/point flow and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | Discovery only in this new goal | Read each dossier/guideline, classify changes, native/resource/lifetime review |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
-| Map entities, portals, arena separation and direct inventory delivery | A015 map I/O/source audit and legacy portal adapter repaired; hash-bound entity/resource inventory | Four unresolved NPC IDs/seven custom particle paths; recursive dependencies, navigation/arena separation and actual owner runtime remain open; no map rebuild |
+| Map entities, portals, arena separation and direct inventory delivery | A015 map I/O/portal adapter and A016 four missing NPC definitions repaired in source; hash-bound entity/resource inventory | Seven custom particle paths; NPC/TP engine acceptance, recursive dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Boon vote partial review | Every active panel, reconnect, visibility/input and translations |
 | Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; report call-flow read | Remaining partial/end-state, scoreboard and statistical interpretation boundaries |
 | Tooling, validators, compatibility and release packaging | A011 native item reader/generator/recipe audit and A012 stale generated tooltip cleanup repaired; native6993 item drift reviewed | Remaining tools, roster assumptions, misleading gates and release correctness; engine acceptance remains open |
@@ -1097,3 +1097,50 @@ and owner runtime verification. No original-game particle or unit implementation
 is copied as a shortcut. This direct-path scan does not cover recursive
 particle/model dependencies, navigation or visual acceptance, and the map audit
 remains open. Byte-identical geometry alone does not establish bug-free pathing.
+
+## A016 — P2: four NPC IDs requested by the compiled map have no definition
+
+**Cause/evidence.** The A015 hash-bound map inventory contains six NPC instances:
+two fountains resolve, but two merchant fixtures and two hidden team TP anchors
+refer to absent custom/native unit IDs. The new map-NPC test reports all four
+missing IDs without treating the two native shop display labels as units. Three
+tests fail before repair (NPC closure, noncombat contract and localized names):
+`%TEMP%/enfos-map-units-before-2026-11-24.log`. This is a real definition gap;
+actual startup diagnostics and native TP behavior remain owner runtime gates.
+
+**Research/classification.** [Exact reference source and native verification](../reference-analysis/MAP_COMPATIBILITY_UNITS_2026-11-24.md)
+record the original file hash, missing passive dependencies and replacement
+rationale. The reference was read only for roles, not copied: its four definitions,
+custom passives/numbers and custom assets are not imported. Native item data
+confirms friendly-building/invulnerable TP targeting. The three chosen model
+paths exist in installed Valve6993. A native `invulnerable` ability lookup failed;
+no such guessed ID is added. KEEP map identity/placement; REPLACE absent reference
+passives with native noncombat building fixtures, whose current engine semantics
+still require owner confirmation.
+
+**Repair/scope.** Four stable IDs now exist in authored NPC KV, using generic
+native buildings, verified Valve models and correct neutral/Radiant/Dire teams.
+They have no movement/attack, inventory, mana, bounty, vision, script or authored
+abilities. Merchant fixtures provide no wood/shop service; hidden base anchors
+introduce no scripted teleport. Existing native shop and team portal code stay
+unchanged. Names exist in all four languages and12 generated mirrors. No hero
+skill, protected contributor file, map/geometry, wave rule or progression change.
+All87 preexisting unit definitions and all prior locale tokens are unchanged.
+
+**After repair.** Focused map/retirement/fountain/content suites pass103/103:
+`%TEMP%/enfos-map-units-after-2026-11-24.log`.
+`tools/verify_models.mjs` passes every unit model plus303ability icons/318existing
+literal runtime resources: `%TEMP%/enfos-map-units-models-2026-11-24.log`.
+Full `npm run check` passes with exit0/zero failed checks, including the new
+map-NPC regression: `%TEMP%/enfos-all-code-audit-2026-11-24-map-units.log`.
+The original A015 inventory is retained as before-repair evidence; current
+definition closure is checked against the live KV rather than its old false flags.
+
+**Owner runtime pending.** Fully restart after KV changes. Confirm all four map
+fixtures spawn at authored positions without missing-unit/model errors, correct
+team/native invulnerability, no attack/rewards/wood interaction and unchanged
+fountains/native purchases. Test ordinary TP scroll building selection/channel/
+arrival for both teams and rejection of neutral merchant scenery. Native TP audio,
+visuals, hidden anchor model/collision, targeting and exact building behavior
+are not established by KV/mocks. Seven particle-path gaps remain separate work;
+the map and whole-code audit remain OPEN. No Workshop/live promotion or remote push.

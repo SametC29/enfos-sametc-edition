@@ -5,6 +5,83 @@
 
 "DOTAUnits"
 {
+	// Compatibility IDs requested by the approved map before addon Activate.
+	// Native buildings provide noncombat/invulnerable map fixtures; no old wood
+	// shop abilities, inventory, rewards or reference-game passives are restored.
+	"npc_tree_shop_keeper"
+	{
+		"BaseClass" "npc_dota_building"
+		"Model" "models/props_structures/secretshop_radiant001.vmdl"
+		"BoundsHullName" "DOTA_HULL_SIZE_HERO"
+		"TeamName" "DOTA_TEAM_NEUTRALS"
+		"MovementCapabilities" "DOTA_UNIT_CAP_MOVE_NONE"
+		"AttackCapabilities" "DOTA_UNIT_CAP_NO_ATTACK"
+		"HasInventory" "0"
+		"StatusHealth" "1"
+		"StatusHealthRegen" "0"
+		"StatusMana" "0"
+		"BountyXP" "0"
+		"BountyGoldMin" "0"
+		"BountyGoldMax" "0"
+		"VisionDaytimeRange" "0"
+		"VisionNighttimeRange" "0"
+	}
+	"npc_tree_shop_keeper_dire"
+	{
+		"BaseClass" "npc_dota_building"
+		"Model" "models/props_structures/secretshop_radiant003.vmdl"
+		"BoundsHullName" "DOTA_HULL_SIZE_HERO"
+		"TeamName" "DOTA_TEAM_NEUTRALS"
+		"MovementCapabilities" "DOTA_UNIT_CAP_MOVE_NONE"
+		"AttackCapabilities" "DOTA_UNIT_CAP_NO_ATTACK"
+		"HasInventory" "0"
+		"StatusHealth" "1"
+		"StatusHealthRegen" "0"
+		"StatusMana" "0"
+		"BountyXP" "0"
+		"BountyGoldMin" "0"
+		"BountyGoldMax" "0"
+		"VisionDaytimeRange" "0"
+		"VisionNighttimeRange" "0"
+	}
+	// Native friendly-building TP targets at the existing authored base positions.
+	"npc_tp_radiant"
+	{
+		"BaseClass" "npc_dota_building"
+		"Model" "models/development/invisiblebox.vmdl"
+		"BoundsHullName" "DOTA_HULL_SIZE_BUILDING"
+		"TeamName" "DOTA_TEAM_GOODGUYS"
+		"MovementCapabilities" "DOTA_UNIT_CAP_MOVE_NONE"
+		"AttackCapabilities" "DOTA_UNIT_CAP_NO_ATTACK"
+		"HasInventory" "0"
+		"StatusHealth" "1"
+		"StatusHealthRegen" "0"
+		"StatusMana" "0"
+		"BountyXP" "0"
+		"BountyGoldMin" "0"
+		"BountyGoldMax" "0"
+		"VisionDaytimeRange" "0"
+		"VisionNighttimeRange" "0"
+	}
+	"npc_tp_dire"
+	{
+		"BaseClass" "npc_dota_building"
+		"Model" "models/development/invisiblebox.vmdl"
+		"BoundsHullName" "DOTA_HULL_SIZE_BUILDING"
+		"TeamName" "DOTA_TEAM_BADGUYS"
+		"MovementCapabilities" "DOTA_UNIT_CAP_MOVE_NONE"
+		"AttackCapabilities" "DOTA_UNIT_CAP_NO_ATTACK"
+		"HasInventory" "0"
+		"StatusHealth" "1"
+		"StatusHealthRegen" "0"
+		"StatusMana" "0"
+		"BountyXP" "0"
+		"BountyGoldMin" "0"
+		"BountyGoldMax" "0"
+		"VisionDaytimeRange" "0"
+		"VisionNighttimeRange" "0"
+	}
+
 	// Compiled Survival map references this exact name at its two team bases.
 	// Use Valve's native fountain class; do not import the reference game's Lua aura.
 	// Team is assigned by the map's m_iTeamNum (Radiant 2 / Dire 3).

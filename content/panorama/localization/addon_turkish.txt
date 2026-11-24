@@ -3957,5 +3957,9 @@
 		"npc_dota_hero_witch_doctor_hype" "Destek (Support) rolünün voodoo hekimi. Düşmanlar arasında seken felç edici fıçısı, takımını ayakta tutan şifa aurası ve ölümcül totemiyle savaşın seyrini değiştirir."
 		"npc_dota_hero_zuus" "Zeus"
 		"npc_dota_hero_zuus_hype" "Büyücü (Mage) rolünün yıldırım tanrısı. Zincirleme sıçrayan ark yıldırımları, gökten inen yıldırımları ve tüm kulvarı çarpan gazabıyla düşmanları küle çevirir."
+		"npc_tp_dire" "Dire Işınlanma Noktası"
+		"npc_tp_radiant" "Radiant Işınlanma Noktası"
+		"npc_tree_shop_keeper" "Tüccar"
+		"npc_tree_shop_keeper_dire" "Tüccar"
 	}
 }

@@ -2152,6 +2152,10 @@
     "DOTA_Tooltip_Ability_item_ascended_stormfather_Note3": "Yıldırım Zinciri, ilüzyonların saldırılarından tetiklenmez.",
     "DOTA_Tooltip_Ability_item_ascended_chronocore_bonus_intellect": "+$int",
     "DOTA_Tooltip_Ability_item_ascended_chronocore_spell_amp": "%+Büyü Artırımı",
-    "DOTA_Tooltip_Ability_item_ascended_chronocore_mana_regen_multiplier": "%+Mana Yenilenmesi Artırımı"
+    "DOTA_Tooltip_Ability_item_ascended_chronocore_mana_regen_multiplier": "%+Mana Yenilenmesi Artırımı",
+    "npc_tree_shop_keeper": "Tüccar",
+    "npc_tree_shop_keeper_dire": "Tüccar",
+    "npc_tp_radiant": "Radiant Işınlanma Noktası",
+    "npc_tp_dire": "Dire Işınlanma Noktası"
   }
 }
