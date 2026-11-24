@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "date": "2026-11-24",
+  "installedBuild": "ClientVersion=6993\r\nServerVersion=6993\r\nProductName=dota2_workshop\r\nappID=570\r\nServerAppID=373310\r\nCustomGameServerAppID=471280\r\nToolsAppID=316570\r\nSourceRevision=11269454\r\nVersionDate=Nov 23 2026\r\nVersionTime=16:01:57",
+  "api": {
+    "enum": "ABILITY_TYPES",
+    "members": {
+      "ABILITY_TYPE_BASIC": 0,
+      "ABILITY_TYPE_ULTIMATE": 1,
+      "ABILITY_TYPE_ATTRIBUTES": 2,
+      "ABILITY_TYPE_HIDDEN": 3
+    },
+    "method": "CDOTABaseAbility:GetAbilityType(): int",
+    "availability": "server"
+  },
+  "invalidLuaName": "DOTA_ABILITY_TYPE_ULTIMATE",
+  "serverBinary": {
+    "path": "C:/Program Files (x86)/Steam/steamapps/common/dota 2 beta/game/dota/bin/win64/server.dll",
+    "bytes": 90154136,
+    "sha256": "b3af83999fe936780bfe5be6b64986158ccbd365f05a874994d0df6f27d9f81d",
+    "correctNamePresent": true,
+    "invalidNamePresent": false
+  },
+  "nativeSample": {
+    "path": "scripts/npc/heroes/npc_dota_hero_lina.txt",
+    "sha256": "1204997797461af7c45312752abcc0b3c84d6b5a5e65c7ca466da34b06b42492",
+    "ability": "lina_laguna_blade",
+    "AbilityType": "ABILITY_TYPE_ULTIMATE"
+  },
+  "sources": [
+    {
+      "source": "MCP lua_api_get ABILITY_TYPES and CDOTABaseAbility:GetAbilityType",
+      "observed": "2026-11-24"
+    },
+    {
+      "url": "https://docs.moddota.com/lua_server_enums/",
+      "finding": "ABILITY_TYPES / ABILITY_TYPE_ULTIMATE = 1"
+    },
+    {
+      "url": "https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Scripting/Constants",
+      "finding": "Fetch returned403; not used as current verification"
+    },
+    {
+      "url": "https://github.com/ModDota/ValveExamples/blob/master/game/lua_ability_example/scripts/npc/npc_abilities_custom.txt",
+      "finding": "Historical Valve example uses DOTA-prefixed KV text; not evidence that this is a current Lua global"
+    },
+    {
+      "source": "MCP ref_search ABILITY_TYPE_ULTIMATE",
+      "finding": "Four KV examples from Aghanims Pathfinders2208582400; no Lua implementation imported or runtime status inferred"
+    }
+  ],
+  "classification": "TUNE shared Lua API comparison; KEEP underlying hero abilities and all existing ownership rules",
+  "pilots": [
+    "lina",
+    "juggernaut",
+    "omniknight",
+    "shadow_shaman"
+  ],
+  "rosterPolicy": {
+    "heroes": 56,
+    "damageFallback": 25,
+    "cooldownFallback": 26,
+    "rows": [
+      {
+        "id": "npc_dota_hero_sven",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_juggernaut",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_drow_ranger",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_lina",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_omniknight",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_axe",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_legion_commander",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_sniper",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_crystal_maiden",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_dazzle",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_centaur",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_skeleton_king",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_phantom_assassin",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_zuus",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_witch_doctor",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_bristleback",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_slark",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_luna",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_nevermore",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_shadow_shaman",
+        "damageGate": false,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_tidehunter",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_dragon_knight",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_pudge",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_abyssal_underlord",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_ursa",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_monkey_king",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_troll_warlord",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_chaos_knight",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_antimage",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_faceless_void",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_medusa",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_terrorblade",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_storm_spirit",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_leshrac",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_invoker",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_puck",
+        "damageGate": true,
+        "cooldownGate": true
+      },
+      {
+        "id": "npc_dota_hero_lion",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_jakiro",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_vengefulspirit",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_lich",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_necrolyte",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_sand_king",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_dawnbreaker",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_oracle",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_gyrocopter",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_life_stealer",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_mars",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_kunkka",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_death_prophet",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_abaddon",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_magnataur",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_bloodseeker",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_queenofpain",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_disruptor",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_spectre",
+        "damageGate": false,
+        "cooldownGate": false
+      },
+      {
+        "id": "npc_dota_hero_winter_wyvern",
+        "damageGate": false,
+        "cooldownGate": false
+      }
+    ]
+  },
+  "sourceTests": {
+    "before": "%TEMP%/enfos-scepter-type-before-2026-11-24.log",
+    "beforeFailures": 6,
+    "after": "%TEMP%/enfos-scepter-type-after-2026-11-24.log",
+    "afterPasses": 6
+  },
+  "limits": [
+    "Binary string presence is supporting evidence, not a live Lua-global dump.",
+    "Current project KV DOTA-prefixed strings are preserved; actual engine classification/legacy alias acceptance pending.",
+    "Callback mocks do not certify damage attribution, passive/buff ultimate value, stacking, item acquisition, reconnect, VFX/SFX or performance."
+  ]
+}

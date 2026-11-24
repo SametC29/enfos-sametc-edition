@@ -404,3 +404,14 @@ PVE-CONVERT unchanged. Radius search now uses the actual owned native ward's ori
 ## Current review disposition (2026-10-02, supersedes initial PENDING setup)
 
 SOURCE REVIEW COMPLETE / ENGINE PENDING for all five stable abilities, Switcheroo, shared Aghanim bindings, progression and resources. Detailed consolidated contracts,281-mock-test evidence and owner evening test route: [individual review](../../audit/WITCH_DOCTOR_INDIVIDUAL_REVIEW_2026-10-02.md). This is not ENGINE_PASS and does not complete the unique Scepter request; that follow-up remains OPEN in DECISIONS_OPEN_ITEMS.md. Historical setup tables/older build references above remain evidence history; the current review reread installed6943/native file hash and code3e80acc. No talent/profile progression restored, no Workshop publication performed.
+
+2026-11-24 shared Scepter API audit A019 (shared TUNE; underlying kit KEEP):
+uses documented Lua `ABILITY_TYPE_ULTIMATE` instead of the invalid DOTA-prefixed
+global in the shared modifier. Retains the authored40% ultimate spell-amplification/25% ultimate cooldown fallback.
+Strict API fixture covers this roster entry; four pilots cover Lina/Juggernaut/
+Omniknight/Shadow Shaman. This records callback dispatch, not actual ability
+damage/buff/passive value or hero-wide acceptance. KV type strings, rank curves,
+assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
+classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
+VFX/SFX and VConsole remain owner PENDING. See
+[API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).

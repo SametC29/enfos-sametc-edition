@@ -295,3 +295,14 @@ Their KV entries declare `IsBreakable 1`, matching existing `PassivesDisabled`
 checks. Meat Shield's physical burst search now includes magic-immune enemies.
 Mock tests cover illusion suppression and the physical target flag; the real
 engine's passive/Break, damage and immunity behavior remains pending.
+
+2026-11-24 shared Scepter API audit A019 (shared TUNE; underlying kit KEEP):
+uses documented Lua `ABILITY_TYPE_ULTIMATE` instead of the invalid DOTA-prefixed
+global in the shared modifier. Retains the authored40% ultimate spell-amplification/25% ultimate cooldown fallback.
+Strict API fixture covers this roster entry; four pilots cover Lina/Juggernaut/
+Omniknight/Shadow Shaman. This records callback dispatch, not actual ability
+damage/buff/passive value or hero-wide acceptance. KV type strings, rank curves,
+assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
+classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
+VFX/SFX and VConsole remain owner PENDING. See
+[API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).

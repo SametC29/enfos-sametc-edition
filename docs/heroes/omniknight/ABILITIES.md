@@ -347,3 +347,14 @@ Change/test record (2026-09-30): see “Omniknight pilot repair and rank migrati
 ### Individual source review — 2026-10-01 / build6942
 
 All five abilities retain PVE-CONVERT classification with per-skill native comparison, source trace, resource CP/cleanup, upgrades, localization, tests and owner acceptance checklist in [the individual review](../../audit/OMNIKNIGHT_INDIVIDUAL_REVIEW_2026-10-01.md). This current source record supersedes initial setup placeholders and historical6941 observations where later corrections are recorded. Repel grants debuff immunity (not magic immunity). Purification native piercing/target indicator, Hammer lethal splash/impact CP, Degen radius ownership, Guardian Angel recipient effects, Scepter text and visible modifier identities were repaired.226 behavior regressions and full checks pass; all gameplay/render/audio/VConsole acceptance remains ENGINE PENDING. No talents, permanent progression, native Shard recast/global Angel promise or Workshop publication was added.
+
+2026-11-24 shared Scepter API audit A019 (shared TUNE; underlying kit KEEP):
+uses documented Lua `ABILITY_TYPE_ULTIMATE` instead of the invalid DOTA-prefixed
+global in the shared modifier. Retains the authored40% ultimate spell-amplification/25% ultimate cooldown fallback.
+Strict API fixture covers this roster entry; four pilots cover Lina/Juggernaut/
+Omniknight/Shadow Shaman. This records callback dispatch, not actual ability
+damage/buff/passive value or hero-wide acceptance. KV type strings, rank curves,
+assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
+classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
+VFX/SFX and VConsole remain owner PENDING. See
+[API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).

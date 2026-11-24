@@ -281,3 +281,14 @@ Change/test record (2026-09-30): all five Enfos slots declare ten ranks with dam
 2026-10-02 individual review started against installed6943. Frostbite continuous child feedback now belongs to the debuff via native effect/attachment callbacks rather than an unowned released index. Existing DPS/rank/control retained; before/after regression and research in the [individual ledger](../../audit/CRYSTAL_MAIDEN_INDIVIDUAL_REVIEW_2026-10-02.md). Owner Dota/VConsole/visual/audio acceptance and whole-hero closure remain PENDING.
 
 2026-10-02 source closure: all five abilities individually reviewed against installed6943, including decoded particle/sound/model, targeting, modifier ownership, shared upgrades, rank gates and four locales. The [individual ledger](../../audit/CRYSTAL_MAIDEN_INDIVIDUAL_REVIEW_2026-10-02.md) supersedes historical discovery-only source rows above; it does not change their ENGINE PENDING status. Repairs cover persistent effect lifecycle, finite pulse feedback/audio, lethal/stale tick guards, native radius/animation inputs, secondary Boss cap and incorrect Frostbite DPS wording.244behavior regressions/full checks0failed; actual gameplay/VFX/SFX/animation/HUD/VConsole remains owner pending. Existing single-target R versus native AoE, generic Shard/Scepter versus native movement/Clone and no talent/permanent progression are explicitly documented rather than claimed equivalent.
+
+2026-11-24 shared Scepter API audit A019 (shared TUNE; underlying kit KEEP):
+uses documented Lua `ABILITY_TYPE_ULTIMATE` instead of the invalid DOTA-prefixed
+global in the shared modifier. Retains the authored40% ultimate spell-amplification/25% ultimate cooldown fallback.
+Strict API fixture covers this roster entry; four pilots cover Lina/Juggernaut/
+Omniknight/Shadow Shaman. This records callback dispatch, not actual ability
+damage/buff/passive value or hero-wide acceptance. KV type strings, rank curves,
+assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
+classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
+VFX/SFX and VConsole remain owner PENDING. See
+[API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).

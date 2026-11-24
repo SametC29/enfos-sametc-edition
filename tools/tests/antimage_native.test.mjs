@@ -152,7 +152,7 @@ assert(not owner.UsesNativeScepter(nil));assert(not owner.UsesNativeScepter({}))
 local m=setmetatable({GetParent=function()return hero end},{__index=modifier_enfos_scepter_upgrade})
 assert(m:IsHidden());assert(m:GetModifierSpellAmplify_Percentage({})==0);assert(m:GetModifierPercentageCooldown({})==0)
 hero.GetUnitName=function()return 'npc_dota_hero_faceless_void'end;assert(not owner.UsesNativeScepter(hero))
-DOTA_ABILITY_TYPE_ULTIMATE=1;local r={GetAbilityType=function()return DOTA_ABILITY_TYPE_ULTIMATE end}
+ABILITY_TYPE_ULTIMATE=1;local r={GetAbilityType=function()return ABILITY_TYPE_ULTIMATE end}
 assert(m:GetModifierSpellAmplify_Percentage({inflictor=r})==40);assert(m:GetModifierPercentageCooldown({ability=r})==25)
 `));
 test('Native Shard ownership is client-safe and rejects missing, null and foreign kits',()=>lua(`

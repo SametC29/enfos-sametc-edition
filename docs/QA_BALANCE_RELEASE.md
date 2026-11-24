@@ -30,6 +30,15 @@ Assert:
   cover both teams, partial batches, pause/post-game and match reinitialization.
 
 ## 3. Hero validator
+
+Shared Scepter type dispatch must use documented Lua `ABILITY_TYPES` constants,
+without fabricating the similarly named KV text as a Lua global. Run
+`tools/tests/scepter_type_contract.test.mjs`: Lina/Juggernaut/Omniknight/Shadow
+Shaman pilots, basic/attribute/hidden/missing-type rejection, all56 native/unique
+ownership exclusions and Shadow Shaman's retained cooldown-only fallback.
+The all-roster fixture is not hero-wide acceptance. Audit A019 records native6993
+and API evidence; owner Dota must still verify actual R classification, damage
+attribution (including summons/passives), cooldown stacking and item lifecycle.
 Assert:
 - stable ID,
 - valid role,

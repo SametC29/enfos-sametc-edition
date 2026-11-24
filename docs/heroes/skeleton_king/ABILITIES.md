@@ -314,3 +314,14 @@ Change/test record (2026-09-29; rank migration 2026-09-30): removed the Dota Inn
 Current installed6943 native comparison and complete five-slot review: [Wraith King individual review](../../audit/WRAITH_KING_INDIVIDUAL_REVIEW_2026-10-02.md). All five retain evidence-backed PVE-CONVERT classifications and recognizable stun/kill-charge skeletons/critical attacks/rebirth/lifesteal identity. Fixed Q/R post-lethal/stale guards and Q midflight allied rejection; per-record critical caching/lethal splash/finite native impact; lethal-attack lifesteal and model-child CP1; native Q/W cast declarations/strong stun dispel/bank preload; zero native summon rewards; eight modifier icons/four authored status sets and missing QDoT Strength description. Current source/rank/property checks and251behavior tests pass. Current native definitions/model/particle/sound evidence replaces old6941 discovery assumptions; detailed ledger explicitly distinguishes absent native facet/curse/wraith upgrades from current shared Fighter Shard/Scepter contract.
 
 All five source acceptance areas have individual evidence in that record. Every gameplay/VFX/SFX/animation/precache/cleanup/tooltip/upgrade/rank/reconnect/VConsole engine area remains OWNER ENGINE PENDING. In particular, possible Q projectile endcap/explicit impact duplication, Esecondary immunity selection and W/R audio phase suitability remain owner checks, not claimed resolved from mocks. No talent/account progression, unrelated hero rewrite or publication.
+
+2026-11-24 shared Scepter API audit A019 (shared TUNE; underlying kit KEEP):
+uses documented Lua `ABILITY_TYPE_ULTIMATE` instead of the invalid DOTA-prefixed
+global in the shared modifier. Retains the authored40% ultimate spell-amplification/25% ultimate cooldown fallback.
+Strict API fixture covers this roster entry; four pilots cover Lina/Juggernaut/
+Omniknight/Shadow Shaman. This records callback dispatch, not actual ability
+damage/buff/passive value or hero-wide acceptance. KV type strings, rank curves,
+assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
+classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
+VFX/SFX and VConsole remain owner PENDING. See
+[API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).

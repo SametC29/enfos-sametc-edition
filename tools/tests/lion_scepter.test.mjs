@@ -9,7 +9,7 @@ test('Lion Scepter uses its Finger upgrade instead of generic ultimate bonuses',
  const lua=`
 package.path='game/scripts/vscripts/?.lua;'..package.path
 function class(t)t.__index=t;return t end;function LinkLuaModifier()end
-local server=true;function IsServer()return server end;Convars={GetBool=function()return false end};DOTA_ABILITY_TYPE_ULTIMATE=1
+local server=true;function IsServer()return server end;Convars={GetBool=function()return false end};ABILITY_TYPE_ULTIMATE=1
 local manager=${baseline?`assert(load([==[${baseline}]==]))()`:`require('heroes/aghanim_manager')`}
 local c={name='npc_dota_hero_lion',mods={},items={},adds=0,removes=0}
 function c:IsNull()return self.removed end;function c:GetUnitName()return self.name end

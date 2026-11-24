@@ -285,3 +285,14 @@ Change/test record (2026-09-30): all five Legion Enfos slots now have ten ranks,
 2026-10-02 individual Duel follow-up: forced target/orders and matching paired cleanup added; normal/running creep route AI suspends progression during Duel. Either death or expiry releases both sides. Death callbacks in either order grant one existing10normal/30Boss Strength victory only while Legion survives.234 hero behavior regressions and full static/mock checks pass. Detailed root causes/references/owner acceptance are in the [individual ledger](../../audit/LEGION_COMMANDER_INDIVIDUAL_REVIEW_2026-10-02.md). No Dota/VConsole, visual/audio or upgrade acceptance inferred.
 
 2026-10-02 source closure: all five skills reviewed against installed6943, including Q refresh/transmission/CP/audio, W modifier-owned recipient attachments, E re-entry/audio, R paired lifecycle/feedback/immunity/dispel, Banner values, generic upgrades and four-language visible modifier tooltips. Latest238behavior regressions/full checks pass. The [individual ledger](../../audit/LEGION_COMMANDER_INDIVIDUAL_REVIEW_2026-10-02.md) supersedes historical discovery/source rows; all actual Dota/VConsole/visual/audio/network acceptance remains PENDING owner testing.
+
+2026-11-24 shared Scepter API audit A019 (shared TUNE; underlying kit KEEP):
+uses documented Lua `ABILITY_TYPE_ULTIMATE` instead of the invalid DOTA-prefixed
+global in the shared modifier. Retains the authored40% ultimate spell-amplification/25% ultimate cooldown fallback.
+Strict API fixture covers this roster entry; four pilots cover Lina/Juggernaut/
+Omniknight/Shadow Shaman. This records callback dispatch, not actual ability
+damage/buff/passive value or hero-wide acceptance. KV type strings, rank curves,
+assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
+classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
+VFX/SFX and VConsole remain owner PENDING. See
+[API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).

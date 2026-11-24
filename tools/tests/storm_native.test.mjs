@@ -179,7 +179,7 @@ function LinkLuaModifier()end;require('heroes/aghanim_manager');local owner=requ
 local m=setmetatable({GetParent=function()return hero end},{__index=modifier_enfos_scepter_upgrade})
 for _,context in ipairs({true,false})do server=context;assert(owner.UsesNativeScepter(hero));assert(m:IsHidden());assert(m:GetModifierSpellAmplify_Percentage({})==0 and m:GetModifierPercentageCooldown({})==0)end
 w.IsNull=function()return true end;assert(not owner.UsesNativeScepter(hero));assert(not owner.UsesNativeScepter(nil));w.IsNull=function()return false end
-hero.name='npc_dota_hero_lina';DOTA_ABILITY_TYPE_ULTIMATE=1;local r={GetAbilityType=function()return 1 end}
+hero.name='npc_dota_hero_lina';ABILITY_TYPE_ULTIMATE=1;local r={GetAbilityType=function()return 1 end}
 assert(not owner.UsesNativeScepter(hero));assert(not m:IsHidden());assert(m:GetModifierSpellAmplify_Percentage({inflictor=r})==40 and m:GetModifierPercentageCooldown({ability=r})==25)
 `));
 

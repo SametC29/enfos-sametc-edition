@@ -28,7 +28,7 @@ DOTA_ABILITY_BEHAVIOR_UNIT_TARGET=8;DOTA_ABILITY_BEHAVIOR_POINT=16
 DOTA_ABILITY_BEHAVIOR_AOE=32;DOTA_ABILITY_BEHAVIOR_CHANNELLED=128
 DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL=4194304
 DOTA_UNIT_TARGET_TEAM_ENEMY=3;DOTA_UNIT_TARGET_HERO=1;DOTA_UNIT_TARGET_BASIC=2
-DOTA_UNIT_TARGET_FLAG_NONE=0;FIND_ANY_ORDER=0;DOTA_ABILITY_TYPE_ULTIMATE=1
+DOTA_UNIT_TARGET_FLAG_NONE=0;FIND_ANY_ORDER=0;ABILITY_TYPE_ULTIMATE=1
 require('abilities/heroes/lich/init')
 local scepter,alive,blessing,ended=false,true,false,0
 local rankedDuration=3.8
@@ -108,7 +108,7 @@ a.IsNull=function() return false end;a.GetCaster=function() return caster end
 scepter=false;blessing=true;assert(a:GetBehavior()==176,'Consumed Blessing uses existing acquisition detection')
 blessing=false;assert(a:GetBehavior()==136 and a:GetAOERadius()==0)
 local role=setmetatable({GetParent=function() return caster end},modifier_enfos_scepter_upgrade)
-local ult={GetAbilityType=function() return DOTA_ABILITY_TYPE_ULTIMATE end}
+local ult={GetAbilityType=function() return ABILITY_TYPE_ULTIMATE end}
 assert(role:GetModifierSpellAmplify_Percentage({inflictor=ult})==0 and role:GetModifierPercentageCooldown({ability=ult})==0,'Unique Lich upgrade replaces generic ultimate stack')
 caster.GetUnitName=function() return 'npc_dota_hero_axe' end
 assert(role:GetModifierSpellAmplify_Percentage({inflictor=ult})==40 and role:GetModifierPercentageCooldown({ability=ult})==25,'Unreviewed heroes retain their existing upgrade')

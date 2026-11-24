@@ -51,6 +51,7 @@ function Vector(x, y, z)
     return setmetatable(v, mt)
 end
 
+ABILITY_TYPE_ULTIMATE = 1
 DOTA_UNIT_TARGET_TEAM_ENEMY = 2
 DOTA_UNIT_TARGET_TEAM_FRIENDLY = 1
 DOTA_UNIT_TARGET_HERO = 1
@@ -990,7 +991,7 @@ test('Shadow Shaman unique Scepter replaces generic spell damage while retaining
     local name='npc_dota_hero_shadow_shaman'
     local parent={GetUnitName=function() return name end}
     local m=setmetatable({GetParent=function() return parent end},modifier_enfos_scepter_upgrade)
-    local ult={GetAbilityType=function() return DOTA_ABILITY_TYPE_ULTIMATE end}
+    local ult={GetAbilityType=function() return ABILITY_TYPE_ULTIMATE end}
     assert(m:GetModifierSpellAmplify_Percentage({inflictor=ult})==0 and m:IsHidden(),'Mega ward must replace the old generic damage buff/icon')
     assert(m:GetModifierPercentageCooldown({ability=ult})==25,'Existing ultimate cooldown bonus remains')
     name='npc_dota_hero_dazzle'
@@ -3171,7 +3172,7 @@ test('Tidehunter unique Scepter suppresses generic ultimate bonuses without affe
     local name='npc_dota_hero_tidehunter'
     local parent={GetUnitName=function() return name end}
     local m=setmetatable({GetParent=function() return parent end},modifier_enfos_scepter_upgrade)
-    local ult={GetAbilityType=function() return DOTA_ABILITY_TYPE_ULTIMATE end}
+    local ult={GetAbilityType=function() return ABILITY_TYPE_ULTIMATE end}
     assert(m:GetModifierSpellAmplify_Percentage({inflictor=ult})==0 and m:GetModifierPercentageCooldown({ability=ult})==0 and m:IsHidden())
     name='npc_dota_hero_axe'
     assert(m:GetModifierSpellAmplify_Percentage({inflictor=ult})==40 and m:GetModifierPercentageCooldown({ability=ult})==25 and not m:IsHidden())

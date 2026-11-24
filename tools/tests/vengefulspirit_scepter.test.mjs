@@ -68,7 +68,7 @@ buff.GetParent=function()return hero end;assert(buff:GetModifierBaseDamageOutgoi
 local e=setmetatable({GetCaster=function()return hero end},enfos_vs_vengeance_aura)
 hero.scepter=true;e:OnUpgrade();assert(bridge.rank==1)
 local modifier=setmetatable({GetParent=function()return hero end},modifier_enfos_scepter_upgrade)
-DOTA_ABILITY_TYPE_ULTIMATE=1
+ABILITY_TYPE_ULTIMATE=1
 local ultimate={GetAbilityType=function()return 1 end}
 assert(modifier:IsHidden() and modifier:GetModifierSpellAmplify_Percentage({inflictor=ultimate})==0 and modifier:GetModifierPercentageCooldown({ability=ultimate})==0)
 modifier.GetParent=function()return {GetUnitName=function()return 'npc_dota_hero_omniknight' end}end

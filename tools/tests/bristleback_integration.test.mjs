@@ -140,7 +140,7 @@ modifiers.engine_supplied_intrinsic=handle
 assert(Integration.Refresh(hero));assert(refreshes==1 and modifiers.engine_supplied_intrinsic==handle)
 assert(adds==4 and modAdds==1)
 require('heroes/aghanim_manager')
-DOTA_ABILITY_TYPE_ULTIMATE=1
+ABILITY_TYPE_ULTIMATE=1
 local r={GetAbilityType=function()return 1 end}
 local s=setmetatable({GetParent=function()return hero end},modifier_enfos_scepter_upgrade)
 assert(s:GetModifierSpellAmplify_Percentage({inflictor=r})==0)

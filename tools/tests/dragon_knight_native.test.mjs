@@ -113,7 +113,7 @@ local shard=setmetatable({role='Tank',GetParent=function()return hero end},{__in
 assert(s:IsHidden() and s:GetModifierSpellAmplify_Percentage({})==0 and s:GetModifierPercentageCooldown({})==0)
 assert(shard:IsHidden() and shard:GetModifierHealthBonus()==0);shard:OnTakeDamage({})
 hero.name='npc_dota_hero_axe';hero.FindAbilityByName=function()return nil end
-DOTA_ABILITY_TYPE_ULTIMATE=1;local ult={GetAbilityType=function()return 1 end}
+ABILITY_TYPE_ULTIMATE=1;local ult={GetAbilityType=function()return 1 end}
 assert(s:GetModifierSpellAmplify_Percentage({inflictor=ult})==40 and s:GetModifierPercentageCooldown({ability=ult})==25)
 assert(shard:GetModifierHealthBonus()==350)
 `));

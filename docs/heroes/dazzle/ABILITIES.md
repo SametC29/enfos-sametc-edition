@@ -276,3 +276,14 @@ Change/test record (2026-09-30): all five Enfos slots declare ten ranks, scaling
 2026-09-30 level-cap integration: all five Dazzle abilities now declare KV rank gates. Q/W/E and the Enfos passive use one rank per level; passive rank 1 remains a separate Enfos grant. Bad Juju ranks 1–10 unlock on levels 5, 10, …, 50. Static KV contract passes; actual rank buttons, level-up points, ultimate badge and match-start level 6 remain PENDING for owner testing.
 
 2026-10-02 source closure against installed6943: [individual review](../../audit/DAZZLE_INDIVIDUAL_REVIEW_2026-10-02.md) supersedes historical discovery-only source rows above while preserving OWNER ENGINE PENDING. All five abilities, helper/ranks/upgrades/locales and native particle/sound/model reviewed; focused repairs bind poison/Grave lifetime, replicate slow, align E immune targeting/render finite links, protect integer minimum HP and native animation declarations. R has no direct damage, so Scepter descriptions promise only its25%cooldown reduction; Support Shard only25%healing, no native Projection/Weave heal promised.245behavior/full checks0failed. Actual cast/impact/ongoing/cleanup, UI/modifier values, Bosses, multiplayer/reconnect and VConsole pending owner testing; no Workshop publication.
+
+2026-11-24 shared Scepter API audit A019 (shared TUNE; underlying kit KEEP):
+uses documented Lua `ABILITY_TYPE_ULTIMATE` instead of the invalid DOTA-prefixed
+global in the shared modifier. Retains the authored40% ultimate spell-amplification/25% ultimate cooldown fallback.
+Strict API fixture covers this roster entry; four pilots cover Lina/Juggernaut/
+Omniknight/Shadow Shaman. This records callback dispatch, not actual ability
+damage/buff/passive value or hero-wide acceptance. KV type strings, rank curves,
+assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
+classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
+VFX/SFX and VConsole remain owner PENDING. See
+[API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).

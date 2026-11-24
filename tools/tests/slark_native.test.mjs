@@ -214,7 +214,7 @@ package.path='game/scripts/vscripts/?.lua;'..package.path
 function class(t)t.__index=t;return t end
 function LinkLuaModifier()end
 require('heroes/aghanim_manager')
-DOTA_ABILITY_TYPE_ULTIMATE=1
+ABILITY_TYPE_ULTIMATE=1
 local unit='npc_dota_hero_slark';local present=true
 local w={IsNull=function()return false end}
 local hero={IsNull=function()return false end,GetUnitName=function()return unit end,FindAbilityByName=function(_,id)if id=='enfos_slark_pounce' and present then return w end end}

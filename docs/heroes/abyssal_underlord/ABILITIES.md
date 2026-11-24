@@ -283,3 +283,14 @@ Change/test record: all five slots have MaxLevel 10; all multirank KV values hav
 2026-09-30 follow-up static kit review: Pit of Malice, Atrophy Aura, Dark Rift and Abyssal Carapace Lua callbacks were checked against their named KV values, hero slot assignments, shared Aghanim manager, tooltips and current mocks. Added mock regressions for pit damage/root duration and boss reduction, Atrophy death stacks/Break/debuff, Dark Rift damage/boss cap and Carapace stats/Break. Targeted suite now reports 172 passing tests (mock engine only). `node tools/verify_particles.mjs` found all three literal Underlord particle paths in the installed Valve VPK and they are registered in the existing addon precache. This proves file presence and registration only; correct CPs, on-screen appearance, sound event validity/audibility, animation, boss balance and Dota/VConsole behavior remain pending owner live test. No further confirmed Lua defect was found in this pass. Scepter's generic ultimate damage/cooldown bonuses and Tank Shard health/reflection come from `heroes/aghanim_manager.lua`, not ability-local callbacks. The custom Carapace reuses the Atrophy icon; dedicated icon fit remains a visual review item.
 
 2026-09-30 global Break metadata audit: Added KV `IsBreakable 1` to `enfos_underlord_atrophy_aura`, `enfos_underlord_abyssal_carapace` because its linked Lua passive implementation check `PassivesDisabled()`. Automated content validation now rejects this metadata mismatch. Actual Dota Break behavior remains PENDING.
+
+2026-11-24 shared Scepter API audit A019 (shared TUNE; underlying kit KEEP):
+uses documented Lua `ABILITY_TYPE_ULTIMATE` instead of the invalid DOTA-prefixed
+global in the shared modifier. Retains the authored40% ultimate spell-amplification/25% ultimate cooldown fallback.
+Strict API fixture covers this roster entry; four pilots cover Lina/Juggernaut/
+Omniknight/Shadow Shaman. This records callback dispatch, not actual ability
+damage/buff/passive value or hero-wide acceptance. KV type strings, rank curves,
+assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
+classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
+VFX/SFX and VConsole remain owner PENDING. See
+[API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).

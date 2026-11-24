@@ -286,3 +286,14 @@ rendering remains PENDING owner verification.
 2026-09-30 global Break metadata audit: Added KV `IsBreakable 1` to `enfos_centaur_return` because its linked Lua passive implementation check `PassivesDisabled()`. Automated content validation now rejects this metadata mismatch. Actual Dota Break behavior remains PENDING.
 
 2026-10-02 individual source review closed. See `docs/audit/CENTAUR_INDIVIDUAL_REVIEW_2026-10-02.md` for native6943 comparison, per-slot KEEP/TUNE/PVE-CONVERT/REPLACE decisions, focused repairs, exact decoded resource evidence, shared Aghanim limits and owner checklist. This supersedes historical source-not-evaluated rows above, but every actual Dota/VConsole acceptance remains pending.247behavior tests/full checks0failed; no live launch or Workshop upload. Native Work Horse/Double Edge Shard are not implemented by the shared custom upgrade policy. Source closure permits the next queued hero and does not certify gameplay balance, visuals, audio, HUD points or reconnect.
+
+2026-11-24 shared Scepter API audit A019 (shared TUNE; underlying kit KEEP):
+uses documented Lua `ABILITY_TYPE_ULTIMATE` instead of the invalid DOTA-prefixed
+global in the shared modifier. Retains the authored40% ultimate spell-amplification/25% ultimate cooldown fallback.
+Strict API fixture covers this roster entry; four pilots cover Lina/Juggernaut/
+Omniknight/Shadow Shaman. This records callback dispatch, not actual ability
+damage/buff/passive value or hero-wide acceptance. KV type strings, rank curves,
+assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
+classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
+VFX/SFX and VConsole remain owner PENDING. See
+[API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).

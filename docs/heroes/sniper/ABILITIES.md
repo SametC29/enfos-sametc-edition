@@ -283,3 +283,14 @@ Change/test record (2026-09-30): all five Enfos slots declare ten ranks with int
 2026-10-02 Shrapnel follow-up: continuous native field now belongs to its thinker modifier, with verified ground CP0/CP2 and configured radius CP1. Existing eight-second duration/three-entity bound retained.239behavior regressions/full checks pass; real circle appearance, child expiry, sound and VConsole PENDING owner testing.
 
 2026-10-02 source closure: all five kits reviewed against installed6943; Shrapnel sound/lifecycle, Take Aim overhead/dispel, Assassinate shot/impact CP/audio/target flags/refund, Keen Eye lethal primary and visible icons/four-language text reviewed/repaired.242behavior regressions/full checks pass. The [individual ledger](../../audit/SNIPER_INDIVIDUAL_REVIEW_2026-10-02.md) supersedes historical discovery/source rows and records all pending engine tests. Installed native R speed is2500; custom3000 is a retained PvE tuning value, not native parity. No Dota/VConsole/visual/audio/network certification.
+
+2026-11-24 shared Scepter API audit A019 (shared TUNE; underlying kit KEEP):
+uses documented Lua `ABILITY_TYPE_ULTIMATE` instead of the invalid DOTA-prefixed
+global in the shared modifier. Retains the authored40% ultimate spell-amplification/25% ultimate cooldown fallback.
+Strict API fixture covers this roster entry; four pilots cover Lina/Juggernaut/
+Omniknight/Shadow Shaman. This records callback dispatch, not actual ability
+damage/buff/passive value or hero-wide acceptance. KV type strings, rank curves,
+assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
+classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
+VFX/SFX and VConsole remain owner PENDING. See
+[API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).

@@ -123,7 +123,7 @@ wrank=1;modifiers.modifier_nevermore_necromastery=nil;assert(scaler:GetModifierS
 
 test('native upgrade ownership skips generic Mage bonuses only for the ENFOS SF kit',()=>lua(`
 require('heroes/aghanim_manager')
-DOTA_ABILITY_TYPE_ULTIMATE=1
+ABILITY_TYPE_ULTIMATE=1
 r.GetAbilityType=function()return 1 end
 local s=setmetatable({GetParent=function()return hero end},modifier_enfos_scepter_upgrade)
 local shard=setmetatable({role='Mage',GetParent=function()return hero end},modifier_enfos_shard_upgrade)

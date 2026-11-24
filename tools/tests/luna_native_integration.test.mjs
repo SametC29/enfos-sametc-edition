@@ -118,7 +118,7 @@ assert(not integration.Restore(hero))
 `));
 test('Native Eclipse replaces generic Scepter amplification/cooldown while preserving native Boss and other heroes',()=>lua(setup+`
 require('heroes/aghanim_manager')
-DOTA_ABILITY_TYPE_ULTIMATE=1
+ABILITY_TYPE_ULTIMATE=1
 local r={GetAbilityType=function()return 1 end}
 hero.abilities.enfos_luna_eclipse=r
 local mod=setmetatable({GetParent=function()return hero end},modifier_enfos_scepter_upgrade)

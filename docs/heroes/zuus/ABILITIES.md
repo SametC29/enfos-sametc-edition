@@ -279,3 +279,14 @@ Change/test record (2026-09-30): all Zeus Enfos slots now expose ten ranks. Full
 2026-10-02 individual review started: all five current Lua/KV slots read and classified PVE-CONVERT against fresh installed6943 native AbilityDefinitions. Current evidence and remaining native differences are in [the individual ledger](../../audit/ZEUS_INDIVIDUAL_REVIEW_2026-10-02.md). Arc Lightning now captures pre-damage chain centers and avoids deleted-source particle bindings so lethal/deleted intermediate targets do not truncate the chain. Before/after regression covers two deleted targets, third hit, flat damage and source endpoints; full256behavior/0failed checks. SOURCE REVIEW still IN PROGRESS; no engine/VConsole/visual/audio acceptance claimed.
 
 2026-10-02 current source-review closure: all five custom slots individually compared with installed6943 and reviewed through gameplay, ranks, modifiers, upgrades, localization, sound bank/model and recursive particle/control/lifetime resources. Proven faults repaired; latest full260behavior/0failed. [Current review and acceptance checklist](../../audit/ZEUS_INDIVIDUAL_REVIEW_2026-10-02.md) supersedes incremental/historical findings here. SOURCE REVIEW COMPLETE / OWNER ENGINE PENDING; generic Aghanim bonuses do not close the unique-upgrade design request.
+
+2026-11-24 shared Scepter API audit A019 (shared TUNE; underlying kit KEEP):
+uses documented Lua `ABILITY_TYPE_ULTIMATE` instead of the invalid DOTA-prefixed
+global in the shared modifier. Retains the authored40% ultimate spell-amplification/25% ultimate cooldown fallback.
+Strict API fixture covers this roster entry; four pilots cover Lina/Juggernaut/
+Omniknight/Shadow Shaman. This records callback dispatch, not actual ability
+damage/buff/passive value or hero-wide acceptance. KV type strings, rank curves,
+assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
+classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
+VFX/SFX and VConsole remain owner PENDING. See
+[API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).

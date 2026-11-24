@@ -30,7 +30,7 @@ now=1;old:OnIntervalThink();assert(target.total==270 and damageTypes[3]==2)
 now=0;a:OnSpellStart();assert(params.duration==10 and params.damage_type==2 and params.pierce==0);target.application=nil;target.immune=true;field(params);assert(flags==0 and not target.application,'Ordinary fire never pierces immunity')
 c.blessing=true;a:OnSpellStart();assert(params.duration==15 and params.damage_type==4,'Consumed Blessing retains native upgrade')
 local parent={GetUnitName=function()return 'npc_dota_hero_jakiro'end};local generic=setmetatable({GetParent=function()return parent end},modifier_enfos_scepter_upgrade)
-local ult={GetAbilityType=function()return DOTA_ABILITY_TYPE_ULTIMATE end};DOTA_ABILITY_TYPE_ULTIMATE=1
+local ult={GetAbilityType=function()return ABILITY_TYPE_ULTIMATE end};ABILITY_TYPE_ULTIMATE=1
 assert(generic:IsHidden() and generic:GetModifierSpellAmplify_Percentage({inflictor=ult})==0 and generic:GetModifierPercentageCooldown({ability=ult})==0,'Do not stack obsolete generic Scepter amp/CDR')
 parent.GetUnitName=function()return 'npc_dota_hero_lina'end;assert(generic:GetModifierSpellAmplify_Percentage({inflictor=ult})==40 and generic:GetModifierPercentageCooldown({ability=ult})==25,'Unreviewed heroes retain their existing policy')
 print('Jakiro R Scepter core PASS')

@@ -17,8 +17,13 @@ assets are separate dependencies. The inventory is discovery, not a claim that
 included. New regression files are listed below.
 
 The original uncommitted Lich contracts/review/dossier/KV/E/test changes and local
-debugger configuration are preservation sentinels in that inventory. They may
-be read for review but must not be staged, reverted or overwritten by this work.
+debugger configuration are preservation sentinels in that inventory. Contributor
+hunks must not be staged, reverted or overwritten by this work. A019 needs three
+independent test-fixture hunks in `tests/hero_kit_regressions.lua` (one documented
+constant and two return references). Its original Lich additions remain byte-
+identical, unstaged and reversible to the inventory hash; the staged candidate
+is constructed from HEAD plus only those three audit-owned hunks. All other
+six sentinels remain at their original inventory hashes.
 
 Initial `npm run check` passed with exit0 and zero failed checks. Log:
 `%TEMP%/enfos-all-code-audit-2026-11-24-baseline.log`. Existing green checks are a
@@ -37,7 +42,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source and current fixtures read; no new defect established in those specific paths | Broader initialization/restore/point flow, live rank-up and owner HUD acceptance |
-| All56 hero kits and Aghanim integrations | Discovery only in this new goal | Read each dossier/guideline, classify changes, native/resource/lifetime review |
+| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Boon vote partial review | Every active panel, reconnect, visibility/input and translations |
@@ -1276,3 +1281,73 @@ inspect VConsole, balances and the earned-Gold counter. No live binding behavior
 or general transaction atomicity is certified by these mocks. Native failure
 handling, other income categories and full scoreboard semantics remain audit
 work. No Dota control, Workshop/live promotion or remote push performed.
+
+## A019 — P2: shared Scepter ultimate-type API mismatch
+
+**Pre-change classification (2026-11-24).** TUNE the shared upgrade's API-type
+comparison only; KEEP each affected hero's existing ultimate implementation,
+rank curves, assets and special-upgrade ownership. The authored generic bonuses
+remain40% ultimate spell amplification and25% ultimate cooldown reduction.
+Shadow Shaman's mega ward replaces generic damage, but explicitly retains the
+generic cooldown bonus. This is not a new balance or hero conversion decision.
+
+**Context read.** Shared hero guidelines/reference, hero workspace contract and
+the26 fallback heroes' AGENTS/ultimate/upgrade records were reviewed. Pilot
+coverage: Lina (burst), Juggernaut (sequence), Omniknight (buff), Shadow Shaman
+(unique ward damage with retained generic cooldown). Current Lua uses the KV-like
+`DOTA_ABILITY_TYPE_ULTIMATE` global in two callbacks; the documented Lua enum is
+`ABILITY_TYPE_ULTIMATE` from `ABILITY_TYPES`, value1. Current installed native
+Lina KV uses the latter text too, whereas historical Valve example KV uses the
+former. KV parser aliases are a separate engine question; no blanket KV rename.
+
+**Acceptance boundary.** Strict native-enum fixtures will reproduce the Lua
+failure before repair and cover all56 roster ownership decisions. Automated
+callbacks do not prove actual damage attribution, buff/passive ultimate value,
+KV engine classification, cooldown stacking, Scepter/Blessing acquisition,
+reconnect, VFX/SFX or runtime performance. Those owner checks remain PENDING.
+
+**Evidence/reproduction.** [The API/native record](SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json)
+records installed6993/server source11269454, hashed native Lina KV and
+`server.dll`: the documented Lua name is present and the erroneous name absent.
+MCP `ABILITY_TYPES`/`GetAbilityType` and the
+[ModDota server enum declaration](https://docs.moddota.com/lua_server_enums/)
+agree. Valve Developer Community fetch returned403; it is not used as fresh
+corroboration. Reference search found four KV uses in Aghanim's Pathfinders;
+no external implementation or assets imported. Historical Valve example KV
+explains the namespace confusion, but does not establish current Lua exports.
+
+All six new strict-native-enum cases fail before repair:
+`%TEMP%/enfos-scepter-type-before-2026-11-24.log`. Real numeric ultimate types
+missed the nil global, disabling the authored generic bonuses. Conversely, two
+legacy hero-kit fixtures returned the same undefined global, making nil==nil
+spuriously grant bonuses. Other fixtures invented a numeric global; both patterns
+hid the API defect. This is a source/API reproduction, not a live damage trace.
+
+**Repair/verification.** Only the two production comparisons change to the
+documented Lua constant. No ownership exclusion, amount, hero/KV implementation,
+resource, tooltip or rank gate changes. Fourteen existing test fixtures now use
+the real name (including three independent fixture hunks in the shared hero-kit
+file); no compatibility alias invented. Six strict cases pass after repair:
+`%TEMP%/enfos-scepter-type-after-2026-11-24.log`. They reject non-ultimate and
+missing/nil types and exercise actual shared-modifier callbacks plus actual
+roster/ownership modules for56 kits:25 damage fallbacks,26 cooldown fallbacks,
+30 excluded from both, Shadow Shaman's intentional0/25 asymmetry preserved.
+No claim that every fallback ultimate meaningfully benefits from both properties.
+Twenty-six affected dossiers record this limited source evidence and pending
+acceptance; existing per-ability classifications are not replaced.
+
+Full `npm run check` exits0 with zero failed checks, including303 existing
+hero-kit mocks, new API contract, native-kit ownership, wave pressure and Boss
+source/mock gates: `%TEMP%/enfos-all-code-audit-2026-11-24-scepter-type.log`.
+Original Lich test additions are proven unchanged after reversing only the three
+audit hunks; the other six contributor sentinels match their inventory hashes.
+The shared test's staged candidate contains only the audit hunks, not those
+Lich additions. No Dota control, live promotion, Workshop upload or remote push.
+
+**Owner runtime pending.** On the four pilots, verify `GetAbilityType()` actually
+returns1 for R, equip/drop Scepter and consume Blessing, compare actual R damage/
+cooldown and ordinary spells, check Shaman's mega ward does not get the generic
+damage bonus while R retains cooldown reduction. Then validate remaining fallback
+heroes, native/unique exclusions, cooldown stacking, death/reconnect and VConsole.
+Buff/passive/summon damage attribution and unique-upgrade design gaps remain
+separate open work; this fix does not certify hero balance or all56 kits.

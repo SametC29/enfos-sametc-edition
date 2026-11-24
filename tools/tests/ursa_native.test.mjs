@@ -41,7 +41,7 @@ package.path='game/scripts/vscripts/?.lua;'..package.path
 function class(t)t.__index=t;return t end
 function LinkLuaModifier()end
 function IsServer()return false end
-DOTA_ABILITY_TYPE_ULTIMATE=1
+ABILITY_TYPE_ULTIMATE=1
 local Ownership=require('abilities/heroes/ursa/ownership')
 local ability={null=false,IsNull=function(self)return self.null end,GetAbilityType=function()return 1 end}
 local hero={name='npc_dota_hero_ursa',has=true,null=false,

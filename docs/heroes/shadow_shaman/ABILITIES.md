@@ -311,3 +311,14 @@ PVE-CONVERT remains. Native6943 YES_STRONG now maps to explicit basic-purge fals
 2026-10-02 Mass Serpent Ward source audit: installed Dota6943 native identity, stationary ranged serpent-ward unit, native attack projectile/sound set, rank values, shared summon ownership, owner/recast cleanup, reward flags and current generic Aghanim effects are recorded in the individual review ledger. Added the model-verified native `ACT_DOTA_CAST_ABILITY_4` cast activity; corrected all four source locale tooltips to show KV-driven ward count, duration, health and rank damage (English/Russian/Chinese had stale hardcoded values). Focused regression and full checks passed. Actual control/order-vs-auto-acquire, boss damage, native serpent unit health/damage semantics, bounty, visual/audio and cold-start behavior remain owner ENGINE PENDING; this does not close Shadow Shaman.
 
 2026-10-02 native innate Fowl Play repair: Dota6943 identifies Fowl Play as Shadow Shaman's breakable innate. The custom slot previously prevented death and granted speed only. It now strongly dispels debuffs, shows Valve's chicken model, gives the native one-second full damage reduction window, and gates the save on Break/cooldown/real hero; the missing modifier link and model precache are supplied. Rank-tuned Enfos cooldown/movement remain. Additional native chickens and respawn cooldown reset are still gaps. Mock acceptance passes; lethal damage/death ordering, purge, model restitution, Boss interactions and cooldown-on-respawn remain owner engine test pending.
+
+2026-11-24 shared Scepter API audit A019 (shared TUNE; underlying kit KEEP):
+uses documented Lua `ABILITY_TYPE_ULTIMATE` instead of the invalid DOTA-prefixed
+global in the shared modifier. Mega-ward damage ownership stays unique; only the existing25% ultimate cooldown fallback applies.
+Strict API fixture covers this roster entry; four pilots cover Lina/Juggernaut/
+Omniknight/Shadow Shaman. This records callback dispatch, not actual ability
+damage/buff/passive value or hero-wide acceptance. KV type strings, rank curves,
+assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
+classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
+VFX/SFX and VConsole remain owner PENDING. See
+[API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).
