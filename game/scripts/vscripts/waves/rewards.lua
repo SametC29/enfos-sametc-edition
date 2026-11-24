@@ -1,4 +1,5 @@
 local Rewards = {goldCarry={}, xpCarry={}}
+local Boons = require("boons/boon_manager")
 
 function Rewards:Players(team)
     local result = {}
@@ -66,9 +67,10 @@ function Rewards:OnKill(unit, killer)
     local ids = self:Players(unit.defendingTeam)
     if #ids==0 then return false end
     local killerID = killer and not killer:IsNull() and killer:GetPlayerOwnerID() or -1
+    local goldMultiplier = 1 + Boons:GetBonus(unit.defendingTeam, "prosperity") / 100
     for _, id in ipairs(ids) do
         local share=(unit.enfosGold or 0)/#ids
-        self:Credit(id,share*(id==killerID and 1.2 or 1),(unit.enfosXP or 0)/#ids)
+        self:Credit(id,share*(id==killerID and 1.2 or 1)*goldMultiplier,(unit.enfosXP or 0)/#ids)
     end
     return true
 end

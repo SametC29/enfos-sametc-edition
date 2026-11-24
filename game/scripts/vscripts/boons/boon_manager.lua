@@ -14,6 +14,7 @@ BoonManager.__index = BoonManager
 
 BoonManager.VOTE_DURATION = 10.0 -- 10 seconds voting window
 BoonManager.DEFAULT_MAX_STACKS = 3
+BoonManager.ECONOMY_EFFECTS_VERSION = "boon-economy-2026-11-24-1"
 
 -- Registry of 24 Authored Boons + 3 Pacts (docs/GAME_DESIGN_MASTER.md § 24)
 BoonManager.DEFINITIONS = {
@@ -93,8 +94,13 @@ end
 -- Query Stacks and Active Buffs
 --------------------------------------------------------------------------------
 function BoonManager:GetStackCount(team, boonId)
-	if not self.teamStacks[team] then return 0 end
+	if not self.teamStacks or not self.teamStacks[team] then return 0 end
 	return self.teamStacks[team][boonId] or 0
+end
+
+function BoonManager:GetBonus(team, boonId)
+	local def = self.LOOKUP[boonId]
+	return def and def.bonus and self:GetStackCount(team, boonId) * def.bonus or 0
 end
 
 function BoonManager:HasBoon(team, boonId)
@@ -354,6 +360,15 @@ function BoonManager:ApplyBoon(team, boonId, waveNumber)
 			LifeCore:RestoreLife(team, 15, "emergency_seal")
 		elseif LifeCore and LifeCore.SetLife then
 			LifeCore:SetLife(team, math.min(100, (LifeCore:GetLife(team) or 0) + 15))
+		end
+	end
+	-- Tome prices are already authoritative net-table fields. Refresh them on
+	-- acquisition as well as on purchase so the open shop/reconnect view agrees.
+	if boonId == "tome_knowledge" and self.economyManager and self.economyManager.SyncNetTable then
+		for id = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
+			if PlayerResource:IsValidPlayerID(id) and PlayerResource:GetTeam(id) == team then
+				self.economyManager:SyncNetTable(id)
+			end
 		end
 	end
 

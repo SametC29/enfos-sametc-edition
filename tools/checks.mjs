@@ -436,7 +436,7 @@ check('scoreboard stats regressions',()=>{
  if(r.status!==0||r.stderr||!r.stdout.includes('Scoreboard regression tests passed'))throw Error(r.stderr||r.stdout);
 });
 check('overlapping Boss Boon vote and UI session regressions', () => {
- const result=spawnSync(process.execPath,['--test','tools/tests/boon_vote.test.mjs'],{encoding:'utf8'});
+ const result=spawnSync(process.execPath,['--test','tools/tests/boon_vote.test.mjs','tools/tests/boon_economy.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('match summary and terminal-event regressions', () => {

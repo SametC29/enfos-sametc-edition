@@ -12,6 +12,7 @@ function Config.Snapshot(difficulty, radiant, dire)
     return {version=Config.VERSION,difficulty=difficulty,hp=d.hp,damage=d.damage,
         solo=solo,heroPower=Power.Values(solo),heroPowerVersion=Power.VERSION,
         regularHP=1.50,matchXPVersion=require("heroes/match_levels").VERSION,
+        boonEconomyVersion=require("boons/boon_manager").ECONOMY_EFFECTS_VERSION,
         fullSupportThrough=10,boonEvery=5,hostileCapEnabled=false,heroEvolutionVersion="hero-evolution-1",
         soloPreparation=20,normalPreparation=15,soloBatchInterval=5,bossHP=1.20,bossDamage=1.15}
 end

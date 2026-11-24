@@ -6,6 +6,17 @@ constraints, contributor work and owner-controlled Dota testing. This request
 does not authorize another Workshop publication or remote Git push.
 [Scope, coverage and findings](audit/ALL_CODE_REVIEW_2026-11-24.md).
 
+### Owner choice — Efficient Exchange bonus Lumber
+
+The owner selected: bonus Lumber may be spent only on Ascended purchases.
+The authored10%per-stack Gold-to-Lumber bonus must not become convertible Gold
+or ordinary transferable Lumber. Preserve the restriction when a funded item is
+sold; bonus-only purchase/sell/refund cycles must not launder it into unrestricted
+currency. Keep all balances match-local and expose the restriction in all four
+languages. This decision resolves the demonstrated1000G→13L→1170G loop without
+silently reducing the approved bonus percentages. Implementation is the next
+economy unit; the four other economy Boon integrations are recorded in A002.
+
 ## 2026-11-23 owner extends roster48 to56 and defers playtests
 
 Owner confirms the48-hero version has not been tested and explicitly requests

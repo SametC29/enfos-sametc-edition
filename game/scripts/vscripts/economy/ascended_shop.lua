@@ -9,6 +9,7 @@
 --------------------------------------------------------------------------------
 
 require("lib/log")
+local Boons = require("boons/boon_manager")
 
 local AscendedShop = {}
 AscendedShop.__index = AscendedShop
@@ -257,9 +258,10 @@ function AscendedShop:Sellback(playerId, item)
 	local owned=false
 	for slot=0,14 do if hero:GetItemInSlot(slot)==item then owned=true;break end end
 	if not owned then return false,0,0 end
-	-- 90% Refund calculation
-	local goldRefund = math.floor(entry.gold * self.SELLBACK_REFUND_PERCENT)
-	local lumberRefund = math.floor(entry.lumber * self.SELLBACK_REFUND_PERCENT)
+	local refundRate = self.SELLBACK_REFUND_PERCENT
+		+ Boons:GetBonus(PlayerResource:GetTeam(playerId), "merchants_favor") / 100
+	local goldRefund = math.floor(entry.gold * refundRate)
+	local lumberRefund = math.floor(entry.lumber * refundRate)
 
 	-- Remove item
 	hero:RemoveItem(item)
@@ -268,8 +270,8 @@ function AscendedShop:Sellback(playerId, item)
 	PlayerResource:ModifyGold(playerId, goldRefund, true, DOTA_ModifyGold_SellConsumable)
 	self.economyManager:ModifyLumber(playerId, lumberRefund, "ascended_sellback_" .. itemName)
 
-	Log:Info("ascended_shop", "SELLBACK: Player %d sold %s for %d Gold and %d Lumber (90%% refund)",
-		playerId, itemName, goldRefund, lumberRefund)
+	Log:Info("ascended_shop", "SELLBACK: Player %d sold %s for %d Gold and %d Lumber (%.0f%% refund)",
+		playerId, itemName, goldRefund, lumberRefund, refundRate * 100)
 
 	return true, goldRefund, lumberRefund
 end

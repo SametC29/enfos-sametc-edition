@@ -9,6 +9,7 @@
 
 require("lib/log")
 local Validation = require("lib/validation")
+local Boons = require("boons/boon_manager")
 
 local EconomyManager = {}
 EconomyManager.__index = EconomyManager
@@ -223,6 +224,7 @@ function EconomyManager:AwardBossLumber(team, waveNumber)
 
 	-- Formula: 9 + floor(waveNumber / 5) (10..21; 186 across all 12 bosses)
 	local lumberAmount = self.BOSS_LUMBER_BASE + math.floor(waveNumber / 5)
+		+ Boons:GetBonus(team, "boss_dividend")
 	local awardedPlayers = {}
 
 	for id = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
@@ -249,8 +251,11 @@ function EconomyManager:GetTomeCost(playerId, tomeType)
 	end
 
 	local count = self.tomePurchases[playerId][tomeType] or 0
-	-- Escalation: +10% per same-type purchase
-	return math.floor(self.TOME_BASE_COST * (1 + self.TOME_PRICE_GROWTH * count))
+	-- The unique Boon changes the growth rate, not the base price or stat gain.
+	local growth = self.TOME_PRICE_GROWTH
+	local knowledge = Boons:GetBonus(PlayerResource:GetTeam(playerId), "tome_knowledge")
+	if knowledge > 0 then growth = knowledge / 100 end
+	return math.floor(self.TOME_BASE_COST * (1 + growth * count))
 end
 
 function EconomyManager:PurchaseTome(playerId, tomeType)

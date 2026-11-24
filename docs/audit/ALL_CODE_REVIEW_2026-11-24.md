@@ -31,8 +31,8 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | Partial call-flow reading | Every death/leak/removal/transition and defender-count edge |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
-| Boon/Pact voting | First defect unit repaired below | Post-game lifecycle, empty pools, all advertised effect integrations |
-| Gold/Lumber conversion, transfers and Tomes | Initial source reading | Boundary/transaction/reentrancy checks and actual native Gold/stat behavior |
+| Boon/Pact voting | A001 repaired; A002 four economy effects integrated | Post-game lifecycle, empty pools, remaining advertised effects |
+| Gold/Lumber conversion, transfers and Tomes | A002 follows actual reward/price/refund paths | Restricted bonus Lumber, boundary/transaction/reentrancy checks and actual native behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | Prior audit read; baseline checks | Re-read all current ownership, rollback, inventory/charge and exploit boundaries |
 | Spellbringer service, diagnostics, summons and manual orders | Baseline checks only | All8 spells, authority, targeting, modes, cleanup and live behavior |
 | Setup, teams, difficulty and hero selection | Initial source reading | Phase transitions, identity, acknowledgements, selection failure and reconnect |
@@ -113,3 +113,69 @@ prove source/mock behavior, not engine, rendering, input or gameplay acceptance.
   decisions and active code before implementing a product change.
 - Continue system-by-system semantic review. Do not mark an area complete merely
   because its baseline validators or legacy audit passed.
+
+## A002 — P1: four selected economy Boons had no gameplay integration
+
+Full call-flow search confirmed that `prosperity`, `boss_dividend`,
+`tome_knowledge` and `merchants_favor` were registry/history/tooltip values with
+no consumer in Rewards, EconomyManager or AscendedShop. This confirms a known
+legacy audit lead against current source, rather than counting the old report
+as completed work. All four locale descriptions agree on their existing effects.
+
+Five new actual-Lua tests failed before repair: missing15%creature Gold per
+stack, missing3Boss Lumber per stack, unchanged10%Tome growth instead of5%,
+unchanged90%Ascended refund instead of95%, and missing snapshot effect identity.
+Evidence: `%TEMP%/enfos-boon-economy-before-2026-11-24.log`.
+
+The existing service boundaries now consume those selected values:
+
+- Prosperity multiplies the authored kill Gold share before existing fractional
+  carry. The20%killer share, team eligibility, XP and duplicate/leak protections
+  remain in the same paths; conversion/transfer/sale Gold is not creature bounty.
+- Boss Dividend adds3Lumber per current stack to later Boss rewards. It preserves
+  the existing connected-member eligibility and does not pay retroactively for
+  the Boss whose vote grants the Boon.
+- Tome Knowledge reads its authored5%growth rate, preserving500base cost,
+  per-type purchase counts and2stats. Acquisition refreshes authoritative team
+  price net tables immediately; purchase and reconnect use the same price.
+- Merchant's Favor raises the existing Gold and Lumber refund to95%for owned
+  Ascended items. Existing ownership/removal checks, one-copy policy and native
+  normal-item prices remain outside the Boon; the log now records the actual rate.
+
+`GetBonus` centralizes the current definition×stack read and returns baseline0
+before Boon initialization, matching actual boot order. The match snapshot now
+includes `boonEconomyVersion=boon-economy-2026-11-24-1`, so the local analyzer
+cannot merge pre-integration and post-integration scalar-config cohorts.
+This implements existing authored values; it is not measured balance tuning.
+
+The four effects and startup/version regression pass, together with all four
+existing vote regressions (9tests):
+`%TEMP%/enfos-boon-economy-after-2026-11-24.log`. Cases include0..3stacks,
+team isolation, fractional carry, one-time kills, leaked units, no conversion
+amplification, connected Boss awards, live Tome prices/counts/stats and rejected
+foreign/repeated Ascended sales. The new suite is in the top-level check command.
+Full `npm run check` passed with exit0 and zero failed checks after integration,
+including existing economy/hero regressions, wave pressure and12 native Boss
+source audits: `%TEMP%/enfos-all-code-audit-2026-11-24-boon-economy.log`.
+
+MCP confirms server `CDOTA_PlayerResource:ModifyGold` takes integer Gold and
+`CCustomNetTableManager:SetTableValue` is server-owned. The official Valve
+ModifyGold page was attempted2026-11-24 and returned403. Reference-only search
+for `bonus_gold` found native item/stat identifiers in Pathfinders2208582400
+and Boss Survival Adventure1571786267; neither supplied this implementation and
+no third-party code/assets were imported. No new native ability or resource API
+is required. Four-language descriptions already state the implemented values.
+
+Owner Dota/actual Gold filtering, item refunds, dynamic prices and reconnect
+acceptance remain pending. Other Boons/Pacts remain incomplete until each is
+traced and implemented; these four source integrations do not certify all27.
+
+### Efficient Exchange: owner decision for the next unit
+
+Simply applying its authored bonus to ordinary Lumber would enable
+1000Gold→13Lumber→1170Gold at3stacks (2stacks also profit). The owner explicitly
+chose Ascended-only bonus Lumber rather than reducing percentages. Implement
+separate authoritative restricted balance, conversion/transfer exclusion,
+purchase provenance and equally restricted sale refunds, plus four-language UI.
+Until that coherent unit is tested, Efficient Exchange remains unimplemented;
+it must not be enabled through the unsafe ordinary-Lumber path.
