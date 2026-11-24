@@ -193,6 +193,12 @@ Critical mechanic cannot depend on hue alone.
 ## 13. Dota patch compatibility
 After major Dota update verify:
 - 30 base item IDs/behaviors,
+- native input scope/duplicates using the separate entry reader while keeping
+  project KV strict; `node tools/generate_ascended_native.mjs --check` and
+  `node tools/audit_native_recipes.mjs --check` must read without writing outputs.
+  Exit1 with a JSON change report means reviewed regeneration is still needed;
+  parser/validation errors remain failures. Validate all native definitions and
+  four locale names before a generator writes any output.
 - Aghanim,
 - courier,
 - normal shop flow,

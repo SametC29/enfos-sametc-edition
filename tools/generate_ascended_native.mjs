@@ -2,12 +2,18 @@
 // Re-run after Dota patches and review native ABI/special-value changes.
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
 import {parseKV} from './lib/kv.mjs';
+import {indexNativeKV} from './lib/native_kv.mjs';
+const args=process.argv.slice(2);
+if(args.some(arg=>arg!=='--check')) throw Error('Use [--check] to validate generated outputs without writing');
+const checkOnly=args.includes('--check');
 const server=process.env.ENFOS_WORKSHOP_MCP || 'C:/Users/samet/.gemini/antigravity/mcp/dota2_workshop_mcp';
 const dota=process.env.ENFOS_DOTA_ROOT || 'C:/Program Files (x86)/Steam/steamapps/common/dota 2 beta';
 const {Vpk}=await import(pathToFileURL(server+'/dist/dota/vpk.js'));
 const pak=await Vpk.open(dota+'/game/dota/pak01_dir.vpk');
-const native=parseKV(await pak.readText('scripts/npc/items.txt')).DOTAAbilities;
+const nativeSource=await pak.readText('scripts/npc/items.txt');
+const native=indexNativeKV(nativeSource,'DOTAAbilities','Installed Valve scripts/npc/items.txt');
 const itemPath='game/scripts/npc/npc_items_custom.txt';
 const custom=parseKV(fs.readFileSync(itemPath,'utf8')).DOTAItems;
 const shopPath='game/scripts/vscripts/economy/ascended_shop.lua';
@@ -17,8 +23,9 @@ if(entries.length!==30) throw new Error('Expected exactly 30 Ascended derivative
 const boosted=/^(bonus_(damage|armor|health|mana|strength|agility|intellect|all_stats|attack_speed|health_regen|mana_regen)|health_regen|mana_regen)$/;
 const audit=[];
 for(const {id,base} of entries){
-  if(!native[base]) throw new Error('Native base unavailable: '+base);
-  const item=structuredClone(native[base]);
+  if(!native.has(base)) throw new Error('Native base unavailable: '+base);
+  const item=structuredClone(native.read(base));
+  if(!/^\d+$/.test(item.ItemCost||'')) throw Error('Invalid native cost for '+base);
   item.BaseClass=base; item.ItemPurchasable='0'; item.AbilityTextureName=base;
   // The native implementation provides active, passive, sounds and particles.
   // Retain its shared cooldown, targeting, charges and non-stacking rules.
@@ -33,13 +40,18 @@ for(const {id,base} of entries){
   custom[id]=item;
   audit.push({id,base,nativeCost:Number(item.ItemCost),changes});
   const re=new RegExp('(id = "'+id+'"[^\\n]*?gold = )\\d+');
-  shop=shop.replace(re,'$1'+item.ItemCost);
+  if(!re.test(shop)) throw Error('Missing unique Shop cost field for '+id);
+  shop=shop.replace(re,(_,prefix)=>prefix+item.ItemCost);
 }
 function writeKV(obj,depth=0){const indent='\t'.repeat(depth);return Object.entries(obj).map(([key,value])=>typeof value==='object'?`${indent}"${key}"\n${indent}{\n${writeKV(value,depth+1)}${indent}}\n`:`${indent}"${key}" "${String(value).replaceAll('"','\\"')}"\n`).join('');}
-fs.writeFileSync(itemPath,'// Generated Ascended derivatives: tools/generate_ascended_native.mjs. Normal Dota items are untouched.\n'+writeKV({DOTAItems:custom}));
-fs.writeFileSync(shopPath,shop);
-fs.mkdirSync('docs/audit',{recursive:true});
-fs.writeFileSync('docs/audit/ASCENDED_NATIVE_SNAPSHOT.json',JSON.stringify({schema:1,source:'Installed Valve scripts/npc/items.txt',items:audit},null,2)+'\n');
+// Validate every native entry and locale before changing any output file.
+const outputs=new Map([
+  [itemPath,'// Generated Ascended derivatives: tools/generate_ascended_native.mjs. Normal Dota items are untouched.\n'+writeKV({DOTAItems:custom})],
+  [shopPath,shop],
+  ['docs/audit/ASCENDED_NATIVE_SNAPSHOT.json',JSON.stringify({schema:2,source:'Installed Valve scripts/npc/items.txt',
+    sourceSHA256:createHash('sha256').update(nativeSource).digest('hex'),
+    build:fs.readFileSync(dota+'/game/dota/steam.inf','utf8').trim(),items:audit},null,2)+'\n'],
+]);
 const suffixes={turkish:'Ascended: temel eşyanın düz özellik bonusları %20 güçlendirilmiştir. Aktif yetenek, hedefleme ve ortak bekleme süresi temel eşyanın kurallarını kullanır.',english:'Ascended: flat attribute bonuses are increased by 20%. Active effects, targeting and shared cooldowns follow the base item.',russian:'Ascended: постоянные бонусы характеристик увеличены на 20%. Активные эффекты, цели и общая перезарядка соответствуют базовому предмету.',schinese:'升阶：固定属性加成提高20%。主动效果、目标规则和共享冷却沿用基础物品。'};
 for(const lang of Object.keys(suffixes)){
   const source=await pak.readText(`resource/localization/abilities_${lang}.txt`);
@@ -62,6 +74,14 @@ for(const lang of Object.keys(suffixes)){
       (data.Tokens['enfos_stat_'+key.replace(/^bonus_/,'')] || key)+': '+v.base+' → '+v.ascended).join(' · ');
   }
   data.Tokens.enfos_ascended_card_item_ascended_aghanims_blessing=data.Tokens.DOTA_Tooltip_Ability_item_ascended_aghanims_blessing_Description;
-  fs.writeFileSync(file,JSON.stringify(data,null,2)+'\n');
+  outputs.set(file,JSON.stringify(data,null,2)+'\n');
 }
-console.log('30 native Ascended derivatives and four localized starred catalogs generated. Engine acceptance is separate.');
+const changed=[...outputs].filter(([file,content])=>!fs.existsSync(file)||fs.readFileSync(file,'utf8')!==content).map(([file])=>file);
+if(checkOnly) {
+  console.log(JSON.stringify({check:true,items:audit.length,nativeEntries:native.size,changed,sourceSHA256:createHash('sha256').update(nativeSource).digest('hex')}));
+  if(changed.length) process.exitCode=1;
+} else {
+  fs.mkdirSync('docs/audit',{recursive:true});
+  for(const [file,content] of outputs) fs.writeFileSync(file,content);
+  console.log('30 native Ascended derivatives and four localized starred catalogs generated. Engine acceptance is separate.');
+}

@@ -42,7 +42,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Map entities, portals, arena separation and direct inventory delivery | Discovery only | Inspect current authored dependencies and lifecycle; no map rebuild |
 | Panorama, input, HUD and four locales | Boon vote partial review | Every active panel, reconnect, visibility/input and translations |
 | Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; report call-flow read | Remaining partial/end-state, scoreboard and statistical interpretation boundaries |
-| Tooling, validators, compatibility and release packaging | Discovery only | Inspect all tools for stale roster counts, misleading gates and release correctness |
+| Tooling, validators, compatibility and release packaging | A011 native item reader/generator/recipe audit repaired; scoped parser call sites inspected | Review detected native content drift, remaining tools, roster assumptions, misleading gates and release correctness |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
 
 ## A001 — P2: overlapping Boss kills lose or prematurely resolve Boon votes
@@ -735,3 +735,83 @@ calls that same parser on native data, whereas MCP's native entry reader succeed
 Keep local-project duplicate validation strict; inspect native-reader compatibility
 in the tooling pass rather than silently weakening project validation or changing
 all generated items during this transaction repair.
+
+## A011 — P1: strict whole-file native parsing blocks item generation and recipe audit
+
+**Cause/evidence.** Both `generate_ascended_native.mjs` and
+`audit_native_recipes.mjs` passed the entire installed `scripts/npc/items.txt`
+into the project's strict authored-KV parser. Installed6993 contains repeated
+`ItemPurchasable` in an unrelated native definition. That parser correctly
+rejects project duplicates but incorrectly served as the native whole-file
+reader. The actual installed-file read reproduced:
+`installed6993/scripts/npc/items.txt: duplicate key ItemPurchasable`.
+Log: `%TEMP%/enfos-native-item-reader-before-2026-11-24.log`.
+The initial new-module test import also failed before the reader existed; that
+is not counted as6independent reproduced runtime defects. All parser call sites
+were searched: existing hero readers already isolate selected native subtrees/
+scalars; they were not blanket-rewritten or treated as certified by this review.
+
+**Repair.** New native entry indexing preserves raw ordered fields and balances
+the entire supported document. It permits repeated fields in unrelated blocks
+without flattening them. Requested complete definitions and selected direct
+fields still go through the unchanged strict parser, so ambiguous selected
+values fail instead of choosing first/last. Duplicate direct entry IDs,
+malformed syntax, multiple roots and unsupported directives/conditionals also
+fail explicitly. Native quoted KV1 is the documented scope, not a general
+replacement for the Source2 engine loader. Local project KV parsing is unchanged.
+
+Ascended generation strictly reads only its30required base definitions; recipe
+audit indexes component IDs and reads only actual recipe result/requirements/
+cost fields. Nested lookalikes and irrelevant repeated costs cannot overwrite
+the selected direct data. Both tools now have a read-only `--check` path:
+exit0 means outputs match, exit1 with a JSON drift report means regeneration is
+needed, and errors remain validation failures. Unknown arguments stop before
+native input or output mutation.
+
+The generator previously wrote item KV, Shop costs and snapshot before validating
+all four native locale names. It now builds all7outputs in memory and validates
+everything before any write, so a missing late Chinese name or ambiguous base
+definition leaves all outputs unchanged. This is input-validation staging, not
+an atomic filesystem commit if a later disk write fails. Default generation is
+still an explicit writing operation. Newly generated snapshots use schema2 with
+sourceSHA256 and installed steam.inf build; existing consumers use `items` and
+retain compatibility. No production item, Shop, snapshot or locale was regenerated
+in this unit. Native +20%derivative policy is retained, not retuned here.
+
+**Verification.** Six native-reader and6isolated command-integration tests,
+plus2existing strict-parser tests, pass14total:
+`%TEMP%/enfos-native-item-tools-after-2026-11-24.log`. They cover scoped repeated
+fields, selected ambiguity, malformed/unsupported grammar, BOM/comments/quoted
+braces, nested-field isolation, untouched strict validation, both nonwriting
+checks, complete30-item/four-locale generation in an owned temporary fixture,
+idempotence, source hash/build provenance, late missing-locale/ambiguous-input
+failure without partial writes, and invalid arguments. Fixtures use a minimal
+VPK adapter, not the user's runtime output tree; cleanup verifies the resolved
+temporary target parent/prefix before removing only that fixture. Top-level
+checks include the two new suites without requiring proprietary Dota files.
+Final full `npm run check` passes with exit0/zero failures:
+`%TEMP%/enfos-all-code-audit-2026-11-24-native-item-tools.log`.
+These tool-only changes require no resource compilation or new gameplay engine
+acceptance; derived-content drift and the preexisting gameplay gates remain open.
+
+Actual installed6993 reads succeed:566indexed native entries,30strictly parsed
+Ascended bases,130recipes/89paid, zero unresolved recipe components and zero
+locally overridden native recipe/results. Source SHA256:
+`d4923ea8d11f55147140eeda13924ec9deed7bbdc675a0c04c3c6dbf20eaa8be`.
+Both actual `--check` runs return1 for existing output drift, not a parse error.
+Generation reports all7outputs different (including new snapshot provenance);
+the recipe report is also out of date. All8production outputs remain byte-identical
+before/after those checks:
+`%TEMP%/enfos-native-item-tools-installed-2026-11-24.log`.
+This is native-file evidence, not native item behavior/price-balance acceptance.
+
+**Research/remaining gates.** Installed data and MCP's native entry reader were
+the primary comparison. Valve's KeyValues page returned403. The public
+[Valve Source SDK KeyValues implementation](https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/tier1/KeyValues.cpp)
+provides background on named child/peer structure, not proof of Source2 Dota
+duplicate-resolution semantics; the new reader deliberately does not infer those.
+Reference-library `KeyValues` search returned entity spawn callbacks, not a
+reusable parser. No external code or assets were copied. Review the detected
+native cost/field/tooltip drift before regenerating runtime derivatives, and
+retain owner Dota/normal shop/Ascended behavior gates. Remaining tooling and
+release-package review is not completed by these two repaired consumers.

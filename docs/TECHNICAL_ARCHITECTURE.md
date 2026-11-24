@@ -150,6 +150,18 @@ unchanged. See A010 in the whole-code audit.
 - relevant APIs,
 - selection/shop/courier assumptions.
 
+Native item tooling (2026-11-24): project-authored KV retains strict duplicate
+validation. `tools/lib/native_kv.mjs` indexes installed quoted KV1 entry blocks
+without flattening repeated fields in unrelated entries, then strictly parses
+only selected definitions/direct recipe fields. Ambiguous selected data,
+duplicate entry IDs, includes/conditionals or unsupported syntax stop the tool;
+there is no inferred native first/last-wins rule. Ascended generation and recipe
+audit support `--check` without writes (exit1 reports output drift). Generation
+stages all native/locale validation before writing outputs; this does not promise
+a multi-file filesystem transaction on I/O failure. New generation snapshots
+use schema2 with installed source hash/build. Existing runtime content is not
+silently refreshed by the checks or by this tooling repair.
+
 ## 3. Stable data definitions
 
 Prefer structured definitions for:

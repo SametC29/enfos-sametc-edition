@@ -19,6 +19,10 @@ function walk(dir) {
   });
 }
 function kv(file) { return parseKV(fs.readFileSync(file, 'utf8'), file); }
+check('native item input isolation and staged generation', () => {
+  const result=spawnSync(process.execPath,['--test','tools/tests/native_kv.test.mjs','tools/tests/native_item_tools.test.mjs'],{encoding:'utf8'});
+  if(result.status!==0)throw Error(result.stderr||result.stdout);
+});
 for (const file of [...walk('game/scripts/npc'), 'game/addoninfo.txt', ...walk('game/resource'), ...walk('game/panorama/localization')].filter(f => f.endsWith('.txt'))) {
   check(`KeyValues ${file}`, () => kv(file));
 }
