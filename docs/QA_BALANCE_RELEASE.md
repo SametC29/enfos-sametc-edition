@@ -55,6 +55,11 @@ Assert:
   respects owner/phase, waits for inventory capacity and cannot duplicate either
   item or an in-flight purchase. Verify all30ordinary upgrades/slots in source
   and representative native items in owner Dota separately.
+- pending original/replacement handles cannot be sold through either custom UI
+  or intercepted native orders, even after transfer to another inventory.
+  A committed item remains sellable with the correct restricted refund.
+  Before/after-removal native exceptions must respectively allow retry without
+  payout or finish one refund after observed removal; no replay or frozen marker.
 - Blessing Shop/item consumption observes actual item removal, charges once,
   rejects duplicate permanent state and rolls back only the fresh grant on
   refusal; failed cleanup remains tracked and is retried with pause/end guards.

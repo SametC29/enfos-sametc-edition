@@ -33,7 +33,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 follow reward/price/refund and restricted-currency paths | Broader boundary/transaction/reentrancy review and actual native behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 common Blessing consumption and A012 native6993 data alignment repaired; A003 refund provenance retained | Ownership/normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
+| Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 common Blessing consumption, A012 native6993 data alignment and A013 reserved-item sale/removal retry repaired; A003 refund provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Baseline checks only | Full initialization/restore/point flow and owner HUD acceptance |
@@ -891,3 +891,64 @@ bonus-only/mixed-funding refund restriction in the actual shop. Normal native
 recipes/shop delivery need an actual purchase test. No Dota launch, Workshop
 upload, live promotion or remote push was performed. Distinct per-item PvE
 mechanics and broader engine/performance acceptance remain OPEN.
+
+## A013 — P2: a pending Ascended replacement can be refunded before original recovery
+
+**Flow/cause.** Panorama `enfos_sell_ascended_item` and native sell orders
+intercepted by `EnfosSametC:OrderFilter` both call `AscendedShop:Sellback`.
+`PurchaseUpgrade` retains an original/replacement pair in its existing recovery
+journal until delivery/cleanup commits. If AddItem succeeds but a subsequent
+swap/state step fails and replacement cleanup also fails, the replacement can
+remain in inventory between bounded recovery attempts. Sellback checked current
+ownership but not that journal. It could credit Gold/Lumber for the unpaid
+replacement, after which recovery restores the unchanged original for free.
+The original owner's journal also failed to protect the handle if it moved to
+another inventory. A reentrant sale during delivery is the same ownership gap.
+
+A second failure boundary in this same sale path marked the item resolved before
+an unprotected native `RemoveItem` call. An exception before removal left the
+still-owned item permanently unsellable; an exception after accepted removal
+could lose the refund. The existing ownership check was skipped by either throw.
+
+**Reproduction/research.** Three actual-project-Lua fault-injection tests failed
+before source changes (10pass/3fail): uncommitted delivery sale, visible failed-
+rollback replacement sale and removal exception/retry. Log:
+`%TEMP%/enfos-ascended-sale-reservation-before-2026-11-24.log`.
+Installed MCP API declares `RemoveItem` void and removing/deleting the item,
+`TakeItem` retaining/returning the handle, and `GetItemInSlot` returning the
+owned handle or nil. `UTIL_Remove` is also void. `IsMarkedForDeletion` was not
+found in the queried API; the fix adds no guessed deletion predicate. Valve's
+[UTIL_Remove page](https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Scripting/API/Global.UTIL_Remove)
+returned403. Reference-library `:Sellback(` and `IsMarkedForDeletion` searches
+found no matches; no external code/assets imported. Injected engine failures
+establish the source control-flow defect, not their frequency in real Dota.
+
+**Repair.** Sellback rejects either exact handle reserved by any existing
+pending pair, including another player's pair. This bounded per-request scan
+uses the existing one-pair-per-player journal; no new service, thinker or global
+per-frame scan. Unrelated committed items remain sellable. Native removal now
+runs under `pcall`, followed by the existing15-slot ownership observation even
+when the call raises. If retained, the sale marker is released and nothing is
+credited; if removed, its one refund completes and cannot replay. Native return
+values are not treated as a success boolean. Warning logs identify the item,
+player slot, retained state and native failure. Rates, costs and bonus-Lumber
+provenance remain unchanged; no new user-visible strings/resources.
+
+**Verification.** The focused four suites pass41/41 with zero failures:
+`%TEMP%/enfos-ascended-sale-reservation-after-2026-11-24.log`.
+The new cases cover delivery/commit followed by legitimate sale, pending rollback
+ownership across the original player/teammate/opponent, exact original recovery
+without currency creation, and exceptions before/after removal with one restricted
+refund. Existing450all-item/all-slot original-recovery cases, Blessing cleanup,
+both refund rates and bonus-currency laundering tests still pass.
+Full `npm run check` also passes with exit0/zero failed checks, including wave
+pressure and native Boss preparation/resource gates (mock engine):
+`%TEMP%/enfos-all-code-audit-2026-11-24-sale-reservation.log`.
+
+**Pending owner runtime.** Confirm real native order interception and custom
+sell UI, normal committed sale, rejected/deferred cleanup, exact original restore
+and no payout for a still-pending replacement; inspect VConsole. A mocked error
+after accepted native removal does not certify engine deletion timing. Remaining
+commit-time original deletion/payment failure paths, native drop/cast behavior
+while cleanup is pending, pause/post-game and broader normal-shop lifecycle are
+still audit work. This closes neither the whole shop nor all-code audit.

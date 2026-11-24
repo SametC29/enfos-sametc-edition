@@ -120,6 +120,65 @@ assert(E:GetBonusLumber(0)==49 and gold[0]==10000+math.floor(S.LOOKUP['item_asce
 assert(not S:Sellback(0,sold))
 `));
 
+test('an uncommitted replacement cannot be sold during delivery, but the committed item retains normal restricted refunds', () => lua(`
+local hero=heroes[0];hero.items[3]=item('item_blade_mail');E:GrantBonusLumber(0,55,'fixture_bonus')
+local swap=hero.SwapItems;local attempts=0
+hero.SwapItems=function(self,a,b)
+    attempts=attempts+1
+    assert(not S:Sellback(0,self.items[a]),'delivery must not expose an unpaid item to sale')
+    return swap(self,a,b)
+end
+local ok,_,new=S:PurchaseUpgrade(0,'item_ascended_thornplate')
+assert(ok and attempts==1 and gold[0]==10000 and E:GetLumber(0)==0)
+assert(new.enfosAscendedBonusLumberSpent==55)
+local _,g,l=S:Sellback(0,new)
+assert(g==math.floor(S.LOOKUP['item_ascended_thornplate'].gold*0.9) and l==49)
+assert(E:GetBonusLumber(0)==49 and E:GetConvertibleLumber(0)==0)
+`));
+
+test('a replacement reserved by failed rollback cannot be sold by its owner or laundered through another inventory', () => lua(`
+local hero=heroes[0];local base=item('item_blade_mail');hero.items[3]=base
+E:GrantBonusLumber(0,55,'fixture_bonus')
+local swap=hero.SwapItems;hero.SwapItems=function() error('injected delivery-state failure') end
+local remove=UTIL_Remove;local rejectCleanup=true
+UTIL_Remove=function(handle)
+    if rejectCleanup and handle~=base then error('injected deferred replacement cleanup') end
+    for _,owner in pairs(heroes) do owner:TakeItem(handle) end
+    remove(handle)
+end
+assert(not S:PurchaseUpgrade(0,'item_ascended_thornplate'))
+local pending=S.pendingRestorations[0];local replacement=pending.replacement
+assert(pending.phase=='restoring' and replacement and not base:IsNull())
+for _,id in ipairs({0,1,2}) do
+    for _,owner in pairs(heroes) do owner:TakeItem(replacement) end
+    heroes[id]:AddItem(replacement)
+    assert(not S:Sellback(id,replacement),'reserved replacement cannot turn into Gold/Lumber before base restoration')
+    assert(gold[id]==10000 and not replacement.enfosAscendedSaleResolved)
+end
+heroes[2]:TakeItem(replacement);hero:AddItem(replacement)
+rejectCleanup=false;hero.SwapItems=swap;Time=function() return 2 end
+assert(S:RecoverPendingItem(0,hero))
+assert(hero.items[3]==base and replacement:IsNull() and not S.pendingRestorations[0])
+assert(E:GetLumber(0)==55 and E:GetBonusLumber(0)==55 and E:GetLumber(1)==0 and E:GetLumber(2)==0)
+`));
+
+test('throwing native sale removal remains retryable before removal and pays exactly once after observed removal', () => lua(`
+local hero=heroes[0];local sold=item('item_ascended_thornplate')
+sold.enfosAscendedBonusLumberSpent=55;hero.items[0]=sold
+local remove=hero.RemoveItem;local accept=false
+hero.RemoveItem=function(self,handle)
+    if accept then remove(self,handle) end
+    error('injected native removal error')
+end
+local safe,ok=pcall(S.Sellback,S,0,sold)
+assert(safe and not ok,'rejected native removal must not escape or permanently mark the owned item as sold')
+assert(hero.items[0]==sold and not sold.enfosAscendedSaleResolved and gold[0]==10000 and E:GetLumber(0)==0)
+accept=true;local g,l;safe,ok,g,l=pcall(S.Sellback,S,0,sold)
+assert(safe and ok and g==math.floor(S.LOOKUP['item_ascended_thornplate'].gold*0.9) and l==49)
+assert(gold[0]==10000+g and E:GetBonusLumber(0)==49 and E:GetConvertibleLumber(0)==0)
+assert(not S:Sellback(0,sold) and E:GetLumber(0)==49)
+`));
+
 test('every funding split at all three Ascended tiers preserves the currency restriction under both refund rates', () => lua(`
 local ids={'item_ascended_thornplate','item_ascended_bastion_guard','item_ascended_worldheart'}
 for _,favor in ipairs({false,true}) do

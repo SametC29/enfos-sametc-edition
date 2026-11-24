@@ -327,6 +327,12 @@ function AscendedShop:Sellback(playerId, item)
 	local itemName = item:GetAbilityName()
 	local entry = self.LOOKUP[itemName]
 	if not entry then return false, 0, 0 end
+	-- A delivered replacement is not paid/committed until its purchase ends.
+	-- A failed rollback may leave it visible until cleanup succeeds. Reserve the
+	-- exact handles across inventories so sale cannot fund a free base recovery.
+	for _, pending in pairs(self.pendingRestorations or {}) do
+		if pending.item == item or pending.replacement == item then return false, 0, 0 end
+	end
 
 	local hero = PlayerResource:GetSelectedHeroEntity(playerId)
 	if not hero or hero:IsNull() then return false, 0, 0 end
@@ -343,12 +349,15 @@ function AscendedShop:Sellback(playerId, item)
 
 	-- Remove item
 	item.enfosAscendedSaleResolved = true
-	hero:RemoveItem(item)
-	for slot = 0, 14 do
-		if hero:GetItemInSlot(slot) == item then
-			item.enfosAscendedSaleResolved = nil
-			return false, 0, 0
-		end
+	local removed, removeError = pcall(hero.RemoveItem, hero, item)
+	local retained = itemSlot(hero, item) >= 0
+	if not removed then
+		Log:Warn("ascended_shop", "Sale removal raised: player=%d item=%s retained=%s reason=%s",
+			playerId, itemName, tostring(retained), tostring(removeError))
+	end
+	if retained then
+		item.enfosAscendedSaleResolved = nil
+		return false, 0, 0
 	end
 
 	-- Credit refunds
