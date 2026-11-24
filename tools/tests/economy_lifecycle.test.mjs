@@ -10,8 +10,8 @@ require('lib/log');Log.Info=function() end;Log.Warn=function() end
 DOTA_CONNECTION_STATE_CONNECTED=2
 DOTA_GAMERULES_STATE_PRE_GAME=8;DOTA_GAMERULES_STATE_GAME_IN_PROGRESS=10
 DOTA_GAMERULES_STATE_POST_GAME=11;DOTA_GAMERULES_STATE_DISCONNECT=12
-DOTA_ModifyGold_PurchaseConsumable=1;DOTA_ModifyGold_SellConsumable=2
-DOTA_ModifyGold_AbilityCost=3;DOTA_ModifyGold_SharedGold=4
+DOTA_ModifyGold_PurchaseConsumable=3;DOTA_ModifyGold_SellItem=6
+DOTA_ModifyGold_AbilityCost=7;DOTA_ModifyGold_SharedGold=18
 local phase,paused=10,false
 GameRules={State_Get=function() return phase end,IsGamePaused=function() return paused end}
 local gold,heroes,listeners={},{},{}

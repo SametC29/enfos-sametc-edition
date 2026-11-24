@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "date": "2026-11-24",
+  "serverBinary": {
+    "path": "C:/Program Files (x86)/Steam/steamapps/common/dota 2 beta/game/dota/bin/win64/server.dll",
+    "sha256": "b3af83999fe936780bfe5be6b64986158ccbd365f05a874994d0df6f27d9f81d",
+    "bytes": 90154136
+  },
+  "installedBuild": "ClientVersion=6993\r\nServerVersion=6993\r\nProductName=dota2_workshop\r\nappID=570\r\nServerAppID=373310\r\nCustomGameServerAppID=471280\r\nToolsAppID=316570\r\nSourceRevision=11269454\r\nVersionDate=Nov 23 2026\r\nVersionTime=16:01:57",
+  "api": "CDOTA_PlayerResource:ModifyGold(playerId, goldChange, reliable, reason: EDOTA_ModifyGold_Reason)",
+  "supportedSaleReason": {
+    "name": "DOTA_ModifyGold_SellItem",
+    "documentedValue": 6
+  },
+  "invalidName": "DOTA_ModifyGold_SellConsumable",
+  "invalidNamePresentInBinary": false,
+  "binaryGoldStrings": [
+    "DOTA_ModifyGold_AbandonedRedistribute",
+    "DOTA_ModifyGold_AbilityCost",
+    "DOTA_ModifyGold_AbilityGold",
+    "DOTA_ModifyGold_BountyRune",
+    "DOTA_ModifyGold_Building",
+    "DOTA_ModifyGold_Buyback",
+    "DOTA_ModifyGold_CheatCommand",
+    "DOTA_ModifyGold_CourierKill",
+    "DOTA_ModifyGold_CourierKilledByThisPlayer",
+    "DOTA_ModifyGold_CreepKill",
+    "DOTA_ModifyGold_Death",
+    "DOTA_ModifyGold_GameTick",
+    "DOTA_ModifyGold_HeroKill",
+    "DOTA_ModifyGold_Midas",
+    "DOTA_ModifyGold_NeutralKill",
+    "DOTA_ModifyGold_PurchaseConsumable",
+    "DOTA_ModifyGold_PurchaseItem",
+    "DOTA_ModifyGold_Reason",
+    "DOTA_ModifyGold_RoshanKill",
+    "DOTA_ModifyGold_SelectionPenalty",
+    "DOTA_ModifyGold_SellItem",
+    "DOTA_ModifyGold_SharedGold",
+    "DOTA_ModifyGold_SummonKill",
+    "DOTA_ModifyGold_Unspecified",
+    "DOTA_ModifyGold_WardKill"
+  ],
+  "corroboration": "MCP API metadata and https://docs.moddota.com/lua_server_enums/",
+  "limits": [
+    "Binary string presence supports identifier verification; it is not a live global-table dump.",
+    "Installed strings include Midas/SummonKill absent from the API enum snapshot; no numeric values or complete-API claim inferred from strings.",
+    "Actual Dota binding/refund/scoreboard acceptance remains owner pending."
+  ]
+}

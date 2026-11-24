@@ -12,7 +12,7 @@ function Time() return 0 end
 DOTA_GAMERULES_STATE_POST_GAME=8
 GameRules={State_Get=function() return 7 end,IsGamePaused=function() return false end}
 DOTA_CONNECTION_STATE_CONNECTED=2
-DOTA_ModifyGold_SellConsumable=1;DOTA_ModifyGold_PurchaseConsumable=2
+DOTA_ModifyGold_SellItem=6;DOTA_ModifyGold_PurchaseConsumable=3
 local gold,heroes,tables={},{},{}
 local teams={[0]=2,[1]=2,[2]=3}
 for id=0,2 do

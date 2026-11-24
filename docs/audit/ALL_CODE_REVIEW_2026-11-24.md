@@ -32,11 +32,11 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; partial Life/leak reading | Remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
-| Gold/Lumber conversion, transfers and Tomes | A002/A003 reward/price/refund and restricted currency; A014 pause/terminal request gates repaired | Broader transaction/reentrancy/listener lifetime and actual native behavior |
+| Gold/Lumber conversion, transfers and Tomes | A002/A003 currency effects, A014 request lifecycle and A018 invalid native Gold reason repaired | Broader transaction/reentrancy/listener lifetime and actual native behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
-| Match level50,49 points, free passive and hidden talents | Baseline checks only | Full initialization/restore/point flow and owner HUD acceptance |
+| Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source and current fixtures read; no new defect established in those specific paths | Broader initialization/restore/point flow, live rank-up and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | Discovery only in this new goal | Read each dossier/guideline, classify changes, native/resource/lifetime review |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
@@ -1218,3 +1218,61 @@ alpha/clutter, loops/cleanup, native children, sound and frame time. Require no
 missing root/child/material warnings in VConsole. Static file/graph checks are not
 rendering or packaging-to-engine proof. Broader map/navigation, NPC/TP and whole-
 code acceptance remain OPEN; no live promotion, Workshop upload or remote push.
+
+## A018 — P2: Gold liquidation/refunds pass a nonexistent native reason
+
+**Flow/cause.** Tracing XP/start/respawn and reward/scoreboard connections found
+two uses of `DOTA_ModifyGold_SellConsumable`: Lumber-to-Gold conversion and
+Ascended sellback. It is not the native sale enum. Undefined Lua globals evaluate
+to nil, so the required `EDOTA_ModifyGold_Reason` argument could reach the native
+binding as nil after Lumber debit or item removal. Whether that binding rejects
+or coerces nil must be confirmed in owner Dota; either way the intended reason
+contract is violated. Three existing test fixtures invented that member, hiding
+the defect. Item-sale accounting also requires the valid sale reason so returned
+value does not count as new earned Gold in the existing scoreboard filter.
+
+**Research/evidence.** MCP documents `CDOTA_PlayerResource:ModifyGold`'s required
+reason argument and `DOTA_ModifyGold_SellItem` as the native sale member. The
+[ModDota server enum list](https://docs.moddota.com/lua_server_enums/) corroborates
+it. [The API evidence record](GOLD_REASON_API_CONTRACT_2026-11-24.json) hashes
+installed6993 `server.dll` and records its Gold identifier strings: SellItem is
+present, SellConsumable absent. Binary names alone are supporting evidence,
+not a live global dump; Midas/SummonKill strings absent from the API snapshot
+are explicitly retained without guessing numeric values. Reference-library
+`DOTA_ModifyGold_SellItem` search found no matches; no external code imported.
+
+**Reproduction.** Three new actual-module integration cases fail with a strict
+documented-native-reason test boundary, not a fabricated constant. They expose
+nil in conversion, item sale and the real scoreboard-filter path:
+`%TEMP%/enfos-gold-reason-before-2026-11-24.log`. This is a source/API-contract
+reproduction, not an observed in-engine exception trace.
+
+**Repair.** Both calls now use the supported native `DOTA_ModifyGold_SellItem`.
+Three fixtures and the legacy economy setup use the documented member; affected
+Gold fixture values are aligned with the API snapshot. No fallback numeric value,
+new economy manager, transaction rate/cost/reward or hero skill change. The
+existing scoreboard excludes sale reasons already; no score-filter rewrite.
+Restricted-Lumber provenance and one-refund guards remain unchanged.
+
+**After repair.** Fifty focused reason/economy/lifecycle/rollback/Blessing cases
+pass: `%TEMP%/enfos-gold-reason-after-2026-11-24.log`. The new cases confirm valid
+reason dispatch, exact balances and restricted subset, one sale, no replay, and
+kill Gold counted while liquidation/refund returns are excluded from earned Gold.
+Full `npm run check` passes with exit0/zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-24-gold-reason.log`.
+
+**Discovery/remaining work.** [A bounded native-name inventory](NATIVE_ENUM_SOURCE_DISCOVERY_2026-11-24.json)
+parsed148production Lua files and163 names in selected enum-prefix families.
+One unmatched name occurs twice in the general Aghanim ulti layer:
+`DOTA_ABILITY_TYPE_ULTIMATE`; the documented Lua enum is `ABILITY_TYPES` /
+`ABILITY_TYPE_ULTIMATE`. That separate shared-hero repair needs contextual
+dossier/pilot review. Presence in the binary does not certify the other162 names
+as exported Lua API, and this is not a complete function/enum audit. KV enum
+strings are a separate namespace and must not be blindly renamed.
+
+**Owner runtime pending.** Convert ordinary Lumber to Gold, reject bonus-only
+conversion, sell normal/mixed-bonus Ascended items under both refund rates and
+inspect VConsole, balances and the earned-Gold counter. No live binding behavior
+or general transaction atomicity is certified by these mocks. Native failure
+handling, other income categories and full scoreboard semantics remain audit
+work. No Dota control, Workshop/live promotion or remote push performed.

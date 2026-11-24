@@ -1,0 +1,30 @@
+{
+  "files": 148,
+  "usedNames": 163,
+  "binaryNames": 9806,
+  "unmatched": [
+    {
+      "name": "DOTA_ABILITY_TYPE_ULTIMATE",
+      "sites": [
+        {
+          "file": "game/scripts/vscripts/heroes/aghanim_manager.lua",
+          "line": 487
+        },
+        {
+          "file": "game/scripts/vscripts/heroes/aghanim_manager.lua",
+          "line": 510
+        }
+      ],
+      "primaryApi": {
+        "group": "ABILITY_TYPES",
+        "documentedMember": "ABILITY_TYPE_ULTIMATE",
+        "documentedValue": 1,
+        "status": "Confirmed naming difference; shared Aghanim repair pending contextual hero review and pilot regression"
+      }
+    }
+  ],
+  "limitation": "Binary string presence is supporting evidence only; unmatched names require native API/source verification before any repair.",
+  "serverBinarySHA256": "b3af83999fe936780bfe5be6b64986158ccbd365f05a874994d0df6f27d9f81d",
+  "date": "2026-11-24",
+  "scope": "AST identifiers matching selected native enum-name prefixes in production Lua; no exhaustive API certification"
+}

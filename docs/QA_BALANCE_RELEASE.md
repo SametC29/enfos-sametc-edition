@@ -71,6 +71,12 @@ pause with no balances/stats/inventory/table writes; resume; pregame availabilit
 POST_GAME/DISCONNECT; Life elimination before native phase advancement; native
 Ascended sell-order interception. Source test: `tools/tests/economy_lifecycle.test.mjs`.
 Owner Dota timing/VConsole checks remain a separate gate.
+Gold API fixtures must use documented native reason members and reject nil
+instead of inventing constants used by production. Test actual conversion/sale
+through the real scoreboard filter: exact balance/refund provenance, one payout,
+kill Gold counted and sale returns excluded. Source regression:
+`tools/tests/gold_reason_contract.test.mjs`; audit A018 records native binary/API
+corroboration and the remaining owner Dota binding check.
 
 Inputs:
 - player count,

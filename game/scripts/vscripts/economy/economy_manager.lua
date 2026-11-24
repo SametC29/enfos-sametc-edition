@@ -181,7 +181,7 @@ function EconomyManager:ConvertLumberToGold(playerId, lumberAmount)
 
 	-- Deduct Lumber and grant Gold
 	self:ModifyLumber(playerId, -lumberAmount, "lumber_to_gold_conversion")
-	PlayerResource:ModifyGold(playerId, goldGained, true, DOTA_ModifyGold_SellConsumable)
+	PlayerResource:ModifyGold(playerId, goldGained, true, DOTA_ModifyGold_SellItem)
 
 	Log:Info("economy", "CONVERSION: Player %d converted %d Lumber -> %d Gold (10%% loss applied)", playerId, lumberAmount, goldGained)
 	return true, goldGained

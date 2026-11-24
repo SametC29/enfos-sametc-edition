@@ -364,7 +364,7 @@ function AscendedShop:Sellback(playerId, item)
 	end
 
 	-- Credit refunds
-	PlayerResource:ModifyGold(playerId, goldRefund, true, DOTA_ModifyGold_SellConsumable)
+	PlayerResource:ModifyGold(playerId, goldRefund, true, DOTA_ModifyGold_SellItem)
 	self.economyManager:ModifyLumber(playerId, lumberRefund - bonusRefund, "ascended_sellback_" .. itemName)
 	if bonusRefund > 0 then
 		self.economyManager:GrantBonusLumber(playerId, bonusRefund, "ascended_sellback_bonus_" .. itemName)
