@@ -29,7 +29,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
-| Wave scheduling, batching, hostile tracking and Life | Partial call-flow reading | Every death/leak/removal/transition and defender-count edge |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward and final-report ordering repaired; partial Life/leak reading | Spawn failure/delivery, remaining removal/transition and defender-count edges |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 follow reward/price/refund and restricted-currency paths | Broader boundary/transaction/reentrancy review and actual native behavior |
@@ -41,7 +41,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | Discovery only | Inspect current authored dependencies and lifecycle; no map rebuild |
 | Panorama, input, HUD and four locales | Boon vote partial review | Every active panel, reconnect, visibility/input and translations |
-| Match report, scoreboard and offline metrics | Prior audit read; baseline checks | Re-read complete/partial/end-state and statistical interpretation boundaries |
+| Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; report call-flow read | Remaining partial/end-state, scoreboard and statistical interpretation boundaries |
 | Tooling, validators, compatibility and release packaging | Discovery only | Inspect all tools for stale roster counts, misleading gates and release correctness |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
 
@@ -363,3 +363,56 @@ another vote queued, inspect UI closure, winner and VConsole, and confirm no
 late payout after native POST_GAME. This closes the previously recorded Boon
 terminal-cleanup source defect, not all match-end/mode decisions or the whole
 codebase audit. No Workshop publication or remote Git push was performed.
+
+## A006 — P1: counting dead hostiles discards unresolved kill rewards
+
+**Cause/impact.** `GetActiveCreepCount` previously removed every nonliving handle
+from the authoritative registry. `OnEntityKilled` authorizes Gold/XP and Boss
+Lumber/votes through that same registry, then calls `OnCreepRemoved`, whose HUD
+sync counts both teams. If another registered unit is already dead before its
+own death callback, the first callback's HUD update deletes its authorization.
+The later callback records a death but skips its rewards. This affects surviving
+enemies from earlier waves and opposing teams as well as same-wave enemies.
+At wave60, zero living hostiles also let the first callback finalize the report
+before the other deaths were recorded, leaving misleading alive/outcome totals.
+
+**Reproduction.** Four actual-module tests failed before repair:
+`%TEMP%/enfos-wave-deaths-before-2026-11-24.log`. They explicitly arrange two
+dead-but-valid handles before delivering the callbacks. Ordinary kills lose the
+second100Gold plus killer bonus and20XP; simultaneous opposing Bosses lose one
+team's rewards; the final report closes with a pending death. This is deterministic
+source/callback-order evidence, not proof of a particular native AoE event order.
+The native ordering and incidence still require owner Dota reproduction.
+
+**Repair.** Counts still include living hostiles only and discard null handles,
+but retain valid dead registrations until the existing death/leak removal path
+resolves them. No extra thinker, world scan, grace period or alternate reward
+service was added. Final report completion also waits for both registration maps
+to drain after counts prune invalid handles. Reward formulas, team eligibility,
+scheduled deadlines, Life penalties, Boss kits and Boon contents are unchanged.
+
+The new `tools/tests/wave_death_rewards.test.mjs` suite covers HUD counts with
+living/dead/null handles, overlapping-wave Gold/XP payouts, both teams' Boss
+Lumber/vote callbacks and Boss retirement, repeated death notifications without
+duplicate rewards, and final-wave report outcomes. It invokes the production
+WaveManager, Rewards and MatchReport; only native boundaries and Boss reward/vote
+side effects are mocked. All4new tests and4existing report/control tests pass:
+`%TEMP%/enfos-wave-deaths-after-2026-11-24.log`. The suite is in top-level checks.
+Final full `npm run check` passes with exit0/zero failures:
+`%TEMP%/enfos-all-code-audit-2026-11-24-wave-deaths.log`. No Panorama, localization,
+native ability, modifier or asset changes require a new resource compilation.
+
+**Research.** Installed MCP API confirms server `CDOTA_BaseNPC:IsAlive():bool`;
+it describes life state, not completion of our event handler. The current
+[ModDota server API](https://docs.moddota.com/lua_server/) was consulted2026-11-24.
+Valve's built-in engine events page returned403. Reference-library search found
+Pathfinders' `entity_killed` subscriptions (addon and unit AI), but did not establish
+a native simultaneous-death dispatch guarantee. No external source/assets were
+copied and no unsupported engine cancellation/reordering API was introduced.
+
+**Owner runtime pending.** Kill a group with one AoE attack, include an older-wave
+survivor and two close Boss deaths, then inspect shared Gold/XP, Boss Lumber,
+votes, remaining counts and VConsole. Repeat on wave60 and compare report outcomes
+against actual deaths. Fresh installed build6993 acceptance is required. This
+source repair does not certify spawn-failure recovery, externally removed/null
+entities' telemetry, reincarnation or every remaining wave/Life lifecycle path.

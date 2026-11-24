@@ -508,7 +508,10 @@ end
 -- after the last one is resolved, including a late kill or nonlethal leak.
 function WaveManager:FinalizeClearedReport()
     if self.state == self.STATE_VICTORY and self.currentWave == WaveDefinitions:GetTotalWaves()
-        and #self.pendingBatches == 0 and self:GetActiveCreepCount(2) == 0 and self:GetActiveCreepCount(3) == 0 then
+        and #self.pendingBatches == 0 and self:GetActiveCreepCount(2) == 0 and self:GetActiveCreepCount(3) == 0
+        -- Zero living hostiles can precede their queued death events. Let each
+        -- registered death record its rewards and report outcome before closing.
+        and next(self.activeCreeps[2]) == nil and next(self.activeCreeps[3]) == nil then
         require("stats/match_report"):Finish("completed", 0)
     end
 end
@@ -529,11 +532,13 @@ function WaveManager:GetActiveCreepCount(team)
 	local teamCreeps = self.activeCreeps[team]
 	if teamCreeps then
 		for entIndex, creep in pairs(teamCreeps) do
-			if creep and not creep:IsNull() and creep:IsAlive() then
-				count = count + 1
-			else
+			if not creep or creep:IsNull() then
 				teamCreeps[entIndex] = nil
+			elseif creep:IsAlive() then
+				count = count + 1
 			end
+			-- A valid dead handle can still await entity_killed. Counting/HUD
+			-- updates must not remove the registration used to authorize its payout.
 		end
 	end
 	return count
