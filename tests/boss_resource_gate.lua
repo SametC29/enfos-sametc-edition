@@ -17,7 +17,7 @@ assert(requests==1,'both defending teams and wave start must share the request')
 local timer,batches=W.stateTimer,#W.pendingBatches
 local spawned=0
 local original=W.SpawnCreepEntity
-W.SpawnCreepEntity=function() spawned=spawned+1 end
+W.SpawnCreepEntity=function() spawned=spawned+1;return {} end
 W:OnThink()
 W:SpawnNextBatch()
 assert(spawned==0 and #W.pendingBatches==batches and W.stateTimer==timer,

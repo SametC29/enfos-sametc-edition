@@ -56,6 +56,8 @@ function WaveManager:Init()
 		[DOTA_TEAM_BADGUYS or 3] = {},
 	}
 	self.pendingBatches = {}
+	self.spawnBlocked = false
+	self.spawnFailureWait = 0
 	self.spawnPlans = {}
 	self.wavePlayers = {}
 	self.batchSpawnTimer = 0
@@ -184,6 +186,17 @@ function WaveManager:OnThink()
 		end
 		return self.THINK_INTERVAL
 	end
+	-- A failed native create/setup is undelivered work, not a completed batch.
+	-- Retry through the same bounded thinker and hold its combat deadline just
+	-- like pending Boss resources; never advance past an unspawned unit.
+	if self.state == self.STATE_SPAWNING and self.spawnBlocked then
+		self.spawnFailureWait = self.spawnFailureWait + self.THINK_INTERVAL
+		if self.spawnFailureWait % 30 == 0 then
+			Log:Error("wave_manager", "Spawn delivery still blocked: wave=%d wait_seconds=%d", self.currentWave, self.spawnFailureWait)
+		end
+		self:SpawnNextBatch()
+		return self.THINK_INTERVAL
+	end
 	if self.state == self.STATE_SPAWNING or self.state == self.STATE_ACTIVE then
 		self.stateTimer = self.stateTimer - self.THINK_INTERVAL
 		if self.stateTimer <= 0 then self:AdvanceScheduledWave(); return self.THINK_INTERVAL end
@@ -286,6 +299,8 @@ function WaveManager:StartWave(waveNumber)
 
 	self.state = WaveManager.STATE_SPAWNING
 	self.pendingBatches = {}
+	self.spawnBlocked = false
+	self.spawnFailureWait = 0
 
 	local isBoss = WaveDefinitions:IsBossWave(waveNumber)
 	require("stats/match_report"):WaveStarted(waveNumber, self:EnsureMatchConfig(), self.wavePlayers, self.spawnPlans)
@@ -328,48 +343,72 @@ function WaveManager:SpawnNextBatch()
 		return
 	end
 
-	local batch = table.remove(self.pendingBatches, 1)
-	local waveDef = batch.waveDef
+	local batch = self.pendingBatches[1]
 	local isBoss = WaveDefinitions:IsBossWave(self.currentWave)
 
-	-- Check teams to spawn for
-	local teams = { DOTA_TEAM_GOODGUYS or 2, DOTA_TEAM_BADGUYS or 3 }
+	if not batch.spawns then
+		batch.spawns, batch.nextSpawn = {}, 1
+		-- Prepare only this batch. Its cursor survives native creation/setup
+		-- failures without rebuilding or replaying already delivered units.
+		local teams = { DOTA_TEAM_GOODGUYS or 2, DOTA_TEAM_BADGUYS or 3 }
 
-	for _, team in ipairs(teams) do
-		local activePlayers = self.wavePlayers[team] or self:GetActivePlayerCount(team)
+		for _, team in ipairs(teams) do
+			local activePlayers = self.wavePlayers[team] or self:GetActivePlayerCount(team)
 
-		if activePlayers > 0 then
-			for _, creepEntry in ipairs(self.spawnPlans[team] or {}) do
-				local unitName = creepEntry.unit_name
-				local bossRewardName = creepEntry.boss_reward_name
-				local countPerPlayer = creepEntry.count_per_player or 1
-				local laneAssignment = creepEntry.lane or "both"
-				local totalToSpawn = creepEntry.count
+			if activePlayers > 0 then
+				for _, creepEntry in ipairs(self.spawnPlans[team] or {}) do
+					local unitName = creepEntry.unit_name
+					local bossRewardName = creepEntry.boss_reward_name
+					local laneAssignment = creepEntry.lane or "both"
+					local totalToSpawn = creepEntry.count
 
-				-- Determine lanes for this creep entry
-				local lanes = {}
-				if isBoss or laneAssignment == "center" then
-					lanes = { "center" }
-				elseif laneAssignment == "left" then
-					lanes = { "left" }
-				elseif laneAssignment == "right" then
-					lanes = { "right" }
-				else
-					-- "both" lanes: split creeps evenly between left and right lanes
-					lanes = { "left", "right" }
-				end
+					-- Determine lanes for this creep entry.
+					local lanes = {}
+					if isBoss or laneAssignment == "center" then
+						lanes = { "center" }
+					elseif laneAssignment == "left" then
+						lanes = { "left" }
+					elseif laneAssignment == "right" then
+						lanes = { "right" }
+					else
+						-- "both" lanes: split evenly between left and right.
+						lanes = { "left", "right" }
+					end
 
-				-- Distribute total units across batches
-				local previous = math.floor(totalToSpawn * (batch.batchIndex - 1) / batch.totalBatches)
-				local unitsThisBatch = math.floor(totalToSpawn * batch.batchIndex / batch.totalBatches) - previous
+					-- Distribute total units across batches.
+					local previous = math.floor(totalToSpawn * (batch.batchIndex - 1) / batch.totalBatches)
+					local unitsThisBatch = math.floor(totalToSpawn * batch.batchIndex / batch.totalBatches) - previous
 
-				for i = 1, unitsThisBatch do
-					local lane = lanes[((previous + i - 1) % #lanes) + 1]
-					self:SpawnCreepEntity(unitName, team, lane, isBoss, activePlayers, bossRewardName)
+					for i = 1, unitsThisBatch do
+						local lane = lanes[((previous + i - 1) % #lanes) + 1]
+						table.insert(batch.spawns, {unitName=unitName, team=team, lane=lane,
+							players=activePlayers, bossRewardName=bossRewardName})
+					end
 				end
 			end
 		end
 	end
+
+	while batch.nextSpawn <= #batch.spawns do
+		local spawn = batch.spawns[batch.nextSpawn]
+		local unit, stage = self:SpawnCreepEntity(spawn.unitName, spawn.team, spawn.lane,
+			isBoss, spawn.players, spawn.bossRewardName)
+		if not unit then
+			if not self.spawnBlocked then
+				Log:Error("wave_manager", "Spawn delivery blocked: wave=%d team=%d lane=%s unit=%s stage=%s",
+					self.currentWave, spawn.team, spawn.lane, spawn.unitName, tostring(stage or "unknown"))
+			end
+			self.spawnBlocked = true
+			self:SyncNetTable()
+			return false
+		end
+		batch.nextSpawn = batch.nextSpawn + 1
+	end
+	if self.spawnBlocked then
+		Log:Info("wave_manager", "Spawn delivery recovered: wave=%d wait_seconds=%.1f", self.currentWave, self.spawnFailureWait)
+	end
+	self.spawnBlocked, self.spawnFailureWait = false, 0
+	table.remove(self.pendingBatches, 1)
 
 	-- Set timer for next batch
 	self.batchSpawnTimer = self.waveBatchInterval or 1
@@ -387,7 +426,7 @@ end
 --------------------------------------------------------------------------------
 function WaveManager:SpawnCreepEntity(unitName, defendingTeam, lane, isBoss, activePlayers, bossRewardName)
 	local spawnLocs = WaveManager.SPAWN_LOCATIONS[defendingTeam]
-	if not spawnLocs then return end
+	if not spawnLocs then return nil, "spawn_location" end
 
 	local spawnPos = spawnLocs[lane] or spawnLocs.left
 	-- Slight random offset to prevent stacking
@@ -397,8 +436,7 @@ function WaveManager:SpawnCreepEntity(unitName, defendingTeam, lane, isBoss, act
 	-- Creeps are on DOTA_TEAM_NEUTRALS (4) so both players and towers can target them
 	local creep = CreateUnitByName(unitName, finalPos, true, nil, nil, DOTA_TEAM_NEUTRALS or 4)
 	if not creep or creep:IsNull() then
-		Log:Error("wave_manager", "Failed to create unit: %s", unitName)
-		return
+		return nil, "create"
 	end
 
 	-- Tag creep metadata
@@ -411,10 +449,9 @@ function WaveManager:SpawnCreepEntity(unitName, defendingTeam, lane, isBoss, act
 	-- hero. Disable the engine's automatic hero respawn before any setup fails.
 	if isBoss then creep:SetRespawnsDisabled(true) end
 	if isBoss and not BossFramework:PrepareBoss(creep, unitName, self.currentWave, defendingTeam) then
-		Log:Error("wave_manager", "Boss setup failed; refusing to spawn an incorrectly configured Boss %s", unitName)
 		creep:ForceKill(false)
 		UTIL_Remove(creep)
-		return nil
+		return nil, "boss_prepare"
 	end
 	Rewards:Configure(creep, unitName, creep.bossRewardName)
 	creep:SetIdleAcquire(true)
@@ -436,10 +473,9 @@ function WaveManager:SpawnCreepEntity(unitName, defendingTeam, lane, isBoss, act
 	-- A Boss without its native roster kit must not enter the live wave as an
 	-- unarmed legacy unit. Register before indexing it as active.
 	if isBoss and not BossFramework:RegisterBoss(creep, creep.bossRewardName or unitName, self.currentWave, activePlayers, defendingTeam) then
-		Log:Error("wave_manager", "Boss registration failed; removing unconfigured Boss %s", unitName)
 		creep:ForceKill(false)
 		UTIL_Remove(creep)
-		return nil
+		return nil, "boss_register"
 	end
 	-- Register active creep
 	self.activeCreeps[defendingTeam][creep:entindex()] = creep

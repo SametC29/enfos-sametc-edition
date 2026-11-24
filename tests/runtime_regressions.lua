@@ -49,7 +49,7 @@ end)
 test('batches conserve exact counts and never spawn for an empty team', function()
  W:Init(); W.currentWave=1
  local count=0; local original=W.SpawnCreepEntity
- W.SpawnCreepEntity=function(_,_,team) assert(team==2); count=count+1 end
+ W.SpawnCreepEntity=function(_,_,team) assert(team==2); count=count+1;return {} end
  local def={creeps={{unit_name='enfos_creep_soldier',count_per_player=2,lane='both'}}}
  W.spawnPlans[2]={{unit_name='enfos_creep_soldier',count=2,lane='both'}}
  for i=1,5 do W.pendingBatches[i]={batchIndex=i,totalBatches=5,waveDef=def} end
@@ -60,7 +60,7 @@ test('multiplayer boss spawns once with player scaling input', function()
  W:Init(); W.currentWave=5
  local count=0;local original=W.SpawnCreepEntity;local players=W.GetActivePlayerCount
  W.GetActivePlayerCount=function(_,team) return team==2 and 5 or 0 end
- W.SpawnCreepEntity=function(_,_,team,lane,boss,active) assert(team==2 and lane=='center' and boss and active==5);count=count+1 end
+ W.SpawnCreepEntity=function(_,_,team,lane,boss,active) assert(team==2 and lane=='center' and boss and active==5);count=count+1;return {} end
  W.pendingBatches={{batchIndex=1,totalBatches=1,waveDef={creeps={{unit_name='enfos_boss_stonebreaker',count_per_player=1}}}}}
  W.spawnPlans[2]={{unit_name='enfos_boss_stonebreaker',count=1,lane='center'}}
  W:SpawnNextBatch(); W.SpawnCreepEntity=original;W.GetActivePlayerCount=players;assert(count==1)
@@ -76,7 +76,7 @@ test('crowded lanes spawn every scheduled unit without population Life damage', 
   for i=1,1000 do W.activeCreeps[2][i]={IsNull=function() return false end,IsAlive=function() return true end} end
   local count=0
   W.SpawnCreepEntity=function(_,_,team,lane,boss)
-   assert(team==2 and not boss and (lane=='left' or lane=='right'));count=count+1
+   assert(team==2 and not boss and (lane=='left' or lane=='right'));count=count+1;return {}
   end
   while #W.pendingBatches>0 do W:SpawnNextBatch() end
   assert(count==(20+2*58)*players)

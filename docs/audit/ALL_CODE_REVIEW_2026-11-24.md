@@ -29,7 +29,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward and final-report ordering repaired; partial Life/leak reading | Spawn failure/delivery, remaining removal/transition and defender-count edges |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; partial Life/leak reading | Remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 follow reward/price/refund and restricted-currency paths | Broader boundary/transaction/reentrancy review and actual native behavior |
@@ -416,3 +416,71 @@ votes, remaining counts and VConsole. Repeat on wave60 and compare report outcom
 against actual deaths. Fresh installed build6993 acceptance is required. This
 source repair does not certify spawn-failure recovery, externally removed/null
 entities' telemetry, reincarnation or every remaining wave/Life lifecycle path.
+
+## A007 — P1: failed creation or Boss setup silently consumes scheduled units
+
+**Cause/impact.** `SpawnNextBatch` removed a batch before attempting its units
+and ignored `SpawnCreepEntity`'s returned handle. Native creation returningnil/
+null, or Boss prepare/register rejecting the entity, consumed that unit's only
+delivery attempt. The final batch still emitted `SpawningFinished`, leaving the
+authored spawn count short; an absent Boss could become an empty cleared wave.
+A transient failure and a permanent invalid native kit were indistinguishable
+from successful delivery to the scheduler. The existing deadline could then
+discard the remaining scheduled work as well.
+
+Five actual-Lua tests failed before repair, each for the intended source defect:
+`%TEMP%/enfos-spawn-recovery-before-2026-11-24.log`. They inject native creation
+failure, a partially delivered batch, deadline expiry and the two existing Boss
+rejection boundaries. This is controlled source/fault evidence, not a claim that
+these faults have been observed at a specific incidence in installed Dota6993.
+
+**Repair.** The existing batch now owns a finite descriptor list and next-spawn
+cursor. Only that batch is materialized, with frozen team/player/lane/Boss reward
+inputs. A successful handle advances the cursor; failure retains it and the
+batch. The existing0.5s thinker retries from the failed position, retaining the
+combat deadline until delivery recovers. Pause and native/Life terminal guards
+run before retry. Previously created units remain active normally, including
+their combat/leaks; there is no population cap, Life charge or forced cleanup.
+Failed Boss entities are still killed/removed with respawns disabled before
+retry, and do not enter active/reward/report registration. Boss kits themselves
+are KEEP; no abilities, modifiers, native training or resources were changed.
+
+The queue does not grow while blocked and successful units are not replayed,
+including a Boss already delivered to the other team. `SpawningFinished` is sent
+only after the last successful delivery. Recovery state resets at match/wave
+initialization. Each interrupted retry also publishes its successfully delivered
+units to the existing HUD state; a second failure cannot leave stale counts.
+Logging identifies wave/team/lane/unit/failure stage initially,
+then reports a persistent block every30game-time seconds and recovery once;
+underlying native kit diagnostics retain their own logging. A permanent error
+remains blocked until its actual cause is resolved: it is not silently skipped
+or converted into an automatic result. This is an exceptional spawn-failure
+wait, consistent with the existing resource gate, not a living-enemy clear gate.
+`waveSpawnVersion=wave-spawn-delivery-2026-11-24-1` distinguishes new snapshots.
+
+Existing runtime/resource/report fixtures previously returnednil even when
+simulating a successful spawn. They now return a truthy handle placeholder;
+their original count, resource-gate and report assertions remain. The new
+`tools/tests/wave_spawn_recovery.test.mjs` is part of top-level checks. Its8tests
+pass: real creation/report/AI entry paths, partial native batches, Boss rejection
+cleanup/recovery, opposing-team Boss preservation, pause/post-game, reset,
+bounded retained descriptors and logging, frozen lanes/player counts, plus120
+late-failure cases across all60waves at1v1/5v5. Final focused log:
+`%TEMP%/enfos-spawn-recovery-matrix-2026-11-24.log`. The earlier combined14tests
+also pass: `%TEMP%/enfos-spawn-recovery-after-2026-11-24.log`.
+Final full checks pass with exit0/zero failures after all runtime and test edits,
+including repeated-interruption HUD assertions and the120-case matrix:
+`%TEMP%/enfos-all-code-audit-2026-11-24-spawn-recovery-final.log`.
+There are no UI/localization/asset changes.
+
+**Research and remaining gates.** Installed MCP confirms server
+`CreateUnitByName`'s current arguments and handle result; it cautions about mass
+synchronous creation. Existing batches and the one failed position remain
+bounded; no global unit scan, new thinker or simultaneous retry job was added.
+The current [ModDota API](https://docs.moddota.com/lua_server/) was consulted;
+Valve's CreateUnitByName page returned403. Reference-library `spawn retry`
+search found no matching implementation; no external code/assets were copied.
+Owner Dota fault/recovery and VConsole acceptance remain pending, particularly
+native Boss allocation/removal, any death-event side effects of rejected heroes,
+pause/reconnect presentation and retry cost under crowded lanes. The source
+tests do not certify these engine behaviors or every remaining lifecycle path.

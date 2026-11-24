@@ -25,6 +25,9 @@ Assert:
 - all referenced active creep/Boss IDs valid; no retired Elite IDs or scheduler hooks remain,
 - threat budget sane,
 - no impossible spawn.
+- creation/setup failure retains undelivered batch work, pauses its combat
+  deadline, resumes without duplicate units and never reports a false delivery;
+  cover both teams, partial batches, pause/post-game and match reinitialization.
 
 ## 3. Hero validator
 Assert:

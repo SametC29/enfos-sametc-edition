@@ -24,7 +24,7 @@ wave:StartWave(1)
 local entry=report.teams[2].waves[1]
 assert(entry and entry.planned==20)
 local original=wave.SpawnCreepEntity
-wave.SpawnCreepEntity=function() end
+wave.SpawnCreepEntity=function() return {} end
 while #wave.pendingBatches>0 do wave:SpawnNextBatch() end
 wave.SpawnCreepEntity=original
 assert(entry.spawning_finished==1,'last batch must mark delivery as finished')

@@ -227,6 +227,16 @@ converts them to Life damage. Temporary summon limits remain independent.
 Physical leaks are resolved exactly once. Boss-only transitions remain below.
 Profile crowded lanes in the engine before release.
 
+Spawn-delivery recovery (2026-11-24): only the current timed batch materializes
+its pending descriptors and cursor. A failed native create or rejected Boss
+prepare/register retains that cursor; later attempts never replay successful
+units. The existing0.5s wave thinker retries the failed position, respecting
+pause/terminal guards. The wave combat deadline waits for undelivered work,
+as it already waits for native Boss resources; ordinary living survivors still
+do not delay scheduled transitions. Persistent failure remains a logged blocked
+delivery, not a fake completed wave or Life penalty. Match snapshots record
+`waveSpawnVersion`. Native fault/recovery and performance acceptance remain open.
+
 ## 9. Boss transition
 
 Before Boss, stop scheduling the prior wave and show the transition timer.
