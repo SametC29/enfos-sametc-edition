@@ -9,6 +9,7 @@
 
 require("lib/log")
 local WaveDefinitions = require("waves/wave_definitions")
+local Boons = require("boons/boon_manager")
 local RandomFloat = _G.RandomFloat or function(a, b) return a + math.random() * (b - a) end
 
 local SpellbringerService = {}
@@ -242,6 +243,23 @@ function SpellbringerService:GetCooldownRemaining(playerID, abilityName)
 	return math.max(0, state.cooldowns[abilityName] or 0)
 end
 
+function SpellbringerService:GetManaCost(playerID, abilityName)
+	local def = self.ABILITY_DEFS[abilityName]
+	if not def then return nil end
+	local team = PlayerResource:IsValidPlayerID(playerID) and PlayerResource:GetTeam(playerID)
+	return math.max(0, def.cost - Boons:GetBonus(team, "efficient_invocation"))
+end
+
+function SpellbringerService:RefreshTeam(team)
+	if not self.playerState then return end
+	self:UpdateNormalization()
+	for id in pairs(self.playerState) do
+		if PlayerResource:IsValidPlayerID(id) and PlayerResource:GetTeam(id) == team then
+			self:SyncNetTable(id)
+		end
+	end
+end
+
 --------------------------------------------------------------------------------
 -- Unequal-Team / Abandonment Normalization
 -- Adjusts passive regen if active player counts differ between Radiant and Dire
@@ -263,11 +281,22 @@ function SpellbringerService:UpdateNormalization()
 		local team = PlayerResource:IsValidPlayerID(id) and PlayerResource:GetTeam(id) or 2
 		local own = team == 2 and radiantCount or direCount
 		local opp = team == 2 and direCount or radiantCount
+		local maxMana = math.max(1, self.DEFAULT_MAX_MANA + Boons:GetBonus(team, "deep_reservoir")
+			- Boons:GetBonus(team, "arcane_pact", "maxManaPenalty"))
+		local baseRegen = self.DEFAULT_REGEN + Boons:GetBonus(team, "mana_spring")
+			+ Boons:GetBonus(team, "arcane_pact", "manaRegenBonus")
+		local regen = baseRegen
 		if own > 0 and opp > 0 and own ~= opp then
 			-- Scale regen proportionally to compensate smaller team's spell output
-			state.regen = state.base_regen * (opp / own)
-		else
-			state.regen = state.base_regen
+			regen = baseRegen * (opp / own)
+		end
+		local reduction = Boons:GetBonus(team, "efficient_invocation")
+		if state.max_mana ~= maxMana or state.base_regen ~= baseRegen or state.regen ~= regen
+			or state.cost_reduction ~= reduction or state.mana > maxMana then
+			state.max_mana, state.base_regen, state.regen = maxMana, baseRegen, regen
+			state.cost_reduction = reduction
+			state.mana = math.min(state.mana, maxMana)
+			self:SyncNetTable(id)
 		end
 	end
 end
@@ -289,6 +318,8 @@ function SpellbringerService:OnThink(dt)
 	if GameRules and GameRules.IsGamePaused and GameRules:IsGamePaused() then
 		return self.THINK_INTERVAL
 	end
+	-- Connected-team counts can change after every player has been registered.
+	self:UpdateNormalization()
 
 	for playerID, state in pairs(self.playerState) do
 		local dirty = false
@@ -328,12 +359,15 @@ function SpellbringerService:SyncNetTable(playerID)
 	for k, v in pairs(state.cooldowns) do
 		if v > 0 then cdTable[k] = math.floor(v * 10) / 10 end
 	end
+	local costs = {}
+	for _, name in ipairs(self.ORDERED_ABILITIES) do costs[name] = self:GetManaCost(playerID, name) end
 
 	CustomNetTables:SetTableValue("spellbringer_state", tostring(playerID), {
 		mana = math.floor(state.mana),
 		max_mana = math.floor(state.max_mana),
 		regen = math.floor(state.regen * 10) / 10,
 		cooldowns = cdTable,
+		costs = costs,
 		is_coop = self.isCoop and 1 or 0,
 	})
 end
@@ -368,7 +402,7 @@ function SpellbringerService:CanCast(playerID, abilityName, targetPos)
 	end
 
 	-- Mana check
-	if state.mana < def.cost then
+	if state.mana < self:GetManaCost(playerID, abilityName) then
 		return false, "INSUFFICIENT_MANA"
 	end
 
@@ -428,11 +462,12 @@ function SpellbringerService:CastSpell(playerID, abilityName, targetPos, targetE
 
 	local def = self.ABILITY_DEFS[abilityName]
 	local state = self:EnsurePlayer(playerID)
+	local manaCost = self:GetManaCost(playerID, abilityName)
 	local casterTeam = PlayerResource and PlayerResource:IsValidPlayerID(playerID) and PlayerResource:GetTeam(playerID) or 2
 	local opponentTeam = (casterTeam == (DOTA_TEAM_GOODGUYS or 2)) and (DOTA_TEAM_BADGUYS or 3) or (DOTA_TEAM_GOODGUYS or 2)
 
 	-- Deduct mana and set cooldown
-	state.mana = state.mana - def.cost
+	state.mana = state.mana - manaCost
 	state.cooldowns[abilityName] = def.cooldown
 	self:SyncNetTable(playerID)
 
@@ -457,7 +492,7 @@ function SpellbringerService:CastSpell(playerID, abilityName, targetPos, targetE
 	end
 
 	if not ok then
-		state.mana=math.min(state.max_mana,state.mana+def.cost)
+		state.mana=math.min(state.max_mana,state.mana+manaCost)
 		state.cooldowns[abilityName]=nil
 		self:SyncNetTable(playerID)
 		return false,"CAST_FAILED"

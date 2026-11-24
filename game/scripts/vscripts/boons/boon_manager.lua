@@ -15,6 +15,7 @@ BoonManager.__index = BoonManager
 BoonManager.VOTE_DURATION = 10.0 -- 10 seconds voting window
 BoonManager.DEFAULT_MAX_STACKS = 3
 BoonManager.ECONOMY_EFFECTS_VERSION = "boon-economy-2026-11-24-2"
+BoonManager.SPELLBRINGER_EFFECTS_VERSION = "spellbringer-boons-2026-11-24-1"
 
 -- Registry of 24 Authored Boons + 3 Pacts (docs/GAME_DESIGN_MASTER.md § 24)
 BoonManager.DEFINITIONS = {
@@ -98,9 +99,10 @@ function BoonManager:GetStackCount(team, boonId)
 	return self.teamStacks[team][boonId] or 0
 end
 
-function BoonManager:GetBonus(team, boonId)
+function BoonManager:GetBonus(team, boonId, field)
 	local def = self.LOOKUP[boonId]
-	return def and def.bonus and self:GetStackCount(team, boonId) * def.bonus or 0
+	local value = def and def[field or "bonus"]
+	return value and self:GetStackCount(team, boonId) * value or 0
 end
 
 function BoonManager:HasBoon(team, boonId)
@@ -371,6 +373,11 @@ function BoonManager:ApplyBoon(team, boonId, waveNumber)
 				self.economyManager:SyncNetTable(id)
 			end
 		end
+	end
+	if (boonId == "mana_spring" or boonId == "deep_reservoir"
+		or boonId == "efficient_invocation" or boonId == "arcane_pact")
+		and self.spellbringerService and self.spellbringerService.RefreshTeam then
+		self.spellbringerService:RefreshTeam(team)
 	end
 
 	Log:Info("boon_manager", "APPLIED: Team %d gained [%s] (Stacks: %d/%d)",

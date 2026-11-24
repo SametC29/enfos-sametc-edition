@@ -1,5 +1,40 @@
 # Spellbringer eight-ability review — 2026-10-02
 
+## 2026-11-24 whole-code follow-up: mana Boon integration contract
+
+Pre-mutation source reading identifies four missing budget effects: Mana Spring
+adds1regen/stack; Deep Reservoir adds40maximum mana/stack; Efficient Invocation
+subtracts10flat mana/stack; Arcane Pact adds4regen and subtracts50maximum mana.
+All four authored locales and Boon definitions agree. `base_regen` currently
+contains only2.5, `max_mana` only200, casting/refund uses static `def.cost`, and
+the HUD consumes global static cost metadata. None reads these selected Boons.
+Existing normalization updates only when a player is first registered; a later
+disconnect can leave old regen multipliers.
+
+Classification before implementation: KEEP all eight original cast/effect/target/
+resource identities. TUNE only the shared mana budget and per-player cost view to
+complete existing authored Boons; no hero ability, modifier, precache, VFX/SFX or
+summon count changes. Apply selected regen bonuses to the existing base before
+the existing connected-team ratio. Maximum increases do not refill current mana;
+decreases clamp it. Repeated refresh/reconnect must not compound any value.
+Validate, charge, refund and UI must use the same effective cost, including0;
+refund uses the amount actually paid even if a Boon changes during execution.
+Arcane Pact's benefit and penalty form one unit. Effective costs remain server
+truth and do not mutate the shared definitions or global metadata.
+
+Installed build now6993 / SourceRevision11269454 (Nov23). This differs from
+earlier native source snapshots and requires contextual native revalidation in
+later hero/item audits. This budget unit introduces no native skill assumption.
+Actual engine acceptance stays pending owner testing.
+
+Post-implementation source state: this four-effect mana contract is integrated;
+the existing0.5s thinker now observes changed connected-team counts. Six focused
+Lua/JS regressions and final full checks pass with zero failures. Per-player
+net-table costs drive the mirrored UI, including cost0; static definitions and
+all eight effects/resources/counts remain unchanged. A004 in the
+[whole-code review](ALL_CODE_REVIEW_2026-11-24.md) records before/after and compiler
+evidence. Owner Dota, rendered costs, reconnect and VConsole remain pending.
+
 SOURCE_REVIEW: reviewed all eight service/UI paths; October 4 direct-motor comparison isolated reinforcement movement to the ordinary order path.
 AUTOMATED_VALIDATION: recorded below after checks. OWNER_RUNTIME: movement repair and full eight-spell presentation PENDING.
 Result: PARTIAL / IMPLEMENTED BUT NOT ENGINE-VERIFIED.

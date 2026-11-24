@@ -47,7 +47,13 @@ function StartSpellAreaPreview() {
 var pointerOverSpell = false;
 function SpellDefinition(name) {
     var metadata = CustomNetTables.GetTableValue("spellbringer_meta", "abilities") || {};
-    return metadata[name] || { cost: SPELL_COSTS[name] || 0 };
+    var base = metadata[name] || { cost: SPELL_COSTS[name] || 0 };
+    var state = CustomNetTables.GetTableValue("spellbringer_state", String(Players.GetLocalPlayer()));
+    if (!state || !state.costs || state.costs[name] === undefined) return base;
+    var result = {};
+    for (var key in base) result[key] = base[key];
+    result.cost = state.costs[name];
+    return result;
 }
 function CancelSpellTarget() {
     targetGeneration++;

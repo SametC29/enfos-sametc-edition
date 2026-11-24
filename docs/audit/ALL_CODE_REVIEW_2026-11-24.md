@@ -34,7 +34,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Boon/Pact voting | A001 repaired; A002 four economy effects integrated | Post-game lifecycle, empty pools, remaining advertised effects |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 follow reward/price/refund and restricted-currency paths | Broader boundary/transaction/reentrancy review and actual native behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | Prior audit read; baseline checks | Re-read all current ownership, rollback, inventory/charge and exploit boundaries |
-| Spellbringer service, diagnostics, summons and manual orders | Baseline checks only | All8 spells, authority, targeting, modes, cleanup and live behavior |
+| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | Initial source reading | Phase transitions, identity, acknowledgements, selection failure and reconnect |
 | Match level50,49 points, free passive and hidden talents | Baseline checks only | Full initialization/restore/point flow and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | Discovery only in this new goal | Read each dossier/guideline, classify changes, native/resource/lifetime review |
@@ -250,3 +250,72 @@ The five economy Boons and existing Emergency Seal are now integrated; remaining
 combat/utility/Spellbringer/Pact effect paths and vote post-game cleanup remain
 open. This unit does not establish completion of all27Boon/Pact effects or the
 whole-code review. No Workshop publication or remote Git push was performed.
+
+## A004 — P1: Spellbringer budget Boons/Pact were not applied
+
+Direct reading of the service's registration, normalization, tick, synchronization,
+validation, charge/refund and HUD paths confirmed that Mana Spring, Deep
+Reservoir, Efficient Invocation and Arcane Pact were not consumed. All four
+locales agree with the current registry:1regen/stack,40max mana/stack,10flat cost
+reduction/stack, and Pact4regen with50max-mana penalty. Previous normalization
+ran only when a state was first registered, so later connection changes could
+leave stale ratios. The pre-mutation contract/classification is in the existing
+[Spellbringer review](SPELLBRINGER_REVIEW_2026-10-02.md).
+
+The actual-Lua/JS regression suite failed all6cases before implementation:
+`%TEMP%/enfos-spellbringer-boons-before-2026-11-24.log`. Source repair now:
+
+- Refreshes selected team mana cap, regen and discount immediately, with future
+  registrations deriving the same values. Cap increases do not refill current
+  mana; penalties clamp it. Repeat refresh/reconnect does not compound bonuses
+  or recreate current mana/cooldowns.
+- Adds regen bonuses to the existing base before the existing connected-team
+  ratio, updating the ratio in the existing0.5s thinker. This scans the bounded
+  player slots, not world units. Pause and terminal-state tick guards remain.
+- Uses one server effective-cost query for validation, charge and per-player
+  net-table costs. Failed execution refunds the amount actually paid even when
+  a new discount is selected during the handler. Cooldown and target rules remain.
+- Makes HUD buttons, targeting checks and tooltip cost use the same player cost,
+  including zero-cost Reveal at3stacks. Shared definitions/global metadata remain
+  unchanged. Arcane Pact's benefit and penalty are integrated together.
+- Adds `boonSpellbringerVersion=spellbringer-boons-2026-11-24-1` to the match
+  snapshot, keeping new effect cohorts distinct without loading the effect
+  service from the pure snapshot module.
+
+The6focused tests pass: all0..3ranks, existing/late/opposing players, immutable
+base costs for all8spells, zero-cost Reveal, paid-cost refund across discount
+change, both Pact sides combined with Spring/Reservoir, connection changes,
+unchanged mana/cooldowns on refresh, pause/post-game tick guards and HUD targeting/
+tooltip behavior. Log: `%TEMP%/enfos-spellbringer-boons-after-2026-11-24.log`.
+The new suite is part of the top-level checks.
+
+Full `npm run check` passed with exit0/zero failures after final source and test
+changes: `%TEMP%/enfos-all-code-audit-2026-11-24-spellbringer-boons.log`.
+Only the changed Panorama JS was compiled:1compiled,0failed, with the generic
+`Leaked KeyValues blocks:164` shutdown diagnostic recorded separately:
+`%TEMP%/enfos-spellbringer-boons-ui-compile-2026-11-24.log`.
+
+Installed Dota is now6993 / SourceRevision11269454 / Nov23, superseding the6989
+build used by earlier hero snapshots. `verify_models.mjs` passes against6993 for
+all303ability icons and318literal runtime resources:
+`%TEMP%/enfos-build6993-resource-audit-2026-11-24.log`. This is existence evidence,
+not native behavior revalidation of56heroes. Contextual native/item compatibility
+review at the new build remains open.
+MCP confirms `IsGamePaused` is a server bool API; the current
+[ModDota server API](https://docs.moddota.com/lua_server/) was consulted. Library
+`mana_regen` search returned Pathfinders KV identifiers, not a reusable independent
+mana service. No external code/assets or new native ability API was imported.
+
+Owner Dota acceptance remains pending: acquire each Boon/Pact and inspect the
+separate mana bar, costs/tooltips, failed effects, pause, disconnection/reconnect
+and VConsole. All eight original spell effects, native resources and summon
+counts are preserved. This unit does not certify the remaining Spellbringer
+effects or all27Boon/Pact implementations. Boon terminal cleanup is a separate
+open lifecycle defect, not solved by the service's tick guard.
+
+### Reinforcement Mastery count conflict
+
+Current spell and main constraint specify5allies, while the Mastery definition
+and all four locale descriptions say+2 (the older design list says+1). The source
+still summons5; the owner was asked to choose5baseline/7with Mastery or retain5
+and define a different Boon effect. No count change is made without that answer.
