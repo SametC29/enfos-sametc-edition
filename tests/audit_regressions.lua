@@ -17,11 +17,14 @@ DOTA_CONNECTION_STATE_CONNECTED=2;DOTA_ABILITY_TYPE_ULTIMATE=1
 DOTA_DAMAGE_FLAG_REFLECTION=16;DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION=1024
 bit={band=function(a,b) return math.floor(a/b)%2==1 and b or 0 end}
 local phase=2
+function Time() return 0 end
+local setupSelected={}
 local players={[0]=2,[1]=2,[2]=3,[11]=2}
 PlayerResource={heroes={},IsValidPlayerID=function(_,id) return players[id]~=nil end,
  GetTeam=function(_,id) return players[id] end,GetConnectionState=function() return 2 end,
  GetSelectedHeroEntity=function(self,id) return self.heroes[id] end,
- GetPlayer=function(_,id) return {id=id,SetSelectedHero=function() end} end}
+ GetSelectedHeroName=function(_,id) return setupSelected[id] or '' end,
+ GetPlayer=function(_,id) return {id=id,SetSelectedHero=function(_,hero) setupSelected[id]=hero end} end}
 GameRules={State_Get=function() return phase end,IsGamePaused=function() return false end,
  GetGameModeEntity=function() return {SetContextThink=function() end} end,
  PlayerHasCustomGameHostPrivileges=function(_,p) return p.id==0 end}

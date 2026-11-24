@@ -17,6 +17,9 @@ EnfosSetupManager.DIFFICULTIES = {
 
 -- One authoritative roster shared with Aghanim and validation.
 EnfosSetupManager.HERO_ROSTER = require("heroes/roster")
+EnfosSetupManager.PICK_ACK_TIMEOUT = 2.0
+local HERO_IDS = {}
+for _, hero in ipairs(EnfosSetupManager.HERO_ROSTER) do HERO_IDS[hero.id] = true end
 
 function EnfosSetupManager:Init(waveManager)
 	self.waveManager = waveManager
@@ -25,16 +28,20 @@ function EnfosSetupManager:Init(waveManager)
 	self.heroSelectionRemainingTime = 90.0
 	self.isSetupComplete = false
 	self.playerPicks = {}
+	self.pendingPicks = {}
 	self.teamPicks = {
 		[DOTA_TEAM_GOODGUYS or 2] = {},
 		[DOTA_TEAM_BADGUYS or 3] = {},
 	}
-	self.listenersRegistered = false
 
 	self:RegisterListeners()
 	GameRules:GetGameModeEntity():SetContextThink("EnfosSetupState", function()
 		local state=GameRules:State_Get()
-		if state>DOTA_GAMERULES_STATE_HERO_SELECTION then return nil end
+		if state>DOTA_GAMERULES_STATE_HERO_SELECTION then
+			self.heroSelectionRemainingTime=0
+			self:BroadcastHeroSelectionState()
+			return nil
+		end
 		if state==DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP and not self.isSetupComplete then
 			self.setupRemainingTime = math.max(0, self.setupRemainingTime - 1)
 			if self.setupRemainingTime <= 0 then
@@ -45,7 +52,7 @@ function EnfosSetupManager:Init(waveManager)
 				self:BroadcastSetupState()
 				Log:Info("setup_manager", "Setup countdown expired; starting the game with difficulty %s", self.selectedDifficulty)
 				if GameRules and GameRules.FinishCustomGameSetup then GameRules:FinishCustomGameSetup() end
-				return nil
+				return 1 -- Keep the existing thinker for hero-selection updates.
 			end
 			self:BroadcastSetupState()
 		end
@@ -69,6 +76,10 @@ end
 function EnfosSetupManager:RegisterListeners()
 	if self.listenersRegistered then return end
 	self.listenersRegistered = true
+	-- Query native state rather than trusting event payload hero/player indices.
+	if ListenToGameEvent then
+		ListenToGameEvent("dota_player_pick_hero", function() self:BroadcastHeroSelectionState() end, nil)
+	end
 
 	if CustomGameEventManager and CustomGameEventManager.RegisterListener then
 		CustomGameEventManager:RegisterListener("enfos_setup_set_difficulty", function(_, event)
@@ -87,6 +98,38 @@ function EnfosSetupManager:RegisterListeners()
 			self:OnLockInHero(event)
 		end)
 	end
+end
+
+-- A void SetSelectedHero call is a request. Only native selected-name state
+-- acknowledges it; no spawned hero entity is required during selection.
+function EnfosSetupManager:ReconcileHeroSelections()
+	local teams = { [2] = {}, [3] = {} }
+	local now = Time()
+	local selecting = GameRules:State_Get() == DOTA_GAMERULES_STATE_HERO_SELECTION
+	for id=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
+		local team = self:ValidPlayer(id) and PlayerResource:GetTeam(id)
+		if team == 2 or team == 3 then
+			local name = PlayerResource.GetSelectedHeroName and PlayerResource:GetSelectedHeroName(id)
+			if type(name) == "string" and name ~= "" then
+				if HERO_IDS[name] and self.playerPicks[id] ~= name then
+					Log:Info("setup_manager", "Native hero confirmed: player=%d team=%d hero=%s", id, team, name)
+				end
+				self.playerPicks[id] = HERO_IDS[name] and name or nil
+				self.pendingPicks[id] = nil
+			end
+			local pending = self.pendingPicks[id]
+			if pending and (not selecting or pending.team ~= team or now >= pending.deadline) then
+				self.pendingPicks[id] = nil
+				Log:Warn("setup_manager", "Unconfirmed hero request released: player=%d hero=%s", id, pending.hero)
+			end
+			-- An empty query on reconnect does not revoke a previously observed pick.
+			local confirmed = self.playerPicks[id]
+			if confirmed then teams[team][confirmed] = true end
+		else
+			self.playerPicks[id], self.pendingPicks[id] = nil, nil
+		end
+	end
+	self.teamPicks = teams
 end
 
 function EnfosSetupManager:ValidPlayer(id)
@@ -187,7 +230,8 @@ function EnfosSetupManager:OnLockInHero(event)
 		Log:Warn("setup_manager", "Hero request rejected: invalid player or phase")
 		return false
 	end
-	if self.playerPicks[playerId] then return false end
+	self:ReconcileHeroSelections()
+	if self.playerPicks[playerId] or self.pendingPicks[playerId] then return false end
 	local heroName = tostring(event.hero_name)
 
 	-- Verify hero is in roster
@@ -211,23 +255,24 @@ function EnfosSetupManager:OnLockInHero(event)
 		Log:Warn("setup_manager", "Same team duplicate hero rejected: %s for team %d", heroName, team)
 		return
 	end
+	for _, request in pairs(self.pendingPicks) do
+		if request.team == team and request.hero == heroName then return false end
+	end
 
-	-- Lock in
-	self.playerPicks[playerId] = heroName
-	if not self.teamPicks[team] then self.teamPicks[team] = {} end
-	self.teamPicks[team][heroName] = true
-
-	Log:Info("setup_manager", "Player %d [Team %d] locked in hero: %s", playerId, team, heroName)
-
-	-- Assign in engine if possible
-	if PlayerResource and PlayerResource.GetPlayer then
-		local player = PlayerResource:GetPlayer(playerId)
-		if player and player.SetSelectedHero then
-			player:SetSelectedHero(heroName)
-		end
+	local player = PlayerResource.GetPlayer and PlayerResource:GetPlayer(playerId)
+	if not player or (player.IsNull and player:IsNull()) or not player.SetSelectedHero then return false end
+	-- Reserve before the native call: it may emit a synchronous event or cause
+	-- another request to reenter. Failed/unacknowledged calls cannot lock the UI.
+	local request = {hero=heroName, team=team, deadline=Time()+self.PICK_ACK_TIMEOUT}
+	self.pendingPicks[playerId] = request
+	local ok, err = pcall(player.SetSelectedHero, player, heroName)
+	if not ok then
+		if self.pendingPicks[playerId] == request then self.pendingPicks[playerId] = nil end
+		Log:Warn("setup_manager", "Native hero request failed: player=%d hero=%s error=%s", playerId, heroName, tostring(err))
 	end
 
 	self:BroadcastHeroSelectionState()
+	return self.playerPicks[playerId] == heroName or (ok and self.pendingPicks[playerId] == request)
 end
 
 function EnfosSetupManager:BroadcastSetupState()
@@ -256,6 +301,7 @@ function EnfosSetupManager:BroadcastSetupState()
 end
 
 function EnfosSetupManager:BroadcastHeroSelectionState()
+	self:ReconcileHeroSelections()
 	local picksData = {}
 	for pid, h in pairs(self.playerPicks) do
 		picksData[tostring(pid)] = h

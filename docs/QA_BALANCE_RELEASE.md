@@ -189,6 +189,9 @@ After major Dota update verify:
 - courier,
 - normal shop flow,
 - hero selection,
+- failed/delayed native hero-selection acknowledgement, same-team pending
+  reservation vs opposing-team availability, automatic setup expiry, native
+  timeout picks, reconnect state and one-time listener registration,
 - TP,
 - relevant API/events/modifiers.
 

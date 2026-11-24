@@ -443,6 +443,10 @@ check('match summary and terminal-event regressions', () => {
   const result = spawnSync(process.execPath, ['--test', 'tools/tests/match_report.test.mjs', 'tools/tests/match_balance_report.test.mjs', 'tools/tests/wave_control.test.mjs', 'tools/tests/wave_death_rewards.test.mjs', 'tools/tests/wave_spawn_recovery.test.mjs'], {encoding: 'utf8'});
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
+check('native hero selection acknowledgement and setup lifetime', () => {
+ const result=spawnSync(process.execPath,['--test','tools/tests/hero_selection_ack.test.mjs'],{encoding:'utf8'});
+ if(result.status!==0)throw Error(result.stderr||result.stdout);
+});
 check('match hero level progression',()=>{
  const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','tests/match_levels.lua'],{cwd:root,encoding:'utf8'});
  if(r.status!==0||r.stderr||!r.stdout.includes('Match hero level progression tests passed'))throw Error(r.stderr||r.stdout);

@@ -277,6 +277,19 @@ Reconnect must not duplicate:
 - skill points,
 - rewards.
 
+Hero selection acknowledgement (2026-11-24): `SetSelectedHero` is a void native
+request, not a confirmation. The existing setup service publishes a locked pick
+only after observing a roster name through `GetSelectedHeroName`. Its existing
+selection thinker and the native `dota_player_pick_hero` event reconcile actual
+picks, including native timeout choices; they do not instantiate/replace heroes.
+Unacknowledged requests reserve that hero for their team for2server-time seconds,
+matching the existing UI retry interval. Missing controllers, thrown calls,
+expiry, team changes and phase exit release pending reservations. A previously
+confirmed pick survives a temporary empty query. Reinitialization rebuilds from
+native names and does not register duplicate input/native listeners. Automatic
+setup expiry retains the thinker through the final selection snapshot. Actual
+native acknowledgement latency and duplicate arbitration remain owner Dota gates.
+
 ## 12. Localization namespaces
 
 Suggested:

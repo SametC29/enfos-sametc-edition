@@ -35,7 +35,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 follow reward/price/refund and restricted-currency paths | Broader boundary/transaction/reentrancy review and actual native behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | Prior audit read; baseline checks | Re-read all current ownership, rollback, inventory/charge and exploit boundaries |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
-| Setup, teams, difficulty and hero selection | Initial source reading | Phase transitions, identity, acknowledgements, selection failure and reconnect |
+| Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Baseline checks only | Full initialization/restore/point flow and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | Discovery only in this new goal | Read each dossier/guideline, classify changes, native/resource/lifetime review |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
@@ -484,3 +484,79 @@ Owner Dota fault/recovery and VConsole acceptance remain pending, particularly
 native Boss allocation/removal, any death-event side effects of rejected heroes,
 pause/reconnect presentation and retry cost under crowded lanes. The source
 tests do not certify these engine behaviors or every remaining lifecycle path.
+
+## A008 — P1: hero selection publishes success before native acknowledgement
+
+**Cause/impact.** `OnLockInHero` wrote the permanent player/team pick maps before
+checking for a player controller or invoking `SetSelectedHero`. A missing
+controller/method still broadcast a confirmed pick; a thrown native call left
+the internal lock in place. A void call that did nothing was indistinguishable
+from actual native selection. The UI correctly trusted the server snapshot, so
+its existing retry path could not recover from that fake acknowledgement.
+Native/autopick selections had no observation path into those maps. Two linked
+lifetime defects compounded this: automatic setup expiry stopped the existing
+thinker before selection, and repeated `Init` reset the listener guard, creating
+another set of input listeners.
+
+**Evidence.** Seven of8initial tests failed before source repair (the56-hero
+immediate-selection case already passed):
+`%TEMP%/enfos-selection-ack-before-2026-11-24.log`. They cover missing/throwing
+controllers, delayed native state, stale reservations, reentrant requests,
+unobserved native choices, automatic countdown termination and repeated Init.
+This is production-module mock evidence, not a native Dota selection POC.
+
+**Repair.** The existing setup service now separates pending requests from
+confirmed picks. Only roster names observed through native
+`GetSelectedHeroName` become published picks; no hero entity is required during
+selection. A request reserves its team/hero before the void setter call, covering
+synchronous native events and reentrant competing requests. Missing controllers
+or methods and raised calls cannot create a fake lock. Pending reservations
+expire after2server-time seconds, matching the existing client retry interval;
+team/phase changes also release them. Native acceptance observed before a setter
+subsequently raises still wins, because the query is authoritative.
+
+The existing1s setup thinker and one native `dota_player_pick_hero` listener
+reconcile observed names, including timeout/native choices, and rebuild team
+availability. Event payload identity/names are not trusted as confirmation.
+Temporary empty native queries retain previously confirmed picks. Automatic
+setup expiry keeps the thinker alive and the next phase receives a final
+snapshot before it stops. Listener registration persists across state
+reinitialization; new state rebuilds from native names. There is no replacement
+hero, extra thinker, profile, level/point/item mutation, new UI text or resource.
+Existing roster, host/team guards and the client pending/retry protocol remain.
+
+`tools/tests/hero_selection_ack.test.mjs` adds9tests, including all56names,
+delayed native event/query confirmation, missing/throwing calls, accepted-then-
+throwing calls, reentrancy, opposing-team availability, expiry/late native state,
+autopick/reconnect, automatic phase snapshots and listener deduplication. The
+first8new plus8existing UI tests pass (16combined):
+`%TEMP%/enfos-selection-ack-after-2026-11-24.log`; the additional accepted-then-
+error case is included in top-level checks. Legacy fixtures now simulate an
+actual native selected-name mutation instead of a no-op setter. Their team
+query also keeps other players' teams stable when testing an opposing pick.
+The46Lua behavior and23audit tests pass in their focused logs:
+`%TEMP%/enfos-selection-legacy-run-2026-11-24.log` and
+`%TEMP%/enfos-selection-legacy-audit-2026-11-24.log`.
+Final full `npm run check` passes with exit0/zero failed checks, including all9
+new tests: `%TEMP%/enfos-all-code-audit-2026-11-24-selection-ack.log`.
+No Panorama/resource compilation is required for these server/test changes.
+
+**Research.** Current MCP API confirms `CDOTAPlayerController:SetSelectedHero`
+returnsnil, `CDOTA_PlayerResource:GetSelectedHeroName` returnsstring,
+`GetSelectedHeroEntity` may benil, `Time()` returnsserver time, and
+`GetStateTransitionTime` reports remaining transition time. Installed build6993
+`resource/game.gameevents` contains `dota_player_pick_hero`; the implementation
+does not assume its `player` field is a PlayerID. The current
+[ModDota API](https://docs.moddota.com/lua_server/) was consulted; the Valve setter
+page was inaccessible. Reference-library searches for `SetSelectedHero` and
+`dota_player_pick_hero` found no matches. No external code or assets were copied.
+
+**Owner runtime pending.** Verify1–5players per team, host/manual and automatic
+start, engine acknowledgement latency, rejected selections, reconnect and native
+timeout picks while inspecting VConsole. The2s reservation is a bounded retry
+policy, not a proof that native acknowledgement always arrives before expiry.
+Late or external native duplicate picks require engine arbitration verification;
+this repair preserves guards on custom requests and reports observed native
+state rather than silently replacing an already selected hero. Native names
+outside the approved roster are not confirmed. These remaining gates prevent
+claiming global native selection/duplicate/reconnect acceptance from mocks alone.

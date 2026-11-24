@@ -1366,7 +1366,10 @@ test("setup manager handles difficulty, team assignment, same-team lock preventi
     GameRules.State_Get=function() return 2 end
     GameRules.PlayerHasCustomGameHostPrivileges=function() return true end
     PlayerResource.IsValidPlayerID=function(_,id) return id>=0 and id<=2 end
-    PlayerResource.GetPlayer=function() return {SetSelectedHero=function() end} end
+    local setupSelected={}
+    Time=function() return 0 end
+    PlayerResource.GetSelectedHeroName=function(_,id) return setupSelected[id] or '' end
+    PlayerResource.GetPlayer=function(_,id) return {SetSelectedHero=function(_,hero) setupSelected[id]=hero end} end
     EnfosSetupManager:Init(dummyWaveManager, nil)
     assert(EnfosSetupManager.selectedDifficulty == "normal")
     assert(dummyWaveManager.difficulty == "normal")
@@ -1382,17 +1385,15 @@ test("setup manager handles difficulty, team assignment, same-team lock preventi
 
     GameRules.State_Get=function() return 3 end
     -- 2. Lock in hero & same-team duplicate prevention
-    PlayerResource.GetTeam = function(_, pid) return 2 end -- Radiant
+    PlayerResource.GetTeam = function(_, pid) return pid==2 and 3 or 2 end
     EnfosSetupManager:OnLockInHero({ PlayerID = 0, hero_name = "npc_dota_hero_sven" })
     assert(EnfosSetupManager.playerPicks[0] == "npc_dota_hero_sven")
 
     -- Player 1 on same team cannot pick Sven
-    PlayerResource.GetTeam = function(_, pid) return 2 end
     EnfosSetupManager:OnLockInHero({ PlayerID = 1, hero_name = "npc_dota_hero_sven" })
     assert(EnfosSetupManager.playerPicks[1] == nil, "Same team duplicate hero must be blocked")
 
     -- Player 2 on opposing team (Dire / 3) CAN pick Sven
-    PlayerResource.GetTeam = function(_, pid) return 3 end
     EnfosSetupManager:OnLockInHero({ PlayerID = 2, hero_name = "npc_dota_hero_sven" })
     assert(EnfosSetupManager.playerPicks[2] == "npc_dota_hero_sven", "Opposing team can pick same hero")
 
