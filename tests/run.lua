@@ -1289,7 +1289,7 @@ test("boon vote session tallies votes and resolves winner to team", function()
     assert(BoonManager.activeVotes[2] ~= nil, "Active vote must exist")
 
     -- Player 0 votes for Card 2
-    local voted = BoonManager:CastVote(0, 2)
+    local voted = BoonManager:CastVote(0, 2, 5)
     assert(voted == true, "Vote cast must succeed")
     assert(BoonManager.activeVotes[2].votes[0] == 2, "Player 0 vote must be recorded")
 

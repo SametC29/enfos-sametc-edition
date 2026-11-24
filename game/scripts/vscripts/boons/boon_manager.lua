@@ -73,6 +73,8 @@ function BoonManager:Init(waveManager, economyManager, spellbringerService)
 	self.teamHistory = { [2] = {}, [3] = {} }
 	self.recentCandidates = { [2] = {}, [3] = {} }
 	self.activeVotes = { [2] = nil, [3] = nil }
+	self.pendingVotes = { [2] = {}, [3] = {} }
+	self.voteWaves = { [2] = {}, [3] = {} }
 
 	for _, team in ipairs({ 2, 3 }) do
 		for _, b in ipairs(self.DEFINITIONS) do
@@ -187,6 +189,23 @@ end
 -- Start 2-Card Vote Session
 --------------------------------------------------------------------------------
 function BoonManager:StartVote(team, waveNumber)
+	if team ~= 2 and team ~= 3 then return false end
+	if type(waveNumber) ~= "number" or waveNumber ~= waveNumber
+		or waveNumber < 5 or waveNumber > 60 or waveNumber % 5 ~= 0 then return false end
+	if self.voteWaves[team][waveNumber] then return false end
+	self.voteWaves[team][waveNumber] = true
+	-- Bosses from earlier waves remain alive. Preserve each earned vote in kill
+	-- order instead of replacing a teammate's still-open reward. At most12 exist.
+	if self.activeVotes[team] then
+		table.insert(self.pendingVotes[team], waveNumber)
+		return true
+	end
+	return self:OpenVote(team, waveNumber)
+end
+
+-- Internal: candidates are generated only when the queued vote actually opens,
+-- so earlier rewards and stack caps are reflected in the new choices.
+function BoonManager:OpenVote(team, waveNumber)
 	local card1, card2 = self:GenerateTwoCandidates(team, waveNumber)
 	if not card1 or not card2 then
 		Log:Warn("boon_manager", "Team %d has no available boon candidates for Wave %d", team, waveNumber)
@@ -212,8 +231,14 @@ function BoonManager:StartVote(team, waveNumber)
 
 	-- Schedule automatic resolution when vote expires
 	if GameRules and GameRules.GetGameModeEntity and GameRules:GetGameModeEntity() then
-		GameRules:GetGameModeEntity():SetContextThink(self.activeVotes[team].timerName, function()
-			BoonManager:ResolveVote(team)
+		local vote = self.activeVotes[team]
+		GameRules:GetGameModeEntity():SetContextThink(vote.timerName, function()
+			if self.activeVotes[team] ~= vote then return nil end
+			if GameRules.GetGameTime then
+				local remaining = vote.expiresAt - GameRules:GetGameTime()
+				if remaining > 0 then return remaining end
+			end
+			self:ResolveVote(team, vote)
 			return nil
 		end, self.VOTE_DURATION)
 	end
@@ -224,12 +249,15 @@ end
 --------------------------------------------------------------------------------
 -- Cast Player Vote
 --------------------------------------------------------------------------------
-function BoonManager:CastVote(playerId, cardIndex)
-	if not playerId or not cardIndex then return false end
+function BoonManager:CastVote(playerId, cardIndex, waveNumber)
+	if type(playerId) ~= "number" or playerId ~= math.floor(playerId)
+		or not PlayerResource:IsValidPlayerID(playerId) then return false end
 	if cardIndex ~= 1 and cardIndex ~= 2 then return false end
 
 	local team = PlayerResource:GetTeam(playerId)
 	local activeVote = self.activeVotes[team]
+	if activeVote and (activeVote.resolving or activeVote.wave ~= waveNumber
+		or (GameRules.GetGameTime and GameRules:GetGameTime() >= activeVote.expiresAt)) then return false end
 	if not activeVote then
 		Log:Warn("boon_manager", "Player %d attempted vote but no active vote for team %d", playerId, team)
 		return false
@@ -246,9 +274,10 @@ end
 --------------------------------------------------------------------------------
 -- Resolve Vote & Apply Winner
 --------------------------------------------------------------------------------
-function BoonManager:ResolveVote(team)
+function BoonManager:ResolveVote(team, expectedVote)
 	local activeVote = self.activeVotes[team]
-	if not activeVote then return nil end
+	if not activeVote or activeVote.resolving or (expectedVote and activeVote ~= expectedVote) then return nil end
+	activeVote.resolving = true
 
 	-- Tally votes
 	local votesCard1 = 0
@@ -288,6 +317,9 @@ function BoonManager:ResolveVote(team)
 
 	Log:Info("boon_manager", "VOTE RESOLVED: Team %d selected [%s] on Wave %d (Votes: %d vs %d)",
 		team, winningCard.id, activeVote.wave, votesCard1, votesCard2)
+	while not self.activeVotes[team] and #self.pendingVotes[team] > 0 do
+		self:OpenVote(team, table.remove(self.pendingVotes[team], 1))
+	end
 
 	return winningCard
 end
@@ -366,7 +398,7 @@ function BoonManager:RegisterEventHandlers()
 	CustomGameEventManager:RegisterListener("enfos_cast_boon_vote", function(_, event)
 		local playerId = event.PlayerID
 		local cardIndex = event.card_index
-		BoonManager:CastVote(playerId, cardIndex)
+		BoonManager:CastVote(playerId, cardIndex, event.vote_wave)
 	end)
 end
 

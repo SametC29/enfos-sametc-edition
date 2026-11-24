@@ -1,0 +1,115 @@
+# Whole-code review and completion goal — 2026-11-24
+
+Owner requests a new goal covering all existing code, defect repair and unfinished
+approved functionality. Starting HEAD `c01d139`, source roster56. This review
+does not authorize another Workshop publication or remote Git push. Owner Dota
+control and the pending runtime/real-match balance gates remain in effect.
+
+## Evidence and preservation
+
+The [discovery inventory](ALL_CODE_REVIEW_INVENTORY_2026-11-24.json) records452
+preexisting tracked source/content/test/tool files, their system, line counts
+and working-tree SHA256. It includes95 hero-ability Lua files,84 Panorama files,
+174 tool/test-runner files and24 Lua test files. Multiple abilities live in the
+shared kit file, so file counts are not ability coverage. Generated map/compiled
+assets are separate dependencies. The inventory is discovery, not a claim that
+452 files have received a semantic audit. Root build/dependency configuration is
+included. New regression files are listed below.
+
+The original uncommitted Lich contracts/review/dossier/KV/E/test changes and local
+debugger configuration are preservation sentinels in that inventory. They may
+be read for review but must not be staged, reverted or overwritten by this work.
+
+Initial `npm run check` passed with exit0 and zero failed checks. Log:
+`%TEMP%/enfos-all-code-audit-2026-11-24-baseline.log`. Existing green checks are a
+baseline, not proof that integration, engine behavior or all code paths work.
+
+## Coverage and next pass
+
+| System | Current review state | Remaining semantic work |
+| --- | --- | --- |
+| Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
+| Wave scheduling, batching, hostile tracking and Life | Partial call-flow reading | Every death/leak/removal/transition and defender-count edge |
+| Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
+| Boon/Pact voting | First defect unit repaired below | Post-game lifecycle, empty pools, all advertised effect integrations |
+| Gold/Lumber conversion, transfers and Tomes | Initial source reading | Boundary/transaction/reentrancy checks and actual native Gold/stat behavior |
+| Normal shop, Ascended catalog, Blessing and sellback | Prior audit read; baseline checks | Re-read all current ownership, rollback, inventory/charge and exploit boundaries |
+| Spellbringer service, diagnostics, summons and manual orders | Baseline checks only | All8 spells, authority, targeting, modes, cleanup and live behavior |
+| Setup, teams, difficulty and hero selection | Initial source reading | Phase transitions, identity, acknowledgements, selection failure and reconnect |
+| Match level50,49 points, free passive and hidden talents | Baseline checks only | Full initialization/restore/point flow and owner HUD acceptance |
+| All56 hero kits and Aghanim integrations | Discovery only in this new goal | Read each dossier/guideline, classify changes, native/resource/lifetime review |
+| Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
+| Map entities, portals, arena separation and direct inventory delivery | Discovery only | Inspect current authored dependencies and lifecycle; no map rebuild |
+| Panorama, input, HUD and four locales | Boon vote partial review | Every active panel, reconnect, visibility/input and translations |
+| Match report, scoreboard and offline metrics | Prior audit read; baseline checks | Re-read complete/partial/end-state and statistical interpretation boundaries |
+| Tooling, validators, compatibility and release packaging | Discovery only | Inspect all tools for stale roster counts, misleading gates and release correctness |
+| Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
+
+## A001 — P2: overlapping Boss kills lose or prematurely resolve Boon votes
+
+**Cause/impact.** `WaveManager:OnEntityKilled` starts a vote for every scheduled
+Boss kill. Prior-wave Bosses can remain alive. `BoonManager:StartVote` replaced
+`activeVotes[team]` unconditionally, while the old named context callback later
+called `ResolveVote(team)` without identifying its original vote. Killing Boss10
+while Boss5's vote was open erased the first choice; the old timer could then
+resolve the new choice early. Repeated same-wave notifications could grant a
+second reward. This violates the approved one2-card vote per Boss kill.
+
+**Before-repair evidence.** Four independent actual-Lua/JS tests failed. The first
+reports `second Boss kill must not overwrite the first vote`; UI state also
+remained selected for the next reward. Log:
+`%TEMP%/enfos-boon-overlap-before-2026-11-24.log`.
+
+**Repair.** Existing BoonManager now serializes earned rewards per team in actual
+kill order, with at most12 distinct authored Boss waves per match. Duplicate
+requests do not create a second reward. A queued vote generates candidates only
+when opened, after prior stacks are applied, and receives its full10 game-time
+seconds. Timer callbacks capture the exact vote object and retain its game-time
+deadline if invoked early. Old callbacks cannot resolve a later vote. Resolving
+the same vote reentrantly is rejected. Opposing teams remain independent.
+
+Choices now include their authoritative vote wave. Stale/missing/expired wave
+identities are rejected by the server; the UI rebuilds its selection from the
+current vote and sends no choice without an active vote. Existing1/2 card
+indices, majority/tie rules, candidate weights, stack limits, Boon magnitudes and
+four-language text are preserved. No new visible strings/resources were added.
+This is a vote-protocol change: server and mirrored UI source must move together;
+an old client without `vote_wave` is deliberately rejected.
+
+**Research.** Installed MCP API confirms `CBaseEntity:SetContextThink` and its
+named callback/interval signature. The timer identity defect is reproduced in
+the actual project module without assuming undocumented callback cancellation.
+Official Valve [SetContextThink](https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Scripting/API/CBaseEntity.SetContextThink)
+and [Custom Game Events](https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Custom_Game_Events)
+pages were attempted2026-11-24 and returned403. Installed reference-library
+searches for `vote_queue` and `ResolveVote` found no implementation; no external
+code or assets were imported. No unsupported native ability facts were used.
+
+**After-repair evidence.** `tools/tests/boon_vote.test.mjs` passes4 tests:
+overlapping/late Boss kills and full deadlines; repeated/stale timer callbacks;
+all12 pending rewards with deduplication, kill order and team independence;
+stale/missing/expired network votes and fresh UI selection. Log:
+`%TEMP%/enfos-boon-overlap-after-2026-11-24.log`. The legacy single-vote behavior
+test now supplies its wave identity; the new suite is part of `npm run check`.
+Full checks pass with exit0/zero failures after the repair:
+`%TEMP%/enfos-all-code-audit-2026-11-24-boon.log`. Only the changed Panorama JS
+was compiled:1 compiled,0 failed. The compiler emitted its existing generic
+`Leaked KeyValues blocks:164` shutdown diagnostic; log:
+`%TEMP%/enfos-boon-ui-compile-2026-11-24.log`.
+
+**Owner runtime pending.** Kill two surviving Bosses within one voting window;
+verify both choices receive their full interval and one reward each, pause and
+resume, change/reconnect the UI, inspect all four locales and VConsole. Tests
+prove source/mock behavior, not engine, rendering, input or gameplay acceptance.
+
+## Open leads, not certified defects or completed work
+
+- Follow every Boon/Pact definition into its advertised gameplay effect. Initial
+  search found no consumers for several economy Boon IDs outside the registry;
+  prove each path before deciding what is missing and implementing it.
+- Audit vote timers and queues at terminal match state; this first unit fixes
+  overlapping vote identity, not every global post-game callback.
+- Reconcile the historical Endless/mode and courier roadmap text with owner
+  decisions and active code before implementing a product change.
+- Continue system-by-system semantic review. Do not mark an area complete merely
+  because its baseline validators or legacy audit passed.

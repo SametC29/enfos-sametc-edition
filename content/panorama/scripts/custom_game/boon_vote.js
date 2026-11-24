@@ -5,9 +5,11 @@ var g_ActiveVoteData = null;
 var g_TimerHandle = null;
 
 function VoteForCard(cardIndex) {
+	if (!g_ActiveVoteData || (cardIndex !== 1 && cardIndex !== 2)) return;
 	g_LocalPlayerVote = cardIndex;
 	GameEvents.SendCustomGameEventToServer("enfos_cast_boon_vote", {
-		card_index: cardIndex
+		card_index: cardIndex,
+		vote_wave: g_ActiveVoteData.wave
 	});
 	UpdateVoteButtons();
 }
@@ -47,6 +49,7 @@ function OnBoonStateChanged(table_name, key, data) {
 	}
 
 	g_ActiveVoteData = activeVote;
+	g_LocalPlayerVote = 0;
 	dialog.RemoveClass("Hidden");
 
 	// Update Card 1

@@ -1,0 +1,2780 @@
+{
+  "date": "2026-11-24",
+  "baselineCommit": "c01d13977268d70a566bd06b92f753dc5f147a32",
+  "scope": "Tracked runtime, content, localization, tools, tests and root build/dependency configuration; documentation is evidence, generated binaries are separate dependencies. Inventory is discovery, not review or runtime certification.",
+  "fileCount": 452,
+  "counts": {
+    "content": 2,
+    "panorama": 84,
+    "game": 3,
+    "localization": 9,
+    "npc_definitions": 5,
+    "hero_abilities": 95,
+    "server_addon_game_mode.lua": 1,
+    "server_addon_game_mode_client.lua": 1,
+    "server_boons": 1,
+    "server_bosses": 4,
+    "server_courier_safe_zone.lua": 1,
+    "server_economy": 3,
+    "server_enfos_sametc.lua": 1,
+    "server_heroes": 10,
+    "server_items": 2,
+    "server_lib": 5,
+    "server_map": 3,
+    "server_setup": 1,
+    "server_spellbringer": 2,
+    "server_stats": 2,
+    "server_tools": 5,
+    "server_waves": 9,
+    "server_wood_system.lua": 1,
+    "tests": 24,
+    "tools": 174,
+    "workshop": 1,
+    "root_build_configuration": 3
+  },
+  "protectedContributorWork": [
+    {
+      "path": "docs/audit/HERO_ABILITY_CONTRACTS.json",
+      "sha256": "ed903881d0121dbf732b7dabe9e253dcbbfb8d0857d42fbc3643923c385b0e09"
+    },
+    {
+      "path": "docs/audit/LICH_INDIVIDUAL_REVIEW_2026-10-03.md",
+      "sha256": "030983edea02cbf4387cd2d90d1b5a3eed6318987016bc011054486ec1bd743d"
+    },
+    {
+      "path": "docs/heroes/lich/ABILITIES.md",
+      "sha256": "4f932f10b5f6ac4096b4decd40e132ba6e468ec5a6f190b770fb23406060c3e2"
+    },
+    {
+      "path": "game/scripts/npc/npc_abilities_custom.txt",
+      "sha256": "03dd33bcc9e2ba25ffb7bb75ddbe8d6aa58c2d841a98d1f63a3bb30b5f24ff1a"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lich/e.lua",
+      "sha256": "7ad14e42ee48564c93746626328cc7470b93d717685a6879811fa97deed1f19b"
+    },
+    {
+      "path": "tests/hero_kit_regressions.lua",
+      "sha256": "9f8c2fc081ebeabbb50e5468294081bbbc0be3df4bdf921ee6fc4397365355e1"
+    },
+    {
+      "path": "game/panorama_debugger.cfg",
+      "sha256": "ad084330e17f4e83acd0b82596e9cc43d2c7ab0ea6cec2c3b142da26aeab66d4"
+    }
+  ],
+  "files": [
+    {
+      "path": "build_version.txt",
+      "system": "root_build_configuration",
+      "lines": 2,
+      "sha256": "c2ef39e09593cca70be98a0fb0ab435b53e2eb3c3d4e812cd7d43794eafa7728"
+    },
+    {
+      "path": "content/map-theme.json",
+      "system": "content",
+      "lines": 19,
+      "sha256": "67b0a5a4993eab544f911f905405b613ac97eabca82d91775c9a357a59b2d3fe"
+    },
+    {
+      "path": "content/maps/enfos_test.vmap",
+      "system": "content",
+      "lines": 356,
+      "sha256": "4d5251e1f8056265ab86c9433a2fbd024ade43e202eff5012cfd5965b2759dfc"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/ascended_shop.xml",
+      "system": "panorama",
+      "lines": 58,
+      "sha256": "091b2716dd2dc4ef016d0288f37163dfa345daa8ad8e9cd5774edaf0c2fc3b39"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/boon_vote.xml",
+      "system": "panorama",
+      "lines": 62,
+      "sha256": "eec3512aef85f4540cf8d65f39e2004d89c737ef0f2bb42dd2368b8d27bec83c"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/custom_loading_screen.xml",
+      "system": "panorama",
+      "lines": 85,
+      "sha256": "6ddac9db5fb83a6af91f58c8ecb0ef4764c03a34780d32c4804c0ebfd23b0ef6"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/custom_scoreboard.xml",
+      "system": "panorama",
+      "lines": 79,
+      "sha256": "0110afe5b341e0bd22328eb6c58fb849b1a20e57978a5f1a5b6bd7c2c7ac569f"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/custom_ui_manifest.xml",
+      "system": "panorama",
+      "lines": 19,
+      "sha256": "6c0e3840e0b8cd6037f99edd2ada1cba72299f31e7f81fffc25577ab2b4163d7"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/economy.xml",
+      "system": "panorama",
+      "lines": 67,
+      "sha256": "67fb1180667fd3a9d705c6e3531ed4ff3170cc6daf21a10c8256ec55778b57af"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/game_setup.xml",
+      "system": "panorama",
+      "lines": 83,
+      "sha256": "9c580e2113694028d9a50f852fdfe5c86d9c6140a70fed3e6f848ef955405a87"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/hero_selection.xml",
+      "system": "panorama",
+      "lines": 44,
+      "sha256": "bbe2306876906f5cee2d5b08c588e364cde5704b755dd01d05025879d1afc81e"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/hero_test_room.xml",
+      "system": "panorama",
+      "lines": 18,
+      "sha256": "fe702cf5fec34dcddf250403e09fa832ebadf7af0b7c8be7605e5569680a551e"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/match_report.xml",
+      "system": "panorama",
+      "lines": 27,
+      "sha256": "1486aab03a15c433123fab1807f619f5cee220eae12e0eb938f5769339dd3bc5"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/spellbringer.xml",
+      "system": "panorama",
+      "lines": 81,
+      "sha256": "83da44f40ec67896873522613f8d03a278c9b8c2740e70b82e266c20c1000de4"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/wave_hud.xml",
+      "system": "panorama",
+      "lines": 51,
+      "sha256": "8595e814869c253d3631bad374991609204394437a5484984d1fca2f932421cd"
+    },
+    {
+      "path": "content/panorama/layout/custom_game/welcome_guide.xml",
+      "system": "panorama",
+      "lines": 108,
+      "sha256": "cff768efd829fbb1cfa2f22e67d96dd41434b0c19e23978f4c386650cfffb422"
+    },
+    {
+      "path": "content/panorama/localization/addon_english.txt",
+      "system": "panorama",
+      "lines": 4001,
+      "sha256": "086400309eecb137d571b432dd5326cfa0667e2466506b6bc49f34c7b1dfe580"
+    },
+    {
+      "path": "content/panorama/localization/addon_russian.txt",
+      "system": "panorama",
+      "lines": 4001,
+      "sha256": "8508bab39769aefec387c8fdc0cf04a3fd3caf7d05f6625ec2a4be63197976be"
+    },
+    {
+      "path": "content/panorama/localization/addon_schinese.txt",
+      "system": "panorama",
+      "lines": 4001,
+      "sha256": "d7f9a9b0e3b9cea9c3dd2a364df0d1e9f509240eef67284ce1122343787653fc"
+    },
+    {
+      "path": "content/panorama/localization/addon_turkish.txt",
+      "system": "panorama",
+      "lines": 3997,
+      "sha256": "53507c8b682ac8b0a29ebec5b1c79a6f4901e0278577d8c87a38af2d7507c8c5"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/ascended_shop.js",
+      "system": "panorama",
+      "lines": 126,
+      "sha256": "13d480733da4f0552e91fa0d2ac522199f9ca2e649e600419142e06f65cc69aa"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/boon_vote.js",
+      "system": "panorama",
+      "lines": 98,
+      "sha256": "502ed5162ffcf0ed5441a64d79ea5997e946c6999c9ae8972bd2a8f44378e4fa"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/custom_loading_screen.js",
+      "system": "panorama",
+      "lines": 53,
+      "sha256": "a8d5830508de9b755595c4fe2639b574cc78246ddc3f487ac55959f0fc196d54"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/custom_scoreboard.js",
+      "system": "panorama",
+      "lines": 299,
+      "sha256": "6ef3af2df07c7849f09aea130cba461ecebf224145b212b1f94de1b234ba7924"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/economy.js",
+      "system": "panorama",
+      "lines": 127,
+      "sha256": "96fc6a651d8b4c826511778415213186f4289d45585ddf77e53b184b3a69723f"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/game_setup.js",
+      "system": "panorama",
+      "lines": 196,
+      "sha256": "cebc630f11b4f5f0353a9f12753620b1758ccae264ca7555c12070d77ef5e92e"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/hero_selection.js",
+      "system": "panorama",
+      "lines": 113,
+      "sha256": "0ae3e5ad584c2b4442535e0f1c404cc62427fc6924e8f6dfb59f501856917b41"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/hero_test_room.js",
+      "system": "panorama",
+      "lines": 14,
+      "sha256": "fc212c5953c692fc72f94a38ed55d5cd00ba5c4fc563eea0329bd0593b4f0866"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/match_report.js",
+      "system": "panorama",
+      "lines": 101,
+      "sha256": "142260e6d186cf2d4d9e84441e6e4e51e8e07c51298fad792ff1ebabbf036504"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/native_hud_controls.js",
+      "system": "panorama",
+      "lines": 152,
+      "sha256": "a5ef265dfc5f2d5a8c44382fb6d413dd1b328a988f8a5ce0d99f12a2cbcb71b1"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/spellbringer.js",
+      "system": "panorama",
+      "lines": 229,
+      "sha256": "b6ab11883a4257e90e17c45046a2488d0d9b71482011315f05c03b793b890da1"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/wave_hud.js",
+      "system": "panorama",
+      "lines": 336,
+      "sha256": "1ca9c28936b7d04d9d8f0f285147437c4614ec4e325efac502681666c3bf158b"
+    },
+    {
+      "path": "content/panorama/scripts/custom_game/welcome_guide.js",
+      "system": "panorama",
+      "lines": 60,
+      "sha256": "1b0d15b12b47e8e9622131076ee15dc58c23f6c1d4fe3871720d0db8ad22fcee"
+    },
+    {
+      "path": "content/panorama/styles/custom_game/ascended_shop.css",
+      "system": "panorama",
+      "lines": 236,
+      "sha256": "a708f816e7ffdb0fbc6968583dec480b9c6812e626f9021fbf6169c3b860422b"
+    },
+    {
+      "path": "content/panorama/styles/custom_game/boon_vote.css",
+      "system": "panorama",
+      "lines": 161,
+      "sha256": "292115d6bf606f43cfb00d1c83e6301dbfd84e06c290d50b2f75a3c59550b800"
+    },
+    {
+      "path": "content/panorama/styles/custom_game/custom_loading_screen.css",
+      "system": "panorama",
+      "lines": 260,
+      "sha256": "17220f609e60278e45ae233a66be2c2e31d12f7b7a772b010daf916e4861b05b"
+    },
+    {
+      "path": "content/panorama/styles/custom_game/custom_scoreboard.css",
+      "system": "panorama",
+      "lines": 383,
+      "sha256": "a058e64231003d1c7562e2ea8f01da18cd8b21a91423ddb17e6892cc5495f723"
+    },
+    {
+      "path": "content/panorama/styles/custom_game/economy.css",
+      "system": "panorama",
+      "lines": 199,
+      "sha256": "5a618dab7ac5e39bf49132e06a74cc8d5994271708499029cff02ab2d87d0af5"
+    },
+    {
+      "path": "content/panorama/styles/custom_game/game_setup.css",
+      "system": "panorama",
+      "lines": 297,
+      "sha256": "7bb8fd4cc16fb81eeea638c18d7a36ffd02aaa30e4fd831fabfd4ac22d98152d"
+    },
+    {
+      "path": "content/panorama/styles/custom_game/hero_selection.css",
+      "system": "panorama",
+      "lines": 41,
+      "sha256": "60bf8387f51f0a70a8b555d89408f2da2cea2ce28f0951e61748551c474d3a5c"
+    },
+    {
+      "path": "content/panorama/styles/custom_game/hero_test_room.css",
+      "system": "panorama",
+      "lines": 8,
+      "sha256": "422928fd2851cd5265e251a36863c447dd695ecae55f5516380d76288ed78fa7"
+    },
+    {
+      "path": "content/panorama/styles/custom_game/match_report.css",
+      "system": "panorama",
+      "lines": 38,
+      "sha256": "a3fc7f162ad8d00453221f4827338a6d8173c4ce3cf078a0be04bcf2856ca79e"
+    },
+    {
+      "path": "content/panorama/styles/custom_game/spellbringer.css",
+      "system": "panorama",
+      "lines": 180,
+      "sha256": "8d19bdc2aff8804ff20a09c66059f19af7d7a6590cad750f3f5ba3e58bf83de6"
+    },
+    {
+      "path": "content/panorama/styles/custom_game/wave_hud.css",
+      "system": "panorama",
+      "lines": 207,
+      "sha256": "c3320aae6980861e1575e7b4a023dd7d4fa9daa24614c47d433cc57b4a1274a8"
+    },
+    {
+      "path": "content/panorama/styles/custom_game/welcome_guide.css",
+      "system": "panorama",
+      "lines": 202,
+      "sha256": "b4b6e6b353773a06985cea82c5d21c431451a5da62d15ac2f7bc829af13b9925"
+    },
+    {
+      "path": "game/addoninfo.txt",
+      "system": "game",
+      "lines": 16,
+      "sha256": "ac09ea00f6c6300cc9fcdd12d0423dd0acff688e5025352709f99f7b4de3e3c0"
+    },
+    {
+      "path": "game/map-theme-build.json",
+      "system": "game",
+      "lines": 82,
+      "sha256": "c5164da0c4cdf35710dc9106d7edc46f2cd9e089ace5c2f1af6aa3b1aaa24bab"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/ascended_shop.xml",
+      "system": "panorama",
+      "lines": 58,
+      "sha256": "091b2716dd2dc4ef016d0288f37163dfa345daa8ad8e9cd5774edaf0c2fc3b39"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/boon_vote.xml",
+      "system": "panorama",
+      "lines": 62,
+      "sha256": "eec3512aef85f4540cf8d65f39e2004d89c737ef0f2bb42dd2368b8d27bec83c"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/custom_loading_screen.xml",
+      "system": "panorama",
+      "lines": 85,
+      "sha256": "6ddac9db5fb83a6af91f58c8ecb0ef4764c03a34780d32c4804c0ebfd23b0ef6"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/custom_scoreboard.xml",
+      "system": "panorama",
+      "lines": 79,
+      "sha256": "0110afe5b341e0bd22328eb6c58fb849b1a20e57978a5f1a5b6bd7c2c7ac569f"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/custom_ui_manifest.xml",
+      "system": "panorama",
+      "lines": 19,
+      "sha256": "6c0e3840e0b8cd6037f99edd2ada1cba72299f31e7f81fffc25577ab2b4163d7"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/economy.xml",
+      "system": "panorama",
+      "lines": 67,
+      "sha256": "67fb1180667fd3a9d705c6e3531ed4ff3170cc6daf21a10c8256ec55778b57af"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/game_setup.xml",
+      "system": "panorama",
+      "lines": 83,
+      "sha256": "9c580e2113694028d9a50f852fdfe5c86d9c6140a70fed3e6f848ef955405a87"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/hero_selection.xml",
+      "system": "panorama",
+      "lines": 44,
+      "sha256": "bbe2306876906f5cee2d5b08c588e364cde5704b755dd01d05025879d1afc81e"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/hero_test_room.xml",
+      "system": "panorama",
+      "lines": 18,
+      "sha256": "fe702cf5fec34dcddf250403e09fa832ebadf7af0b7c8be7605e5569680a551e"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/match_report.xml",
+      "system": "panorama",
+      "lines": 27,
+      "sha256": "1486aab03a15c433123fab1807f619f5cee220eae12e0eb938f5769339dd3bc5"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/spellbringer.xml",
+      "system": "panorama",
+      "lines": 81,
+      "sha256": "83da44f40ec67896873522613f8d03a278c9b8c2740e70b82e266c20c1000de4"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/wave_hud.xml",
+      "system": "panorama",
+      "lines": 51,
+      "sha256": "8595e814869c253d3631bad374991609204394437a5484984d1fca2f932421cd"
+    },
+    {
+      "path": "game/panorama/layout/custom_game/welcome_guide.xml",
+      "system": "panorama",
+      "lines": 108,
+      "sha256": "cff768efd829fbb1cfa2f22e67d96dd41434b0c19e23978f4c386650cfffb422"
+    },
+    {
+      "path": "game/panorama/localization/addon_english.txt",
+      "system": "panorama",
+      "lines": 4001,
+      "sha256": "086400309eecb137d571b432dd5326cfa0667e2466506b6bc49f34c7b1dfe580"
+    },
+    {
+      "path": "game/panorama/localization/addon_russian.txt",
+      "system": "panorama",
+      "lines": 4001,
+      "sha256": "8508bab39769aefec387c8fdc0cf04a3fd3caf7d05f6625ec2a4be63197976be"
+    },
+    {
+      "path": "game/panorama/localization/addon_schinese.txt",
+      "system": "panorama",
+      "lines": 4001,
+      "sha256": "d7f9a9b0e3b9cea9c3dd2a364df0d1e9f509240eef67284ce1122343787653fc"
+    },
+    {
+      "path": "game/panorama/localization/addon_turkish.txt",
+      "system": "panorama",
+      "lines": 3997,
+      "sha256": "53507c8b682ac8b0a29ebec5b1c79a6f4901e0278577d8c87a38af2d7507c8c5"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/ascended_shop.js",
+      "system": "panorama",
+      "lines": 126,
+      "sha256": "13d480733da4f0552e91fa0d2ac522199f9ca2e649e600419142e06f65cc69aa"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/boon_vote.js",
+      "system": "panorama",
+      "lines": 98,
+      "sha256": "502ed5162ffcf0ed5441a64d79ea5997e946c6999c9ae8972bd2a8f44378e4fa"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/custom_loading_screen.js",
+      "system": "panorama",
+      "lines": 53,
+      "sha256": "a8d5830508de9b755595c4fe2639b574cc78246ddc3f487ac55959f0fc196d54"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/custom_scoreboard.js",
+      "system": "panorama",
+      "lines": 299,
+      "sha256": "6ef3af2df07c7849f09aea130cba461ecebf224145b212b1f94de1b234ba7924"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/economy.js",
+      "system": "panorama",
+      "lines": 127,
+      "sha256": "96fc6a651d8b4c826511778415213186f4289d45585ddf77e53b184b3a69723f"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/game_setup.js",
+      "system": "panorama",
+      "lines": 196,
+      "sha256": "cebc630f11b4f5f0353a9f12753620b1758ccae264ca7555c12070d77ef5e92e"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/hero_selection.js",
+      "system": "panorama",
+      "lines": 113,
+      "sha256": "0ae3e5ad584c2b4442535e0f1c404cc62427fc6924e8f6dfb59f501856917b41"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/hero_test_room.js",
+      "system": "panorama",
+      "lines": 14,
+      "sha256": "fc212c5953c692fc72f94a38ed55d5cd00ba5c4fc563eea0329bd0593b4f0866"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/match_report.js",
+      "system": "panorama",
+      "lines": 101,
+      "sha256": "142260e6d186cf2d4d9e84441e6e4e51e8e07c51298fad792ff1ebabbf036504"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/native_hud_controls.js",
+      "system": "panorama",
+      "lines": 152,
+      "sha256": "a5ef265dfc5f2d5a8c44382fb6d413dd1b328a988f8a5ce0d99f12a2cbcb71b1"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/spellbringer.js",
+      "system": "panorama",
+      "lines": 229,
+      "sha256": "b6ab11883a4257e90e17c45046a2488d0d9b71482011315f05c03b793b890da1"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/wave_hud.js",
+      "system": "panorama",
+      "lines": 336,
+      "sha256": "1ca9c28936b7d04d9d8f0f285147437c4614ec4e325efac502681666c3bf158b"
+    },
+    {
+      "path": "game/panorama/scripts/custom_game/welcome_guide.js",
+      "system": "panorama",
+      "lines": 60,
+      "sha256": "1b0d15b12b47e8e9622131076ee15dc58c23f6c1d4fe3871720d0db8ad22fcee"
+    },
+    {
+      "path": "game/panorama/styles/custom_game/ascended_shop.css",
+      "system": "panorama",
+      "lines": 236,
+      "sha256": "a708f816e7ffdb0fbc6968583dec480b9c6812e626f9021fbf6169c3b860422b"
+    },
+    {
+      "path": "game/panorama/styles/custom_game/boon_vote.css",
+      "system": "panorama",
+      "lines": 161,
+      "sha256": "292115d6bf606f43cfb00d1c83e6301dbfd84e06c290d50b2f75a3c59550b800"
+    },
+    {
+      "path": "game/panorama/styles/custom_game/custom_loading_screen.css",
+      "system": "panorama",
+      "lines": 260,
+      "sha256": "17220f609e60278e45ae233a66be2c2e31d12f7b7a772b010daf916e4861b05b"
+    },
+    {
+      "path": "game/panorama/styles/custom_game/custom_scoreboard.css",
+      "system": "panorama",
+      "lines": 383,
+      "sha256": "a058e64231003d1c7562e2ea8f01da18cd8b21a91423ddb17e6892cc5495f723"
+    },
+    {
+      "path": "game/panorama/styles/custom_game/economy.css",
+      "system": "panorama",
+      "lines": 199,
+      "sha256": "5a618dab7ac5e39bf49132e06a74cc8d5994271708499029cff02ab2d87d0af5"
+    },
+    {
+      "path": "game/panorama/styles/custom_game/game_setup.css",
+      "system": "panorama",
+      "lines": 297,
+      "sha256": "7bb8fd4cc16fb81eeea638c18d7a36ffd02aaa30e4fd831fabfd4ac22d98152d"
+    },
+    {
+      "path": "game/panorama/styles/custom_game/hero_selection.css",
+      "system": "panorama",
+      "lines": 41,
+      "sha256": "60bf8387f51f0a70a8b555d89408f2da2cea2ce28f0951e61748551c474d3a5c"
+    },
+    {
+      "path": "game/panorama/styles/custom_game/hero_test_room.css",
+      "system": "panorama",
+      "lines": 8,
+      "sha256": "422928fd2851cd5265e251a36863c447dd695ecae55f5516380d76288ed78fa7"
+    },
+    {
+      "path": "game/panorama/styles/custom_game/match_report.css",
+      "system": "panorama",
+      "lines": 38,
+      "sha256": "a3fc7f162ad8d00453221f4827338a6d8173c4ce3cf078a0be04bcf2856ca79e"
+    },
+    {
+      "path": "game/panorama/styles/custom_game/spellbringer.css",
+      "system": "panorama",
+      "lines": 180,
+      "sha256": "8d19bdc2aff8804ff20a09c66059f19af7d7a6590cad750f3f5ba3e58bf83de6"
+    },
+    {
+      "path": "game/panorama/styles/custom_game/wave_hud.css",
+      "system": "panorama",
+      "lines": 207,
+      "sha256": "c3320aae6980861e1575e7b4a023dd7d4fa9daa24614c47d433cc57b4a1274a8"
+    },
+    {
+      "path": "game/panorama/styles/custom_game/welcome_guide.css",
+      "system": "panorama",
+      "lines": 202,
+      "sha256": "b4b6e6b353773a06985cea82c5d21c431451a5da62d15ac2f7bc829af13b9925"
+    },
+    {
+      "path": "game/resource/addon_english.txt",
+      "system": "localization",
+      "lines": 4001,
+      "sha256": "086400309eecb137d571b432dd5326cfa0667e2466506b6bc49f34c7b1dfe580"
+    },
+    {
+      "path": "game/resource/addon_russian.txt",
+      "system": "localization",
+      "lines": 4001,
+      "sha256": "8508bab39769aefec387c8fdc0cf04a3fd3caf7d05f6625ec2a4be63197976be"
+    },
+    {
+      "path": "game/resource/addon_schinese.txt",
+      "system": "localization",
+      "lines": 4001,
+      "sha256": "d7f9a9b0e3b9cea9c3dd2a364df0d1e9f509240eef67284ce1122343787653fc"
+    },
+    {
+      "path": "game/resource/addon_turkish.txt",
+      "system": "localization",
+      "lines": 3997,
+      "sha256": "53507c8b682ac8b0a29ebec5b1c79a6f4901e0278577d8c87a38af2d7507c8c5"
+    },
+    {
+      "path": "game/resource/overviews/enfos.txt",
+      "system": "localization",
+      "lines": 8,
+      "sha256": "575dbaf4ccdf74023f596c1c3edd0370629b0c40c613a8cec5cfa444f0ec69f3"
+    },
+    {
+      "path": "game/scripts/custom_net_tables.txt",
+      "system": "game",
+      "lines": 17,
+      "sha256": "a9cc1d5465447c78c022cb1bb3799c2719e6a37b90dda01c15b211e5fb1086ed"
+    },
+    {
+      "path": "game/scripts/npc/herolist.txt",
+      "system": "npc_definitions",
+      "lines": 65,
+      "sha256": "1354985f4c3f41679a5a039fc02da2c2348b327ae9521312787dc7b931f2bbd8"
+    },
+    {
+      "path": "game/scripts/npc/npc_abilities_custom.txt",
+      "system": "npc_definitions",
+      "lines": 10169,
+      "sha256": "03dd33bcc9e2ba25ffb7bb75ddbe8d6aa58c2d841a98d1f63a3bb30b5f24ff1a"
+    },
+    {
+      "path": "game/scripts/npc/npc_heroes_custom.txt",
+      "system": "npc_definitions",
+      "lines": 1890,
+      "sha256": "eff4bd9fec58e38648d37f6e6bc71f0b82946c4fcd00d6cd67357951a4fd483b"
+    },
+    {
+      "path": "game/scripts/npc/npc_items_custom.txt",
+      "system": "npc_definitions",
+      "lines": 979,
+      "sha256": "a3a5758c227bf8e0acfb011e6b0a74cf7883f67e32e85a8585b8be96b66b3c78"
+    },
+    {
+      "path": "game/scripts/npc/npc_units_custom.txt",
+      "system": "npc_definitions",
+      "lines": 2796,
+      "sha256": "f3952790449b14e04b7f860218c91a236f226982b75302821dd42ddfc589c76a"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/antimage/d.lua",
+      "system": "hero_abilities",
+      "lines": 9,
+      "sha256": "c2028513b16c626a50c89d9164ec5e1c74e1656de82abf345a9c01571b761c4a"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/antimage/integration.lua",
+      "system": "hero_abilities",
+      "lines": 55,
+      "sha256": "4ce3389b2729c62dc94263c959add948961152c5a7d6f9a9176f82ae04689bb1"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/antimage/modifier_links.lua",
+      "system": "hero_abilities",
+      "lines": 4,
+      "sha256": "84ef14338629132ad4efac71bdb22df3c906de62542102c06303cf184f85c353"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/antimage/modifiers.lua",
+      "system": "hero_abilities",
+      "lines": 62,
+      "sha256": "529ba48dadc33d6e0ea442c2c21a2cb947646416dad6fbe4f989ad9282b6e159"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/antimage/ownership.lua",
+      "system": "hero_abilities",
+      "lines": 16,
+      "sha256": "d346f2945e60fe5175cda41c346d88c2240374d3ca4bb1bf9fec76330b7f027d"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/antimage/q.lua",
+      "system": "hero_abilities",
+      "lines": 9,
+      "sha256": "cee09781c34ed99b1b0d3adf98d1cf1de2702049adfa49a6f0a4959fa39b9a70"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/bristleback/controllers.lua",
+      "system": "hero_abilities",
+      "lines": 58,
+      "sha256": "1c35678e48f12a33cdac61a5f007fa81e8a8867f90f06e73c023925f902bdf9c"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/bristleback/integration.lua",
+      "system": "hero_abilities",
+      "lines": 61,
+      "sha256": "d06b3cf6680db8b6fa0f9f54d4db6d1cadfbc8be27914d698ad165c93a330225"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/bristleback/modifier_links.lua",
+      "system": "hero_abilities",
+      "lines": 5,
+      "sha256": "560af1b38ebc2efcd3d486f97353c089d88849289be315766d0141fced28837e"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/bristleback/modifiers.lua",
+      "system": "hero_abilities",
+      "lines": 55,
+      "sha256": "c34f6fd3a4d7e443c075a3a9cb93f30e41da5ab81860149c83113e7248de0fcc"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/bristleback/ownership.lua",
+      "system": "hero_abilities",
+      "lines": 8,
+      "sha256": "f596c6b007645792b9be2171648c5bd36f1d764c6a15231262d19f127820293f"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/dragon_knight/d.lua",
+      "system": "hero_abilities",
+      "lines": 9,
+      "sha256": "4f787b555a995f51f9e822f5d1b2c013e22b7f8c18d647a79fa9524f6014bbd5"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/dragon_knight/e.lua",
+      "system": "hero_abilities",
+      "lines": 9,
+      "sha256": "e6f290cbbed12aadac0b4aaf4747ea65579e01aff220b2e334b178b9f1583b1b"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/dragon_knight/integration.lua",
+      "system": "hero_abilities",
+      "lines": 110,
+      "sha256": "75aa71d058b42546ca69233eb99634d553833c4e1f1bd3e4addd62a672ad6843"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/dragon_knight/modifier_links.lua",
+      "system": "hero_abilities",
+      "lines": 4,
+      "sha256": "cb361503e141d9801ff2264fec891a11ed3a3a9bfff88bb847fbf70fc9982624"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/dragon_knight/modifiers.lua",
+      "system": "hero_abilities",
+      "lines": 78,
+      "sha256": "28525b24a45c1ba10670ca4a9491d12b291e9490774be617ec51be5ec70a1fed"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/dragon_knight/ownership.lua",
+      "system": "hero_abilities",
+      "lines": 11,
+      "sha256": "e018825204c9f4a0b10299015dbb80958dbeb3c77f410de892a50306be24a81e"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/dragon_knight/r.lua",
+      "system": "hero_abilities",
+      "lines": 16,
+      "sha256": "9b740293ea46fd0050318c1d16d0517a1b4416997939319354b7796fec36db35"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/jakiro/d.lua",
+      "system": "hero_abilities",
+      "lines": 35,
+      "sha256": "5b5ee0a5e1c4f1776d9d173e58ffb83503ddb6802dd45bbe3e76271ca6c1c4bc"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/jakiro/e_frost.lua",
+      "system": "hero_abilities",
+      "lines": 116,
+      "sha256": "bc0cd94c31a22a6492976e4fc16c5df29333e651aa4cf7b5c7393ff47ba2546e"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/jakiro/e_pair.lua",
+      "system": "hero_abilities",
+      "lines": 39,
+      "sha256": "be3bc50ec7f17a3e0fe7e1158d1ed96674335c81d378a24a9d5fb36174341680"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/jakiro/e_visuals.lua",
+      "system": "hero_abilities",
+      "lines": 57,
+      "sha256": "a45b2cf1e00ebc0e4fada7131deca0c7183131cb4fcd85881e73f707f338f7c9"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/jakiro/e.lua",
+      "system": "hero_abilities",
+      "lines": 219,
+      "sha256": "c1994e49eba36911facdc00e315c4acea2aa01e7f8e1261e24fb714541e82337"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/jakiro/init.lua",
+      "system": "hero_abilities",
+      "lines": 21,
+      "sha256": "dba4a47bd8817def3929ae819556c38c501f8408c5b07cc56950575fd63ac132"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/jakiro/q.lua",
+      "system": "hero_abilities",
+      "lines": 188,
+      "sha256": "4c7758f97faf909d2c4a8492da5726089916e90a848298aa32f0d2ae4a628094"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/jakiro/r.lua",
+      "system": "hero_abilities",
+      "lines": 230,
+      "sha256": "75419367a34f9d21277f7b47f730267e8a54bf863f70bead3b55c901cf961b59"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/jakiro/w.lua",
+      "system": "hero_abilities",
+      "lines": 107,
+      "sha256": "2f7519345471491d1d76dabbce491fe16c7c6a2274bcbe42900fa4372a966e11"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lich/d.lua",
+      "system": "hero_abilities",
+      "lines": 62,
+      "sha256": "a691be6fb29d689e0f96328fe9260ed8f866c170a03af3bedb3794afebfb054a"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lich/e.lua",
+      "system": "hero_abilities",
+      "lines": 204,
+      "sha256": "7ad14e42ee48564c93746626328cc7470b93d717685a6879811fa97deed1f19b"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lich/init.lua",
+      "system": "hero_abilities",
+      "lines": 18,
+      "sha256": "71d4427b104d09c82fda8992f8797e83b4e5a3f99760eee0fd237efee4bb9dab"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lich/q.lua",
+      "system": "hero_abilities",
+      "lines": 139,
+      "sha256": "2cc58d821f9a91fa8e4eca40214368d854f4c197d04f81b536c2e4c06b96fd13"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lich/r.lua",
+      "system": "hero_abilities",
+      "lines": 169,
+      "sha256": "bb1d1c7bcd08af0e9a05f57d98d8b270c0ec42ed6b3516e2e5a1c9042f2a95dc"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lich/spire.lua",
+      "system": "hero_abilities",
+      "lines": 226,
+      "sha256": "3a37aa6d68b8ce221197e6f6a36708ce314261022dd901ec0fa7796eccd8377e"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lich/upgrades.lua",
+      "system": "hero_abilities",
+      "lines": 17,
+      "sha256": "d7795687915374f8a56c9b7c2d3aaf7e1ceebb70cac177e0dd2eb3bbc96bd165"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lich/w.lua",
+      "system": "hero_abilities",
+      "lines": 152,
+      "sha256": "0c56710233602ec323ce73ce5444599432bda4326d4eb50c4cfc16cdebaa667f"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lion/d.lua",
+      "system": "hero_abilities",
+      "lines": 45,
+      "sha256": "7a0cf0c6ebc2fc6d220f94f673fb5440fe38cecca644f8257191a754cddaa04a"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lion/drain_economy.lua",
+      "system": "hero_abilities",
+      "lines": 23,
+      "sha256": "76e881def9d47f937bb4afc248bb18098faa48ec2e89a34999b4ff49826a68dc"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lion/drain_extras.lua",
+      "system": "hero_abilities",
+      "lines": 122,
+      "sha256": "003e245d8db5ebbd099e7cbc9391286d3b8a7ca1652db86f942ddef778ed27bc"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lion/e.lua",
+      "system": "hero_abilities",
+      "lines": 225,
+      "sha256": "769144f978b688d8226c0b949d3e9a91bb912c14e3552423c05857807bfa5c17"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lion/init.lua",
+      "system": "hero_abilities",
+      "lines": 16,
+      "sha256": "ff5092e293aaee16da3a9a78b557afc72cca3931942907ce871b32a9ba1a4001"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lion/q.lua",
+      "system": "hero_abilities",
+      "lines": 99,
+      "sha256": "315f9521c71c4b39147fc325a4dc217109c8e4e60c52812bbd70e56628650284"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lion/r_punch.lua",
+      "system": "hero_abilities",
+      "lines": 148,
+      "sha256": "03dd27191897f47b4defb77aa8985b8e4212e77d4ef386189fb19c1ef68eb638"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lion/r.lua",
+      "system": "hero_abilities",
+      "lines": 222,
+      "sha256": "47cd4bdafed5cc83ed8d6ef0392617503c1521466c851aaf081c75a9d6dfa396"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lion/spike_motion.lua",
+      "system": "hero_abilities",
+      "lines": 77,
+      "sha256": "7482462f087355982eafd370c1983a8d023020c201d2c3d1ea49215a9640bbc5"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lion/upgrades.lua",
+      "system": "hero_abilities",
+      "lines": 10,
+      "sha256": "a640b54decba63a0b49e5dbec9b701f5502319030577f441ae2df069777fae66"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/lion/w.lua",
+      "system": "hero_abilities",
+      "lines": 114,
+      "sha256": "c306737756b128e14ed68bd65294a34ef134a50d495084928d73e5888da679be"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/luna/e.lua",
+      "system": "hero_abilities",
+      "lines": 19,
+      "sha256": "be7ecdda51771fe8de8ed172bb63abb0274e947800b52d37245887d8305e81b9"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/luna/integration.lua",
+      "system": "hero_abilities",
+      "lines": 32,
+      "sha256": "93a84114d240cd9563b5282a180a8b30e7e97b5461a207dd2a12c6990fd9c1f9"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/luna/modifier_links.lua",
+      "system": "hero_abilities",
+      "lines": 6,
+      "sha256": "f85872f4939504ad39a58ad32494a86aa7c508fb948af41855fc98dc1cd77eb5"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/luna/modifiers.lua",
+      "system": "hero_abilities",
+      "lines": 69,
+      "sha256": "221f7feb88a417d2874b87256c1d49b71eada330a15e38f627adf0f7ceac9331"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/luna/scaling.lua",
+      "system": "hero_abilities",
+      "lines": 31,
+      "sha256": "2f67c9e56c4e8872bde9c9a3886438f027b99d67a7bd8fdf5a8521020a382ce4"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/mars/integration.lua",
+      "system": "hero_abilities",
+      "lines": 93,
+      "sha256": "fedf2133c1806b1c6e0e7e1677b618eb40307b2e0cc5a3c7d493d58d47c4f1d5"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/necrolyte/shard.lua",
+      "system": "hero_abilities",
+      "lines": 82,
+      "sha256": "9c46860e6ba2b5c9929c7ec3a43d793205b331af47f4c4ca85b3f311cd1dd252"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/nevermore/d.lua",
+      "system": "hero_abilities",
+      "lines": 39,
+      "sha256": "3613ebce5f566ec30cb335d27125b7addfc8b39de9c557b451752489d240f4b3"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/nevermore/integration.lua",
+      "system": "hero_abilities",
+      "lines": 41,
+      "sha256": "ccf3230f055f89e66e76494e4bc48c6c1d06bda3dc0c551d1e278fe98c726ca3"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/nevermore/modifier_links.lua",
+      "system": "hero_abilities",
+      "lines": 11,
+      "sha256": "c8db3f90c7c449472a252ad5fd99f4d92acd1752eb3408226cdece610ed4eac9"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/nevermore/modifiers.lua",
+      "system": "hero_abilities",
+      "lines": 50,
+      "sha256": "f0ea9555ca1ed7a49919dd30920645db2697ad110cfeb7b9575a5d8e64f1ecfc"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/nevermore/ownership.lua",
+      "system": "hero_abilities",
+      "lines": 9,
+      "sha256": "f2a71e3d2da1b63fe7f001407068d146cfcff7ce1d4f7e2626dbf2dc899adb28"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/nevermore/q.lua",
+      "system": "hero_abilities",
+      "lines": 28,
+      "sha256": "0d383f4a53439a5a5612927aaf6d8a1f19d8efadb2cab634abae95cac75168db"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/nevermore/r.lua",
+      "system": "hero_abilities",
+      "lines": 31,
+      "sha256": "e112cf8212e335c3e9d1b655091cdfac5e8c0fb55c3d8896fc104f2ff9a84c3d"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/nevermore/w.lua",
+      "system": "hero_abilities",
+      "lines": 16,
+      "sha256": "ef6a477c585bc4291a68ba048d30ea220f68053343839aef3eed63d68ac5faab"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/slark/d.lua",
+      "system": "hero_abilities",
+      "lines": 71,
+      "sha256": "e3526fdeb64a1fb73f15bd1282fa894540708a33bea83d985e82aade097c130a"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/slark/essence_shift.lua",
+      "system": "hero_abilities",
+      "lines": 10,
+      "sha256": "e1f97c6968c5db6641d1b3ff5fb1d4b28099376e871fa6998cd60795dff9597c"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/slark/integration.lua",
+      "system": "hero_abilities",
+      "lines": 39,
+      "sha256": "682d8603a51ffe7434c9b71094f30059e67e4a438aa4954796fb3616d61542e8"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/slark/modifier_links.lua",
+      "system": "hero_abilities",
+      "lines": 9,
+      "sha256": "80fb96a110e9e374dd9ac6ad6c058ec1075701332b9a6aef9d4ed7649cb7c88b"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/slark/modifiers.lua",
+      "system": "hero_abilities",
+      "lines": 88,
+      "sha256": "1e11707a5145afef8e6d83e8a1b85870ae13cc913a1f0d99b546604499f65eb9"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/slark/ownership.lua",
+      "system": "hero_abilities",
+      "lines": 9,
+      "sha256": "db5b02a814eeb4e28198d44540c887115d83c4fea646a44975c7ff5c6542b0cd"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/storm_spirit/d.lua",
+      "system": "hero_abilities",
+      "lines": 13,
+      "sha256": "983ebd8a2b9ea23e9f67cf1ce94f18404edc9f00aa46c9fc1c7b5dd84e5017d8"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/storm_spirit/e.lua",
+      "system": "hero_abilities",
+      "lines": 40,
+      "sha256": "e444bd28a138c36af6dd59f5fb5c5658733a7df0df89d50b73ea997e0ab3cc02"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/storm_spirit/integration.lua",
+      "system": "hero_abilities",
+      "lines": 43,
+      "sha256": "04fa35a8042ca7e032a6fe88815667ed36ee441753b6544fe8f465f50d98bb78"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/storm_spirit/modifier_links.lua",
+      "system": "hero_abilities",
+      "lines": 4,
+      "sha256": "f1096a320896f53bbe5228b90204b2d7fbfc94be669222b5786a6cf1f2894efd"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/storm_spirit/modifiers.lua",
+      "system": "hero_abilities",
+      "lines": 72,
+      "sha256": "5ab1f54fd88769d8d8c858dc9dbebdcffbb7eb7b891562918073ccd382ed536c"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/storm_spirit/ownership.lua",
+      "system": "hero_abilities",
+      "lines": 13,
+      "sha256": "0146e08cd08d35cdadc5c07bba008ee16364db26ceac706a78bf300244c0f742"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/tidehunter/d.lua",
+      "system": "hero_abilities",
+      "lines": 46,
+      "sha256": "c6a34b8494231a6040509da199820b639b0ca1a3794f561cd75edb32fa33f089"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/tidehunter/integration.lua",
+      "system": "hero_abilities",
+      "lines": 30,
+      "sha256": "193ef9a6f603b747b050ff4e0e9465df5596a81bd947477ed0ab05a74bd47fe0"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/tidehunter/modifier_links.lua",
+      "system": "hero_abilities",
+      "lines": 7,
+      "sha256": "987ddccac9ff51011a2446c98b6705dcba59e797eedcbf89af3bc776bc0912f7"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/tidehunter/modifiers.lua",
+      "system": "hero_abilities",
+      "lines": 92,
+      "sha256": "f4b175aa851f8d7e1621949edf7dbd935c03d0d47d2c606c2d70a2353483802f"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/tidehunter/shard.lua",
+      "system": "hero_abilities",
+      "lines": 35,
+      "sha256": "02269ef66a1e4fc05c06f97214e24ba5684cdff5c42f4733aec52c0eaf90c17c"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/ursa/d.lua",
+      "system": "hero_abilities",
+      "lines": 6,
+      "sha256": "65b2feb4cd10e017ddb75d18cce2bbd60abae94ccc6278c9f5e21da7640a6534"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/ursa/e.lua",
+      "system": "hero_abilities",
+      "lines": 8,
+      "sha256": "3592ef55b4493531ecc11c96ae7ed581b16152984ba9860799796fb460958b39"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/ursa/integration.lua",
+      "system": "hero_abilities",
+      "lines": 62,
+      "sha256": "0c66bc12e22e2c68b1746aecc6332119a55302f11196014b75151977976522d5"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/ursa/modifier_links.lua",
+      "system": "hero_abilities",
+      "lines": 4,
+      "sha256": "ddd7fbdd349a37ed624063e4018b6a6de010b2ff3e7f3d86626fb5be1f44ef8d"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/ursa/modifiers.lua",
+      "system": "hero_abilities",
+      "lines": 72,
+      "sha256": "5ccab8586f70545e52f658e26ced0a32315bb3e311a3d9787294971b76d89936"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/ursa/ownership.lua",
+      "system": "hero_abilities",
+      "lines": 9,
+      "sha256": "77a02069a561b493a924b306d22351efc2029de7c8f73134b0120873a2ee8515"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/ursa/w_heal.lua",
+      "system": "hero_abilities",
+      "lines": 52,
+      "sha256": "8e61ccc1b7804cd563e0cab2afe2ca18a933cd297d01bfb5cc2bb2432d1733d5"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/vengefulspirit/d.lua",
+      "system": "hero_abilities",
+      "lines": 41,
+      "sha256": "5579907df44557446aec5748c34a188af85664b4b3a8b367abec6de93f1c0a62"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/vengefulspirit/e.lua",
+      "system": "hero_abilities",
+      "lines": 86,
+      "sha256": "66234f82df6f88f5521e902fcb31b2679eb61d43206f38f301e6129ee03966a1"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/vengefulspirit/init.lua",
+      "system": "hero_abilities",
+      "lines": 14,
+      "sha256": "e799abe2a8f5fb5278c81331d1073b134550895d4a32de2010f9b1df16ba0b3e"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/vengefulspirit/q.lua",
+      "system": "hero_abilities",
+      "lines": 101,
+      "sha256": "d29556f0266142d7db2104b22b310dc1ee5d4a815e18761c981f56cf190c1d66"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/vengefulspirit/r.lua",
+      "system": "hero_abilities",
+      "lines": 104,
+      "sha256": "a84d8fc69faf9ef49ce3b8642205bdcb5ddadd13b88c204bfae9f633944d321b"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/vengefulspirit/upgrades.lua",
+      "system": "hero_abilities",
+      "lines": 28,
+      "sha256": "b443407b98150fd5eb353ac1ea7a650d393febd255f6e230315f71af9b5ccc30"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/vengefulspirit/w.lua",
+      "system": "hero_abilities",
+      "lines": 120,
+      "sha256": "42f1a6c2acb39077b67a5d228b00240c81f60012c89a1e31c8b53f357ed328d7"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/heroes/winter_wyvern/d.lua",
+      "system": "hero_abilities",
+      "lines": 70,
+      "sha256": "4937a20e2458fec1ccf63de7090aa067b983e59d40d4a08d42e5e294199142b5"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/pve_kits.lua",
+      "system": "hero_abilities",
+      "lines": 6934,
+      "sha256": "a120e36574541d92f3c22da2cad6a082e6ae0c436d2e28b4bc37ba4827924043"
+    },
+    {
+      "path": "game/scripts/vscripts/abilities/shared/pve_helpers.lua",
+      "system": "hero_abilities",
+      "lines": 79,
+      "sha256": "d9ebaafb43c27d4cdaab4832a10a311f5091953f4fb278be24ceb06f7de4ebf2"
+    },
+    {
+      "path": "game/scripts/vscripts/addon_game_mode_client.lua",
+      "system": "server_addon_game_mode_client.lua",
+      "lines": 13,
+      "sha256": "5e70641d8773c3985e0745acb3c674e1d2a6d4a1ba84a80c1564fd09885e4c49"
+    },
+    {
+      "path": "game/scripts/vscripts/addon_game_mode.lua",
+      "system": "server_addon_game_mode.lua",
+      "lines": 383,
+      "sha256": "a720386b73dead5bf80af5fd41fa9c4f83a4abbb943e491983c753520873fb86"
+    },
+    {
+      "path": "game/scripts/vscripts/boons/boon_manager.lua",
+      "system": "server_boons",
+      "lines": 406,
+      "sha256": "e546ed1b4537771b8bc46d235602fcfe432f150aade1374466a408ed9ef12d49"
+    },
+    {
+      "path": "game/scripts/vscripts/bosses/boss_framework.lua",
+      "system": "server_bosses",
+      "lines": 111,
+      "sha256": "ee01cd3f95932829fe3b6f304afffc557eed79446374c9ed30d4135e18ece822"
+    },
+    {
+      "path": "game/scripts/vscripts/bosses/boss_modifier.lua",
+      "system": "server_bosses",
+      "lines": 41,
+      "sha256": "6c5c92fa7b381b278f7c8850a4c038cafbafe1cdda0c29a9232ab1d13248110a"
+    },
+    {
+      "path": "game/scripts/vscripts/bosses/native_hero_bosses.lua",
+      "system": "server_bosses",
+      "lines": 458,
+      "sha256": "832d68a2b92621ef15beab3db71ca5df08688fa24e68fa80f8bff01b15723c60"
+    },
+    {
+      "path": "game/scripts/vscripts/bosses/resource_gate.lua",
+      "system": "server_bosses",
+      "lines": 41,
+      "sha256": "6deac29a96effc8f4dfe9b0ceb1db501403d999fd7475c460de56363f5aa7116"
+    },
+    {
+      "path": "game/scripts/vscripts/courier_safe_zone.lua",
+      "system": "server_courier_safe_zone.lua",
+      "lines": 11,
+      "sha256": "75035a730b5cd325d959245df370fdc13b9f19eb56150c83ae694abdbbd6a3db"
+    },
+    {
+      "path": "game/scripts/vscripts/economy/ascended_shop.lua",
+      "system": "server_economy",
+      "lines": 304,
+      "sha256": "9468e28e23b6c3b154f07e3ffb0f670e7fc9a51d6fa9372272e436ae442be913"
+    },
+    {
+      "path": "game/scripts/vscripts/economy/economy_manager.lua",
+      "system": "server_economy",
+      "lines": 344,
+      "sha256": "30c86b8c3ad9a661159e602bab3ab62cb8d0e7c492f8ad3f4fb56b643811b077"
+    },
+    {
+      "path": "game/scripts/vscripts/economy/native_shop.lua",
+      "system": "server_economy",
+      "lines": 35,
+      "sha256": "f7118685061bc9b843a700bd3497108b11fa01c8fb606c65af283723a2a5e516"
+    },
+    {
+      "path": "game/scripts/vscripts/enfos_sametc.lua",
+      "system": "server_enfos_sametc.lua",
+      "lines": 237,
+      "sha256": "21d20c236d8a9f2e12da4749ab7146134468f1c213a961456f6f4c39bd58e9e3"
+    },
+    {
+      "path": "game/scripts/vscripts/heroes/aghanim_manager.lua",
+      "system": "server_heroes",
+      "lines": 614,
+      "sha256": "d415f239caafd62cdeccb1e86ce547b22640dd65220243d64f2af37cf253ffa9"
+    },
+    {
+      "path": "game/scripts/vscripts/heroes/health.lua",
+      "system": "server_heroes",
+      "lines": 243,
+      "sha256": "2df631f1ca953303573621f6c021d304974d38f53c8168bbd4b89b4ebd4375cd"
+    },
+    {
+      "path": "game/scripts/vscripts/heroes/hero_power.lua",
+      "system": "server_heroes",
+      "lines": 41,
+      "sha256": "a4b1e5467d6e7f77ff387fd1955a907391188e56aa9f54d26c26447528bd60fa"
+    },
+    {
+      "path": "game/scripts/vscripts/heroes/innates.lua",
+      "system": "server_heroes",
+      "lines": 46,
+      "sha256": "c9a5875483444b147f623d5a5762d65f565b59605d088ffa324b28538f08e0cc"
+    },
+    {
+      "path": "game/scripts/vscripts/heroes/match_levels.lua",
+      "system": "server_heroes",
+      "lines": 79,
+      "sha256": "69fccc35abf1b92f616ba15ed1e45923b999d19a04dfa1bd92d7ad4008f0b914"
+    },
+    {
+      "path": "game/scripts/vscripts/heroes/modifier_hero_power.lua",
+      "system": "server_heroes",
+      "lines": 47,
+      "sha256": "fe1567e2182a2f2c083982911a39b2426c42a1a5ce45891ec55a9a4a447395f8"
+    },
+    {
+      "path": "game/scripts/vscripts/heroes/power_config.lua",
+      "system": "server_heroes",
+      "lines": 13,
+      "sha256": "4fd4c24d04eebf52b9aee5e9310eb2a0ebdb89571a6cf205671e826d7934231c"
+    },
+    {
+      "path": "game/scripts/vscripts/heroes/respawn.lua",
+      "system": "server_heroes",
+      "lines": 34,
+      "sha256": "3c32be838d74d453bef078f7e26e152b77ffd68d85bbe9755fc2b716c92a7dbb"
+    },
+    {
+      "path": "game/scripts/vscripts/heroes/roster.lua",
+      "system": "server_heroes",
+      "lines": 60,
+      "sha256": "f33759fa751f101bf07a2eeb07928047ae330c06f498189dfb0a40200872fb42"
+    },
+    {
+      "path": "game/scripts/vscripts/heroes/summons.lua",
+      "system": "server_heroes",
+      "lines": 52,
+      "sha256": "99bbbb6b5164c1a3c1a4fb44b1f1cddf41f3a58b3aac2cb5aff4cf0dba3935a9"
+    },
+    {
+      "path": "game/scripts/vscripts/items/aghanims_blessing.lua",
+      "system": "server_items",
+      "lines": 32,
+      "sha256": "b17559b3b430a5aa6a91f08a3481b02d1dea5a6c9d0577c0f93ba5692b8ce464"
+    },
+    {
+      "path": "game/scripts/vscripts/items/tomes.lua",
+      "system": "server_items",
+      "lines": 67,
+      "sha256": "2ed16404dc500b8c70414cf102240c300a3b7d6bc9c4df31896812b87a1cf600"
+    },
+    {
+      "path": "game/scripts/vscripts/lib/hero_trace.lua",
+      "system": "server_lib",
+      "lines": 52,
+      "sha256": "00ca8f2ead7c84342838eba7bb25974e36de90fb440b08858333a41044ef0ddd"
+    },
+    {
+      "path": "game/scripts/vscripts/lib/inventory_transfer.lua",
+      "system": "server_lib",
+      "lines": 55,
+      "sha256": "873e92c767ff166013a7c52f3585a26858174a66097b1bc77c9795514a346722"
+    },
+    {
+      "path": "game/scripts/vscripts/lib/log.lua",
+      "system": "server_lib",
+      "lines": 137,
+      "sha256": "059e4bda297217b46163624beb1cb18d76090568956259847e77fd941774c4ac"
+    },
+    {
+      "path": "game/scripts/vscripts/lib/rng.lua",
+      "system": "server_lib",
+      "lines": 158,
+      "sha256": "b607b78be36bb46ccc56736bf9186ce521706b59d444ce4657c0e483cbde92d0"
+    },
+    {
+      "path": "game/scripts/vscripts/lib/validation.lua",
+      "system": "server_lib",
+      "lines": 12,
+      "sha256": "46245d0b2315dbc1b7a5bcf5fd0f7e8845de929fc2c12e75510fcf6389d8e5ef"
+    },
+    {
+      "path": "game/scripts/vscripts/map/hero_spawns.lua",
+      "system": "server_map",
+      "lines": 72,
+      "sha256": "036d59ca4372022f5025705080030b421e4019db177076783406840c5b2ca672"
+    },
+    {
+      "path": "game/scripts/vscripts/map/portals.lua",
+      "system": "server_map",
+      "lines": 54,
+      "sha256": "9c8b51d8351c4139c58bca487246ebbcd184319b207e44c9e1229495bf86eeb9"
+    },
+    {
+      "path": "game/scripts/vscripts/map/retired_triggers.lua",
+      "system": "server_map",
+      "lines": 34,
+      "sha256": "107b32a77f41ae22a51dacea2c04eff6aacfe5092c505d6a1e439462c1065f86"
+    },
+    {
+      "path": "game/scripts/vscripts/setup/enfos_setup_manager.lua",
+      "system": "server_setup",
+      "lines": 275,
+      "sha256": "b8c7b558b3241f20c5f16c2ad288a0fda2b7d5c8ea7a6e5504e442447deb4ced"
+    },
+    {
+      "path": "game/scripts/vscripts/spellbringer/manual_orders.lua",
+      "system": "server_spellbringer",
+      "lines": 59,
+      "sha256": "adc01c099cbe8029e44ae3427bd54b0a3edece8912794033af94d88b0d31aff4"
+    },
+    {
+      "path": "game/scripts/vscripts/spellbringer/spellbringer_service.lua",
+      "system": "server_spellbringer",
+      "lines": 918,
+      "sha256": "66bde8196c96f28a6168fc1edb5a84badd85af6f3645347a8e4e9c391a3134d4"
+    },
+    {
+      "path": "game/scripts/vscripts/stats/match_report.lua",
+      "system": "server_stats",
+      "lines": 193,
+      "sha256": "e4c53ee4cf7b81f774be4e3f843b5c24a458cea67cf8466043a9d5f796f9e00a"
+    },
+    {
+      "path": "game/scripts/vscripts/stats/scoreboard_manager.lua",
+      "system": "server_stats",
+      "lines": 173,
+      "sha256": "d584159d3577b2a417d666097d1052313ddcb1e04c0691c9f3bad68e35a19705"
+    },
+    {
+      "path": "game/scripts/vscripts/tools/hero_test_room.lua",
+      "system": "server_tools",
+      "lines": 201,
+      "sha256": "980bd916967bd5d7e5da15b77131f09d71009f0d4be63caba615bfbb3ec8b8aa"
+    },
+    {
+      "path": "game/scripts/vscripts/tools/luna_health.lua",
+      "system": "server_tools",
+      "lines": 42,
+      "sha256": "67660b232c9000ce47c9e427690d8f7b06f68c9f32501cc5209eb44ce1f1cda1"
+    },
+    {
+      "path": "game/scripts/vscripts/tools/p0_health.lua",
+      "system": "server_tools",
+      "lines": 24,
+      "sha256": "13a0da3ebe4c8e70052f32087c6c87a9ff3552b4c2c00a8ef1b8540c7aa1535d"
+    },
+    {
+      "path": "game/scripts/vscripts/tools/sf_health.lua",
+      "system": "server_tools",
+      "lines": 19,
+      "sha256": "a3882b4089ca5033668d921f164a4966730a3ae78c3f785207b9f2a08a5715a5"
+    },
+    {
+      "path": "game/scripts/vscripts/tools/spellbringer_audit.lua",
+      "system": "server_tools",
+      "lines": 223,
+      "sha256": "b68ff96293d53bbfeb14e1f90f48614d56a906b86cbef4c5fc41f14311134476"
+    },
+    {
+      "path": "game/scripts/vscripts/waves/balance_config.lua",
+      "system": "server_waves",
+      "lines": 39,
+      "sha256": "08f2dba4ca17cbe1123934636e8a497f43a379f4e6f8b2c0295d34fc359d47c4"
+    },
+    {
+      "path": "game/scripts/vscripts/waves/creep_ai.lua",
+      "system": "server_waves",
+      "lines": 367,
+      "sha256": "3f9a0010ec0d0207cd3c0cbce248e66b9e41b082061ac925d1761f9054d82ab1"
+    },
+    {
+      "path": "game/scripts/vscripts/waves/difficulty_curve.lua",
+      "system": "server_waves",
+      "lines": 22,
+      "sha256": "767e5241acf0b4793f0bebc1ba7deddeb76c82eabb466ec914e403478f775838"
+    },
+    {
+      "path": "game/scripts/vscripts/waves/life_core.lua",
+      "system": "server_waves",
+      "lines": 193,
+      "sha256": "2ad0f2e3c39d2af6025001e47bd09f0b456b47295b33fd081f0b2acb51457771"
+    },
+    {
+      "path": "game/scripts/vscripts/waves/native_roster.lua",
+      "system": "server_waves",
+      "lines": 72,
+      "sha256": "3b93ee97006069e16198fe4bb936fecb4e323c76fd0c449b0d8f9a2f8bf26189"
+    },
+    {
+      "path": "game/scripts/vscripts/waves/rewards.lua",
+      "system": "server_waves",
+      "lines": 76,
+      "sha256": "83b4694abb12b788eecbfc935a8a998b4857dc27de0cf66fcc3a312daba03fee"
+    },
+    {
+      "path": "game/scripts/vscripts/waves/special_creeps.lua",
+      "system": "server_waves",
+      "lines": 195,
+      "sha256": "d01495af6e4a68c9f714fff76df8fdb7d2604acfdd3b40bc912b949ba5639dd8"
+    },
+    {
+      "path": "game/scripts/vscripts/waves/wave_definitions.lua",
+      "system": "server_waves",
+      "lines": 1036,
+      "sha256": "c722d8caa8f198ac26bf43676684a54c0d6bd9b1747365d092316b6c187f3c03"
+    },
+    {
+      "path": "game/scripts/vscripts/waves/wave_manager.lua",
+      "system": "server_waves",
+      "lines": 606,
+      "sha256": "3450b60334cf24d41e2789a10e790d67c80b178492fbfed9f75fd8460c15b6ed"
+    },
+    {
+      "path": "game/scripts/vscripts/wood_system.lua",
+      "system": "server_wood_system.lua",
+      "lines": 12,
+      "sha256": "5e4eafb5fae9f951c1a593e8b946cc8f226a5e43da0e3e97d02ea162f3a5d7df"
+    },
+    {
+      "path": "localization/english.json",
+      "system": "localization",
+      "lines": 2187,
+      "sha256": "23940603530b2f17a233ae74f7ae23abf1c83ab9f067924fbd727fc3f12fce15"
+    },
+    {
+      "path": "localization/russian.json",
+      "system": "localization",
+      "lines": 2187,
+      "sha256": "0c57e4f22c2113eeb233f14700be63a216d5545fb91368c1ad05146a6dcf2762"
+    },
+    {
+      "path": "localization/schinese.json",
+      "system": "localization",
+      "lines": 2187,
+      "sha256": "494ba519a7f361bb00980455c358ea17832b8d65f69f7ae956ac4da1a9c14434"
+    },
+    {
+      "path": "localization/turkish.json",
+      "system": "localization",
+      "lines": 2184,
+      "sha256": "0d5d60f54cd82c113171de4c621efa726ffce09f0809d69eb03f22ab33e261ae"
+    },
+    {
+      "path": "package-lock.json",
+      "system": "root_build_configuration",
+      "lines": 82,
+      "sha256": "d9f9cf00c7456cf1200ceb1ce38f407a30eb4b2082f0722ba05df4d786329870"
+    },
+    {
+      "path": "package.json",
+      "system": "root_build_configuration",
+      "lines": 15,
+      "sha256": "ef9ace073ab384c9311324a7b17ef323cd2ebb480aa590eec43fb81a91f193a1"
+    },
+    {
+      "path": "tests/audit_regressions.lua",
+      "system": "tests",
+      "lines": 444,
+      "sha256": "c71256bae0c23cae834f39481ba6258f226e3d2e06290a53c3ddf2e6eb152ce7"
+    },
+    {
+      "path": "tests/boss_combat_navigation.lua",
+      "system": "tests",
+      "lines": 81,
+      "sha256": "d7d1becf82b1ec845f516503ae9c1dab773bb927dbd87895d374977e9aab858b"
+    },
+    {
+      "path": "tests/boss_pressure.lua",
+      "system": "tests",
+      "lines": 31,
+      "sha256": "9e643f336fea08e4c552770be7bffca70ca7e637c91b1bb7257bb88ed5f652d2"
+    },
+    {
+      "path": "tests/boss_resource_gate.lua",
+      "system": "tests",
+      "lines": 47,
+      "sha256": "951b4a8fe96cb01f4ce94a6f56638acde8a4fa967a37d794fdc0cca2a695b157"
+    },
+    {
+      "path": "tests/boss_target_priority.lua",
+      "system": "tests",
+      "lines": 65,
+      "sha256": "b244f64e6f13760518d5ef4dbf93cf18ba7f3eeafd3dc935e40ce4d774482133"
+    },
+    {
+      "path": "tests/elite_retirement.lua",
+      "system": "tests",
+      "lines": 25,
+      "sha256": "01b0adc30a3528a731cfe3d1b6b3ef07d1c68a284211b732cc1438451868bec9"
+    },
+    {
+      "path": "tests/hero_kit_regressions.lua",
+      "system": "tests",
+      "lines": 7804,
+      "sha256": "9f8c2fc081ebeabbb50e5468294081bbbc0be3df4bdf921ee6fc4397365355e1"
+    },
+    {
+      "path": "tests/hero_power.lua",
+      "system": "tests",
+      "lines": 106,
+      "sha256": "3bf1239a82016010f9d24d365fa18c49f732fc9eecccd54983e9b3f47e076dfd"
+    },
+    {
+      "path": "tests/hero_respawn.lua",
+      "system": "tests",
+      "lines": 49,
+      "sha256": "4deb6e61dad12916197d79f645ab686e8d5c6d813acc6374fed1e1ed00ee1277"
+    },
+    {
+      "path": "tests/hero_spawns.lua",
+      "system": "tests",
+      "lines": 52,
+      "sha256": "749970d33b579727f38cf96fd6e8a5c002e7c7efa4c354017c43ed335a8e5e4f"
+    },
+    {
+      "path": "tests/match_levels.lua",
+      "system": "tests",
+      "lines": 79,
+      "sha256": "4a11306a44c046002a9c77ec9c02dedd869d43677fe9d7875a5060964443e6a0"
+    },
+    {
+      "path": "tests/match_report.lua",
+      "system": "tests",
+      "lines": 117,
+      "sha256": "7a31c450e538c80ff3e37807493c8e86449eab2895ef2657d9c41b0c695ce985"
+    },
+    {
+      "path": "tests/native_boss_pipeline.lua",
+      "system": "tests",
+      "lines": 110,
+      "sha256": "be81189d938a4c42c43cb109277dccf09dbe82720f429c98c01a912cd5366556"
+    },
+    {
+      "path": "tests/native_boss_toggles.lua",
+      "system": "tests",
+      "lines": 43,
+      "sha256": "5f9e93dbe122e295ba064ddea3cb19b44346448c07db7a1ae8541057bc012baa"
+    },
+    {
+      "path": "tests/player_feedback_regressions.lua",
+      "system": "tests",
+      "lines": 100,
+      "sha256": "5fc913fbedb650065e80e6d2d0ef594d077f960a5da4e2636db0aeb783fa70a5"
+    },
+    {
+      "path": "tests/reveal_defensive_team.lua",
+      "system": "tests",
+      "lines": 69,
+      "sha256": "0c03f1eb218d47978b2c0b39081d511d2a82a5e9c2724e96eeb5452d3b360fe1"
+    },
+    {
+      "path": "tests/run.lua",
+      "system": "tests",
+      "lines": 1534,
+      "sha256": "5617420b2ddc48125261bdfeaa8b54afd859d3d524c6d4d5964ed591227d96a8"
+    },
+    {
+      "path": "tests/runtime_regressions.lua",
+      "system": "tests",
+      "lines": 178,
+      "sha256": "777d16295a3608f8d9948fd3ddacce0da3b3a307b42094ceabb33800bf2cb061"
+    },
+    {
+      "path": "tests/scoreboard_regressions.lua",
+      "system": "tests",
+      "lines": 22,
+      "sha256": "c74623384a7a57652fabe5598dd1736d76eac0485ceeb906d28f94d7a54c766e"
+    },
+    {
+      "path": "tests/spellbringer_diagnostics.lua",
+      "system": "tests",
+      "lines": 149,
+      "sha256": "beb6e838ab84239c24d06593cc9c528a0e1fafed860bd6effa4a4dff5d7ebca0"
+    },
+    {
+      "path": "tests/spellbringer_future.lua",
+      "system": "tests",
+      "lines": 98,
+      "sha256": "0087d9997e2efad32df80d183ea90f7bbe8b5da13d6e5f2e46e178bdd23023de"
+    },
+    {
+      "path": "tests/test_all_200_abilities.lua",
+      "system": "tests",
+      "lines": 881,
+      "sha256": "e61524ead1d1151419477d1a74d42a3ee13339cdad4007aeb8e887778fb19686"
+    },
+    {
+      "path": "tests/wave_curve_roster.lua",
+      "system": "tests",
+      "lines": 40,
+      "sha256": "8abec4cd143e13432a87becb05bac95f8f636641a49359a6b244e8ea39eaedc0"
+    },
+    {
+      "path": "tests/wave_rework.lua",
+      "system": "tests",
+      "lines": 247,
+      "sha256": "43de8bb501b80a5da4d4ab047f7efc71b9f3c123d21584462832680747a33a5d"
+    },
+    {
+      "path": "tools/adapt_hero_kits.mjs",
+      "system": "tools",
+      "lines": 187,
+      "sha256": "26dacc926298ceb25c705f3bc7ad5a7677f558b79d186ffadf2151e07691eacb"
+    },
+    {
+      "path": "tools/audit_content.mjs",
+      "system": "tools",
+      "lines": 40,
+      "sha256": "3256f1e6a1f3325983aaf37802b50e9fc4289a30e991622b62af48d84ca8a19a"
+    },
+    {
+      "path": "tools/audit_heroes_deep.mjs",
+      "system": "tools",
+      "lines": 86,
+      "sha256": "6d7b31b8b80f08fdd1100c086ad9071b7db07e566da6e27cfea0c36a5cd16210"
+    },
+    {
+      "path": "tools/audit_native_recipes.mjs",
+      "system": "tools",
+      "lines": 28,
+      "sha256": "f7f3e2da9b79339c2e07cdf723d3a32030350606516583dfe968d1ae1e55d9d4"
+    },
+    {
+      "path": "tools/audit_projectile_sound.mjs",
+      "system": "tools",
+      "lines": 58,
+      "sha256": "ade17ef7e7dd4b2d42251cb94ca4574948ee240eca51ffef296e95d692361741"
+    },
+    {
+      "path": "tools/audit_skills.mjs",
+      "system": "tools",
+      "lines": 204,
+      "sha256": "e78633a703cee27aacf9fe7011bbccd637fd7afcfcdefbe17107af602101eeed"
+    },
+    {
+      "path": "tools/build_map_theme.mjs",
+      "system": "tools",
+      "lines": 44,
+      "sha256": "fecd9364712096562d36fdae2618c498ad2ab93a85b92012c51fd9140648eb69"
+    },
+    {
+      "path": "tools/build_master_map.mjs",
+      "system": "tools",
+      "lines": 336,
+      "sha256": "1cc6ae337845679c0d8f4a8bccd1cad31d23ff0f333dccc3f12056bad62d657d"
+    },
+    {
+      "path": "tools/build_test_map.mjs",
+      "system": "tools",
+      "lines": 34,
+      "sha256": "05deb46bfde03945817ea8f54fa9a602053d2b8c6719f6aa19c0bdb34eceb026"
+    },
+    {
+      "path": "tools/check_map.mjs",
+      "system": "tools",
+      "lines": 16,
+      "sha256": "da12a284ec44310a5647aebc50196928fad5390af3a1da97098603505547af0e"
+    },
+    {
+      "path": "tools/check_talent_tree_removed.mjs",
+      "system": "tools",
+      "lines": 11,
+      "sha256": "3c8d6a2a374db19f02cfc8bda53a1af9657f183a959cc0e0eb38b1233953aa87"
+    },
+    {
+      "path": "tools/checks.mjs",
+      "system": "tools",
+      "lines": 492,
+      "sha256": "51e37edc84ae0d64faceff835829229da2401e94fd2f979e907add010a1c1676"
+    },
+    {
+      "path": "tools/close_dialog.ps1",
+      "system": "tools",
+      "lines": 18,
+      "sha256": "5831917ed9c3eea3ad28bdba3929e26aefd0b4782356c11568b9bf811fe0b96a"
+    },
+    {
+      "path": "tools/dota.mjs",
+      "system": "tools",
+      "lines": 30,
+      "sha256": "5d76b0b87271ce25fc5b7316c28224c0d00a204aa003665ad9aac0b44284cd2b"
+    },
+    {
+      "path": "tools/economy_simulator.mjs",
+      "system": "tools",
+      "lines": 259,
+      "sha256": "20a9a47a81eb83a74f1a85b9d6fc8b4d31c807176108bece795849890801766e"
+    },
+    {
+      "path": "tools/enrich_tooltips.mjs",
+      "system": "tools",
+      "lines": 84,
+      "sha256": "36fa4e1250ed8ad09a42293ce540a24609e1ecf4848d7cf73510076b8329535e"
+    },
+    {
+      "path": "tools/generate_ascended_native.mjs",
+      "system": "tools",
+      "lines": 68,
+      "sha256": "16d2c862b2ac8c9a544ef592d3b170af3d12fde125a93d3d72a43dd78d674524"
+    },
+    {
+      "path": "tools/generate_hero_content.mjs",
+      "system": "tools",
+      "lines": 1431,
+      "sha256": "32a4be1d3dc4676c3c5abe5fe2b0dc588a4667e84a8a787e7d0462384d05b037"
+    },
+    {
+      "path": "tools/generate_phase13_heroes.mjs",
+      "system": "tools",
+      "lines": 5697,
+      "sha256": "c0559dc8273b3b9cba18aa5db442d5edf816f51fa1264669ba2aba8b2bbbe29d"
+    },
+    {
+      "path": "tools/generate_rework_matrix.mjs",
+      "system": "tools",
+      "lines": 71,
+      "sha256": "d5675b565b7bba45452f046dd571fb27359de93bc4ecaa99c404f755cfb8fc81"
+    },
+    {
+      "path": "tools/hero_native_presentation_audit.mjs",
+      "system": "tools",
+      "lines": 74,
+      "sha256": "b1e137de04adeb937430b833a7ad31cad4a43e922f5f70512aecf9ff9c8f6d18"
+    },
+    {
+      "path": "tools/hero_presentation_review.mjs",
+      "system": "tools",
+      "lines": 47,
+      "sha256": "4c507e08309df854dc2c7d2bc396ebc4e5a40b53a4ada0494419b433e27489f4"
+    },
+    {
+      "path": "tools/hero_reference_docs.mjs",
+      "system": "tools",
+      "lines": 199,
+      "sha256": "44bad36696001eae9b12be0b3bb14882f7795990163b2656727e32a66adbabb2"
+    },
+    {
+      "path": "tools/hero_reference_sources.mjs",
+      "system": "tools",
+      "lines": 68,
+      "sha256": "1e5da69a67d857396faa566fccfce64b33ae1595af01213ede99a85cbd01fc8b"
+    },
+    {
+      "path": "tools/hero_runtime_log_report.mjs",
+      "system": "tools",
+      "lines": 40,
+      "sha256": "80464de4dc7119d0a6c3411bc3ceac75d07c9fd203a59ec32e42f981a751c488"
+    },
+    {
+      "path": "tools/hero_sound_event_audit.mjs",
+      "system": "tools",
+      "lines": 51,
+      "sha256": "e9a21b8c6f90822f4b905cae3057e6b46f38939b7c4352248f112b7d6d211a92"
+    },
+    {
+      "path": "tools/inspect_gate_details.mjs",
+      "system": "tools",
+      "lines": 13,
+      "sha256": "e4d9cc7260b8cbc99f355ce1a54768fc59814c3eefdd9f89da680f75fefd5997"
+    },
+    {
+      "path": "tools/inspect_map_ents.mjs",
+      "system": "tools",
+      "lines": 21,
+      "sha256": "b3d4e77058a496dbb9d9f23ea76fd972e851ec11acf8dea04530d3d69271b11e"
+    },
+    {
+      "path": "tools/inspect_paths.mjs",
+      "system": "tools",
+      "lines": 28,
+      "sha256": "613a8e5f1e2b04e01d2f7a14f22b84a7e4881f16b407094aef45c6c3f04796f0"
+    },
+    {
+      "path": "tools/inspect_wave_ents.mjs",
+      "system": "tools",
+      "lines": 24,
+      "sha256": "dac5b03652e36ce19d9d580f7b2c088c8c0106b4d36faddaf3987e7def580fd0"
+    },
+    {
+      "path": "tools/item_tooltips.mjs",
+      "system": "tools",
+      "lines": 46,
+      "sha256": "a5e7c45da8f28a0bf93e0540ceee1b4ad7b984bcad23c1e73ee54982259072e8"
+    },
+    {
+      "path": "tools/launch_playtest.ps1",
+      "system": "tools",
+      "lines": 30,
+      "sha256": "e8bae3f39db3cc93fb8cf8ef868ab0293c7ae81c0795ed41a190438d9b2264d2"
+    },
+    {
+      "path": "tools/lib/ability_sources.mjs",
+      "system": "tools",
+      "lines": 20,
+      "sha256": "96d267f7b6b928ea31e0a202fa22d39d0323e198e05682c2ed4a9f2cbb021069"
+    },
+    {
+      "path": "tools/lib/ability_values.mjs",
+      "system": "tools",
+      "lines": 21,
+      "sha256": "492fad0fc201898df3aec38290965ab6584d7bfda48110406f6eb546db5f8961"
+    },
+    {
+      "path": "tools/lib/kv.mjs",
+      "system": "tools",
+      "lines": 36,
+      "sha256": "9f66138c96d21210a6d69e815f0e0b5b6acdbe3002383418577f02f8911ff975"
+    },
+    {
+      "path": "tools/lib/material-tint.mjs",
+      "system": "tools",
+      "lines": 32,
+      "sha256": "8eb3680eba82c512d655e0a0d6f286c847a1b9ea5c984116b3450f2fe402378f"
+    },
+    {
+      "path": "tools/lib/native_hero_abilities.mjs",
+      "system": "tools",
+      "lines": 125,
+      "sha256": "4df89c076115c333010961f2f0ae93349a3e4e955d8f58ba64aeea503ed51df4"
+    },
+    {
+      "path": "tools/localization.mjs",
+      "system": "tools",
+      "lines": 154,
+      "sha256": "a9a7a93ba4f435990f478d2414f3f84adfd46f5ed31b4835951512a5ed22ebc6"
+    },
+    {
+      "path": "tools/match_balance_report.mjs",
+      "system": "tools",
+      "lines": 159,
+      "sha256": "c2271db97743b9d27995de3d05356ec1081d55788b2a39e8b71bfa14992ffdf6"
+    },
+    {
+      "path": "tools/native_boss_kit_audit.mjs",
+      "system": "tools",
+      "lines": 75,
+      "sha256": "caa4b30f1d9e37ddcd8ff9c599139f60cd9f3c06101774607cf687e813ca3c28"
+    },
+    {
+      "path": "tools/parse_original_enfos.mjs",
+      "system": "tools",
+      "lines": 41,
+      "sha256": "59b688a7b34e4414ffd6a4c1fc7be424c7a9ae049264c8671d7cc675c15fb7e9"
+    },
+    {
+      "path": "tools/parse_reference_ents.mjs",
+      "system": "tools",
+      "lines": 58,
+      "sha256": "eb84dc96adfc891b0450456e91f0b238503d53d243586a5a2421999eb3bdb978"
+    },
+    {
+      "path": "tools/prepare_workshop_release.mjs",
+      "system": "tools",
+      "lines": 141,
+      "sha256": "1f7e64d889e66bc580aeea88ea7785b5f9bae4f61449e4178be370af91182a5d"
+    },
+    {
+      "path": "tools/roster.mjs",
+      "system": "tools",
+      "lines": 20,
+      "sha256": "deafefb8d4d2949beff95aac7fa42aedf4991e69be63d51ed68b2e553620d554"
+    },
+    {
+      "path": "tools/simulate_hero_kits.mjs",
+      "system": "tools",
+      "lines": 110,
+      "sha256": "427992e054e8b71f8c79ed2eba5e343f4bc3449bf9389d4e92e4d558e8da0529"
+    },
+    {
+      "path": "tools/test_real_abilities.mjs",
+      "system": "tools",
+      "lines": 47,
+      "sha256": "55b255611a35f0df0381f3adbd78942a0a1f3104ddb10018947d56923251acfb"
+    },
+    {
+      "path": "tools/tests/abaddon_native.test.mjs",
+      "system": "tools",
+      "lines": 129,
+      "sha256": "a24f302388349797d8f67b4039713dee731442c34231343d2eb6bdc5b8f6e714"
+    },
+    {
+      "path": "tools/tests/antimage_native.test.mjs",
+      "system": "tools",
+      "lines": 303,
+      "sha256": "2af0ed0c1617b24881e303ad375b2ba547a76e0d027c9529b3431ab13ee74ce6"
+    },
+    {
+      "path": "tools/tests/ascended_shop.test.mjs",
+      "system": "tools",
+      "lines": 38,
+      "sha256": "52fb0777882916ca7ea5dc837b23af9b4b767dee88203fed3abdeeb3609943b7"
+    },
+    {
+      "path": "tools/tests/bloodseeker_native.test.mjs",
+      "system": "tools",
+      "lines": 104,
+      "sha256": "d72431ed2d16c52871ed3baeba39ef7cd1e684340a553c7bf3677db5e57b3d7c"
+    },
+    {
+      "path": "tools/tests/boss_combat_navigation.test.mjs",
+      "system": "tools",
+      "lines": 10,
+      "sha256": "1b72ec46e2f4d5beae3807fa72a2f2c90e1c137620d9fb4bd34671c55f8e5e4a"
+    },
+    {
+      "path": "tools/tests/boss_pressure.test.mjs",
+      "system": "tools",
+      "lines": 10,
+      "sha256": "e0b99bbc69c5eb4e6e61a939bb89b7e7932bc10a276df90557cbd2c431475832"
+    },
+    {
+      "path": "tools/tests/boss_resource_gate.test.mjs",
+      "system": "tools",
+      "lines": 9,
+      "sha256": "4c9af01961bf3cb36ebd409cb14e1783d8043168fd76bc3b69f29ee2e4e10707"
+    },
+    {
+      "path": "tools/tests/boss_target_priority.test.mjs",
+      "system": "tools",
+      "lines": 16,
+      "sha256": "4f5d3fe4af10bff3e001cd45466ef438a3fb56d91174f2e3e9d75c4469f9ba39"
+    },
+    {
+      "path": "tools/tests/bristleback_integration.test.mjs",
+      "system": "tools",
+      "lines": 184,
+      "sha256": "45bbc1cb360f6970dbb40e7f154161de2bc31c314e3acbcea4a168ce00fd7390"
+    },
+    {
+      "path": "tools/tests/bristleback_native.test.mjs",
+      "system": "tools",
+      "lines": 42,
+      "sha256": "9b57cec4813e707685d46397f6876513a22f68744fb81de18b02783af03324c6"
+    },
+    {
+      "path": "tools/tests/content_contracts.test.mjs",
+      "system": "tools",
+      "lines": 1333,
+      "sha256": "97e6dae2d87f334bbe5226ad02fddfe2b5a0313c7b5d563815fe01fafa896155"
+    },
+    {
+      "path": "tools/tests/death_prophet_native.test.mjs",
+      "system": "tools",
+      "lines": 132,
+      "sha256": "eed357d945ff0e3a13748449e4af5e17680a338e6ba78c8ade7756a1e0447b8d"
+    },
+    {
+      "path": "tools/tests/disruptor_native.test.mjs",
+      "system": "tools",
+      "lines": 114,
+      "sha256": "d1816be101ea9a51b5ab3b44d7f4ee8d7f5b4cfd061d13e2cf5adf255226c4f5"
+    },
+    {
+      "path": "tools/tests/dragon_knight_native.test.mjs",
+      "system": "tools",
+      "lines": 363,
+      "sha256": "4c6ec71fedb61143e34d47b33fa0ca4e8679fbec863eb75c32be2a51ad4cd013"
+    },
+    {
+      "path": "tools/tests/elite_retirement.test.mjs",
+      "system": "tools",
+      "lines": 16,
+      "sha256": "ebd1e3c3e31e99c8f378f8e329c6a84a36ee277cf5c1e4199658ebab35967997"
+    },
+    {
+      "path": "tools/tests/fountain_map.test.mjs",
+      "system": "tools",
+      "lines": 31,
+      "sha256": "98bbb3272e90445a9f87d4cd6f4648ceff220c10f5f5ee78557a997e0cb153a9"
+    },
+    {
+      "path": "tools/tests/gyrocopter_native.test.mjs",
+      "system": "tools",
+      "lines": 135,
+      "sha256": "d0e93633f112d31bb22c3af7a78e99f05f5af82681e09929eb02f7ff10171ae3"
+    },
+    {
+      "path": "tools/tests/hero_health.test.mjs",
+      "system": "tools",
+      "lines": 98,
+      "sha256": "8c9f150fbf1e094aa1bee079c7e4f8beb45b58256e02c9fc09c779c20aade288"
+    },
+    {
+      "path": "tools/tests/hero_isolation.test.mjs",
+      "system": "tools",
+      "lines": 66,
+      "sha256": "c40d5db215901bf2a525f5e3968c03e5e5c6aadc5cc120476d4ce36f0998fc38"
+    },
+    {
+      "path": "tools/tests/hero_respawn.test.mjs",
+      "system": "tools",
+      "lines": 12,
+      "sha256": "b034b32e32cb58358d24c0d84d0896618e471fc723f9ba9d0d9582583f0e9bd4"
+    },
+    {
+      "path": "tools/tests/hero_runtime_log_report.test.mjs",
+      "system": "tools",
+      "lines": 25,
+      "sha256": "3c2d18b043ee898ce951c59b34f3f8146c4fb81b8cc56e24fe0252a46948e133"
+    },
+    {
+      "path": "tools/tests/hero_selection.test.mjs",
+      "system": "tools",
+      "lines": 108,
+      "sha256": "093e4995db1dbbbb424e8d7f357e8df7b5d3887247aa258ea1065724481bb8b0"
+    },
+    {
+      "path": "tools/tests/hero_test_room.test.mjs",
+      "system": "tools",
+      "lines": 109,
+      "sha256": "cbd2eefea0f42773f8f1c3c434d90861a09461340eff1fd70173f98c83a0c035"
+    },
+    {
+      "path": "tools/tests/hero_trace_startup.test.mjs",
+      "system": "tools",
+      "lines": 44,
+      "sha256": "1995accd0fd2cc3e8e45e43681de35abf398835c1b2e1d98cc00dd3fd995af46"
+    },
+    {
+      "path": "tools/tests/hud_release.test.mjs",
+      "system": "tools",
+      "lines": 49,
+      "sha256": "3bf4bc1b39a4fc4f660f1bb456bb9f67ce24a24e558ef14469eeba7b013773f2"
+    },
+    {
+      "path": "tools/tests/jakiro_breath_slow.test.mjs",
+      "system": "tools",
+      "lines": 39,
+      "sha256": "1403124a5d1a56addc3be38b49f11345fb4485967c87d248b4a7d9519a104dfa"
+    },
+    {
+      "path": "tools/tests/jakiro_dual_breath.test.mjs",
+      "system": "tools",
+      "lines": 121,
+      "sha256": "d91f33fe8778075ebac9a06b8463aa0649d4c343bbdd608c47b6c4e1754eded8"
+    },
+    {
+      "path": "tools/tests/jakiro_frost_pair.test.mjs",
+      "system": "tools",
+      "lines": 86,
+      "sha256": "a7a94164c5b121a3c0836efa727363ca48648f7451ee11ff1d7167d9b7bc4268"
+    },
+    {
+      "path": "tools/tests/jakiro_ice_path.test.mjs",
+      "system": "tools",
+      "lines": 106,
+      "sha256": "91fac838c12f293f91a61ba1faa50604b8df6f0eddf7f8309f3021848bb2299c"
+    },
+    {
+      "path": "tools/tests/jakiro_isolation.test.mjs",
+      "system": "tools",
+      "lines": 78,
+      "sha256": "3c312c3fba77f94583b402d145ae7d1818e03150c46e0765980b26928dac5425"
+    },
+    {
+      "path": "tools/tests/jakiro_liquid_fire_burn.test.mjs",
+      "system": "tools",
+      "lines": 99,
+      "sha256": "68ea92ce18844d5c6982c09ef40bf6c85cb81e530fb2ee3cc663ff4e3c6ff123"
+    },
+    {
+      "path": "tools/tests/jakiro_liquid_fire_impact.test.mjs",
+      "system": "tools",
+      "lines": 29,
+      "sha256": "4d850d370c9ada5d5b18f54d4fedec5f2af5eff6cdda07371dbdb2e5e059ca31"
+    },
+    {
+      "path": "tools/tests/jakiro_liquid_fire_safety.test.mjs",
+      "system": "tools",
+      "lines": 102,
+      "sha256": "9ef649e0d14412a72591c93fdad7a89c41c413163ee8500869dab9f58ed0f27e"
+    },
+    {
+      "path": "tools/tests/jakiro_macropyre_burn.test.mjs",
+      "system": "tools",
+      "lines": 40,
+      "sha256": "33bc5ad66a5e1839cc8eb3caac67347c7c31f58e3b4f926a61703b54b00396d8"
+    },
+    {
+      "path": "tools/tests/jakiro_macropyre_lifecycle.test.mjs",
+      "system": "tools",
+      "lines": 69,
+      "sha256": "5e5e62ee67dce18b94ba5e5db7f93d9fc317f7a9b425acf1986182fe424f8729"
+    },
+    {
+      "path": "tools/tests/jakiro_macropyre.test.mjs",
+      "system": "tools",
+      "lines": 82,
+      "sha256": "540edaea84f1529789fff8c97b9d2e5700b6fe8511bcfdd91b0947029bd81a9e"
+    },
+    {
+      "path": "tools/tests/jakiro_manual_attack.test.mjs",
+      "system": "tools",
+      "lines": 37,
+      "sha256": "8e01d55040e0ed15aeb30f32a50231b5d1457f07679aebc61d51e9f7c9b61e60"
+    },
+    {
+      "path": "tools/tests/jakiro_orb_projectile.test.mjs",
+      "system": "tools",
+      "lines": 30,
+      "sha256": "b8cb5332c2f7cf37027cffb676e2a7888ad7d7f7fa773f3e2d561e775896bfe2"
+    },
+    {
+      "path": "tools/tests/jakiro_orb_records.test.mjs",
+      "system": "tools",
+      "lines": 36,
+      "sha256": "51728009cf1a60c180d47c1f278fc37d85de6262197413285a91d52e34fb60f3"
+    },
+    {
+      "path": "tools/tests/jakiro_passive.test.mjs",
+      "system": "tools",
+      "lines": 57,
+      "sha256": "d361f1541fba9213ea2447523f20488e4a07fd054b878c69f0e1201158b5b972"
+    },
+    {
+      "path": "tools/tests/jakiro_path_lifecycle.test.mjs",
+      "system": "tools",
+      "lines": 79,
+      "sha256": "6cde1ed11aec03efd8ff8093f7e621f2e4e3c8bf1c4ca62f4ddbb62a44bf8773"
+    },
+    {
+      "path": "tools/tests/jakiro_ready_visuals.test.mjs",
+      "system": "tools",
+      "lines": 69,
+      "sha256": "b1a226e1dca6b6357a37145c9ee5a1b2ef85603332481da61395dae868f1f3f4"
+    },
+    {
+      "path": "tools/tests/jakiro_scepter_core.test.mjs",
+      "system": "tools",
+      "lines": 41,
+      "sha256": "a737da4ffceeb80586411533b3bfab6a82fae5d773f9d7f549d6123e721efc12"
+    },
+    {
+      "path": "tools/tests/jakiro_scepter_edges.test.mjs",
+      "system": "tools",
+      "lines": 58,
+      "sha256": "a067cb50598230b6f7712695ce25ea8f937f8c036be7ad814a917907a6d0d61a"
+    },
+    {
+      "path": "tools/tests/jakiro_shard_mana.test.mjs",
+      "system": "tools",
+      "lines": 35,
+      "sha256": "64f3e826c7e49cb067a7d939dc4929c67b56fe0b7248b81960a11d103d9e1465"
+    },
+    {
+      "path": "tools/tests/kunkka_native.test.mjs",
+      "system": "tools",
+      "lines": 162,
+      "sha256": "0422e2c83e362a20577a22e7f2e72718513c5aa63e6b64fcd8e201c4f586da00"
+    },
+    {
+      "path": "tools/tests/kv.test.mjs",
+      "system": "tools",
+      "lines": 14,
+      "sha256": "72dcc833307267d54f18c6520b527ea396b1a93c41010eab0ef7fe6b4582d761"
+    },
+    {
+      "path": "tools/tests/lich_ordinary_targets.test.mjs",
+      "system": "tools",
+      "lines": 614,
+      "sha256": "78b03565d1bf791efb41e531ff452b2b95ead86c2113bf5e946b5856ece77308"
+    },
+    {
+      "path": "tools/tests/lich_scepter.test.mjs",
+      "system": "tools",
+      "lines": 121,
+      "sha256": "449bc4a58cb374c5cc31c49d3e85f56d03345599d3fa38fef297ba5b2c0e5764"
+    },
+    {
+      "path": "tools/tests/lich_spire.test.mjs",
+      "system": "tools",
+      "lines": 374,
+      "sha256": "588e97e8d548f0764c42b88a606db3b71579260a37ac7168a7c6be6fb9d1584c"
+    },
+    {
+      "path": "tools/tests/lifestealer_native.test.mjs",
+      "system": "tools",
+      "lines": 98,
+      "sha256": "501292abca9c4642676161e966c9c518b195ef370b532d17435f48487642850c"
+    },
+    {
+      "path": "tools/tests/lion_counter.test.mjs",
+      "system": "tools",
+      "lines": 69,
+      "sha256": "3f4c07a5424890fab861d3278f2235756c817b6c865412ea9a3ed587c5ef9129"
+    },
+    {
+      "path": "tools/tests/lion_drain_cast.test.mjs",
+      "system": "tools",
+      "lines": 112,
+      "sha256": "6db2958c75a760a548e9da2802a6f3be60b4f6df13a2909711961e7b7b583e42"
+    },
+    {
+      "path": "tools/tests/lion_drain_economy.test.mjs",
+      "system": "tools",
+      "lines": 84,
+      "sha256": "af1d1a779e97028e0cd371e53848d81f2d12522bb83b031afec85a1bbbb17664"
+    },
+    {
+      "path": "tools/tests/lion_drain_slow.test.mjs",
+      "system": "tools",
+      "lines": 77,
+      "sha256": "dd22452a7628e7aaf862b92c76b921c3f45159c1667e8239c54cfae492881b42"
+    },
+    {
+      "path": "tools/tests/lion_drain_visual.test.mjs",
+      "system": "tools",
+      "lines": 248,
+      "sha256": "8e110042fc48f025b840465b9d75bc0d6ad05294d044c87cfe6074248f3980ca"
+    },
+    {
+      "path": "tools/tests/lion_finger_grace.test.mjs",
+      "system": "tools",
+      "lines": 139,
+      "sha256": "be858c7a3da042d2543597e7f904fe0d9460a525ee332ec49f081e71e95c659d"
+    },
+    {
+      "path": "tools/tests/lion_finger_targets.test.mjs",
+      "system": "tools",
+      "lines": 140,
+      "sha256": "9e4cbe5c1e238e2e3b9551c371aba7f98ac7147a0dba7f659074b5c222c90e6e"
+    },
+    {
+      "path": "tools/tests/lion_hex.test.mjs",
+      "system": "tools",
+      "lines": 139,
+      "sha256": "22f0c485a720eda688e0f55148afc934c4bbc19d290cd90f1cb1771bba932263"
+    },
+    {
+      "path": "tools/tests/lion_isolation.test.mjs",
+      "system": "tools",
+      "lines": 40,
+      "sha256": "c677231897517783759bea3c9efe5a8aa17f4f342f8ef4e0563e527808bb688b"
+    },
+    {
+      "path": "tools/tests/lion_passive.test.mjs",
+      "system": "tools",
+      "lines": 59,
+      "sha256": "43c1f612cf545c3b9a766e951bef00235b7f337d1de914abf2c05595c501bd4d"
+    },
+    {
+      "path": "tools/tests/lion_punch_credit.test.mjs",
+      "system": "tools",
+      "lines": 79,
+      "sha256": "0a201f9ee4cfa32f1a0c932054b169d429976df55da7e7087b55b5aed9f68601"
+    },
+    {
+      "path": "tools/tests/lion_punch.test.mjs",
+      "system": "tools",
+      "lines": 176,
+      "sha256": "be65d1892a923341ca53ab1586441ea0027a443dce1bf5501fd250dc3b2c9e5a"
+    },
+    {
+      "path": "tools/tests/lion_scepter.test.mjs",
+      "system": "tools",
+      "lines": 60,
+      "sha256": "9c0511a3767fa90bc4cd32988afb5db1316c89b8bdba7204d8d24c02c06792c6"
+    },
+    {
+      "path": "tools/tests/lion_shard_channel.test.mjs",
+      "system": "tools",
+      "lines": 58,
+      "sha256": "ed68560d8be6448620a82f6ecce5d6914d9f72e0ce6419a25e2e16a3b4c7c8e2"
+    },
+    {
+      "path": "tools/tests/lion_shard_detection.test.mjs",
+      "system": "tools",
+      "lines": 38,
+      "sha256": "d172768d4379a5451e3c47767b98629568df6a0b670a3464018367d95f40641b"
+    },
+    {
+      "path": "tools/tests/lion_shard_role.test.mjs",
+      "system": "tools",
+      "lines": 59,
+      "sha256": "bcc154b8bf24613a0fb39f33e2cbdf1f0d0d201b5029150f423d0e7ddf16fa5d"
+    },
+    {
+      "path": "tools/tests/lion_shard_targets.test.mjs",
+      "system": "tools",
+      "lines": 187,
+      "sha256": "d63b1fec2742756dd42929a631c60e424670677ebd583ff74ab35537cadb2ce8"
+    },
+    {
+      "path": "tools/tests/lion_spike_motion.test.mjs",
+      "system": "tools",
+      "lines": 97,
+      "sha256": "59f4b3c14dcb30456c2fa3ac607d066d33898b5e1c8289ad59b4d729c49188d2"
+    },
+    {
+      "path": "tools/tests/lion_spike.test.mjs",
+      "system": "tools",
+      "lines": 108,
+      "sha256": "1e973fa8471061a8162a71ec66a71258e3a1ae0aa0cc2cee158eb3599c794768"
+    },
+    {
+      "path": "tools/tests/luna_native_integration.test.mjs",
+      "system": "tools",
+      "lines": 272,
+      "sha256": "6aab888a529a3ea1ab131309d6ae67ea2b6ec4f09eaed9460cd2b8123926c727"
+    },
+    {
+      "path": "tools/tests/luna_native.test.mjs",
+      "system": "tools",
+      "lines": 125,
+      "sha256": "17ac8172442d09252b5db317aa5ae999655ff90050d062341d53616990f5c22c"
+    },
+    {
+      "path": "tools/tests/magnus_native.test.mjs",
+      "system": "tools",
+      "lines": 132,
+      "sha256": "2e05a1302e64cb1af6a63a9e93affb0d7afef8e72b6bcc4ab18c85c9a4bc9d00"
+    },
+    {
+      "path": "tools/tests/mars_native.test.mjs",
+      "system": "tools",
+      "lines": 213,
+      "sha256": "eed976fb7c0031adc3bd334f3d9390c980c24c7a02a3f2e7a84dc285a2a6507f"
+    },
+    {
+      "path": "tools/tests/match_balance_report.test.mjs",
+      "system": "tools",
+      "lines": 125,
+      "sha256": "00c9bdce2586153fae14024a7b55fb7a0ce70dd47b1d453660b91aaa978ed6ff"
+    },
+    {
+      "path": "tools/tests/match_report.test.mjs",
+      "system": "tools",
+      "lines": 88,
+      "sha256": "833a53410133fdb70aef6f12a3ca88a8189aabd7217a182da5d9ccd84ef03af0"
+    },
+    {
+      "path": "tools/tests/native_boss_pipeline.test.mjs",
+      "system": "tools",
+      "lines": 68,
+      "sha256": "61480fbcddd299a1a0421df440479827fbb1537c15eadef95119b381a4e5b56a"
+    },
+    {
+      "path": "tools/tests/native_hud_controls.test.mjs",
+      "system": "tools",
+      "lines": 112,
+      "sha256": "6c9af3bd9128878a9662a9448e65b355fe8a9c37bf82d011c68956e8d9e342a8"
+    },
+    {
+      "path": "tools/tests/necrophos_shard.test.mjs",
+      "system": "tools",
+      "lines": 104,
+      "sha256": "19037cbcb8b8ae2822690b4dd9961c821cbc1f1fab8caec04903f2caabdf8974"
+    },
+    {
+      "path": "tools/tests/opening_balance.test.mjs",
+      "system": "tools",
+      "lines": 41,
+      "sha256": "88a007080853a741c754dd55534e54e18c88d39a81578503e9eef9ac97305d22"
+    },
+    {
+      "path": "tools/tests/oracle_upgrades.test.mjs",
+      "system": "tools",
+      "lines": 61,
+      "sha256": "be91e8f6a39a9fdc3da765fb245f865159227372ffdfb2a878570fa5fdb54f75"
+    },
+    {
+      "path": "tools/tests/queenofpain_native.test.mjs",
+      "system": "tools",
+      "lines": 88,
+      "sha256": "44ac530be194f1eb57c1134cf9c1d2d54fea73690736b43efb40b737741f0c4f"
+    },
+    {
+      "path": "tools/tests/retired_map_triggers.test.mjs",
+      "system": "tools",
+      "lines": 70,
+      "sha256": "c4c2b30dc644728de85371eee71d122f2b1bf38290ee827903408014e9720f92"
+    },
+    {
+      "path": "tools/tests/reveal_defensive_team.test.mjs",
+      "system": "tools",
+      "lines": 11,
+      "sha256": "a1f8ea41b86d47b30d3420cdb3059662e35840a1002147fe171837744d3c42a0"
+    },
+    {
+      "path": "tools/tests/shadow_fiend_integration.test.mjs",
+      "system": "tools",
+      "lines": 154,
+      "sha256": "30038b982302da09d34af13b94874cbd7575c6252ef155d9a759d878f8b20ea1"
+    },
+    {
+      "path": "tools/tests/shadow_fiend_native.test.mjs",
+      "system": "tools",
+      "lines": 49,
+      "sha256": "2fc981067c25f2ce8eac9f304d3955a612223fbe20155ca676474d44ea6b31d0"
+    },
+    {
+      "path": "tools/tests/shadow_fiend_sustain.test.mjs",
+      "system": "tools",
+      "lines": 67,
+      "sha256": "1f9d1a7b66027e58ad9562d727983e0aad971b6f4f8b99ec1a8416ac73852b68"
+    },
+    {
+      "path": "tools/tests/slark_native.test.mjs",
+      "system": "tools",
+      "lines": 306,
+      "sha256": "2db2c883d7a026e82d357ef4708bf2ff74863c5034aae2655d92a3e8b069bc1b"
+    },
+    {
+      "path": "tools/tests/spectre_native.test.mjs",
+      "system": "tools",
+      "lines": 90,
+      "sha256": "405b945a6f3f845c6bca626b96815e8332aedaab6583500e474112ab3380dc30"
+    },
+    {
+      "path": "tools/tests/spellbringer_diagnostics.test.mjs",
+      "system": "tools",
+      "lines": 9,
+      "sha256": "61a88c379801c354ad09445464240e9e5a4e19a2d35ce4954ef8fb66ca549f7a"
+    },
+    {
+      "path": "tools/tests/spellbringer_effects.test.mjs",
+      "system": "tools",
+      "lines": 35,
+      "sha256": "f0fe1908fdcd24abc433aedd9c0dd265f9edc847d28c89e93001618d334a2e60"
+    },
+    {
+      "path": "tools/tests/spellbringer_future.test.mjs",
+      "system": "tools",
+      "lines": 9,
+      "sha256": "3be73f560872d383349978f3a0b481f2e9d165c2a78de6c2d7b0ea91c66cb192"
+    },
+    {
+      "path": "tools/tests/spellbringer.test.mjs",
+      "system": "tools",
+      "lines": 29,
+      "sha256": "d52fcf12785dd3e7759f645d22cd28833354d000addfccf6dc94d4a6f992211b"
+    },
+    {
+      "path": "tools/tests/storm_native.test.mjs",
+      "system": "tools",
+      "lines": 301,
+      "sha256": "34bf0431e5c54b71aedea50c82409c3652b5fc507d0a059494c554e2a5baf538"
+    },
+    {
+      "path": "tools/tests/talent_removal.test.mjs",
+      "system": "tools",
+      "lines": 17,
+      "sha256": "0c6ce3ea2d83970634566d044e39c178e113130a6fdeb88d12ed99ce5eb2c2f7"
+    },
+    {
+      "path": "tools/tests/tidehunter_native.test.mjs",
+      "system": "tools",
+      "lines": 404,
+      "sha256": "ec781c66389dae64aa1b73fd0fe5190b121dd5e5b939bbe597a7e49c6039e48c"
+    },
+    {
+      "path": "tools/tests/tidehunter_shard_guard.test.mjs",
+      "system": "tools",
+      "lines": 27,
+      "sha256": "0d81434f90030c8a86a8b9f630ca5fa58e1e60a8a92b23960af78873b2e5249f"
+    },
+    {
+      "path": "tools/tests/ursa_maul_native.test.mjs",
+      "system": "tools",
+      "lines": 104,
+      "sha256": "b61eff261ca68360e8689a82d3e6bf1adfa7a1cd849219d3395dc3da68041e34"
+    },
+    {
+      "path": "tools/tests/ursa_native.test.mjs",
+      "system": "tools",
+      "lines": 358,
+      "sha256": "485bec75564bf794064d8c8bee0d211af597b104696a85987f34876e93ee8896"
+    },
+    {
+      "path": "tools/tests/ursa_overpower_native.test.mjs",
+      "system": "tools",
+      "lines": 97,
+      "sha256": "1a3e9a14e863a3aa67245601c91c5f4a2fdb2e79af9ea65e16c604e23d3e957f"
+    },
+    {
+      "path": "tools/tests/vengefulspirit_aura.test.mjs",
+      "system": "tools",
+      "lines": 55,
+      "sha256": "42fae978c828f7fcd1cf69620249580dd9605941f15152ed6fb0b8e3c7155690"
+    },
+    {
+      "path": "tools/tests/vengefulspirit_isolation.test.mjs",
+      "system": "tools",
+      "lines": 61,
+      "sha256": "f77c16296bff01aaaaf47708000106e61af26e5cd02c7bd25fe96f5a4d5f7342"
+    },
+    {
+      "path": "tools/tests/vengefulspirit_passive.test.mjs",
+      "system": "tools",
+      "lines": 72,
+      "sha256": "a72d1dc41039431a484055b1d900d28c63ddbf674f673e025d1d6d5059cf7732"
+    },
+    {
+      "path": "tools/tests/vengefulspirit_presentation.test.mjs",
+      "system": "tools",
+      "lines": 69,
+      "sha256": "8f097d7790bdc0b16530a5d983164380db6c9a250c7c3e14ca3a82240636704d"
+    },
+    {
+      "path": "tools/tests/vengefulspirit_projectile.test.mjs",
+      "system": "tools",
+      "lines": 74,
+      "sha256": "6051b4c60f7ae20d128fa80780a4d91e32f6cbbdc1cc3387312077b8c151cf1c"
+    },
+    {
+      "path": "tools/tests/vengefulspirit_scepter.test.mjs",
+      "system": "tools",
+      "lines": 96,
+      "sha256": "5b0bece7aa65ccface5c6b9efad092792c08a96c02fa04ec94a5d1c624ad9471"
+    },
+    {
+      "path": "tools/tests/vengefulspirit_shard.test.mjs",
+      "system": "tools",
+      "lines": 60,
+      "sha256": "99704444ea93dff302f2516c9c68533bf0ceaac96e391f85e746f3306d4c3520"
+    },
+    {
+      "path": "tools/tests/vengefulspirit_swap.test.mjs",
+      "system": "tools",
+      "lines": 75,
+      "sha256": "0fb305ca5a4e1d4624ba37ffdb1d05cff39f95113eb7dac245f88b5c82426ec4"
+    },
+    {
+      "path": "tools/tests/vengefulspirit_targets.test.mjs",
+      "system": "tools",
+      "lines": 81,
+      "sha256": "e44100fc13b8dcb0c269f4145a1d25f684ef291da1b59c51a00247e01323bf82"
+    },
+    {
+      "path": "tools/tests/vengefulspirit_wave.test.mjs",
+      "system": "tools",
+      "lines": 96,
+      "sha256": "97519a69859f064572dff8c76250fdb562476bd566edd5ea7f639f210b82764f"
+    },
+    {
+      "path": "tools/tests/wave_content.test.mjs",
+      "system": "tools",
+      "lines": 41,
+      "sha256": "fff58a8fc9be6b23e9068fc63f351abcd8a830bdc02dbeea35d14d2c63056ca8"
+    },
+    {
+      "path": "tools/tests/wave_control.test.mjs",
+      "system": "tools",
+      "lines": 62,
+      "sha256": "6b151d4abe96708b0d3987007b2aa48fefd1f66b844a8559defd0400ad0e8b20"
+    },
+    {
+      "path": "tools/tests/wave_curve_roster.test.mjs",
+      "system": "tools",
+      "lines": 10,
+      "sha256": "5157efa190dde865d37eff0e2a2a90255b030c971fff563c458bd7c809d3570f"
+    },
+    {
+      "path": "tools/tests/wave_rework.test.mjs",
+      "system": "tools",
+      "lines": 10,
+      "sha256": "5cfabed9e4db6e160f01a512b0732e4288aca6d766dc8bf69150b39cb96dd85c"
+    },
+    {
+      "path": "tools/tests/wave_special_audit.test.mjs",
+      "system": "tools",
+      "lines": 9,
+      "sha256": "22c3065d83f321e062cb1451384cdb24a08f64560651bf3b07d596b03693b586"
+    },
+    {
+      "path": "tools/tests/winter_wyvern.test.mjs",
+      "system": "tools",
+      "lines": 155,
+      "sha256": "8695f4320f09055f9ef6a182f47940f3ad951540daf8bea6f79dcde29d262544"
+    },
+    {
+      "path": "tools/tga2png.mjs",
+      "system": "tools",
+      "lines": 41,
+      "sha256": "bd927a1bbe6868e2ea7627a4f5ba1e6a8f4b72a909bab9bd1f95f9e50bc46dfa"
+    },
+    {
+      "path": "tools/update_localization.mjs",
+      "system": "tools",
+      "lines": 70,
+      "sha256": "4c7151311d340ab619d721630d476f7b3f6e62167a5a317b1def65940322e5eb"
+    },
+    {
+      "path": "tools/verify_boss_resources.mjs",
+      "system": "tools",
+      "lines": 32,
+      "sha256": "965e1bcc0d9af19bd4b90dda528083a5ccd51e323e1a25c09007bc5aaab6196e"
+    },
+    {
+      "path": "tools/verify_models.mjs",
+      "system": "tools",
+      "lines": 37,
+      "sha256": "dcfba47040aaa7b43c283d86248d0f46d6fd32220e758f12ddd40497e6f5397d"
+    },
+    {
+      "path": "tools/verify_particles.mjs",
+      "system": "tools",
+      "lines": 203,
+      "sha256": "faa516ab7aa190af2c3e30b4847fbe4cc73f9b17561d4ef65fb18b4759485fbc"
+    },
+    {
+      "path": "tools/verify_workshop_release.mjs",
+      "system": "tools",
+      "lines": 36,
+      "sha256": "0711249794b04dcee4362ab55b4829ffa1e46b56773fb8b40dbed77ebdf80d99"
+    },
+    {
+      "path": "tools/wave_economy.mjs",
+      "system": "tools",
+      "lines": 67,
+      "sha256": "8ca8b4378d0bf08f0d5816bb330ae27265ec67d96c92661331ba5267a75595e1"
+    },
+    {
+      "path": "tools/wave_pressure.mjs",
+      "system": "tools",
+      "lines": 70,
+      "sha256": "4da5f3799d60513202a1eb630727d30d4b001f071c42e067ebcfd822cdf5f7ec"
+    },
+    {
+      "path": "tools/wave_special_audit.mjs",
+      "system": "tools",
+      "lines": 34,
+      "sha256": "49539189002515ed78bcdc4e1c0152d93bbb4cf5c5340c956a935737d052f130"
+    },
+    {
+      "path": "tools/workshop_preview.ps1",
+      "system": "tools",
+      "lines": 39,
+      "sha256": "cf897d0ab2f0ea95db8bcb75c7786f8f2c875c098e5a41fb496ae534694ba8b4"
+    },
+    {
+      "path": "tools/workshop_tags.ps1",
+      "system": "tools",
+      "lines": 93,
+      "sha256": "b01b80158d1bb822a0d16e7c1a09f2fcfb7fe97d4e769b00f7cac13bda70981b"
+    },
+    {
+      "path": "tools/workshop_upload.ps1",
+      "system": "tools",
+      "lines": 104,
+      "sha256": "cf375c95caf3ba5d9bdfb391c972fd51345d92bd41624ddf6172b4fcdfeae300"
+    },
+    {
+      "path": "workshop/release.json",
+      "system": "workshop",
+      "lines": 10,
+      "sha256": "e4d794ba363b5399c9cb021415fbc4cdbfbea6d906db4ae1b53ed7d4d7ab6fe2"
+    }
+  ],
+  "inventoryState": "Working-tree file hashes captured during the first review unit, after Boon source repair and before its commit; baselineCommit identifies the starting HEAD, not every captured blob. Contributor hashes are preservation sentinels. New audit artifacts and regressions are recorded in the review ledger."
+}

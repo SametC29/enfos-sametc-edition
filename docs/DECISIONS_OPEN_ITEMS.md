@@ -1,3 +1,11 @@
+## 2026-11-24 owner starts whole-code audit and completion goal
+
+Review all existing code and integrations, not only prior agent changes. Repair
+reproduced defects and complete approved gaps, preserving current gameplay
+constraints, contributor work and owner-controlled Dota testing. This request
+does not authorize another Workshop publication or remote Git push.
+[Scope, coverage and findings](audit/ALL_CODE_REVIEW_2026-11-24.md).
+
 ## 2026-11-23 owner extends roster48 to56 and defers playtests
 
 Owner confirms the48-hero version has not been tested and explicitly requests

@@ -435,6 +435,10 @@ check('scoreboard stats regressions',()=>{
  const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','tests/scoreboard_regressions.lua'],{encoding:'utf8'});
  if(r.status!==0||r.stderr||!r.stdout.includes('Scoreboard regression tests passed'))throw Error(r.stderr||r.stdout);
 });
+check('overlapping Boss Boon vote and UI session regressions', () => {
+ const result=spawnSync(process.execPath,['--test','tools/tests/boon_vote.test.mjs'],{encoding:'utf8'});
+ if(result.status!==0)throw Error(result.stderr||result.stdout);
+});
 check('match summary and terminal-event regressions', () => {
   const result = spawnSync(process.execPath, ['--test', 'tools/tests/match_report.test.mjs', 'tools/tests/match_balance_report.test.mjs', 'tools/tests/wave_control.test.mjs'], {encoding: 'utf8'});
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
