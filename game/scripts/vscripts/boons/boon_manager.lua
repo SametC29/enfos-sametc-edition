@@ -14,7 +14,7 @@ BoonManager.__index = BoonManager
 
 BoonManager.VOTE_DURATION = 10.0 -- 10 seconds voting window
 BoonManager.DEFAULT_MAX_STACKS = 3
-BoonManager.ECONOMY_EFFECTS_VERSION = "boon-economy-2026-11-24-1"
+BoonManager.ECONOMY_EFFECTS_VERSION = "boon-economy-2026-11-24-2"
 
 -- Registry of 24 Authored Boons + 3 Pacts (docs/GAME_DESIGN_MASTER.md § 24)
 BoonManager.DEFINITIONS = {
@@ -364,7 +364,8 @@ function BoonManager:ApplyBoon(team, boonId, waveNumber)
 	end
 	-- Tome prices are already authoritative net-table fields. Refresh them on
 	-- acquisition as well as on purchase so the open shop/reconnect view agrees.
-	if boonId == "tome_knowledge" and self.economyManager and self.economyManager.SyncNetTable then
+	if (boonId == "tome_knowledge" or boonId == "efficient_exchange")
+		and self.economyManager and self.economyManager.SyncNetTable then
 		for id = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
 			if PlayerResource:IsValidPlayerID(id) and PlayerResource:GetTeam(id) == team then
 				self.economyManager:SyncNetTable(id)

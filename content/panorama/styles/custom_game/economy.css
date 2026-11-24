@@ -101,6 +101,17 @@
 	margin-bottom: 6px;
 }
 
+.BonusLumberLabel {
+	width: 100%;
+	font-size: 12px;
+	color: #e5c158;
+	margin-bottom: 5px;
+}
+
+.BonusLumberLabel.Hidden {
+	visibility: collapse;
+}
+
 .ConvertRow, .TomesRow {
 	width: 100%;
 	flow-children: right;

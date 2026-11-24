@@ -1718,7 +1718,7 @@
     "enfos_boon_resilience_desc": "Grants all allied heroes +25% status resistance per stack (up to 3 stacks).",
     "enfos_boon_prosperity_desc": "Increases the team’s gold reward from creatures by 15% per stack (up to 3 stacks).",
     "enfos_boon_boss_dividend_desc": "Grants +3 Lumber for each defeated boss per stack (up to 3 stacks).",
-    "enfos_boon_efficient_exchange_desc": "Grants 10% bonus Lumber when converting gold to Lumber (up to 3 stacks).",
+    "enfos_boon_efficient_exchange_desc": "Gold-to-Lumber conversion grants 10% bonus Lumber per stack (up to 3). Bonus Lumber can only fund Ascended purchases; it cannot be exchanged for Gold or transferred. Sale refunds keep this restriction.",
     "enfos_boon_tome_knowledge_desc": "Reduces the per-purchase price increase for Attribute Tomes from 10% to 5% (unique boon).",
     "enfos_boon_merchants_favor_desc": "Increases the refund for selling Ascended items from 90% to 95% (unique boon).",
     "enfos_boon_mana_spring_desc": "Increases Spellbringer mana regeneration by +1.0 per second per stack (up to 3 stacks).",
@@ -2181,6 +2181,11 @@
     "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda": "Eldwurm’s Edda",
     "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda_Description": "Ancient knowledge grants {{base_intellect_pct}}% of base Intelligence as bonus Intelligence during this match. Does not grant an item or extra ability ranks. Knowledge remains through death and Break.",
     "DOTA_Tooltip_Ability_enfos_ww_arctic_burn_scepter_description": "Arctic Burn becomes a toggle that drains mana each second and increases movement speed.",
-    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_shard_description": "Cold Embrace has a shorter cooldown and grants bonus attack damage when the ally emerges."
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_shard_description": "Cold Embrace has a shorter cooldown and grants bonus attack damage when the ally emerges.",
+    "enfos_economy_bonus_lumber": "* Bonus Lumber (Ascended only): {bonus}",
+    "enfos_economy_convertible_lumber": "Exchangeable / transferable Lumber: {normal}",
+    "enfos_economy_exchange_gold": "{gold} G → {normal} L",
+    "enfos_economy_exchange_gold_bonus": "{gold} G → {normal} L +{bonus}*",
+    "enfos_economy_exchange_lumber": "{lumber} L → {gold} G"
   }
 }

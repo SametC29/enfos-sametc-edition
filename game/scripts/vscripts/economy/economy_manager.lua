@@ -30,6 +30,7 @@ EconomyManager.TOME_STAT_BONUS = 2        -- +2 permanent attribute per tome
 function EconomyManager:Init(waveManager)
 	self.waveManager = waveManager
 	self.playerLumber = {}
+	self.playerBonusLumber = {}
 	self.tomePurchases = {}
 
 	for id = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
@@ -50,10 +51,18 @@ function EconomyManager:SyncNetTable(playerId)
 	if not CustomNetTables or not playerId then return end
 
 	local lumber = self:GetLumber(playerId)
+	local exchangeBase, exchangeBonus = self:GetExchangeLumberAmounts(playerId, 1000)
 	local tomes = self.tomePurchases[playerId] or { str = 0, agi = 0, int = 0 }
 
 	CustomNetTables:SetTableValue("economy_state", tostring(playerId), {
 		lumber = lumber,
+		lumber_bonus = self:GetBonusLumber(playerId),
+		lumber_convertible = self:GetConvertibleLumber(playerId),
+		gold_to_lumber_gold = exchangeBase * self.GOLD_TO_LUMBER_RATE,
+		gold_to_lumber_base = exchangeBase,
+		gold_to_lumber_bonus = exchangeBonus,
+		lumber_to_gold_lumber = 10,
+		lumber_to_gold_gold = 10 * self.LUMBER_TO_GOLD_RATE,
 		tome_str_count = tomes.str or 0,
 		tome_agi_count = tomes.agi or 0,
 		tome_int_count = tomes.int or 0,
@@ -78,7 +87,25 @@ function EconomyManager:GetLumber(playerId)
 	return self.playerLumber[playerId] or 0
 end
 
-function EconomyManager:ModifyLumber(playerId, amount, reason)
+function EconomyManager:GetBonusLumber(playerId)
+	return self.playerBonusLumber and self.playerBonusLumber[playerId] or 0
+end
+
+function EconomyManager:GetConvertibleLumber(playerId)
+	return self:GetLumber(playerId) - self:GetBonusLumber(playerId)
+end
+
+function EconomyManager:GrantBonusLumber(playerId, amount, reason)
+	amount = Validation.Amount(amount)
+	if playerId == nil or not amount or amount < 1 then return 0 end
+	self.playerBonusLumber[playerId] = self:GetBonusLumber(playerId) + amount
+	self:ModifyLumber(playerId, amount, reason)
+	return amount
+end
+
+-- Ordinary debits cannot spend the protected subset. Only the Ascended purchase
+-- path opts in, consuming bonus first and returning provenance for later sale.
+function EconomyManager:ModifyLumber(playerId, amount, reason, allowBonus)
 	if playerId == nil or amount == nil then return 0 end
 	amount = Validation.Finite(amount)
 	if not amount or math.abs(amount)>100000000 then return self:GetLumber(playerId) end
@@ -86,14 +113,23 @@ function EconomyManager:ModifyLumber(playerId, amount, reason)
 	if amount == 0 then return self:GetLumber(playerId) end
 
 	local current = self.playerLumber[playerId] or 0
-	local updated = math.max(0, current + amount)
+	local bonus = self:GetBonusLumber(playerId)
+	local updated = math.max(allowBonus and 0 or bonus, current + amount)
+	local bonusSpent = allowBonus and amount < 0 and math.min(bonus, current - updated) or 0
+	if bonusSpent > 0 then self.playerBonusLumber[playerId] = bonus - bonusSpent end
 	self.playerLumber[playerId] = updated
 
 	Log:Info("economy", "Player %d Lumber modified: %d -> %d (Delta: %d, Reason: %s)",
 		playerId, current, updated, amount, tostring(reason or "generic"))
 
 	self:SyncNetTable(playerId)
-	return updated
+	return updated, bonusSpent
+end
+
+function EconomyManager:GetExchangeLumberAmounts(playerId, goldAmount)
+	local base = math.floor(goldAmount / self.GOLD_TO_LUMBER_RATE)
+	local percent = Boons:GetBonus(PlayerResource:GetTeam(playerId), "efficient_exchange")
+	return base, math.floor(base * percent / 100 + 0.000001)
 end
 
 --------------------------------------------------------------------------------
@@ -114,15 +150,17 @@ function EconomyManager:ConvertGoldToLumber(playerId, goldAmount)
 		return false, 0, 0
 	end
 
-	local lumberGained = math.floor(goldAmount / self.GOLD_TO_LUMBER_RATE)
-	local actualGoldSpent = lumberGained * self.GOLD_TO_LUMBER_RATE
+	local baseLumber, bonusLumber = self:GetExchangeLumberAmounts(playerId, goldAmount)
+	local lumberGained = baseLumber + bonusLumber
+	local actualGoldSpent = baseLumber * self.GOLD_TO_LUMBER_RATE
 
 	-- Deduct Gold and grant Lumber
 	PlayerResource:SpendGold(playerId, actualGoldSpent, DOTA_ModifyGold_PurchaseConsumable)
-	self:ModifyLumber(playerId, lumberGained, "gold_to_lumber_conversion")
+	self:ModifyLumber(playerId, baseLumber, "gold_to_lumber_conversion")
+	if bonusLumber > 0 then self:GrantBonusLumber(playerId, bonusLumber, "exchange_bonus_ascended_only") end
 
 	Log:Info("economy", "CONVERSION: Player %d converted %d Gold -> %d Lumber", playerId, actualGoldSpent, lumberGained)
-	return true, lumberGained, actualGoldSpent
+	return true, lumberGained, actualGoldSpent, bonusLumber
 end
 
 function EconomyManager:ConvertLumberToGold(playerId, lumberAmount)
@@ -131,7 +169,7 @@ function EconomyManager:ConvertLumberToGold(playerId, lumberAmount)
 	if not lumberAmount then return false, 0 end
 	if lumberAmount < 1 then return false, 0 end
 
-	local currentLumber = self:GetLumber(playerId)
+	local currentLumber = self:GetConvertibleLumber(playerId)
 	if currentLumber < lumberAmount then
 		Log:Warn("economy", "Player %d insufficient lumber for conversion: has %d, requested %d", playerId, currentLumber, lumberAmount)
 		return false, 0
@@ -202,7 +240,7 @@ function EconomyManager:TransferLumber(senderId, recipientId, amount)
 	if not amount then return false end
 	if amount <= 0 then return false end
 
-	local senderLumber = self:GetLumber(senderId)
+	local senderLumber = self:GetConvertibleLumber(senderId)
 	if senderLumber < amount then
 		Log:Warn("economy", "REJECTED: Player %d insufficient lumber to transfer %d (has %d)", senderId, amount, senderLumber)
 		return false

@@ -2,6 +2,12 @@
 
 var g_EconomyPanelOpen = false;
 
+function EconomyText(token, values) {
+	var text = $.Localize("#" + token);
+	for (var key in values) text = text.split("{" + key + "}").join(String(values[key]));
+	return text;
+}
+
 function ToggleEconomyPanel() {
 	var panel = $("#EconomyPanel");
 	if (!panel) return;
@@ -50,6 +56,26 @@ function OnEconomyStateChanged(table_name, key, data) {
 	if (lumberLabel) {
 		lumberLabel.text = (data.lumber || 0).toString();
 	}
+	var bonus = Number(data.lumber_bonus) || 0;
+	var normal = data.lumber_convertible === undefined ? data.lumber || 0 : data.lumber_convertible;
+	var bonusLabel = $("#BonusLumberLabel");
+	var normalLabel = $("#ConvertibleLumberLabel");
+	if (bonusLabel) {
+		bonusLabel.text = EconomyText("enfos_economy_bonus_lumber", {bonus: bonus});
+		bonusLabel.SetHasClass("Hidden", bonus <= 0);
+	}
+	if (normalLabel) {
+		normalLabel.text = EconomyText("enfos_economy_convertible_lumber", {normal: normal});
+		normalLabel.SetHasClass("Hidden", bonus <= 0);
+	}
+	var goldQuote = $("#GoldToLumberLabel");
+	if (goldQuote) goldQuote.text = EconomyText(data.gold_to_lumber_bonus > 0
+		? "enfos_economy_exchange_gold_bonus" : "enfos_economy_exchange_gold",
+		{gold: data.gold_to_lumber_gold || 1000, normal: data.gold_to_lumber_base || 10,
+			bonus: data.gold_to_lumber_bonus || 0});
+	var lumberQuote = $("#LumberToGoldLabel");
+	if (lumberQuote) lumberQuote.text = EconomyText("enfos_economy_exchange_lumber",
+		{lumber: data.lumber_to_gold_lumber || 10, gold: data.lumber_to_gold_gold || 900});
 
 	// Update Tome Labels with dynamic escalating costs
 	var strLabel = $("#StrTomeLabel");

@@ -1658,7 +1658,7 @@
     "enfos_boon_resilience_desc": "每层为所有友方英雄提供+25%状态抗性（最多3层）。",
     "enfos_boon_prosperity_desc": "每层使队伍击杀生物获得的金币奖励提高15%（最多3层）。",
     "enfos_boon_boss_dividend_desc": "每层使每次击败首领额外获得3木材（最多3层）。",
-    "enfos_boon_efficient_exchange_desc": "兑换金币为木材时额外获得10%木材（最多3层）。",
+    "enfos_boon_efficient_exchange_desc": "金币兑换木材时，每层额外获得10%奖励木材（最多3层）。奖励木材仅可购买升华物品，不能兑换金币或转移。出售物品退还的奖励木材仍保留此限制。",
     "enfos_boon_tome_knowledge_desc": "将属性之书每次购买后的涨价幅度从10%降至5%（唯一祝福）。",
     "enfos_boon_merchants_favor_desc": "将出售升华物品的退款比例从90%提高至95%（唯一祝福）。",
     "enfos_boon_mana_spring_desc": "每层使Spellbringer每秒法力恢复提高1.0（最多3层）。",
@@ -2181,6 +2181,11 @@
     "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda": "古龙埃达",
     "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda_Description": "古老知识在本场比赛中提供相当于基础智力{{base_intellect_pct}}%的额外智力。不会给予物品或额外技能等级。死亡和破坏期间仍保留知识。",
     "DOTA_Tooltip_Ability_enfos_ww_arctic_burn_scepter_description": "严寒烧灼变为切换技能，开启时每秒消耗魔法并提高移动速度。",
-    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_shard_description": "降低极寒之拥的冷却时间，友军离开冰茧后获得额外攻击力。"
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_shard_description": "降低极寒之拥的冷却时间，友军离开冰茧后获得额外攻击力。",
+    "enfos_economy_bonus_lumber": "* 奖励木材（仅限升华物品）：{bonus}",
+    "enfos_economy_convertible_lumber": "可兑换／转移木材：{normal}",
+    "enfos_economy_exchange_gold": "{gold} 金 → {normal} 木",
+    "enfos_economy_exchange_gold_bonus": "{gold} 金 → {normal} 木 +{bonus}*",
+    "enfos_economy_exchange_lumber": "{lumber} 木 → {gold} 金"
   }
 }

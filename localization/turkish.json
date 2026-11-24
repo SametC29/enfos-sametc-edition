@@ -588,7 +588,7 @@
     "enfos_boon_boss_dividend": "Boss Temettüsü",
     "enfos_boon_boss_dividend_desc": "Her Boss alt edildiğinde kazanılan Odun miktarını kademe başına +3 artırır (Azami 3 kademe).",
     "enfos_boon_efficient_exchange": "Verimli Takas",
-    "enfos_boon_efficient_exchange_desc": "Altın ➔ Odun dönüşümünde %10 bonus Odun kazandırır (Azami 3 kademe).",
+    "enfos_boon_efficient_exchange_desc": "Altın → Odun dönüşümünde kademe başına %10 bonus Odun verir (en fazla 3 kademe). Bonus Odun yalnızca Ascended alışverişinde kullanılabilir; Altına çevrilemez veya aktarılamaz. Satış iadelerinde de bu kısıtlama korunur.",
     "enfos_boon_tome_knowledge": "Kütüphane Bilgeliği",
     "enfos_boon_tome_knowledge_desc": "Özellik Kitaplarının alım başı fiyat artışını %10'dan %5'e düşürür (Tekil Lütuf).",
     "enfos_boon_merchants_favor": "Tüccar İnayeti",
@@ -2178,6 +2178,11 @@
     "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda": "Kadim Ejderin Eddası",
     "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda_Description": "Kadim bilgi, bu maç boyunca temel zekânın %{{base_intellect_pct}} kadarı ek zekâ verir. Eşya veya ek yetenek rütbesi vermez. Bilgi ölüm ve Kırılma boyunca korunur.",
     "DOTA_Tooltip_Ability_enfos_ww_arctic_burn_scepter_description": "Kutup Yanığı açılıp kapatılabilir hâle gelir; açıkken her saniye mana tüketir ve hareket hızını artırır.",
-    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_shard_description": "Soğuk Kucaklama’nın bekleme süresi kısalır. Dost kozadan çıktığında ek saldırı hasarı kazanır."
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_shard_description": "Soğuk Kucaklama’nın bekleme süresi kısalır. Dost kozadan çıktığında ek saldırı hasarı kazanır.",
+    "enfos_economy_bonus_lumber": "* Bonus Odun (yalnızca Ascended): {bonus}",
+    "enfos_economy_convertible_lumber": "Takas / aktarım için kullanılabilir Odun: {normal}",
+    "enfos_economy_exchange_gold": "{gold} A → {normal} O",
+    "enfos_economy_exchange_gold_bonus": "{gold} A → {normal} O +{bonus}*",
+    "enfos_economy_exchange_lumber": "{lumber} O → {gold} A"
   }
 }

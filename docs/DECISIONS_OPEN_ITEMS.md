@@ -14,8 +14,10 @@ or ordinary transferable Lumber. Preserve the restriction when a funded item is
 sold; bonus-only purchase/sell/refund cycles must not launder it into unrestricted
 currency. Keep all balances match-local and expose the restriction in all four
 languages. This decision resolves the demonstrated1000G→13L→1170G loop without
-silently reducing the approved bonus percentages. Implementation is the next
-economy unit; the four other economy Boon integrations are recorded in A002.
+silently reducing the approved bonus percentages. A003 now implements this in
+source, including item-refund provenance, restricted conversion/transfer and
+four-language presentation. Automated checks pass; owner Dota acceptance remains
+pending. The four other economy Boon integrations are recorded in A002.
 
 ## 2026-11-23 owner extends roster48 to56 and defers playtests
 

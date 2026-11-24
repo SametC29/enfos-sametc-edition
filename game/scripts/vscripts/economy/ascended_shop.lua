@@ -191,7 +191,7 @@ function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
 			return false, "item_creation_failed"
 		end
 		hero:RemoveItem(baseItem)
-		self.economyManager:ModifyLumber(playerId,-entry.lumber,"ascended_upgrade_"..ascendedId)
+		self.economyManager:ModifyLumber(playerId,-entry.lumber,"ascended_upgrade_"..ascendedId,true)
 		local heroName = hero.GetUnitName and hero:GetUnitName() or ""
 		local role = hero.heroRole or AghanimManager:DetectHeroRole(heroName)
 		AghanimManager:UpdateHeroAghanimState(hero, role)
@@ -225,7 +225,8 @@ function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
     if baseItem.GetCurrentCharges and newItem.SetCurrentCharges then newItem:SetCurrentCharges(baseItem:GetCurrentCharges()) end
     if baseItem.GetSecondaryCharges and newItem.SetSecondaryCharges then newItem:SetSecondaryCharges(baseItem:GetSecondaryCharges()) end
 	UTIL_Remove(baseItem)
-	self.economyManager:ModifyLumber(playerId,-entry.lumber,"ascended_upgrade_"..ascendedId)
+	local _, bonusSpent = self.economyManager:ModifyLumber(playerId,-entry.lumber,"ascended_upgrade_"..ascendedId,true)
+	newItem.enfosAscendedBonusLumberSpent = bonusSpent or 0
 
 	-- Audio & Visual feedback
 	if hero.EmitSound then
@@ -248,6 +249,7 @@ end
 --------------------------------------------------------------------------------
 function AscendedShop:Sellback(playerId, item)
 	if not item or item:IsNull() then return false, 0, 0 end
+	if item.enfosAscendedSaleResolved then return false, 0, 0 end
 	local itemName = item:GetAbilityName()
 	local entry = self.LOOKUP[itemName]
 	if not entry then return false, 0, 0 end
@@ -262,13 +264,25 @@ function AscendedShop:Sellback(playerId, item)
 		+ Boons:GetBonus(PlayerResource:GetTeam(playerId), "merchants_favor") / 100
 	local goldRefund = math.floor(entry.gold * refundRate)
 	local lumberRefund = math.floor(entry.lumber * refundRate)
+	local bonusSpent = math.min(entry.lumber, item.enfosAscendedBonusLumberSpent or 0)
+	local bonusRefund = math.min(lumberRefund, math.floor(bonusSpent * refundRate))
 
 	-- Remove item
+	item.enfosAscendedSaleResolved = true
 	hero:RemoveItem(item)
+	for slot = 0, 14 do
+		if hero:GetItemInSlot(slot) == item then
+			item.enfosAscendedSaleResolved = nil
+			return false, 0, 0
+		end
+	end
 
 	-- Credit refunds
 	PlayerResource:ModifyGold(playerId, goldRefund, true, DOTA_ModifyGold_SellConsumable)
-	self.economyManager:ModifyLumber(playerId, lumberRefund, "ascended_sellback_" .. itemName)
+	self.economyManager:ModifyLumber(playerId, lumberRefund - bonusRefund, "ascended_sellback_" .. itemName)
+	if bonusRefund > 0 then
+		self.economyManager:GrantBonusLumber(playerId, bonusRefund, "ascended_sellback_bonus_" .. itemName)
+	end
 
 	Log:Info("ascended_shop", "SELLBACK: Player %d sold %s for %d Gold and %d Lumber (%.0f%% refund)",
 		playerId, itemName, goldRefund, lumberRefund, refundRate * 100)

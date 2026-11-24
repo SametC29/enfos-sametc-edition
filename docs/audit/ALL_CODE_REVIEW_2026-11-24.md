@@ -32,7 +32,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Wave scheduling, batching, hostile tracking and Life | Partial call-flow reading | Every death/leak/removal/transition and defender-count edge |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 repaired; A002 four economy effects integrated | Post-game lifecycle, empty pools, remaining advertised effects |
-| Gold/Lumber conversion, transfers and Tomes | A002 follows actual reward/price/refund paths | Restricted bonus Lumber, boundary/transaction/reentrancy checks and actual native behavior |
+| Gold/Lumber conversion, transfers and Tomes | A002/A003 follow reward/price/refund and restricted-currency paths | Broader boundary/transaction/reentrancy review and actual native behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | Prior audit read; baseline checks | Re-read all current ownership, rollback, inventory/charge and exploit boundaries |
 | Spellbringer service, diagnostics, summons and manual orders | Baseline checks only | All8 spells, authority, targeting, modes, cleanup and live behavior |
 | Setup, teams, difficulty and hero selection | Initial source reading | Phase transitions, identity, acknowledgements, selection failure and reconnect |
@@ -179,3 +179,74 @@ separate authoritative restricted balance, conversion/transfer exclusion,
 purchase provenance and equally restricted sale refunds, plus four-language UI.
 Until that coherent unit is tested, Efficient Exchange remains unimplemented;
 it must not be enabled through the unsafe ordinary-Lumber path.
+
+## A003 — owner-approved Ascended-only bonus Lumber
+
+The owner answered the explicit currency-design question: bonus Lumber is only
+for Ascended purchases. That decision is now implemented in source. It supersedes
+the prior A002 paragraph's pending-unit status, not the10%/20%/30%authored bonus.
+
+**Accounting.** EconomyManager keeps a match-local restricted subset of its
+existing total balance. `GetLumber` remains total purchasing power for Ascended;
+`GetBonusLumber` and `GetConvertibleLumber` expose the two components. Gold→Lumber
+grants the base amount normally and its bonus separately. Reverse exchange and
+teammate transfers validate only ordinary Lumber; ordinary debits preserve the
+protected subset. Only successful Ascended purchase paths explicitly consume
+bonus first. No new backend, profile, periodic scan or unit collection is added.
+
+**Provenance/refunds.** A purchased item records how much restricted Lumber funded
+it on that server item entity. Sellback applies the current90%/95%rate to its
+restricted component, keeping that refund restricted even if the item has changed
+owners. The remainder is ordinary refund. Thus an entirely bonus-funded purchase
+cannot mint ordinary Lumber through sale. Consumed Blessing accepts restricted
+funding after its permanent grant succeeds; it supplies no resellable item.
+Rejected replacement/grant leaves both balances unspent. The sale marks its
+resolution and confirms removal before paying; a rejected removal can retry but
+does not pay a refund or resolve twice.
+
+**Authoritative UI.** Economy net tables publish total, bonus and ordinary
+balances plus server-calculated conversion quotes. The existing panel identifies
+the bonus as Ascended-only, displays exchangeable/transferable Lumber and marks
+bonus conversion output. Quotes refresh as soon as Efficient Exchange is selected;
+preexisting ordinary Lumber is not retroactively reclassified. EN/TR/RU/zh-CN
+tokens and all12 generated localization mirrors describe the restriction,
+including sale refunds. HUD recreation reads the same server values. Snapshot
+`boonEconomyVersion` advances to `boon-economy-2026-11-24-2`.
+
+**Before/after proof.** Seven initial acceptance tests failed before implementation:
+`%TEMP%/enfos-bonus-lumber-before-2026-11-24.log`. Final focused validation passes
+19tests across bonus Lumber, four other economy Boons and vote sessions:
+`%TEMP%/enfos-bonus-lumber-after-2026-11-24.log`. The new suite covers0..3stacks,
+ten repeated1000Gold→Lumber→Gold cycles with no Gold creation, blocked bonus
+transfers/conversion, ordinary debit protection, mixed/bonus-first funding,
+failed replacement and permanent-grant paths, sale rejection/retry, item owner
+changes, duplicate sales, all-bonus refunds, both refund rates, live conversion
+quotes, fresh HUD state and matching locale placeholders. An additional426
+actual-Lua purchase/sale cases exercise every funding split at55/70/85Lumber
+under90%/95%refunds: refunded ordinary Lumber never exceeds ordinary funding,
+and restricted+ordinary refund equals the paid total refund.
+
+Full `npm run check` passed with exit0/zero failed checks after the final gameplay
+and test changes, including all existing hero, economy, wave-pressure and native
+Boss source checks:
+`%TEMP%/enfos-all-code-audit-2026-11-24-bonus-lumber.log`. Source2 validates the
+changed economy layout/script/style with zero failed resources (the layout
+compiled; the subsequent individual JS/CSS checks found current matching
+compiled fingerprints). Logs:
+`%TEMP%/enfos-bonus-lumber-ui-compile-2026-11-24.log`,
+`%TEMP%/enfos-bonus-lumber-js-compile-2026-11-24.log`,
+`%TEMP%/enfos-bonus-lumber-css-compile-2026-11-24.log`. The compiler's generic
+`Leaked KeyValues blocks:164` shutdown diagnostic remains separate from resource
+success. MCP confirms server `CDOTA_BaseNPC:RemoveItem` deletes the item;
+provenance is read before deletion and not queried from an invalid item afterward.
+Existing matched currency APIs and A002 research apply; no third-party code or
+asset was imported.
+
+**Owner runtime pending.** Use a fresh match/full restart for the new server state
+and UI fields. Verify quotes, restricted balances, buy/sell/Blessing, dropped or
+transferred items, death/reconnect, all languages and VConsole. Lua fixtures and
+resource compilation do not certify engine item-field lifetime or rendered input.
+The five economy Boons and existing Emergency Seal are now integrated; remaining
+combat/utility/Spellbringer/Pact effect paths and vote post-game cleanup remain
+open. This unit does not establish completion of all27Boon/Pact effects or the
+whole-code review. No Workshop publication or remote Git push was performed.

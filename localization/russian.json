@@ -1658,7 +1658,7 @@
     "enfos_boon_resilience_desc": "Даёт всем союзным героям +25% к сопротивлению эффектам за уровень (до 3 уровней).",
     "enfos_boon_prosperity_desc": "Увеличивает командную награду золотом за существ на 15% за уровень (до 3 уровней).",
     "enfos_boon_boss_dividend_desc": "Даёт дополнительно +3 древесины за каждого убитого босса за уровень (до 3 уровней).",
-    "enfos_boon_efficient_exchange_desc": "Даёт на 10% больше древесины при обмене золота на древесину (до 3 уровней).",
+    "enfos_boon_efficient_exchange_desc": "Обмен золота даёт 10% бонусной древесины за уровень (до 3). Она расходуется только на Ascended, не обменивается на золото и не передаётся. Возврат при продаже сохраняет это ограничение.",
     "enfos_boon_tome_knowledge_desc": "Снижает увеличение цены книги атрибутов за покупку с 10% до 5% (уникальный дар).",
     "enfos_boon_merchants_favor_desc": "Увеличивает возврат при продаже Вознесённых предметов с 90% до 95% (уникальный дар).",
     "enfos_boon_mana_spring_desc": "Увеличивает восстановление маны Spellbringer на 1,0 в секунду за уровень (до 3 уровней).",
@@ -2181,6 +2181,11 @@
     "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda": "Эдда древнего дракона",
     "DOTA_Tooltip_Ability_enfos_ww_eldwurms_edda_Description": "Древние знания дают дополнительный интеллект в размере {{base_intellect_pct}}% базового интеллекта на этот матч. Не дают предметов или дополнительных уровней способностей. Знания сохраняются при смерти и истощении.",
     "DOTA_Tooltip_Ability_enfos_ww_arctic_burn_scepter_description": "Арктический ожог становится переключаемым, расходует ману каждую секунду и увеличивает скорость передвижения.",
-    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_shard_description": "Сокращает перезарядку Холодных объятий и даёт союзнику дополнительный урон атаки после выхода из кокона."
+    "DOTA_Tooltip_Ability_enfos_ww_cold_embrace_shard_description": "Сокращает перезарядку Холодных объятий и даёт союзнику дополнительный урон атаки после выхода из кокона.",
+    "enfos_economy_bonus_lumber": "* Бонусная древесина (только Ascended): {bonus}",
+    "enfos_economy_convertible_lumber": "Древесина для обмена / передачи: {normal}",
+    "enfos_economy_exchange_gold": "{gold} З → {normal} Д",
+    "enfos_economy_exchange_gold_bonus": "{gold} З → {normal} Д +{bonus}*",
+    "enfos_economy_exchange_lumber": "{lumber} Д → {gold} З"
   }
 }

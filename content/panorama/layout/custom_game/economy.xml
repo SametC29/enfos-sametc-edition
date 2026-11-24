@@ -27,13 +27,15 @@
 
 			<!-- Section 1: Gold <-> Lumber Conversion -->
 			<Panel class="EconomySection">
+				<Label id="BonusLumberLabel" class="BonusLumberLabel Hidden" text="" />
+				<Label id="ConvertibleLumberLabel" class="BonusLumberLabel Hidden" text="" />
 				<Label class="SectionHeader" text="#enfos_economy_convert_header" />
 				<Panel class="ConvertRow">
 					<Button class="ConvertBtn" onactivate="ConvertGoldToLumber(1000)">
-						<Label text="1000 G ➔ 10 L" />
+						<Label id="GoldToLumberLabel" text="" />
 					</Button>
 					<Button class="ConvertBtn" onactivate="ConvertLumberToGold(10)">
-						<Label text="10 L ➔ 900 G" />
+						<Label id="LumberToGoldLabel" text="" />
 					</Button>
 				</Panel>
 			</Panel>
