@@ -225,6 +225,14 @@ Never accept client-supplied final:
 - progression XP,
 - item grants.
 
+Economy request lifecycle (2026-11-24): conversion, teammate transfers, Tome
+purchase and Ascended upgrade/sale call the shared validation predicate before
+mutation. Reject pause, POST_GAME/later and the existing authoritative ended
+flag, including the Life-result gap before native state transition. Preserve
+normal pregame availability and resume without service reset. Internal reward
+mutations and read-only quotes/catalog remain separate from player requests.
+See whole-code audit A014; native UI/order timing still needs owner Dota proof.
+
 ## 6. RNG
 
 Use match-seeded RNG when feasible for:

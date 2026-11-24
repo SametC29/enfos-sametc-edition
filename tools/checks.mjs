@@ -455,6 +455,10 @@ check('Ascended interrupted replacement and exact-item recovery', () => {
  const result=spawnSync(process.execPath,['--test','tools/tests/ascended_recovery.test.mjs','tools/tests/blessing_consumption.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
+check('economy and Ascended pause/end lifecycle', () => {
+ const result=spawnSync(process.execPath,['--test','tools/tests/economy_lifecycle.test.mjs'],{encoding:'utf8'});
+ if(result.status!==0)throw Error(result.stderr||result.stdout);
+});
 check('match hero level progression',()=>{
  const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','tests/match_levels.lua'],{cwd:root,encoding:'utf8'});
  if(r.status!==0||r.stderr||!r.stdout.includes('Match hero level progression tests passed'))throw Error(r.stderr||r.stdout);

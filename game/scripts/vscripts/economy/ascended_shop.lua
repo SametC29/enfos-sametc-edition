@@ -10,6 +10,7 @@
 
 require("lib/log")
 local Boons = require("boons/boon_manager")
+local Validation = require("lib/validation")
 
 local AscendedShop = {}
 AscendedShop.__index = AscendedShop
@@ -194,6 +195,7 @@ end
 -- Upgrade Eligibility Check
 --------------------------------------------------------------------------------
 function AscendedShop:CanUpgrade(playerId, ascendedId)
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false, "not_available" end
 	local entry = self.LOOKUP[ascendedId]
 	if not entry then return false, "unknown_item" end
 	if not entry.available then return false, "not_available" end
@@ -322,6 +324,7 @@ end
 -- Sellback with 90% Refund
 --------------------------------------------------------------------------------
 function AscendedShop:Sellback(playerId, item)
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false, 0, 0 end
 	if not item or item:IsNull() then return false, 0, 0 end
 	if item.enfosAscendedSaleResolved then return false, 0, 0 end
 	local itemName = item:GetAbilityName()

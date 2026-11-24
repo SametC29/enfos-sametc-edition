@@ -65,6 +65,13 @@ Assert:
   refusal; failed cleanup remains tracked and is retried with pause/end guards.
 
 ## 5. Economy simulator
+Request lifecycle regressions must separately cover all conversion/transfer,
+Tome and Ascended purchase/sale services and their registered custom callbacks:
+pause with no balances/stats/inventory/table writes; resume; pregame availability;
+POST_GAME/DISCONNECT; Life elimination before native phase advancement; native
+Ascended sell-order interception. Source test: `tools/tests/economy_lifecycle.test.mjs`.
+Owner Dota timing/VConsole checks remain a separate gate.
+
 Inputs:
 - player count,
 - difficulty,

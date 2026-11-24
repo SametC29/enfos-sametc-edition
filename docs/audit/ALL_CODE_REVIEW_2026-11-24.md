@@ -32,8 +32,8 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; partial Life/leak reading | Remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
-| Gold/Lumber conversion, transfers and Tomes | A002/A003 follow reward/price/refund and restricted-currency paths | Broader boundary/transaction/reentrancy review and actual native behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 common Blessing consumption, A012 native6993 data alignment and A013 reserved-item sale/removal retry repaired; A003 refund provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
+| Gold/Lumber conversion, transfers and Tomes | A002/A003 reward/price/refund and restricted currency; A014 pause/terminal request gates repaired | Broader transaction/reentrancy/listener lifetime and actual native behavior |
+| Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Baseline checks only | Full initialization/restore/point flow and owner HUD acceptance |
@@ -952,3 +952,64 @@ after accepted native removal does not certify engine deletion timing. Remaining
 commit-time original deletion/payment failure paths, native drop/cast behavior
 while cleanup is pending, pause/post-game and broader normal-shop lifecycle are
 still audit work. This closes neither the whole shop nor all-code audit.
+
+## A014 — P2: economy and Ascended requests mutate paused or ended matches
+
+**Flow/cause.** Five EconomyManager request services and Ascended upgrade/sale
+services validated amounts, ownership or currency but not pause/terminal state.
+Their seven custom-event listeners remain registered after match end. The native
+Ascended sell-order interceptor also calls the same sale service. Thus late UI
+requests can change Gold/Lumber, Tome stats/counts, inventory and economy tables
+after the result is finalized, or execute immediately during pause. LifeCore
+ends BoonManager before the native game phase advances, so a POST_GAME-only
+check would still leave the elimination-to-engine-transition gap.
+
+**Before repair/research.** Five lifecycle tests fail on actual project Lua:
+pause, POST_GAME/DISCONNECT, explicit terminal flag while native phase remains
+active, pause/resume and native sell-order interception. Log:
+`%TEMP%/enfos-economy-lifecycle-before-2026-11-24.log`.
+Installed MCP confirms `CDOTAGameRules:IsGamePaused`, `State_Get` and the current
+named DOTA_GameState enum. The new test uses current PRE_GAME8/GAME_IN_PROGRESS10/
+POST_GAME11/DISCONNECT12 values; runtime uses named engine constants only.
+[ModDota server API](https://docs.moddota.com/lua_server/docs) was also read.
+Reference-library `IsGamePaused()` search found early-return patterns in
+Aghanim's Pathfinders AI; those do not establish shop behavior and were not copied.
+No external code/assets were imported. The current architecture already requires
+server match-phase validation; this adds no new progression/economy design.
+
+**Repair.** Existing `lib/validation` provides one `CanMutateMatch(finished)`
+predicate. All seven player-requested mutation paths use it before changing
+state/native inventory. It rejects pause, POST_GAME and later phases, or an
+already-ended match using BoonManager's existing terminal lifecycle. Missing
+required native phase/pause APIs fail closed. No lower phase/wave gate is added:
+Tomes, conversion/transfers and shop remain available in ordinary pregame with
+their previous player/item checks, and resume works without reinitialization.
+Internal authoritative reward/balance mutations and read-only quotes/catalog
+are not blocked by this player-request gate. No new manager, listener, timer,
+visible error text, economy number or hero mechanic. Existing internal
+`not_available` refusal is used for unavailable upgrades.
+
+**After repair.** Six dedicated tests pass with zero failures, covering all
+seven requests directly and through registered real callbacks, pause/resume,
+POST_GAME/DISCONNECT, explicit end, actual LifeCore elimination before native
+phase change, pregame/active success and native intercepted sale:
+`%TEMP%/enfos-economy-lifecycle-final-2026-11-24.log`.
+State assertions include all players' balances/restricted subset, native call
+counts, economy table writes, Tome count/stat and exact inventory handles.
+The earlier focused five suites passed46/46 before adding the separate Life
+integration case: `%TEMP%/enfos-economy-lifecycle-after-2026-11-24.log`.
+Existing legacy test setup now starts a new Boon lifecycle before its economy
+scenarios because its earlier Life tests already ended their match; the isolated
+Boon economy fixture supplies explicit live/pause APIs instead of relying on
+their absence. The new suite is included in `npm run check`.
+Full `npm run check` passes with exit0/zero failed checks, including all6 new
+lifecycle cases, existing economy/rollback/restricted-currency regressions,
+wave pressure and native Boss preparation/resource checks:
+`%TEMP%/enfos-all-code-audit-2026-11-24-economy-lifecycle.log`.
+
+**Pending owner runtime/remaining audit.** Verify paused custom UI and native
+sell input, pregame Tome/shop use, unpause and delayed clicks across actual Life
+elimination/POST_GAME; inspect VConsole and balances. No Dota control or runtime
+acceptance is claimed. Request identity, rate limiting, repeated initialization,
+reconnect balance preservation and mid-transaction native failures remain
+separate review work. This is not a claim that the whole economy is complete.

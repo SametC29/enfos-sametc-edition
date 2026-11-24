@@ -136,6 +136,7 @@ end
 -- Gold <-> Lumber Conversions (docs/GAME_DESIGN_MASTER.md § 21)
 --------------------------------------------------------------------------------
 function EconomyManager:ConvertGoldToLumber(playerId, goldAmount)
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false, 0, 0 end
 	if playerId == nil or not PlayerResource:IsValidPlayerID(playerId) then return false, 0, 0 end
 	goldAmount = Validation.Amount(goldAmount)
 	if not goldAmount then return false, 0 end
@@ -164,6 +165,7 @@ function EconomyManager:ConvertGoldToLumber(playerId, goldAmount)
 end
 
 function EconomyManager:ConvertLumberToGold(playerId, lumberAmount)
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false, 0 end
 	if playerId == nil or not PlayerResource:IsValidPlayerID(playerId) then return false, 0 end
 	lumberAmount = Validation.Amount(lumberAmount)
 	if not lumberAmount then return false, 0 end
@@ -189,6 +191,7 @@ end
 -- Teammate Transfers (docs/GAME_DESIGN_MASTER.md § 20)
 --------------------------------------------------------------------------------
 function EconomyManager:TransferGold(senderId, recipientId, amount)
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
 	if senderId == nil or recipientId == nil or senderId == recipientId then return false end
 	if not PlayerResource:IsValidPlayerID(senderId) or not PlayerResource:IsValidPlayerID(recipientId) then return false end
 
@@ -222,6 +225,7 @@ function EconomyManager:TransferGold(senderId, recipientId, amount)
 end
 
 function EconomyManager:TransferLumber(senderId, recipientId, amount)
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
 	if senderId == nil or recipientId == nil or senderId == recipientId then return false end
 	if not PlayerResource:IsValidPlayerID(senderId) or not PlayerResource:IsValidPlayerID(recipientId) then return false end
 
@@ -297,6 +301,7 @@ function EconomyManager:GetTomeCost(playerId, tomeType)
 end
 
 function EconomyManager:PurchaseTome(playerId, tomeType)
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
 	if playerId == nil or not PlayerResource:IsValidPlayerID(playerId) then return false end
 	if tomeType ~= "str" and tomeType ~= "agi" and tomeType ~= "int" then return false end
 
