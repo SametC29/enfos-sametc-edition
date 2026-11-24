@@ -60,15 +60,21 @@ for(const lang of Object.keys(suffixes)){
   const file=`localization/${lang}.json`,data=JSON.parse(fs.readFileSync(file,'utf8'));
   for(const {id,base} of entries){
     const prefix=`DOTA_Tooltip_Ability_${base}`,out=`DOTA_Tooltip_Ability_${id}`;
-    for(const [key,value] of Object.entries(nativeTokens)) if(key.toLowerCase().startsWith(prefix.toLowerCase()+'_')) data.Tokens[out+key.slice(prefix.length)]=value;
+    const inherited=Object.entries(nativeTokens).filter(([key])=>key.toLowerCase().startsWith(prefix.toLowerCase()+'_')
+      && !/^_(description|summarydescription|designdescription)$/i.test(key.slice(prefix.length)));
+    const generatedKeys=new Set([out,out+'_Description',out+'_SummaryDescription',...inherited.map(([key])=>out+key.slice(prefix.length))]);
+    // This namespace is generated from the current native item. Remove labels
+    // that upstream retired and old casing aliases before importing its keys.
+    for(const key of Object.keys(data.Tokens)) {
+      if((key.toLowerCase()===out.toLowerCase()||key.toLowerCase().startsWith(out.toLowerCase()+'_'))&&!generatedKeys.has(key)) delete data.Tokens[key];
+    }
+    for(const [key,value] of inherited) data.Tokens[out+key.slice(prefix.length)]=value;
     const name=Object.entries(nativeTokens).find(([k])=>k.toLowerCase()===prefix.toLowerCase())?.[1];
     if(!name) throw new Error('Missing Valve name '+lang+'/'+base);
     data.Tokens[out]='★ '+name;
     const desc=Object.entries(nativeTokens).find(([k])=>k.toLowerCase()===(prefix+'_Description').toLowerCase())?.[1] || name;
     data.Tokens[out+'_Description']=desc+'<br><br>'+suffixes[lang];
     data.Tokens[out+'_SummaryDescription']=data.Tokens[out+'_Description'];
-    delete data.Tokens[out+'_DesignDescription'];
-    delete data.Tokens[out.replace('_Ability_','_ability_')+'_DesignDescription'];
     const record=audit.find(x=>x.id===id);
     data.Tokens['enfos_ascended_card_'+id]=Object.entries(record.changes).map(([key,v])=>
       (data.Tokens['enfos_stat_'+key.replace(/^bonus_/,'')] || key)+': '+v.base+' → '+v.ascended).join(' · ');

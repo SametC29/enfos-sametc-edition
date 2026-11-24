@@ -346,6 +346,10 @@ Prove early:
   selected flat bonuses, starred native names/icons and current base costs. Snapshot:
   audit/ASCENDED_NATIVE_SNAPSHOT.json. This does not replace the target unique PvE
   mechanics in GAME_DESIGN_MASTER §23. Engine acceptance of all 30 derivatives is open.
+  The2026-11-24 compatibility refresh retains that interim policy against installed
+  build6993/SourceRevision11269454:19definitions and6base costs changed, retired
+  generated tooltip keys removed. See audit/ASCENDED_NATIVE_COMPATIBILITY_2026-11-24.json.
+  Source/mock checks do not close the engine gate or the unique-PvE-mechanics work.
 - Existing role-based Shard and generic ultimate Scepter bonuses are now exposed in
   tooltips, not represented as completed hero-specific evolutions. Passive/buff-only
   ultimate coverage still needs individual design work.

@@ -25,7 +25,7 @@ AscendedShop.SELLBACK_REFUND_PERCENT = 0.90
 -- Catalog of 30 launch Ascended items
 AscendedShop.ITEMS = {
 	-- Tier 1 (55 Lumber)
-	{ id = "item_ascended_thornplate", baseItem = "item_blade_mail", tier = 1, lumber = 55, gold = 2400, role = "Tank" },
+	{ id = "item_ascended_thornplate", baseItem = "item_blade_mail", tier = 1, lumber = 55, gold = 2350, role = "Tank" },
 	{ id = "item_ascended_sacred_reliquary", baseItem = "item_holy_locket", tier = 1, lumber = 55, gold = 2250, role = "Support" },
 	{ id = "item_ascended_sunward_crest", baseItem = "item_solar_crest", tier = 1, lumber = 55, gold = 2575, role = "Support" },
 
@@ -33,8 +33,8 @@ AscendedShop.ITEMS = {
 	{ id = "item_ascended_bastion_guard", baseItem = "item_crimson_guard", tier = 2, lumber = 70, gold = 3725, role = "Tank" },
 	{ id = "item_ascended_aegis_of_insight", baseItem = "item_pipe", tier = 2, lumber = 70, gold = 3725, role = "Tank" },
 	{ id = "item_ascended_leviathan_harpoon", baseItem = "item_harpoon", tier = 2, lumber = 70, gold = 4700, role = "Fighter" },
-	{ id = "item_ascended_warstride", baseItem = "item_sange_and_yasha", tier = 2, lumber = 70, gold = 4200, role = "Fighter" },
-	{ id = "item_ascended_seraphic_greaves", baseItem = "item_guardian_greaves", tier = 2, lumber = 70, gold = 4450, role = "Support" },
+	{ id = "item_ascended_warstride", baseItem = "item_sange_and_yasha", tier = 2, lumber = 70, gold = 4000, role = "Fighter" },
+	{ id = "item_ascended_seraphic_greaves", baseItem = "item_guardian_greaves", tier = 2, lumber = 70, gold = 4350, role = "Support" },
 	{ id = "item_ascended_mirror_lotus", baseItem = "item_lotus_orb", tier = 2, lumber = 70, gold = 3850, role = "Support" },
 	{ id = "item_ascended_war_drums", baseItem = "item_boots_of_bearing", tier = 2, lumber = 70, gold = 4225, role = "Support" },
 	{ id = "item_ascended_sovereign_bkb", baseItem = "item_black_king_bar", tier = 2, lumber = 70, gold = 4050, role = "Fighter" },
@@ -43,10 +43,10 @@ AscendedShop.ITEMS = {
 
 	-- Tier 3 (85 Lumber)
 	{ id = "item_ascended_worldheart", baseItem = "item_heart", tier = 3, lumber = 85, gold = 5300, role = "Tank" },
-	{ id = "item_ascended_abyssal_dominion", baseItem = "item_abyssal_blade", tier = 3, lumber = 85, gold = 6250, role = "Fighter" },
+	{ id = "item_ascended_abyssal_dominion", baseItem = "item_abyssal_blade", tier = 3, lumber = 85, gold = 6150, role = "Fighter" },
 	{ id = "item_ascended_blood_oath", baseItem = "item_satanic", tier = 3, lumber = 85, gold = 5050, role = "Carry" },
 	{ id = "item_ascended_starforged_daedalus", baseItem = "item_greater_crit", tier = 3, lumber = 85, gold = 5200, role = "Carry" },
-	{ id = "item_ascended_phantomwing", baseItem = "item_butterfly", tier = 3, lumber = 85, gold = 5450, role = "Carry" },
+	{ id = "item_ascended_phantomwing", baseItem = "item_butterfly", tier = 3, lumber = 85, gold = 5000, role = "Carry" },
 	{ id = "item_ascended_heavenpiercer", baseItem = "item_monkey_king_bar", tier = 3, lumber = 85, gold = 5000, role = "Carry" },
 	{ id = "item_ascended_stormfather", baseItem = "item_mjollnir", tier = 3, lumber = 85, gold = 5500, role = "Carry" },
 	{ id = "item_ascended_chronocore", baseItem = "item_octarine_core", tier = 3, lumber = 85, gold = 5100, role = "Mage" },
@@ -58,7 +58,7 @@ AscendedShop.ITEMS = {
 	{ id = "item_ascended_eye_of_deep_winter", baseItem = "item_skadi", tier = 3, lumber = 85, gold = 5900, role = "Carry" },
 	{ id = "item_ascended_world_chain", baseItem = "item_gungir", tier = 3, lumber = 85, gold = 4650, role = "Carry" },
 	{ id = "item_ascended_tempest_waker", baseItem = "item_wind_waker", tier = 3, lumber = 85, gold = 6800, role = "Mage" },
-	{ id = "item_ascended_soulpiercer", baseItem = "item_bloodthorn", tier = 3, lumber = 85, gold = 6400, role = "Carry" },
+	{ id = "item_ascended_soulpiercer", baseItem = "item_bloodthorn", tier = 3, lumber = 85, gold = 6250, role = "Carry" },
 
 	-- Special Ascended Blessing (Consumes Scepter + 40 Lumber -> frees slot)
 	{ id = "item_ascended_aghanims_blessing", baseItem = "item_ultimate_scepter", tier = 1, lumber = 40, gold = 4200, role = "All" },

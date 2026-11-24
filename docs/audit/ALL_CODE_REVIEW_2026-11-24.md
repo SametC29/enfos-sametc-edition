@@ -33,7 +33,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 follow reward/price/refund and restricted-currency paths | Broader boundary/transaction/reentrancy review and actual native behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | A009 original-item recovery and A010 common Blessing consumption repaired; A003 refund provenance retained | Ownership/normal shop, later commit/transport failures, native deletion/rollback acceptance |
+| Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 common Blessing consumption and A012 native6993 data alignment repaired; A003 refund provenance retained | Ownership/normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Baseline checks only | Full initialization/restore/point flow and owner HUD acceptance |
@@ -42,7 +42,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Map entities, portals, arena separation and direct inventory delivery | Discovery only | Inspect current authored dependencies and lifecycle; no map rebuild |
 | Panorama, input, HUD and four locales | Boon vote partial review | Every active panel, reconnect, visibility/input and translations |
 | Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; report call-flow read | Remaining partial/end-state, scoreboard and statistical interpretation boundaries |
-| Tooling, validators, compatibility and release packaging | A011 native item reader/generator/recipe audit repaired; scoped parser call sites inspected | Review detected native content drift, remaining tools, roster assumptions, misleading gates and release correctness |
+| Tooling, validators, compatibility and release packaging | A011 native item reader/generator/recipe audit and A012 stale generated tooltip cleanup repaired; native6993 item drift reviewed | Remaining tools, roster assumptions, misleading gates and release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
 
 ## A001 — P2: overlapping Boss kills lose or prematurely resolve Boon votes
@@ -815,3 +815,79 @@ reusable parser. No external code or assets were copied. Review the detected
 native cost/field/tooltip drift before regenerating runtime derivatives, and
 retain owner Dota/normal shop/Ascended behavior gates. Remaining tooling and
 release-package review is not completed by these two repaired consumers.
+
+## A012 — P2: Ascended derivatives retain obsolete native fields, prices and tooltips
+
+Before mutation, an isolated generation preview compared all30current
+derivatives against installed6993/source hash recorded in A011.19definitions
+differ and6underlying costs changed. Classification: retain the existing TUNE
+policy (native BaseClass/behavior plus20%positive flat stats), with no new custom
+mechanics, price estimation or new hero/ability implementation. Native Butterfly,
+Crimson Guard and Skadi are representative passive/active/debuff data pilots;
+all30definitions receive direct source-field comparison. This is native data
+alignment under the documented interim policy, not final balance acceptance.
+Distinct Ascended PvE extensions remain the separate open design/implementation
+work already recorded in DECISIONS_OPEN_ITEMS.
+
+The preview also reproduced a generator defect: retired tooltip labels and stale
+lower-case aliases survived regeneration. One new command-integration test failed
+before repair: `%TEMP%/enfos-native-tooltip-stale-before-2026-11-24.log`.
+The generator now retains only currently generated owned tooltip keys, preserving
+unrelated authoring and the manual Blessing description. It keeps surviving key
+positions and remains byte-idempotent. All15reader/tool/parser tests pass:
+`%TEMP%/enfos-native-item-tools-refresh-2026-11-24.log`.
+Actual four-language mirror generation also succeeds inside the isolated preview.
+The runtime source derivatives have now been refreshed; owner Dota gates stay open.
+
+**Cause/impact.** The stored derivatives and refund catalog predated installed
+Valve build6993/SourceRevision11269454. For example, Butterfly still supplied
+`bonus_attack_speed_pct` where the installed implementation declares flat
+`bonus_attack_speed`; Crimson Guard retained old armor/regen, missing aura and
+non-stacking values; Skadi lacked the current target flag and structured slow
+values. Six catalog costs were stale, affecting Gold sellback. The generator
+also appended current localization without removing its retired keys, allowing
+old casing aliases/descriptions to survive. These are source/data defects;
+the actual native implementation and client tooltip resolution require Dota.
+
+**Repair/scope.** All30 derivatives were compared with the actual installed
+native entries.19 changed definitions and6 changed costs are listed field by
+field in [the compatibility record](ASCENDED_NATIVE_COMPATIBILITY_2026-11-24.json).
+Native BaseClass, active targeting/shared cooldown and structured value metadata
+are preserved. The existing selected-positive-flat20% policy is unchanged.
+No native item or recipe is overridden. Blessing and all3Tomes are byte-semantic
+unchanged as parsed KV. Shop Lua changes only6 catalog Gold values. Four locale sources and
+all12 resource mirrors are refreshed. Three Blessing cards now match their
+existing manually authored descriptions; those descriptions are unchanged.
+No unrelated hero/Boon/UI tokens or seven protected contributor files changed.
+
+**Verification.** The7 generated production outputs and12 localization mirrors
+match the isolated reviewed preview. Actual generator `--check` returns0 with
+no drift; recipe `--check` returns0,130recipes/89paid, no missing components or
+local native overrides. Both reports use the A011 installed-source SHA256.
+Focused tests pass52/52 with zero failures, including interrupted purchases,
+Blessing rollback, both refund rates, bonus-Lumber provenance, native reader,
+staged generation, tooltip pruning/idempotence and an independent shipped
+catalog/snapshot/KV cost-consistency regression:
+`%TEMP%/enfos-native-refresh-focused-2026-11-24.log`.
+Three old hard-coded Gold-refund test expectations failed after the native
+price refresh; they now calculate90%/95% of the actual catalog price, retaining
+the exact rate, floor, team isolation and replay assertions. This is test-data
+maintenance rather than a second transaction-logic repair.
+The first full check caught the dependent `wave-economy.csv` affordability report
+as stale. It was regenerated from the actual planner and current native costs:
+all300rows retain identical scheduled units, rewards, XP, cumulative modeled
+Gold/Lumber and conversion needs; only the final2 base-purchase affordability
+columns change. No balance constants or wave definitions changed.
+The final full `npm run check` passes with exit0/zero failed checks, including
+the regenerated300-scenario affordability report, wave pressure and native Boss
+kit audit: `%TEMP%/enfos-all-code-audit-2026-11-24-native-refresh-final.log`.
+
+**Owner/runtime gates.** Source pilots Butterfly/Crimson/Skadi have not been
+played in Dota. Verify inventory/native modifier stats, active targeting,
+purge/non-stacking, slow/effectiveness, shared cooldown, current four-language
+tooltips and VFX/SFX/cleanup after a fresh load. Also check Holy Locket/Bearing
+charge preservation, all30 derivatives, both Gold/Lumber refund rates and
+bonus-only/mixed-funding refund restriction in the actual shop. Normal native
+recipes/shop delivery need an actual purchase test. No Dota launch, Workshop
+upload, live promotion or remote push was performed. Distinct per-item PvE
+mechanics and broader engine/performance acceptance remain OPEN.

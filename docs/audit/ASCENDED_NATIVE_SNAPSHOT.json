@@ -1,11 +1,13 @@
 {
-  "schema": 1,
+  "schema": 2,
   "source": "Installed Valve scripts/npc/items.txt",
+  "sourceSHA256": "d4923ea8d11f55147140eeda13924ec9deed7bbdc675a0c04c3c6dbf20eaa8be",
+  "build": "ClientVersion=6993\r\nServerVersion=6993\r\nProductName=dota2_workshop\r\nappID=570\r\nServerAppID=373310\r\nCustomGameServerAppID=471280\r\nToolsAppID=316570\r\nSourceRevision=11269454\r\nVersionDate=Nov 23 2026\r\nVersionTime=16:01:57",
   "items": [
     {
       "id": "item_ascended_thornplate",
       "base": "item_blade_mail",
-      "nativeCost": 2400,
+      "nativeCost": 2350,
       "changes": {
         "bonus_damage": {
           "base": 15,
@@ -57,12 +59,12 @@
           "ascended": 300
         },
         "bonus_health_regen": {
-          "base": 12,
-          "ascended": 14.4
+          "base": 9,
+          "ascended": 10.8
         },
         "bonus_armor": {
-          "base": 6,
-          "ascended": 7.2
+          "base": 5,
+          "ascended": 6
         }
       }
     },
@@ -87,27 +89,23 @@
           "ascended": 30
         },
         "bonus_strength": {
-          "base": 25,
-          "ascended": 30
+          "base": 30,
+          "ascended": 36
         },
         "bonus_agility": {
-          "base": 10,
-          "ascended": 12
-        },
-        "bonus_intellect": {
-          "base": 10,
-          "ascended": 12
+          "base": 15,
+          "ascended": 18
         },
         "bonus_mana_regen": {
-          "base": 2,
-          "ascended": 2.4
+          "base": 2.5,
+          "ascended": 3
         }
       }
     },
     {
       "id": "item_ascended_warstride",
       "base": "item_sange_and_yasha",
-      "nativeCost": 4200,
+      "nativeCost": 4000,
       "changes": {
         "bonus_strength": {
           "base": 16,
@@ -126,7 +124,7 @@
     {
       "id": "item_ascended_seraphic_greaves",
       "base": "item_guardian_greaves",
-      "nativeCost": 4450,
+      "nativeCost": 4350,
       "changes": {
         "bonus_armor": {
           "base": 5,
@@ -212,8 +210,8 @@
       "nativeCost": 4800,
       "changes": {
         "bonus_all_stats": {
-          "base": 16,
-          "ascended": 19.2
+          "base": 17,
+          "ascended": 20.4
         },
         "bonus_health_regen": {
           "base": 6.5,
@@ -239,7 +237,7 @@
     {
       "id": "item_ascended_abyssal_dominion",
       "base": "item_abyssal_blade",
-      "nativeCost": 6250,
+      "nativeCost": 6150,
       "changes": {
         "bonus_damage": {
           "base": 35,
@@ -248,6 +246,10 @@
         "bonus_strength": {
           "base": 30,
           "ascended": 36
+        },
+        "bonus_agility": {
+          "base": 15,
+          "ascended": 18
         }
       }
     },
@@ -280,9 +282,13 @@
     {
       "id": "item_ascended_phantomwing",
       "base": "item_butterfly",
-      "nativeCost": 5450,
+      "nativeCost": 5000,
       "changes": {
         "bonus_agility": {
+          "base": 30,
+          "ascended": 36
+        },
+        "bonus_attack_speed": {
           "base": 30,
           "ascended": 36
         },
@@ -298,8 +304,8 @@
       "nativeCost": 5000,
       "changes": {
         "bonus_damage": {
-          "base": 50,
-          "ascended": 60
+          "base": 55,
+          "ascended": 66
         },
         "bonus_attack_speed": {
           "base": 50,
@@ -437,8 +443,8 @@
           "ascended": 240
         },
         "bonus_intellect": {
-          "base": 12,
-          "ascended": 14.4
+          "base": 20,
+          "ascended": 24
         }
       }
     },
@@ -460,7 +466,7 @@
     {
       "id": "item_ascended_soulpiercer",
       "base": "item_bloodthorn",
-      "nativeCost": 6400,
+      "nativeCost": 6250,
       "changes": {
         "bonus_intellect": {
           "base": 25,

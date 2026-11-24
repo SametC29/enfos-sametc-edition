@@ -199,6 +199,15 @@ After major Dota update verify:
   Exit1 with a JSON change report means reviewed regeneration is still needed;
   parser/validation errors remain failures. Validate all native definitions and
   four locale names before a generator writes any output.
+- prune retired generated tooltip keys/casing aliases without changing manual
+  authoring; rerun generation read-only to establish byte-idempotence. Keep
+  derivative KV, refund catalog and provenance snapshot costs consistent.
+  The installed6993 source review is recorded in
+  audit/ASCENDED_NATIVE_COMPATIBILITY_2026-11-24.json; it does not certify engine
+  inheritance. Owner pilots: Butterfly flat attack speed, Crimson active purge/
+  non-stacking, Skadi targeting/structured slows; then all30 derivatives,
+  Holy Locket/Bearing charges, shared cooldowns, four-language tooltips and
+  both90%/95% refunds with mixed restricted Lumber funding.
 - Aghanim,
 - courier,
 - normal shop flow,

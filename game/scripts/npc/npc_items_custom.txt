@@ -6,7 +6,7 @@
 		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
 		"AbilityCooldown" "25.0"
 		"AbilityManaCost" "25"
-		"ItemCost" "2400"
+		"ItemCost" "2350"
 		"ItemShopTags" "damage;armor;int;hard_to_tag;tank"
 		"ItemQuality" "epic"
 		"SuggestLategame" "1"
@@ -96,6 +96,7 @@
 			"target_movement_speed" "15"
 			"target_attack_speed" "60"
 			"target_armor" "5"
+			"self_efficacy" "50"
 			"duration" "7"
 			"absorb_amount" "350"
 		}
@@ -106,7 +107,7 @@
 	"item_ascended_bastion_guard"
 	{
 		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
-		"SpellDispellableType" "SPELL_DISPELLABLE_NO"
+		"SpellDispellableType" "SPELL_DISPELLABLE_YES"
 		"AbilityCooldown" "40.0"
 		"AbilityCastRange" "1200"
 		"AbilityManaCost" "75"
@@ -118,8 +119,8 @@
 		"AbilityValues"
 		{
 			"bonus_health" "300"
-			"bonus_health_regen" "14.4"
-			"bonus_armor" "7.2"
+			"bonus_health_regen" "10.8"
+			"bonus_armor" "6"
 			"block_damage_melee" "75"
 			"block_damage_ranged" "50"
 			"block_chance" "60"
@@ -133,6 +134,13 @@
 			"block_chance_active" "100"
 			"block_penalty_ranged" "25"
 			"max_hp_pct" "2.0"
+			"add_nostack_debuff" "1"
+			"aura_radius"
+			{
+				"value" "1200"
+				"affected_by_aoe_increase" "1"
+			}
+			"bonus_aoe_armor" "2"
 		}
 		"BaseClass" "item_crimson_guard"
 		"ItemPurchasable" "0"
@@ -141,8 +149,9 @@
 	"item_ascended_aegis_of_insight"
 	{
 		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"SpellDispellableType" "SPELL_DISPELLABLE_YES"
 		"FightRecapLevel" "2"
-		"AbilityCooldown" "60.0"
+		"AbilityCooldown" "50.0"
 		"AbilityManaCost" "150"
 		"AbilityCastRange" "1200"
 		"ItemCost" "3725"
@@ -193,10 +202,10 @@
 		"AbilityValues"
 		{
 			"bonus_damage" "30"
-			"bonus_strength" "30"
-			"bonus_agility" "12"
-			"bonus_intellect" "12"
-			"bonus_mana_regen" "2.4"
+			"bonus_strength" "36"
+			"bonus_agility" "18"
+			"base_attack_range_melee" "25"
+			"bonus_mana_regen" "3"
 			"passive_cooldown" "5"
 			"movement_slow" "100"
 			"slow_duration" "1.0"
@@ -214,7 +223,7 @@
 	"item_ascended_warstride"
 	{
 		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"ItemCost" "4200"
+		"ItemCost" "4000"
 		"ItemShopTags" "damage;str;agi;attack_speed;unique;dps"
 		"ItemQuality" "artifact"
 		"ItemDisassembleRule" "DOTA_ITEM_DISASSEMBLE_ALWAYS"
@@ -225,9 +234,9 @@
 			"bonus_agility" "19.2"
 			"status_resistance" "16"
 			"bonus_attack_speed" "24"
-			"movement_speed_percent_bonus_melee" "12"
-			"movement_speed_percent_bonus" "12"
-			"hp_regen_amp" "16"
+			"movement_speed_percent_bonus_melee" "10"
+			"movement_speed_percent_bonus" "10"
+			"hp_regen_amp" "20"
 			"slow_resistance" "30"
 		}
 		"BaseClass" "item_sange_and_yasha"
@@ -240,7 +249,7 @@
 		"FightRecapLevel" "1"
 		"AbilityCooldown" "45"
 		"AbilityManaCost" "0"
-		"ItemCost" "4450"
+		"ItemCost" "4350"
 		"ItemShopTags" "int;armor;regen_health;hard_to_tag;teamfight;save;tank;regen_mana"
 		"ItemQuality" "rare"
 		"ItemAlertable" "1"
@@ -248,7 +257,7 @@
 		"SpeciallyBannedFromNeutralSlot" "1"
 		"AbilityValues"
 		{
-			"bonus_movement" "50"
+			"bonus_movement" "55"
 			"bonus_armor" "6"
 			"bonus_mana" "180"
 			"mana_regen" "1.2"
@@ -259,8 +268,6 @@
 				"value" "1200"
 				"affected_by_aoe_increase" "1"
 			}
-			"aura_health_regen_bonus" "14.5"
-			"aura_bonus_threshold" "25"
 			"replenish_health" "325"
 			"replenish_mana" "200"
 			"replenish_radius"
@@ -269,6 +276,7 @@
 				"affected_by_aoe_increase" "1"
 			}
 			"max_health_pct_heal_amount" "0"
+			"add_nostack_debuff" "1"
 		}
 		"BaseClass" "item_guardian_greaves"
 		"ItemPurchasable" "0"
@@ -395,7 +403,7 @@
 		"SuggestLategame" "1"
 		"AbilityValues"
 		{
-			"bonus_all_stats" "19.2"
+			"bonus_all_stats" "20.4"
 			"bonus_health_regen" "7.8"
 			"bonus_mana_regen" "5.1"
 			"block_cooldown" "14.0"
@@ -432,10 +440,10 @@
 		"FightRecapLevel" "1"
 		"SpellDispellableType" "SPELL_DISPELLABLE_YES_STRONG"
 		"AbilityCooldown" "35"
-		"AbilityCastRange" "150"
+		"AbilityCastRange" "175"
 		"AbilityCastPoint" "0.0"
 		"AbilityManaCost" "75"
-		"ItemCost" "6250"
+		"ItemCost" "6150"
 		"ItemShopTags" "damage;str;hard_to_tag;disable"
 		"ItemQuality" "epic"
 		"SuggestLategame" "1"
@@ -443,13 +451,27 @@
 		{
 			"bonus_damage" "42"
 			"bonus_strength" "36"
-			"slow_resistance" "30"
-			"hp_regen_amp" "16"
-			"bash_chance_melee" "25"
-			"bash_chance_ranged" "10"
-			"bash_duration" "1.2"
+			"bonus_agility" "18"
+			"base_attack_range_melee" "25"
+			"bash_chance_melee"
+			{
+				"value" "25"
+				"apply_effectiveness" "1"
+			}
+			"bash_chance_ranged"
+			{
+				"value" "10"
+				"apply_effectiveness" "1"
+			}
+			"bash_duration"
+			{
+				"value" "1.2"
+			}
 			"bash_cooldown" "2.3"
-			"bonus_chance_damage" "120"
+			"bonus_chance_damage"
+			{
+				"value" "120"
+			}
 			"stun_duration" "1.6"
 		}
 		"BaseClass" "item_abyssal_blade"
@@ -499,15 +521,15 @@
 	"item_ascended_phantomwing"
 	{
 		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"ItemCost" "5450"
+		"ItemCost" "5000"
 		"ItemShopTags" "agi;damage;evasion;attack_speed;dps;tank"
 		"ItemQuality" "epic"
 		"SuggestLategame" "1"
 		"AbilityValues"
 		{
 			"bonus_agility" "36"
-			"bonus_evasion" "35"
-			"bonus_attack_speed_pct" "20"
+			"bonus_evasion" "30"
+			"bonus_attack_speed" "36"
 			"bonus_damage" "36"
 		}
 		"BaseClass" "item_butterfly"
@@ -523,11 +545,21 @@
 		"SuggestLategame" "1"
 		"AbilityValues"
 		{
-			"bonus_damage" "60"
+			"bonus_damage" "66"
 			"bonus_attack_speed" "60"
-			"bonus_chance" "80"
-			"bonus_chance_damage" "70"
-			"melee_attack_range" "50"
+			"bonus_chance"
+			{
+				"value" "80"
+				"apply_effectiveness" "1"
+			}
+			"bonus_chance_damage"
+			{
+				"value" "70"
+			}
+			"bonus_chance_damage_illu"
+			{
+				"value" "30"
+			}
 		}
 		"BaseClass" "item_monkey_king_bar"
 		"ItemPurchasable" "0"
@@ -559,8 +591,15 @@
 			"static_seconary_radius" "900"
 			"static_radius" "900"
 			"static_cooldown" "1.0"
-			"chain_chance" "25"
-			"chain_damage" "180"
+			"chain_chance"
+			{
+				"value" "25"
+				"apply_effectiveness" "1"
+			}
+			"chain_damage"
+			{
+				"value" "180"
+			}
 			"chain_strikes" "12"
 			"chain_radius" "650"
 			"chain_delay" "0.25"
@@ -581,10 +620,9 @@
 		"SuggestLategame" "1"
 		"AbilityValues"
 		{
-			"bonus_cooldown" "25"
 			"bonus_health" "540"
 			"bonus_mana" "540"
-			"bonus_health_regen" "0"
+			"bonus_cooldown" "20"
 			"bonus_mana_regen" "7.2"
 		}
 		"BaseClass" "item_octarine_core"
@@ -596,7 +634,7 @@
 		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
 		"FightRecapLevel" "2"
 		"AbilityCastPoint" "0.0"
-		"AbilityCooldown" "35.0"
+		"AbilityCooldown" "30.0"
 		"AbilityManaCost" "0"
 		"ItemCost" "4700"
 		"ItemShopTags" "int;regen_health;mana_pool;health_pool;tank"
@@ -612,9 +650,9 @@
 			"bonus_intellect" "18"
 			"spell_lifesteal" "20"
 			"buff_duration" "5"
-			"spell_lifesteal_while_active" "60"
+			"spell_lifesteal_while_active" "70"
 			"hp_cost" "0"
-			"aura_spell_vulnerability" "10"
+			"aura_spell_vulnerability" "8"
 			"aura_radius"
 			{
 				"value" "1200"
@@ -717,7 +755,7 @@
 		{
 			"bonus_hp_regen" "0"
 			"bonus_armor" "20.4"
-			"bonus_aoe" "75"
+			"bonus_aoe" "60"
 			"aura_radius"
 			{
 				"value" "1200"
@@ -725,11 +763,11 @@
 			}
 			"aura_attack_speed" "-40"
 			"blast_damage" "225"
-			"blast_movement_speed" "-40"
+			"blast_movement_speed" "-30"
 			"blast_debuff_duration" "4.0"
 			"blast_radius"
 			{
-				"value" "825"
+				"value" "840"
 				"affected_by_aoe_increase" "1"
 			}
 			"blast_speed" "400"
@@ -741,6 +779,7 @@
 	"item_ascended_eye_of_deep_winter"
 	{
 		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitTargetFlags" "DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"
 		"ItemCost" "5900"
 		"ItemShopTags" "agi;str;int;hard_to_tag;mana_pool;health_pool;unique;tank"
 		"ItemQuality" "artifact"
@@ -750,12 +789,35 @@
 			"bonus_all_stats" "42"
 			"bonus_health" "0"
 			"bonus_mana" "0"
-			"cold_slow_melee" "-25"
-			"cold_attack_slow_melee" "-25"
-			"cold_slow_ranged" "-50"
-			"cold_attack_slow_ranged" "-25"
-			"cold_duration" "3.0"
-			"restoration_reduction" "50"
+			"cold_slow_melee"
+			{
+				"value" "-20"
+				"apply_effectiveness" "1"
+			}
+			"cold_attack_slow_melee"
+			{
+				"value" "-25"
+				"apply_effectiveness" "1"
+			}
+			"cold_slow_ranged"
+			{
+				"value" "-40"
+				"apply_effectiveness" "1"
+			}
+			"cold_attack_slow_ranged"
+			{
+				"value" "-25"
+				"apply_effectiveness" "1"
+			}
+			"cold_duration"
+			{
+				"value" "3.0"
+			}
+			"restoration_reduction"
+			{
+				"value" "50"
+				"apply_effectiveness" "1"
+			}
 		}
 		"BaseClass" "item_skadi"
 		"ItemPurchasable" "0"
@@ -769,7 +831,7 @@
 		"FightRecapLevel" "1"
 		"SpellDispellableType" "SPELL_DISPELLABLE_YES"
 		"AbilitySharedCooldown" "atos"
-		"AbilityCooldown" "18"
+		"AbilityCooldown" "17"
 		"AbilityCastRange" "1100"
 		"AbilityCastPoint" "0.0"
 		"AbilityManaCost" "150"
@@ -781,11 +843,11 @@
 		{
 			"bonus_hp" "450"
 			"bonus_mana" "240"
-			"bonus_intellect" "14.4"
-			"bonus_aoe" "75"
+			"bonus_intellect" "24"
+			"bonus_aoe" "60"
 			"radius"
 			{
-				"value" "325"
+				"value" "340"
 				"affected_by_aoe_increase" "1"
 			}
 			"radius_tooltip"
@@ -817,7 +879,7 @@
 		"SuggestLategame" "1"
 		"AbilityValues"
 		{
-			"bonus_movement_speed" "30"
+			"bonus_movement_speed" "25"
 			"bonus_mana_regen" "3.6"
 			"bonus_intellect" "42"
 			"cyclone_duration" "2.5"
@@ -841,7 +903,7 @@
 		"AbilityCooldown" "15.0"
 		"AbilitySharedCooldown" "orchid"
 		"AbilityManaCost" "150"
-		"ItemCost" "6400"
+		"ItemCost" "6250"
 		"ItemShopTags" "int;attack_speed;damage;regen_mana;damage;hard_to_tag;dps;disable"
 		"ItemQuality" "epic"
 		"SuggestLategame" "1"
@@ -850,16 +912,19 @@
 			"bonus_intellect" "30"
 			"bonus_attack_speed" "84"
 			"bonus_mana_regen" "4.8"
-			"bonus_health_regen" "0"
 			"silence_duration" "5"
 			"silence_damage_percent" "60"
 			"bonus_damage" "24"
 			"duration" "6"
 			"spell_amp_debuff" "35"
-			"proc_damage_heroes" "50"
-			"proc_damage_creeps" "25"
-			"passive_proc_damage" "60"
-			"proc_chance" "40"
+			"proc_damage_heroes"
+			{
+				"value" "50"
+			}
+			"proc_damage_creeps"
+			{
+				"value" "20"
+			}
 		}
 		"BaseClass" "item_bloodthorn"
 		"ItemPurchasable" "0"

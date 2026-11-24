@@ -87,7 +87,8 @@ heroes[0].rejectAdd=false;heroes[0].items[3]=base
 local reason,new;ok,reason,new=S:PurchaseUpgrade(0,'item_ascended_thornplate')
 assert(ok and E:GetLumber(0)==0 and new.enfosAscendedBonusLumberSpent==30)
 assert(heroes[0].items[3]==new and base.removed)
-local g,l;ok,g,l=S:Sellback(0,new);assert(ok and g==2160 and l==49)
+local g,l;ok,g,l=S:Sellback(0,new)
+assert(ok and g==math.floor(S.LOOKUP['item_ascended_thornplate'].gold*0.9) and l==49)
 assert(E:GetLumber(0)==49 and E:GetBonusLumber(0)==27 and E:GetConvertibleLumber(0)==22)
 assert(not S:Sellback(0,new))
 assert(E:ConvertLumberToGold(0,22));assert(not E:ConvertLumberToGold(0,1))
@@ -114,7 +115,8 @@ heroes[0].rejectRemove=true
 assert(not S:Sellback(0,sold),'retained item cannot be refunded')
 assert(E:GetLumber(0)==0 and gold[0]==10000 and heroes[0].items[0]==sold)
 heroes[0].rejectRemove=false
-assert(S:Sellback(0,sold));assert(E:GetBonusLumber(0)==49 and gold[0]==12160)
+assert(S:Sellback(0,sold))
+assert(E:GetBonusLumber(0)==49 and gold[0]==10000+math.floor(S.LOOKUP['item_ascended_thornplate'].gold*0.9))
 assert(not S:Sellback(0,sold))
 `));
 

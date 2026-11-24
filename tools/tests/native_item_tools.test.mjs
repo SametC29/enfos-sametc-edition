@@ -137,3 +137,42 @@ test('unknown arguments abort both tools before native reads or output writes',t
   }
   assert.deepEqual(f.hashes(),before);
 });
+
+test('regeneration removes obsolete owned tooltip keys and stale casing aliases while preserving authored content',t=>{
+  const f=fixture(t),id=f.entries[0].id;
+  for(const file of targets.slice(3)) {
+    const data=JSON.parse(f.read(file));
+    data.Tokens[`DOTA_Tooltip_Ability_${id}_removed_native_label`]='Obsolete';
+    data.Tokens[`DOTA_Tooltip_ability_${id}_Description`]='Stale lower-case description';
+    fs.writeFileSync(path.join(f.root,file),JSON.stringify(data));
+  }
+  const result=f.run('generate_ascended_native.mjs');assert.equal(result.status,0,result.stderr);
+  for(const file of targets.slice(3)) {
+    const {Tokens}=JSON.parse(f.read(file));
+    assert.equal(Tokens[`DOTA_Tooltip_Ability_${id}_removed_native_label`],undefined);
+    assert.equal(Tokens[`DOTA_Tooltip_ability_${id}_Description`],undefined);
+    assert.match(Tokens[`DOTA_Tooltip_Ability_${id}_Description`],/^Native description0/);
+    assert.equal(Tokens.keep,'sentinel');
+    assert.equal(Tokens.DOTA_Tooltip_Ability_item_ascended_aghanims_blessing_Description,'Preserve Blessing');
+  }
+});
+
+test('shipped native derivatives keep purchase and refund catalog costs aligned with their source snapshot',()=>{
+  const items=parseKV(fs.readFileSync(path.join(repo,targets[0]),'utf8')).DOTAItems;
+  const shop=fs.readFileSync(path.join(repo,targets[1]),'utf8');
+  const snapshot=JSON.parse(fs.readFileSync(path.join(repo,targets[2]),'utf8'));
+  const rows=[...shop.matchAll(/id = "(item_ascended_[^"]+)", baseItem = "([^"]+)"[^\n]*?gold = (\d+)/g)];
+  assert.equal(snapshot.schema,2);assert.equal(snapshot.items.length,30);
+  assert.match(snapshot.sourceSHA256,/^[a-f0-9]{64}$/);
+  assert.match(snapshot.build,/SourceRevision=\d+/);
+  const ids=new Set();
+  for(const {id,base,nativeCost} of snapshot.items) {
+    assert.equal(ids.has(id),false,`Duplicate snapshot entry ${id}`);ids.add(id);
+    const matches=rows.filter(row=>row[1]===id);assert.equal(matches.length,1,id);
+    assert.equal(matches[0][2],base,id);assert.equal(Number(matches[0][3]),nativeCost,id);
+    assert.equal(Number(items[id].ItemCost),nativeCost,id);
+    assert.equal(items[id].BaseClass,base,id);assert.equal(items[id].ItemPurchasable,'0',id);
+    assert.equal(items[base],undefined,`Native item must not be locally overridden: ${base}`);
+  }
+  assert.equal(Object.keys(items).filter(id=>id.startsWith('item_ascended_')).length,31);
+});

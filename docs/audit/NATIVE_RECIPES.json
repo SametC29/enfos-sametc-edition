@@ -1,6 +1,6 @@
 {
   "source": "Installed Valve scripts/npc/items.txt",
-  "sourceSHA256": "3b0e786b5e3c1dbedf9fc51fd6507937654f8e6f7be9d702c3b7c544804baf33",
+  "sourceSHA256": "d4923ea8d11f55147140eeda13924ec9deed7bbdc675a0c04c3c6dbf20eaa8be",
   "limitation": "Ingredient/override audit only; native shop interaction needs engine testing.",
   "recipes": [
     {
@@ -69,6 +69,16 @@
       "cost": 0,
       "requirements": {
         "01": "item_great_famango;item_great_famango"
+      },
+      "locallyOverridden": false,
+      "missingComponents": []
+    },
+    {
+      "recipe": "item_recipe_bloodslinger",
+      "result": "item_bloodslinger",
+      "cost": 420,
+      "requirements": {
+        "01": "item_sobi_mask;item_mantle;item_mantle;item_blood_grenade"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -149,6 +159,16 @@
       "missingComponents": []
     },
     {
+      "recipe": "item_recipe_caduceus",
+      "result": "item_caduceus",
+      "cost": 600,
+      "requirements": {
+        "01": "item_force_staff;item_phylactery"
+      },
+      "locallyOverridden": false,
+      "missingComponents": []
+    },
+    {
       "recipe": "item_recipe_hand_of_midas",
       "result": "item_hand_of_midas",
       "cost": 1750,
@@ -171,9 +191,9 @@
     {
       "recipe": "item_recipe_witch_blade",
       "result": "item_witch_blade",
-      "cost": 300,
+      "cost": 650,
       "requirements": {
-        "01": "item_oblivion_staff;item_chainmail;item_orb_of_venom"
+        "01": "item_oblivion_staff;item_chainmail"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -239,6 +259,16 @@
       "missingComponents": []
     },
     {
+      "recipe": "item_recipe_ristuls_devotion",
+      "result": "item_ristuls_devotion",
+      "cost": 0,
+      "requirements": {
+        "01": "item_vladmir;item_splintmail;item_voodoo_mask"
+      },
+      "locallyOverridden": false,
+      "missingComponents": []
+    },
+    {
       "recipe": "item_recipe_wraith_pact",
       "result": "item_wraith_pact",
       "cost": 400,
@@ -291,7 +321,7 @@
     {
       "recipe": "item_recipe_urn_of_shadows",
       "result": "item_urn_of_shadows",
-      "cost": 320,
+      "cost": 370,
       "requirements": {
         "01": "item_sobi_mask;item_ring_of_protection;item_circlet;"
       },
@@ -331,9 +361,9 @@
     {
       "recipe": "item_recipe_bloodthorn",
       "result": "item_bloodthorn",
-      "cost": 600,
+      "cost": 1350,
       "requirements": {
-        "01": "item_orchid*;item_oblivion_staff;item_javelin"
+        "01": "item_orchid*;item_oblivion_staff"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -371,7 +401,7 @@
     {
       "recipe": "item_recipe_aether_lens",
       "result": "item_aether_lens",
-      "cost": 775,
+      "cost": 600,
       "requirements": {
         "01": "item_energy_booster;item_void_stone"
       },
@@ -453,7 +483,7 @@
       "result": "item_necronomicon",
       "cost": 1250,
       "requirements": {
-        "01": "item_sobi_mask;item_sobi_mask;item_belt_of_strength"
+        "01": "item_staff_of_wizardry;item_belt_of_strength"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -589,6 +619,16 @@
       "missingComponents": []
     },
     {
+      "recipe": "item_recipe_starforge",
+      "result": "item_starforge",
+      "cost": 450,
+      "requirements": {
+        "01": "item_meteor_hammer;item_ultimate_orb"
+      },
+      "locallyOverridden": false,
+      "missingComponents": []
+    },
+    {
       "recipe": "item_recipe_nullifier",
       "result": "item_nullifier",
       "cost": 0,
@@ -611,7 +651,7 @@
     {
       "recipe": "item_recipe_kaya",
       "result": "item_kaya",
-      "cost": 650,
+      "cost": 550,
       "requirements": {
         "01": "item_staff_of_wizardry;item_robe"
       },
@@ -621,7 +661,7 @@
     {
       "recipe": "item_recipe_spirit_vessel",
       "result": "item_spirit_vessel",
-      "cost": 900,
+      "cost": 850,
       "requirements": {
         "01": "item_urn_of_shadows*;item_diadem"
       },
@@ -631,7 +671,7 @@
     {
       "recipe": "item_recipe_essence_distiller",
       "result": "item_essence_distiller",
-      "cost": 200,
+      "cost": 150,
       "requirements": {
         "01": "item_urn_of_shadows*;item_chainmail;item_wizard_hat"
       },
@@ -651,9 +691,9 @@
     {
       "recipe": "item_recipe_crimson_guard",
       "result": "item_crimson_guard",
-      "cost": 1050,
+      "cost": 625,
       "requirements": {
-        "01": "item_vanguard;item_helm_of_iron_will"
+        "01": "item_vanguard;item_buckler;item_helm_of_iron_will"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -661,7 +701,7 @@
     {
       "recipe": "item_recipe_blade_mail",
       "result": "item_blade_mail",
-      "cost": 450,
+      "cost": 400,
       "requirements": {
         "01": "item_broadsword;item_splintmail"
       },
@@ -723,7 +763,7 @@
       "result": "item_monkey_king_bar",
       "cost": 900,
       "requirements": {
-        "01": "item_demon_edge;item_blitz_knuckles;item_javelin"
+        "01": "item_demon_edge;item_blitz_knuckles;item_quarterstaff"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -743,7 +783,7 @@
       "result": "item_butterfly",
       "cost": 0,
       "requirements": {
-        "01": "item_eagle;item_claymore;item_talisman_of_evasion"
+        "01": "item_eagle;item_talisman_of_evasion;item_quarterstaff"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -901,7 +941,7 @@
     {
       "recipe": "item_recipe_sange",
       "result": "item_sange",
-      "cost": 650,
+      "cost": 550,
       "requirements": {
         "01": "item_ogre_axe;item_belt_of_strength"
       },
@@ -931,9 +971,9 @@
     {
       "recipe": "item_recipe_maelstrom",
       "result": "item_maelstrom",
-      "cost": 0,
+      "cost": 900,
       "requirements": {
-        "01": "item_mithril_hammer;item_javelin;item_gloves"
+        "01": "item_mithril_hammer;item_gloves"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -961,7 +1001,7 @@
     {
       "recipe": "item_recipe_yasha",
       "result": "item_yasha",
-      "cost": 650,
+      "cost": 550,
       "requirements": {
         "01": "item_blade_of_alacrity;item_boots_of_elves"
       },
@@ -973,7 +1013,7 @@
       "result": "item_mask_of_madness",
       "cost": 0,
       "requirements": {
-        "01": "item_broadsword;item_lifesteal"
+        "01": "item_lifesteal;item_quarterstaff"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -1043,7 +1083,7 @@
       "result": "item_orb_of_corrosion",
       "cost": 0,
       "requirements": {
-        "01": "item_boots_of_elves;item_orb_of_frost;item_blight_stone"
+        "01": "item_orb_of_frost;item_blight_stone;item_slippers;item_slippers"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -1101,7 +1141,7 @@
     {
       "recipe": "item_recipe_solar_crest",
       "result": "item_solar_crest",
-      "cost": 500,
+      "cost": 600,
       "requirements": {
         "01": "item_pavise*;item_chainmail;item_wind_lace"
       },
@@ -1111,7 +1151,7 @@
     {
       "recipe": "item_recipe_pavise",
       "result": "item_pavise",
-      "cost": 675,
+      "cost": 575,
       "requirements": {
         "01": "item_wizard_hat;item_fluffy_hat;item_ring_of_protection"
       },
@@ -1129,16 +1169,6 @@
       "missingComponents": []
     },
     {
-      "recipe": "item_recipe_revenants_brooch",
-      "result": "item_revenants_brooch",
-      "cost": 650,
-      "requirements": {
-        "01": "item_lesser_crit;item_voodoo_mask"
-      },
-      "locallyOverridden": false,
-      "missingComponents": []
-    },
-    {
       "recipe": "item_recipe_devastator",
       "result": "item_devastator",
       "cost": 400,
@@ -1151,7 +1181,7 @@
     {
       "recipe": "item_recipe_guardian_greaves",
       "result": "item_guardian_greaves",
-      "cost": 1175,
+      "cost": 1075,
       "requirements": {
         "01": "item_arcane_boots;item_mekansm"
       },
@@ -1183,7 +1213,7 @@
       "result": "item_abyssal_blade",
       "cost": 1275,
       "requirements": {
-        "01": "item_basher;item_sange"
+        "01": "item_basher;item_dragon_lance"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -1191,9 +1221,19 @@
     {
       "recipe": "item_recipe_heavens_halberd",
       "result": "item_heavens_halberd",
-      "cost": 350,
+      "cost": 425,
       "requirements": {
-        "01": "item_talisman_of_evasion;item_splintmail;item_ring_of_health"
+        "01": "item_ogre_axe;item_helm_of_iron_will"
+      },
+      "locallyOverridden": false,
+      "missingComponents": []
+    },
+    {
+      "recipe": "item_recipe_skypiercer",
+      "result": "item_skypiercer",
+      "cost": 300,
+      "requirements": {
+        "01": "item_heavens_halberd;item_sange;item_talisman_of_evasion"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -1234,9 +1274,9 @@
     {
       "recipe": "item_recipe_harpoon",
       "result": "item_harpoon",
-      "cost": 1000,
+      "cost": 0,
       "requirements": {
-        "01": "item_echo_sabre;item_diadem"
+        "01": "item_echo_sabre;item_dragon_lance"
       },
       "locallyOverridden": false,
       "missingComponents": []
@@ -1257,6 +1297,16 @@
       "cost": 1000,
       "requirements": {
         "01": "item_specialists_array;item_dragon_lance;item_orb_of_venom;"
+      },
+      "locallyOverridden": false,
+      "missingComponents": []
+    },
+    {
+      "recipe": "item_recipe_berserkers_sabatons",
+      "result": "item_berserkers_sabatons",
+      "cost": 2000,
+      "requirements": {
+        "01": "item_phase_boots*;item_armlet"
       },
       "locallyOverridden": false,
       "missingComponents": []

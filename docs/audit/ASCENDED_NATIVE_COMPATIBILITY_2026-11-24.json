@@ -1,0 +1,660 @@
+{
+  "schema": 1,
+  "date": "2026-11-24",
+  "baselineCommit": "393b63952ba07fa8715a1553f8bf233ca221f9f0",
+  "scope": "Installed-data compatibility; owner Dota acceptance pending",
+  "classification": "Retained TUNE: native BaseClass plus20percent positive flat values",
+  "build": "ClientVersion=6993\r\nServerVersion=6993\r\nProductName=dota2_workshop\r\nappID=570\r\nServerAppID=373310\r\nCustomGameServerAppID=471280\r\nToolsAppID=316570\r\nSourceRevision=11269454\r\nVersionDate=Nov 23 2026\r\nVersionTime=16:01:57",
+  "source": "Installed Valve scripts/npc/items.txt",
+  "sourceSHA256": "d4923ea8d11f55147140eeda13924ec9deed7bbdc675a0c04c3c6dbf20eaa8be",
+  "items": [
+    {
+      "id": "item_ascended_thornplate",
+      "base": "item_blade_mail",
+      "oldCost": 2400,
+      "newCost": 2350,
+      "fields": [
+        {
+          "field": "ItemCost",
+          "before": "2400",
+          "after": "2350"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_sacred_reliquary",
+      "base": "item_holy_locket",
+      "oldCost": 2250,
+      "newCost": 2250,
+      "fields": []
+    },
+    {
+      "id": "item_ascended_sunward_crest",
+      "base": "item_solar_crest",
+      "oldCost": 2575,
+      "newCost": 2575,
+      "fields": [
+        {
+          "field": "AbilityValues.self_efficacy",
+          "before": null,
+          "after": "50"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_bastion_guard",
+      "base": "item_crimson_guard",
+      "oldCost": 3725,
+      "newCost": 3725,
+      "fields": [
+        {
+          "field": "AbilityValues.add_nostack_debuff",
+          "before": null,
+          "after": "1"
+        },
+        {
+          "field": "AbilityValues.aura_radius",
+          "before": null,
+          "after": {
+            "value": "1200",
+            "affected_by_aoe_increase": "1"
+          }
+        },
+        {
+          "field": "AbilityValues.bonus_aoe_armor",
+          "before": null,
+          "after": "2"
+        },
+        {
+          "field": "AbilityValues.bonus_armor",
+          "before": "7.2",
+          "after": "6"
+        },
+        {
+          "field": "AbilityValues.bonus_health_regen",
+          "before": "14.4",
+          "after": "10.8"
+        },
+        {
+          "field": "SpellDispellableType",
+          "before": "SPELL_DISPELLABLE_NO",
+          "after": "SPELL_DISPELLABLE_YES"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_aegis_of_insight",
+      "base": "item_pipe",
+      "oldCost": 3725,
+      "newCost": 3725,
+      "fields": [
+        {
+          "field": "AbilityCooldown",
+          "before": "60.0",
+          "after": "50.0"
+        },
+        {
+          "field": "SpellDispellableType",
+          "before": null,
+          "after": "SPELL_DISPELLABLE_YES"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_leviathan_harpoon",
+      "base": "item_harpoon",
+      "oldCost": 4700,
+      "newCost": 4700,
+      "fields": [
+        {
+          "field": "AbilityValues.base_attack_range_melee",
+          "before": null,
+          "after": "25"
+        },
+        {
+          "field": "AbilityValues.bonus_agility",
+          "before": "12",
+          "after": "18"
+        },
+        {
+          "field": "AbilityValues.bonus_intellect",
+          "before": "12",
+          "after": null
+        },
+        {
+          "field": "AbilityValues.bonus_mana_regen",
+          "before": "2.4",
+          "after": "3"
+        },
+        {
+          "field": "AbilityValues.bonus_strength",
+          "before": "30",
+          "after": "36"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_warstride",
+      "base": "item_sange_and_yasha",
+      "oldCost": 4200,
+      "newCost": 4000,
+      "fields": [
+        {
+          "field": "AbilityValues.hp_regen_amp",
+          "before": "16",
+          "after": "20"
+        },
+        {
+          "field": "AbilityValues.movement_speed_percent_bonus",
+          "before": "12",
+          "after": "10"
+        },
+        {
+          "field": "AbilityValues.movement_speed_percent_bonus_melee",
+          "before": "12",
+          "after": "10"
+        },
+        {
+          "field": "ItemCost",
+          "before": "4200",
+          "after": "4000"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_seraphic_greaves",
+      "base": "item_guardian_greaves",
+      "oldCost": 4450,
+      "newCost": 4350,
+      "fields": [
+        {
+          "field": "AbilityValues.add_nostack_debuff",
+          "before": null,
+          "after": "1"
+        },
+        {
+          "field": "AbilityValues.aura_bonus_threshold",
+          "before": "25",
+          "after": null
+        },
+        {
+          "field": "AbilityValues.aura_health_regen_bonus",
+          "before": "14.5",
+          "after": null
+        },
+        {
+          "field": "AbilityValues.bonus_movement",
+          "before": "50",
+          "after": "55"
+        },
+        {
+          "field": "ItemCost",
+          "before": "4450",
+          "after": "4350"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_mirror_lotus",
+      "base": "item_lotus_orb",
+      "oldCost": 3850,
+      "newCost": 3850,
+      "fields": []
+    },
+    {
+      "id": "item_ascended_war_drums",
+      "base": "item_boots_of_bearing",
+      "oldCost": 4225,
+      "newCost": 4225,
+      "fields": []
+    },
+    {
+      "id": "item_ascended_sovereign_bkb",
+      "base": "item_black_king_bar",
+      "oldCost": 4050,
+      "newCost": 4050,
+      "fields": []
+    },
+    {
+      "id": "item_ascended_chrono_disk",
+      "base": "item_aeon_disk",
+      "oldCost": 3000,
+      "newCost": 3000,
+      "fields": []
+    },
+    {
+      "id": "item_ascended_astral_sphere",
+      "base": "item_sphere",
+      "oldCost": 4800,
+      "newCost": 4800,
+      "fields": [
+        {
+          "field": "AbilityValues.bonus_all_stats",
+          "before": "19.2",
+          "after": "20.4"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_worldheart",
+      "base": "item_heart",
+      "oldCost": 5300,
+      "newCost": 5300,
+      "fields": []
+    },
+    {
+      "id": "item_ascended_abyssal_dominion",
+      "base": "item_abyssal_blade",
+      "oldCost": 6250,
+      "newCost": 6150,
+      "fields": [
+        {
+          "field": "AbilityCastRange",
+          "before": "150",
+          "after": "175"
+        },
+        {
+          "field": "AbilityValues.base_attack_range_melee",
+          "before": null,
+          "after": "25"
+        },
+        {
+          "field": "AbilityValues.bash_chance_melee",
+          "before": "25",
+          "after": {
+            "value": "25",
+            "apply_effectiveness": "1"
+          }
+        },
+        {
+          "field": "AbilityValues.bash_chance_ranged",
+          "before": "10",
+          "after": {
+            "value": "10",
+            "apply_effectiveness": "1"
+          }
+        },
+        {
+          "field": "AbilityValues.bash_duration",
+          "before": "1.2",
+          "after": {
+            "value": "1.2"
+          }
+        },
+        {
+          "field": "AbilityValues.bonus_agility",
+          "before": null,
+          "after": "18"
+        },
+        {
+          "field": "AbilityValues.bonus_chance_damage",
+          "before": "120",
+          "after": {
+            "value": "120"
+          }
+        },
+        {
+          "field": "AbilityValues.hp_regen_amp",
+          "before": "16",
+          "after": null
+        },
+        {
+          "field": "AbilityValues.slow_resistance",
+          "before": "30",
+          "after": null
+        },
+        {
+          "field": "ItemCost",
+          "before": "6250",
+          "after": "6150"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_blood_oath",
+      "base": "item_satanic",
+      "oldCost": 5050,
+      "newCost": 5050,
+      "fields": []
+    },
+    {
+      "id": "item_ascended_starforged_daedalus",
+      "base": "item_greater_crit",
+      "oldCost": 5200,
+      "newCost": 5200,
+      "fields": []
+    },
+    {
+      "id": "item_ascended_phantomwing",
+      "base": "item_butterfly",
+      "oldCost": 5450,
+      "newCost": 5000,
+      "fields": [
+        {
+          "field": "AbilityValues.bonus_attack_speed",
+          "before": null,
+          "after": "36"
+        },
+        {
+          "field": "AbilityValues.bonus_attack_speed_pct",
+          "before": "20",
+          "after": null
+        },
+        {
+          "field": "AbilityValues.bonus_evasion",
+          "before": "35",
+          "after": "30"
+        },
+        {
+          "field": "ItemCost",
+          "before": "5450",
+          "after": "5000"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_heavenpiercer",
+      "base": "item_monkey_king_bar",
+      "oldCost": 5000,
+      "newCost": 5000,
+      "fields": [
+        {
+          "field": "AbilityValues.bonus_chance",
+          "before": "80",
+          "after": {
+            "value": "80",
+            "apply_effectiveness": "1"
+          }
+        },
+        {
+          "field": "AbilityValues.bonus_chance_damage",
+          "before": "70",
+          "after": {
+            "value": "70"
+          }
+        },
+        {
+          "field": "AbilityValues.bonus_chance_damage_illu",
+          "before": null,
+          "after": {
+            "value": "30"
+          }
+        },
+        {
+          "field": "AbilityValues.bonus_damage",
+          "before": "60",
+          "after": "66"
+        },
+        {
+          "field": "AbilityValues.melee_attack_range",
+          "before": "50",
+          "after": null
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_stormfather",
+      "base": "item_mjollnir",
+      "oldCost": 5500,
+      "newCost": 5500,
+      "fields": [
+        {
+          "field": "AbilityValues.chain_chance",
+          "before": "25",
+          "after": {
+            "value": "25",
+            "apply_effectiveness": "1"
+          }
+        },
+        {
+          "field": "AbilityValues.chain_damage",
+          "before": "180",
+          "after": {
+            "value": "180"
+          }
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_chronocore",
+      "base": "item_octarine_core",
+      "oldCost": 5100,
+      "newCost": 5100,
+      "fields": [
+        {
+          "field": "AbilityValues.bonus_cooldown",
+          "before": "25",
+          "after": "20"
+        },
+        {
+          "field": "AbilityValues.bonus_health_regen",
+          "before": "0",
+          "after": null
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_arc_bloodstone",
+      "base": "item_bloodstone",
+      "oldCost": 4700,
+      "newCost": 4700,
+      "fields": [
+        {
+          "field": "AbilityCooldown",
+          "before": "35.0",
+          "after": "30.0"
+        },
+        {
+          "field": "AbilityValues.aura_spell_vulnerability",
+          "before": "10",
+          "after": "8"
+        },
+        {
+          "field": "AbilityValues.spell_lifesteal_while_active",
+          "before": "60",
+          "after": "70"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_eternity_orb",
+      "base": "item_refresher",
+      "oldCost": 5000,
+      "newCost": 5000,
+      "fields": []
+    },
+    {
+      "id": "item_ascended_grand_vyse",
+      "base": "item_sheepstick",
+      "oldCost": 5200,
+      "newCost": 5200,
+      "fields": []
+    },
+    {
+      "id": "item_ascended_legion_cuirass",
+      "base": "item_assault",
+      "oldCost": 5125,
+      "newCost": 5125,
+      "fields": []
+    },
+    {
+      "id": "item_ascended_absolute_zero",
+      "base": "item_shivas_guard",
+      "oldCost": 4500,
+      "newCost": 4500,
+      "fields": [
+        {
+          "field": "AbilityValues.blast_movement_speed",
+          "before": "-40",
+          "after": "-30"
+        },
+        {
+          "field": "AbilityValues.blast_radius.value",
+          "before": "825",
+          "after": "840"
+        },
+        {
+          "field": "AbilityValues.bonus_aoe",
+          "before": "75",
+          "after": "60"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_eye_of_deep_winter",
+      "base": "item_skadi",
+      "oldCost": 5900,
+      "newCost": 5900,
+      "fields": [
+        {
+          "field": "AbilityUnitTargetFlags",
+          "before": null,
+          "after": "DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"
+        },
+        {
+          "field": "AbilityValues.cold_attack_slow_melee",
+          "before": "-25",
+          "after": {
+            "value": "-25",
+            "apply_effectiveness": "1"
+          }
+        },
+        {
+          "field": "AbilityValues.cold_attack_slow_ranged",
+          "before": "-25",
+          "after": {
+            "value": "-25",
+            "apply_effectiveness": "1"
+          }
+        },
+        {
+          "field": "AbilityValues.cold_duration",
+          "before": "3.0",
+          "after": {
+            "value": "3.0"
+          }
+        },
+        {
+          "field": "AbilityValues.cold_slow_melee",
+          "before": "-25",
+          "after": {
+            "value": "-20",
+            "apply_effectiveness": "1"
+          }
+        },
+        {
+          "field": "AbilityValues.cold_slow_ranged",
+          "before": "-50",
+          "after": {
+            "value": "-40",
+            "apply_effectiveness": "1"
+          }
+        },
+        {
+          "field": "AbilityValues.restoration_reduction",
+          "before": "50",
+          "after": {
+            "value": "50",
+            "apply_effectiveness": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_world_chain",
+      "base": "item_gungir",
+      "oldCost": 4650,
+      "newCost": 4650,
+      "fields": [
+        {
+          "field": "AbilityCooldown",
+          "before": "18",
+          "after": "17"
+        },
+        {
+          "field": "AbilityValues.bonus_aoe",
+          "before": "75",
+          "after": "60"
+        },
+        {
+          "field": "AbilityValues.bonus_intellect",
+          "before": "14.4",
+          "after": "24"
+        },
+        {
+          "field": "AbilityValues.radius.value",
+          "before": "325",
+          "after": "340"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_tempest_waker",
+      "base": "item_wind_waker",
+      "oldCost": 6800,
+      "newCost": 6800,
+      "fields": [
+        {
+          "field": "AbilityValues.bonus_movement_speed",
+          "before": "30",
+          "after": "25"
+        }
+      ]
+    },
+    {
+      "id": "item_ascended_soulpiercer",
+      "base": "item_bloodthorn",
+      "oldCost": 6400,
+      "newCost": 6250,
+      "fields": [
+        {
+          "field": "AbilityValues.bonus_health_regen",
+          "before": "0",
+          "after": null
+        },
+        {
+          "field": "AbilityValues.passive_proc_damage",
+          "before": "60",
+          "after": null
+        },
+        {
+          "field": "AbilityValues.proc_chance",
+          "before": "40",
+          "after": null
+        },
+        {
+          "field": "AbilityValues.proc_damage_creeps",
+          "before": "25",
+          "after": {
+            "value": "20"
+          }
+        },
+        {
+          "field": "AbilityValues.proc_damage_heroes",
+          "before": "50",
+          "after": {
+            "value": "50"
+          }
+        },
+        {
+          "field": "ItemCost",
+          "before": "6400",
+          "after": "6250"
+        }
+      ]
+    }
+  ],
+  "changedItems": 19,
+  "changedCosts": 6,
+  "pilots": [
+    "item_butterfly",
+    "item_crimson_guard",
+    "item_skadi"
+  ],
+  "acceptance": {
+    "source": "PASS 30 definitions compared with isolated output",
+    "runtime": "PENDING OWNER DOTA",
+    "uniquePveExtensions": "OPEN separate work"
+  },
+  "validationCorrection": "Initial total-item assertion incorrectly expected31; actual34 includes30derivatives,1Blessing and3Tomes. Confirmed allTomes/Blessing unchanged, all7outputs/12mirrors match isolated preview, non-generated authoring and contributor sentinels preserved."
+}

@@ -85,17 +85,20 @@ assert(not B:ApplyBoon(2,'tome_knowledge',10))
 
 test('Merchant Favor refunds ninety-five percent only for an owned Ascended sale and cannot replay the item', () => lua(`
 local S=require('economy/ascended_shop');S:Init(E)
+local baseCost=S.LOOKUP['item_ascended_thornplate'].gold
+local normalRefund=math.floor(baseCost*0.9)
+local favoredRefund=math.floor(baseCost*0.95)
 local function item() return {IsNull=function() return false end,
     GetAbilityName=function() return 'item_ascended_thornplate' end} end
 local first=item();heroes[0].items[0]=first
-local ok,g,l=S:Sellback(0,first);assert(ok and g==2160 and l==49)
+local ok,g,l=S:Sellback(0,first);assert(ok and g==normalRefund and l==49)
 assert(B:ApplyBoon(2,'merchants_favor',5))
 local second=item();heroes[0].items[0]=second
 local before=gold[0];ok,g,l=S:Sellback(0,second)
-assert(ok and g==2280 and l==52,'Merchant Favor must raise both refunds to ninety-five percent')
-assert(gold[0]==before+2280 and not S:Sellback(0,second))
+assert(ok and g==favoredRefund and l==52,'Merchant Favor must raise both refunds to ninety-five percent')
+assert(gold[0]==before+favoredRefund and not S:Sellback(0,second))
 local foreign=item();heroes[2].items[0]=foreign
-assert(not S:Sellback(0,foreign));ok,g,l=S:Sellback(2,foreign);assert(ok and g==2160 and l==49)
+assert(not S:Sellback(0,foreign));ok,g,l=S:Sellback(2,foreign);assert(ok and g==normalRefund and l==49)
 `));
 
 test('Boon economic reads before initialization preserve baseline startup and snapshot records effect version', () => lua(`
