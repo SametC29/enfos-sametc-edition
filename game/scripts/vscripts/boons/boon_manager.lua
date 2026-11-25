@@ -20,7 +20,7 @@ BoonManager.VOTE_DURATION = 10.0 -- 10 seconds voting window
 BoonManager.DEFAULT_MAX_STACKS = 3
 BoonManager.ECONOMY_EFFECTS_VERSION = "boon-economy-2026-11-24-2"
 BoonManager.SPELLBRINGER_EFFECTS_VERSION = "spellbringer-boons-2026-11-24-1"
-BoonManager.HERO_EFFECTS_VERSION = "boon-hero-effects-2026-11-25-4"
+BoonManager.HERO_EFFECTS_VERSION = "boon-hero-effects-2026-11-25-5"
 
 -- Registry of 24 Authored Boons + 3 Pacts (docs/GAME_DESIGN_MASTER.md § 24)
 BoonManager.DEFINITIONS = {
@@ -28,7 +28,7 @@ BoonManager.DEFINITIONS = {
 	{ id = "war_training", category = "offensive", isUnique = false, maxStacks = 3, minWave = 1, bonus = 10 },
 	{ id = "quickening", category = "offensive", isUnique = false, maxStacks = 3, minWave = 1, bonus = 25 },
 	{ id = "arcane_knowledge", category = "offensive", isUnique = false, maxStacks = 3, minWave = 1, bonus = 12 },
-	{ id = "execution_training", category = "offensive", isUnique = false, maxStacks = 3, minWave = 1, bonus = 30 },
+	{ id = "execution_training", category = "offensive", isUnique = false, maxStacks = 3, minWave = 1, bonus = 30, healthThresholdPercent = 35 },
 	{ id = "boss_slayers", category = "offensive", isUnique = false, maxStacks = 3, minWave = 1, bonus = 25 },
 	{ id = "battle_rhythm", category = "offensive", isUnique = true, maxStacks = 1, minWave = 1, bonus = 35 },
 
@@ -128,7 +128,12 @@ end
 function BoonManager:GetHeroBonuses(team)
 	local values, active = {}, false
 	for _, stat in ipairs(HeroStats) do
-		values[stat.key] = self:GetBonus(team, stat.boon)
+		if stat.fixedField then
+			-- Eligibility parameters, unlike per-rank bonuses, never scale with stacks.
+			values[stat.key] = self:HasBoon(team, stat.boon) and self.LOOKUP[stat.boon][stat.fixedField] or 0
+		else
+			values[stat.key] = self:GetBonus(team, stat.boon)
+		end
 		if values[stat.key] ~= 0 then active = true end
 	end
 	return values, active

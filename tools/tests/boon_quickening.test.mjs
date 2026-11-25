@@ -14,6 +14,7 @@ MODIFIER_PROPERTY_STATUS_RESISTANCE_STACKING=69;MODIFIER_PROPERTY_MOVESPEED_BONU
 MODIFIER_PROPERTY_HEALTH_BONUS=95;MODIFIER_PROPERTY_HEAL_AMPLIFY_PERCENTAGE_TARGET=51
 MODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE=52;MODIFIER_PROPERTY_HEAL_AMPLIFY_PERCENTAGE_SOURCE=50
 MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE=46
+DAMAGE_TYPE_PHYSICAL=1;DAMAGE_TYPE_MAGICAL=2;DAMAGE_TYPE_PURE=4
 local links={}
 function LinkLuaModifier(name,path) links[name]=path end
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
@@ -71,7 +72,16 @@ local function damageTarget(options)
  function t:IsIllusion() return self.illusion or false end
  function t:GetPlayerOwnerID() return self.owner or -1 end
  function t:IsControllableByAnyPlayer() return self.controlled or false end
+ function t:GetHealth() return self.health or 100 end
+ function t:GetMaxHealth() return self.maxHealth or 100 end
  return t
+end
+local function damageAbility(caster,options)
+ local a=options or {}
+ function a:IsNull() return self.null or false end
+ function a:IsItem() return self.item or false end
+ function a:GetCaster() return caster end
+ return a
 end
 local function damageBonus(h,target,extra)
  local m=h:FindModifierByName(NAME)
@@ -339,4 +349,129 @@ local client=setmetatable({},modifier_enfos_team_boons);client:OnCreated({pve_da
 assert(client:Value('pve_damage')==0 and client:Value('boss_damage')==0)
 client:HandleCustomTransmitterData(m:AddCustomTransmitterData())
 assert(client:Value('pve_damage')==10 and client:Value('boss_damage')==25 and client:GetModifierHealthBonus()==250)
+`));
+
+test('Arcane Knowledge contributes 12/24/36 to each selected hero own magical abilities without another Boon', () => lua(`
+local target=damageTarget({})
+for rank=1,3 do
+ assert(B:ApplyBoon(2,'arcane_knowledge',rank*5))
+ for player=0,3 do
+  assert(damageBonus(selected[player],target,{damage_type=DAMAGE_TYPE_MAGICAL,inflictor=damageAbility(selected[player])})==12*rank,
+   'Arcane Knowledge has no authored magical ability component')
+ end
+ assert(damageBonus(selected[4],target,{damage_type=DAMAGE_TYPE_MAGICAL,inflictor=damageAbility(selected[4])})==0)
+end
+assert(not B:ApplyBoon(2,'arcane_knowledge',20) and additions==4 and refreshes==8)
+B:Init();assert(removals==4)
+`));
+
+test('Arcane Knowledge distinguishes magical ability damage from attacks, items, foreign or stale abilities and nonmagical spells', () => lua(`
+assert(B:ApplyBoon(2,'arcane_knowledge',5))
+local h=selected[0];local a=damageAbility(h);local target=damageTarget({})
+for _,params in ipairs({{}, {damage_type=DAMAGE_TYPE_MAGICAL},
+ {damage_type=DAMAGE_TYPE_PHYSICAL,inflictor=a},{damage_type=DAMAGE_TYPE_PURE,inflictor=a},
+ {damage_type=DAMAGE_TYPE_MAGICAL,inflictor=damageAbility(h,{item=true})},
+ {damage_type=DAMAGE_TYPE_MAGICAL,inflictor=damageAbility(h,{null=true})},
+ {damage_type=DAMAGE_TYPE_MAGICAL,inflictor=damageAbility(selected[1])}}) do
+ assert(damageBonus(h,target,params)==0,'ineligible damage source received Arcane Knowledge')
+end
+for _,options in ipairs({{},{hero=true,isBoss=true},{hero=true,team=3,owner=4},{owner=4},{illusion=true}}) do
+ assert(damageBonus(h,damageTarget(options),{damage_type=DAMAGE_TYPE_MAGICAL,inflictor=a})==12,
+  'Arcane Knowledge is not restricted to PvE targets')
+end
+assert(damageBonus(h,damageTarget({team=2}),{damage_type=DAMAGE_TYPE_MAGICAL,inflictor=a})==0)
+assert(damageBonus(h,nil,{damage_type=DAMAGE_TYPE_MAGICAL,inflictor=a})==0)
+`));
+
+test('Execution Training grants 30/60/90 only below the authored nonstacking 35 percent threshold', () => lua(`
+local target=damageTarget({waveNumber=1,defendingTeam=2,health=34})
+for rank=1,3 do
+ assert(B:ApplyBoon(2,'execution_training',rank*5))
+ for player=0,3 do
+  assert(damageBonus(selected[player],target)==30*rank,'Execution Training has no low-health normal-wave component')
+  target.health=35;assert(damageBonus(selected[player],target)==0,'threshold must remain35 at every rank')
+  target.health=34
+ end
+ assert(damageBonus(selected[4],target)==0)
+end
+assert(not B:ApplyBoon(2,'execution_training',20) and additions==4 and refreshes==8)
+B:Init();assert(removals==4)
+`));
+
+test('Execution Training reads current health precisely without rounding or retaining a former low-health state', () => lua(`
+assert(B:ApplyBoon(2,'execution_training',5))
+local target=damageTarget({waveNumber=1,defendingTeam=3,health=349,maxHealth=1000})
+assert(damageBonus(selected[0],target)==30)
+target.health=350;assert(damageBonus(selected[0],target)==0)
+target.health=351;assert(damageBonus(selected[0],target)==0)
+target.health=340;assert(damageBonus(selected[0],target)==30)
+target.health=0;assert(damageBonus(selected[0],target)==0)
+target.health=1;target.maxHealth=3;assert(damageBonus(selected[0],target)==30)
+target.health=7;target.maxHealth=20;assert(damageBonus(selected[0],target)==0)
+target.maxHealth=0;assert(damageBonus(selected[0],target)==0)
+`));
+
+test('Execution Training covers normal-wave children but excludes Bosses, unrelated neutrals, reinforcements and Spellbringer summons', () => lua(`
+assert(B:ApplyBoon(2,'execution_training',5))
+local child=damageTarget({waveNumber=9,defendingTeam=2,is_wave_child=true,enfosNoReward=true,health=10})
+assert(damageBonus(selected[0],child)==30,'normal-wave children retain their source-wave identity despite no reward')
+for _,options in ipairs({{}, {waveNumber=1}, {defendingTeam=2}, {waveNumber=0,defendingTeam=2},
+ {waveNumber=1.5,defendingTeam=2},{waveNumber='1',defendingTeam=2},{waveNumber=1,defendingTeam=4},
+ {waveNumber=5,defendingTeam=2,isBoss=true,hero=true},
+ {waveNumber=1,defendingTeam=2,is_spellbringer_summon=true},
+ {waveNumber=1,defendingTeam=2,is_allied_reinforcement=true},
+ {waveNumber=1,defendingTeam=2,is_wave_child=true,is_allied_reinforcement=true},
+ {waveNumber=1,defendingTeam=2,owner=0},{waveNumber=1,defendingTeam=2,controlled=true},
+ {waveNumber=1,defendingTeam=2,hero=true,team=3}}) do
+ options.health=10
+ assert(damageBonus(selected[0],damageTarget(options))==0,'non-normal-wave target received execution damage')
+end
+`));
+
+test('Execution threshold comes from the definition, does not multiply by rank and reaches its authoritative client field', () => lua(`
+assert(B.LOOKUP.execution_training.healthThresholdPercent==35,'existing35 percent promise needs an authored data field')
+B.LOOKUP.execution_training.healthThresholdPercent=40
+assert(B:ApplyBoon(2,'execution_training',5));assert(B:ApplyBoon(2,'execution_training',10))
+local target=damageTarget({waveNumber=1,defendingTeam=2,health=39})
+assert(damageBonus(selected[0],target)==60)
+target.health=40;assert(damageBonus(selected[0],target)==0)
+local m=selected[0]:FindModifierByName(NAME)
+assert(m:AddCustomTransmitterData().execution_threshold==40)
+local seen={};for _,property in ipairs(m:DeclareFunctions()) do
+ assert(not seen[property],'native properties must remain unique');seen[property]=true
+end
+assert(seen[MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE])
+`));
+
+test('all four damage Boons contribute only their eligible components without a second damage event', () => lua(`
+function ApplyDamage() error('Boon damage must remain one native property, not a recursive hit') end
+for _,id in ipairs({'war_training','boss_slayers','arcane_knowledge','execution_training'}) do assert(B:ApplyBoon(2,id,5)) end
+local h=selected[0];local spell={damage_type=DAMAGE_TYPE_MAGICAL,inflictor=damageAbility(h)}
+local normal=damageTarget({waveNumber=1,defendingTeam=2,health=34})
+local boss=damageTarget({waveNumber=5,defendingTeam=2,health=10,isBoss=true,hero=true})
+assert(damageBonus(h,normal,spell)==52 and damageBonus(h,normal)==40)
+normal.health=35;assert(damageBonus(h,normal,spell)==22 and damageBonus(h,normal)==10)
+assert(damageBonus(h,boss,spell)==47 and damageBonus(h,boss)==35)
+assert(damageBonus(h,damageTarget({hero=true,team=3,owner=4}),spell)==12)
+normal.health=34
+for _,kind in ipairs({DAMAGE_TYPE_PHYSICAL,DAMAGE_TYPE_PURE}) do
+ assert(damageBonus(h,normal,{damage_type=kind,inflictor=damageAbility(h)})==40)
+end
+assert(damageBonus(h,normal,{damage_type=DAMAGE_TYPE_MAGICAL,inflictor=damageAbility(h,{item=true})})==40)
+`));
+
+test('Arcane and Execution restore late selected heroes idempotently, coexist with health and replicate only server values', () => lua(`
+for _,id in ipairs({'arcane_knowledge','execution_training','vitality'}) do assert(B:ApplyBoon(2,id,5)) end
+local h=hero(0,'npc_dota_hero_lina');selected[0]=h;assert(B:RefreshHero(h))
+local m=h:FindModifierByName(NAME);local target=damageTarget({waveNumber=1,defendingTeam=2,health=10})
+assert(damageBonus(h,target,{damage_type=DAMAGE_TYPE_MAGICAL,inflictor=damageAbility(h)})==42)
+assert(m:GetModifierHealthBonus()==250 and h.health==77 and h.mana==44 and h.points==4)
+local previous=refreshes;for n=1,16 do assert(not B:RefreshHero(h)) end;assert(refreshes==previous)
+server=false
+local client=setmetatable({},modifier_enfos_team_boons)
+client:OnCreated({ability_magic=999,execution_damage=999,execution_threshold=999})
+assert(client:Value('ability_magic')==0 and client:Value('execution_damage')==0 and client:Value('execution_threshold')==0)
+client:HandleCustomTransmitterData(m:AddCustomTransmitterData())
+assert(client:Value('ability_magic')==12 and client:Value('execution_damage')==30 and client:Value('execution_threshold')==35)
+assert(client:GetModifierHealthBonus()==250 and client:GetModifierTotalDamageOutgoing_Percentage({target=target})==0)
 `));

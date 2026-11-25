@@ -7,7 +7,7 @@
   "implementedThisUnit": [
     "quickening"
   ],
-  "remainingNewDefinedOnly": 7,
+  "remainingNewDefinedOnly": 5,
   "separatelyPendingMasteryCount": true,
   "records": [
     {
@@ -40,16 +40,26 @@
       "id": "arcane_knowledge",
       "category": "offensive",
       "before": "DEFINED_ONLY",
-      "current": "DEFINED_ONLY",
-      "consumers": [],
+      "current": "SOURCE_AND_MOCK_PASS",
+      "consumers": [
+        "game/scripts/vscripts/boons/boon_manager.lua",
+        "game/scripts/vscripts/boons/hero_effects.lua",
+        "game/scripts/vscripts/boons/hero_modifier.lua",
+        "game/scripts/vscripts/enfos_sametc.lua"
+      ],
       "engine": "PENDING"
     },
     {
       "id": "execution_training",
       "category": "offensive",
       "before": "DEFINED_ONLY",
-      "current": "DEFINED_ONLY",
-      "consumers": [],
+      "current": "SOURCE_AND_MOCK_PASS",
+      "consumers": [
+        "game/scripts/vscripts/boons/boon_manager.lua",
+        "game/scripts/vscripts/boons/hero_effects.lua",
+        "game/scripts/vscripts/boons/hero_modifier.lua",
+        "game/scripts/vscripts/enfos_sametc.lua"
+      ],
       "engine": "PENDING"
     },
     {
@@ -324,6 +334,16 @@
       ],
       "heroEffectsVersion": "boon-hero-effects-2026-11-25-4",
       "remainingNewDefinedOnly": 7,
+      "engine": "PENDING"
+    },
+    {
+      "audit": "A039",
+      "implemented": [
+        "arcane_knowledge",
+        "execution_training"
+      ],
+      "heroEffectsVersion": "boon-hero-effects-2026-11-25-5",
+      "remainingNewDefinedOnly": 5,
       "engine": "PENDING"
     }
   ]

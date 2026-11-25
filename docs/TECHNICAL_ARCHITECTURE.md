@@ -332,9 +332,19 @@ War Training contributes10% PvE damage per rank and Boss Slayers25% against the
 actual wave Boss. One server-side native outgoing-total-damage property sums
 eligible Boon contributions. PvE targets are hostile, unowned/uncontrolled
 creeps or the canonical `isBoss` hero entity; player heroes/summons, allies,
-illusions, structures/couriers and stale handles receive none. Boss summons
+illusions, structures/couriers and stale handles receive no PvE component. Boss summons
 can receive War Training but are not themselves Bosses. Current player ownership
 overrides stale wave metadata. No second damage event or global damage filter.
+Arcane Knowledge adds12% per rank to magical damage with a valid non-item
+ability inflictor owned by the buffed hero. It also works on enemy player units;
+it does not inherit the PvE-only target restriction, nor amplify physical/pure
+spells, items or ordinary attacks. Execution Training adds30% per rank only on
+normal hostile-wave creeps below35% current health. Normal-wave children retain
+eligibility; unrelated neutrals, Bosses, Spellbringer summons and friendly
+reinforcements do not. Wave number alone is insufficient because friendly
+reinforcements also carry it. The existing threshold becomes a definition field
+and an unscaled cached parameter; damage ranks scale, the threshold does not.
+These conditional contributions share the one outgoing-total native property.
 Native modifier properties own stacking with other sources/caps. Server values replicate
 through modifier custom transmitter data. Acquisition/reset performs bounded
 player-slot refreshes (reset visits only previously affected teams); the existing
@@ -342,9 +352,9 @@ hero spawn handler restores one selected
 hero without granting another Boon, healing or changing skills. Repeated equal
 refreshes are idempotent. Exclude illusions/clones/doubles, Bosses, opponents and
 unselected handles; reset removes only this modifier. No thinker or new assets.
-Capture `boonHeroVersion` in the match snapshot (current effect version4). This
-does not complete all combat Boons: A035–A038 track16 newly absent effects
-before repair,7 still absent after these nine, plus the separately pending
+Capture `boonHeroVersion` in the match snapshot (current effect version5). This
+does not complete all combat Boons: A035–A039 track16 newly absent effects
+before repair,5 still absent after these eleven, plus the separately pending
 Mastery decision. Native property/replication/stacking acceptance remains pending
 owner Dota, including native maximum/current-HP behavior, restoration math and
 damage flags, native mitigation, native Boss/creep classification and item stacking.

@@ -36,7 +36,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; partial Life/leak reading | Required Endless implementation/tuning, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
-| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A038 inventory all27 and implement nine missing stat/restoration/PvE damage effects | Seven newly found definition-only effects still open, plus Mastery's earlier decision; Second Wind conflict pending; tally/input review and owner runtime |
+| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A039 inventory all27 and implement eleven missing stat/restoration/conditional damage effects | Five newly found definition-only effects still open, plus Mastery's earlier decision; Second Wind conflict pending; tally/input review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards and A033 player-ID boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
@@ -2516,7 +2516,7 @@ non-bot player control, so owner ID is checked as well. Current primary generate
 [API declarations](https://docs.moddota.com/lua_server/declaration) expose that
 callback. Valve's method page returns403, not affirmative engine evidence. The
 ModDota TypeScriptDeclarations revision `df7722b560d5c616f7b2f6be42480aa5053baec8`,
-`packages/dota-lua-types/types/common.d.ts`, explicitly declares the event's
+`packages/dota-lua-types/types/api-types.generated.d.ts`, explicitly declares the event's
 native `target` handle (distinct from damage-instance `unit`). The
 configured SDK has the symbolic property at46; production uses the symbol, not
 that cached ordinal. Installed build6996/SourceRevision11274611, Nov24 17:06:56,
@@ -2581,3 +2581,100 @@ Source predicates and coefficient tests do not establish engine classification,
 final damage, native flag semantics or live balance. Seven newly discovered
 effects remain absent, plus Mastery separately pending; Second Wind/Endless/count
 questions remain unchanged. No Dota control, remote push or Workshop publication.
+
+## A039 — P1 continuation: Arcane Knowledge and Execution Training have no damage consumers
+
+**Baseline/reproduction.** At baseline `2ed5353`, both accepted definitions change ranks/history only.
+The four authored locales promise12% magical ability damage per rank and30%
+damage per rank to normal wave creatures below35% health, each capped at3.
+The master design's broader labels do not supersede these explicit existing
+magical/normal-wave promises. Eight added cases fail while the earlier20 pass:
+`%TEMP%/enfos-boon-ability-execution-before-2026-11-25.log`. No numerical rebalance
+or individual hero skill rewrite is authorized or needed for this repair.
+
+**Root cause / scope.** Neither definition has a damage adapter. Execution's
+threshold exists only in localized descriptions, not its data definition.
+Normal-wave identity must not be inferred from creep class or wave number
+alone. All three production wave-number writers were inspected: scheduled
+WaveManager units, their SpecialCreeps children, and friendly Future
+Reinforcements. Children inherit the wave/team tags but legitimately have no
+reward and no explicit `isBoss=false`; the friendly reinforcements and their
+children also inherit a wave number. The predicate therefore requires native
+PvE eligibility, a positive integer wave number and valid defending-team tag,
+rejects actual Bosses, and excludes Spellbringer/allied-reinforcement tags.
+No reward flag is repurposed as a combat classification. This covers existing
+normal-wave children without treating friendly copies or unrelated neutral camps
+as scheduled waves. Current player ownership/control still overrides stale tags.
+
+**Native evidence.** Reuse A038's installed6996/11274611 build/interface evidence;
+`steam.inf` is unchanged. MCP documents `CDOTABaseAbility:IsItem/GetCaster`,
+`CBaseEntity:GetHealth/GetMaxHealth` and the symbolic magical damage type.
+[The versioned ModDota event declarations](https://raw.githubusercontent.com/ModDota/TypeScriptDeclarations/df7722b560d5c616f7b2f6be42480aa5053baec8/packages/dota-lua-types/types/api-types.generated.d.ts)
+declare `target`, `damage_type` and optional ability `inflictor`; A038's previously
+misnamed `common.d.ts` citation is corrected to this actual generated file.
+Reference-only World of Dota2880603428 Track callback
+(`heroes/npc_dota_hero_bounty_hunter_custom/bounty_hunter_track_custom.lua`) uses
+the same outgoing-total property with typed damage category and native target.
+Its source/version/runtime is not certified here. No implementation/data/assets
+are imported. Production uses symbolic `DAMAGE_TYPE_MAGICAL`; the configured SDK
+fixture's2 is not hardcoded into the game. This establishes interfaces, not C++
+damage-pipeline, inflictor or stacking acceptance for every native ability.
+
+**Implementation.** Extend the same selected-player modifier and one native
+outgoing-total-damage callback. Arcane Knowledge contributes only when a valid
+non-item inflictor belongs to the buffed hero and damage is magical. It does
+not share the PvE target restriction: enemy player heroes/units/illusions may
+receive this ability component, while allies and missing/deleted targets receive
+none. Physical/pure spells, ordinary attacks, items and foreign/deleted
+inflictors do not receive this component. Execution queries current HP/maxHP
+only for eligible normal-wave targets and compares the unrounded fraction
+strictly below the configured threshold. No retained low-health flag or manual
+damage is added. The existing35% promise is authored as `healthThresholdPercent`
+in its definition. One explicit `fixedField` adapter caches it without rank
+multiplication; parameter rows are transmitted/matched but do not declare a
+native modifier property. All four damage components deduplicate to the same
+native property; the13-field cache uses the existing grant/reset/spawn path.
+Advance the snapshotted hero effect version to `boon-hero-effects-2026-11-25-5`.
+No separate manager/filter/thinker, actor scan, asset, skill/point mutation,
+direct HP/Mana write or new visible string. Existing four-language promises
+remain accurate and need no generated changes.
+
+**Source verification.** The expanded28-case stat/damage suite passes:
+`%TEMP%/enfos-boon-ability-execution-after-2026-11-25.log`. New cases verify each
+new effect alone at ranks1/2/3 and cap/reset on four selected pilot names, no
+opponent grant, source/target distinctions, exact34.9/35/35.1% and7/20 boundaries,
+current-health changes and zero health/maxHP, inherited child/no-reward metadata,
+invalid/missing wave/team tags, unrelated neutrals, Bosses and both types of
+reinforcement tags. A nondefault40% definition remains40 at rank2, proving the
+configuration path independently of the authored35 value. One property is
+declared; late selected heroes, unchanged resources/points, idempotent refresh
+and authoritative client fields remain covered. Combined rank1 components are
+52 on a low-health normal wave creep's magical ability hit,22 at the threshold,
+47 on a native hero Boss and12 on an enemy player hero; these are callback
+contributions, not measured final damage. A throwing `ApplyDamage` rejects a
+second damage event. With existing vote/lifecycle/economy/bonus/spawn-failure
+tests,71 cases pass:
+`%TEMP%/enfos-boon-ability-execution-integration-2026-11-25.log`.
+
+**Owner runtime / remaining scope.** Reload the match before verifying the new
+cached parameters. On actual selected heroes, verify normal-wave and inherited
+children at just below/exactly/above35%, actual Boss/neutral/reinforcement
+exclusions, magical ability attacks/ticks/procs and native inflictor attribution;
+physical/pure/item routes, enemy-player/illusion scope, coexistence with native
+ability and item damage modifiers, immunity/MR/armor, reflection/HP-loss/no-amp
+flags and lethal-hit timing. Verify death, hero replacement, reconnect, no free
+resource refill, client state, dense-wave performance and VConsole. No source
+mock certifies these C++ semantics or56 individual kits. Five newly discovered
+effects remain absent (Battle Rhythm, Recovery, Second Wind, Blood Pact, Greed
+Pact), plus Mastery separately pending. Existing owner numeric/respawn decisions
+remain unanswered. No Dota control, remote push, Workshop/live publication or
+claim of complete Boon/whole-code acceptance.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-boon-ability-execution.log`. The native
+stat/damage suite, original Lua behavior group, remaining source/asset/regression
+gates, scheduled-wave sanity and12 native Boss kit/toggle mocks pass. Diff
+whitespace and the seven protected contributor sentinels also pass with A019's
+documented normalization. No asset or Panorama source changed, so no additional
+resource compilation is required. All applicable actual Dota/VConsole gates
+above remain PENDING, not inferred from these passing mocks.

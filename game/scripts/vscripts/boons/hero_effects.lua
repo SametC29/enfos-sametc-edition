@@ -10,4 +10,7 @@ return {
     {boon = "field_medicine", key = "regen_amp", property = MODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE},
     {boon = "war_training", key = "pve_damage", property = MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE},
     {boon = "boss_slayers", key = "boss_damage", property = MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE},
+    {boon = "arcane_knowledge", key = "ability_magic", property = MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE},
+    {boon = "execution_training", key = "execution_damage", property = MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE},
+    {boon = "execution_training", key = "execution_threshold", fixedField = "healthThresholdPercent"},
 }
