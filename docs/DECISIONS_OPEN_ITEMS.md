@@ -295,6 +295,50 @@ This file exists so Codex does not "helpfully" redesign locked decisions.
 - All hero skills may be replaced if justified; preserve identity, classify changes and validate pilots/hero rollout. No import or skill rewrite was performed by this policy update.
 
 ## PROVISIONAL BALANCE SEEDS
+
+### Post60 Endless implementation gap — source proof2026-11-25
+
+The GDD section2/29 already requires automatic Standard PvEvP Endless and a
+Co-op claim/Endless choice. This is not implemented: actual final-Boss death
+dispatch followed by the deadline and300 scheduler callbacks stays at wave60/
+VICTORY, both Life100, native GAME_IN_PROGRESS, no winner, report completed;
+wave61 planning fails Unknown wave. See
+[captured source flow](audit/ENDLESS_COMPLETION_GAP_2026-11-25.json) and whole-code
+audit A024. Do not treat the VICTORY name or completed report as feature delivery.
+
+Required implementation: snapshot mode/Endless rule version once; preserve
+all60 authored waves; add a procedural61+ provider and resource plan through the
+existing scheduler; normal lanes left/right and Boss-only every fifth wave;
+retain prior hostiles/no population cap; finish PvEvP only at Life defeat;
+Co-op gets an authoritative choice and match-local checkpoint flow. Report
+authored completion as a milestone, continue bounded/aggregated Endless
+telemetry and avoid infinite per-wave/vote history growth. No persistent rewards,
+talents, extra paid ranks or guessed native skill behavior.
+
+Concrete pressure candidate for owner review, NOT implemented or balanced:
+continue existing early normal-wave ratios after60, HP multiplier
+`1.055^(wave-60)` and damage `1.037^(wave-60)` relative to the60 boundary;
+retain60-boundary armor/movement/magic resistance. These rates exist in
+`waves/difficulty_curve.lua`; their post60 application is a new tuning choice,
+not already-approved Endless balance. Normal scheduled counts can continue the
+existing `20+2*(wave-1)` per-player formula; Boss count stays one/team.
+
+| Wave | Proposed HP factor | Proposed damage factor | Status |
+| --- | --- | --- | --- |
+| 61 | 1.055 | 1.037 | Mathematical projection only |
+| 65 | 1.307 | 1.199 | Mathematical projection only |
+| 80 | 2.918 | 2.068 | Mathematical projection only |
+| 100 | 8.513 | 4.277 | Mathematical projection only |
+
+Before production wiring, resolve/record pressure choice, native Boss rotation/
+base scaling, repeated Boss Lumber/Gold/XP and post60 Boon exhaustion behavior,
+Co-op voting timeout/ties/disconnects and checkpoint amounts. No concrete values
+for those remaining rules are locked here. First source tests must cover61/65
+transitions, no missing NPC/resources, saved active hostiles, one reward per
+Boss and pause/reconnect/terminal behavior; owner Dota must then establish actual
+native compatibility, pacing and crowded-lane performance. This gap does not
+block unrelated whole-code source audits and is not a new publish authorization.
+
 May change without reopening core design (legacy persistent XP formulas are retired):
 - leak normal -1 / Boss -5,
 - cap 30×player,

@@ -34,7 +34,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; partial Life/leak reading | Remaining removal/transition and defender-count edges; actual fault/recovery performance |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; partial Life/leak reading | Required Endless implementation/tuning, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 request lifecycle, A018 native Gold reason and A023 temporarily disconnected Boss-reward participation repaired | Broader transaction/reentrancy/listener lifetime and actual native/reconnect behavior |
@@ -1536,3 +1536,47 @@ No hero skill/rank, asset, UI string, balance magnitude or publication change.
 compare actual Gold/XP/Lumber/economy UI. Test confirmed abandonment separately;
 record native state transitions, selected-hero lifetime and VConsole. Source
 fixtures do not establish native reconnect timing or overall reconnect acceptance.
+
+## A024 — P1 OPEN: post60 Endless and mode completion are absent
+
+**Approved requirement.** GDD section2 requires automatic Standard PvEvP Endless
+after60 until a Life defeat; Co-op gets Claim/Enter Endless and match-local
+checkpoints per section29. Sixty authored waves are the finite content block,
+not permission to stop PvEvP scheduling or add account rewards. This required
+feature remains incomplete; no source completion claim is appropriate.
+
+**Actual flow evidence.** [Captured source execution](ENDLESS_COMPLETION_GAP_2026-11-25.json)
+uses actual `StartWave(60)`, two registered final-Boss deaths, deadline transition
+and300 thinker callbacks. Both teams retain100Life, the scheduler stays wave60/
+VICTORY, native phase remains GAME_IN_PROGRESS10, winner calls0, pending batches0,
+report finished=true and both Boss kills recorded. `GetSpawnPlan(61,1)` fails
+Unknown wave. This is source/mock evidence with native resource/entity/Gold
+test boundaries, not an owner-observed live stall or a skipped gameplay test.
+
+**Root cause and scope.** `StartWave(61)` returns at the authored limit and marks
+VICTORY. `OnThink` has no Endless branch; `FinalizeClearedReport` calls completed
+without a continuing mode phase or native winner. WaveDefinitions/native roster
+have no61+ provider, normal stats clamp at60, report collection is bounded to60,
+and current vote/death/resource paths are built around the authored run.
+A production-source/UI search for Endless/claim/enter names finds only the
+existing informational scheduler log; localized mode names are not implementation.
+Do not patch only the log, state name or report result to hide this missing flow.
+
+**Reviewable plan/decision boundary.** Added the concrete continuation requirements
+and pressure candidate to DECISIONS_OPEN_ITEMS: preserve60 authored waves,
+procedural61+ through the existing scheduler, Boss-only every5, prior hostiles
+retained, no population cap, native kits/resources, level50/no progression,
+Co-op choice/checkpoints and bounded Endless telemetry/vote histories. Candidate
+HP+5.5%/damage+3.7% per post60 wave derives from the existing early normal-wave
+ratios; its60-boundary armor/speed/resistance hold and65/80/100 projections are
+explicitly unimplemented, unbalanced proposals. Owner preference requested
+asynchronously; silence is not adoption. Boss base/rotation/repeated rewards,
+Co-op vote details and checkpoint amounts remain to resolve before wiring.
+
+**Verification/status.** JSON evidence parses, records source hashes and exact
+observed states; candidate projections were calculated from the stated equations.
+No production change in this discovery unit. A023's full checks still describe
+the unchanged source; they do not validate Endless. Owner Dota/multiplayer pacing,
+late crowd performance, actual native62+ resources and VConsole remain PENDING.
+The complete audit stays active; unrelated source work can progress while the
+material tuning choice is pending. No live promotion, Workshop upload or push.

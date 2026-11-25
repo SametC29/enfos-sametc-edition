@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "date": "2026-11-25",
+  "baselineCommit": "7268acc",
+  "scope": "Source/mock discovery of missing post60 mode flow, not Dota runtime acceptance",
+  "requirements": [
+    "GDD section2: PvEvP automatically enters Endless after60 until Life defeat.",
+    "GDD section2/29: co-op offers claim/Endless and match-local checkpoints every5.",
+    "No account/cross-match rewards;60 authored waves remain unchanged."
+  ],
+  "observed": {
+    "currentWave": "60",
+    "schedulerState": "VICTORY",
+    "nativePhase": "10",
+    "reportFinished": "true",
+    "lifeRadiant": "100",
+    "lifeDire": "100",
+    "winnerCalls": "0",
+    "pendingBatches": "0",
+    "authoredBossKills": "2",
+    "wave61PlanExists": "false",
+    "wave61Error": "game/scripts/vscripts/waves/wave_definitions.lua:1010: Unknown wave"
+  },
+  "sourceFiles": [
+    {
+      "path": "game/scripts/vscripts/waves/wave_manager.lua",
+      "sha256": "2e7d90c4ffe2c72f96e56638a5fdedeae445dae4b7865a05713f3bb4162f30c2"
+    },
+    {
+      "path": "game/scripts/vscripts/waves/wave_definitions.lua",
+      "sha256": "c722d8caa8f198ac26bf43676684a54c0d6bd9b1747365d092316b6c187f3c03"
+    },
+    {
+      "path": "game/scripts/vscripts/waves/difficulty_curve.lua",
+      "sha256": "767e5241acf0b4793f0bebc1ba7deddeb76c82eabb466ec914e403478f775838"
+    },
+    {
+      "path": "game/scripts/vscripts/waves/native_roster.lua",
+      "sha256": "3b93ee97006069e16198fe4bb936fecb4e323c76fd0c449b0d8f9a2f8bf26189"
+    },
+    {
+      "path": "game/scripts/vscripts/stats/match_report.lua",
+      "sha256": "e4c53ee4cf7b81f774be4e3f843b5c24a458cea67cf8466043a9d5f796f9e00a"
+    }
+  ],
+  "method": "Actual W:StartWave(60), two registered final-Boss death dispatches, report resolution, deadline transition and300 thinker callbacks. Native entity/resource/Gold boundaries are test doubles; no Dota launch or commands.",
+  "gaps": [
+    "Scheduler stops at VICTORY with both Life100 and no native winner.",
+    "Report marks completed while PvEvP match remains in progress.",
+    "No61+ wave definitions/resource plans; normal stats cap60.",
+    "No authoritative co-op/standard mode snapshot or post60 vote/checkpoint flow found in setup/waves; localized mode names alone are not implementation."
+  ],
+  "remainingDecisions": [
+    "Concrete61+ composition/roster progression and stat pressure beyond60.",
+    "Endless Boss rotation/scaling and which existing reward/Boon rules continue.",
+    "Co-op claim vote timing/tie/disconnect behavior and match-local checkpoint amounts.",
+    "Late leak pressure and performance acceptance; do not silently add a scheduled hostile cap."
+  ],
+  "status": "OPEN required feature; no cosmetic terminal-marker substitution, guessed numeric balance or production patch in this discovery unit."
+}
