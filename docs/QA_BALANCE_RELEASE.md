@@ -95,6 +95,14 @@ kill Gold counted and sale returns excluded. Source regression:
 `tools/tests/gold_reason_contract.test.mjs`; audit A018 records native binary/API
 corroboration and the remaining owner Dota binding check.
 
+Boss reconnect awards: run `tools/tests/boss_reward_reconnect.test.mjs` through
+actual wave-death/reward/economy callbacks. Verify temporary disconnect/loading
+with selected hero, abandonment, absent offline hero, opponent isolation,
+reconnect snapshot without replay, all12 Boss payouts and Dividend stacks.
+Gold/XP/Lumber must agree on the existing participant query. Owner Dota must
+confirm native disconnect/abandon timing and that economy UI restores the
+server balance without another reward on reconnect.
+
 Inputs:
 - player count,
 - difficulty,

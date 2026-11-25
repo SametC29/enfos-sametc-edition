@@ -61,14 +61,14 @@ E:ModifyLumber(0,10,'fixture');E:ConvertLumberToGold(0,10)
 assert(gold[0]==987,'conversion is not a creature kill and receives no Prosperity')
 `));
 
-test('Boss Dividend uses earned stacks on later Boss kills and retains existing connected-member eligibility', () => lua(`
+test('Boss Dividend uses earned stacks on later Boss kills and shared match-participant eligibility', () => lua(`
 local base,n=E:AwardBossLumber(2,5);assert(base==10 and n==2)
 for rank=1,3 do
     assert(B:ApplyBoon(2,'boss_dividend',rank*5))
     local before=E:GetLumber(0);local amount=E:AwardBossLumber(2,10)
     assert(amount==11+rank*3 and E:GetLumber(0)==before+amount,'Boss Dividend must add three Lumber per stack')
 end
-states[1]=3;local prior=E:GetLumber(1);E:AwardBossLumber(2,15);assert(E:GetLumber(1)==prior)
+states[1]=3;local prior=E:GetLumber(1);E:AwardBossLumber(2,15);assert(E:GetLumber(1)==prior+21)
 local opponent=E:AwardBossLumber(3,60);assert(opponent==21 and E:GetLumber(2)==21)
 `));
 

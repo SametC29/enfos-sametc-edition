@@ -465,8 +465,8 @@ check('Ascended interrupted replacement and exact-item recovery', () => {
  const result=spawnSync(process.execPath,['--test','tools/tests/ascended_recovery.test.mjs','tools/tests/blessing_consumption.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
-check('economy lifecycle and documented native Gold reason', () => {
- const result=spawnSync(process.execPath,['--test','tools/tests/economy_lifecycle.test.mjs','tools/tests/gold_reason_contract.test.mjs'],{encoding:'utf8'});
+check('economy lifecycle, documented native Gold reason and reconnect Boss rewards', () => {
+ const result=spawnSync(process.execPath,['--test','tools/tests/economy_lifecycle.test.mjs','tools/tests/gold_reason_contract.test.mjs','tools/tests/boss_reward_reconnect.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('match hero level progression',()=>{

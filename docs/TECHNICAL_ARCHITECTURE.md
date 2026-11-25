@@ -97,6 +97,16 @@ Adapt concrete paths/API calls to the actual repository and current Workshop Too
 - respawn,
 - authoritative per-match resources.
 
+Boss reward participation (2026-11-25): `EconomyManager:AwardBossLumber` reuses
+`waves/rewards:Players`, the existing Gold/XP participant query. Connected
+teammates remain eligible; a non-abandoned temporarily disconnected/reloading
+teammate with a selected hero also retains earned Lumber. Abandoned players and
+offline slots without a selected hero are excluded. Reconnection reads the
+already-authoritative economy state; it does not replay Boss rewards or create
+a separate offline payout queue. Existing connected-without-hero carry behavior
+is preserved. This eligibility is queried when the Boss dies, not frozen at
+wave start; no new redistribution or shared-reward amount is introduced.
+
 Progression and rewards are match-scoped. Do not load account profiles, store permanent unlocks, or apply cross-match stat bonuses.
 
 `LocalizationPipeline`

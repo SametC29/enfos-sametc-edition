@@ -267,15 +267,11 @@ function EconomyManager:AwardBossLumber(team, waveNumber)
 	-- Formula: 9 + floor(waveNumber / 5) (10..21; 186 across all 12 bosses)
 	local lumberAmount = self.BOSS_LUMBER_BASE + math.floor(waveNumber / 5)
 		+ Boons:GetBonus(team, "boss_dividend")
-	local awardedPlayers = {}
-
-	for id = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
-		if PlayerResource:IsValidPlayerID(id)
-			and PlayerResource:GetTeam(id) == team
-			and PlayerResource:GetConnectionState(id) == DOTA_CONNECTION_STATE_CONNECTED then
-			self:ModifyLumber(id, lumberAmount, "boss_clear_wave_" .. tostring(waveNumber))
-			table.insert(awardedPlayers, id)
-		end
+	-- Use the same match participants as shared Gold/XP. A temporary disconnect
+	-- with a selected hero must not erase a Boss reward; abandonment stays excluded.
+	local awardedPlayers = require("waves/rewards"):Players(team)
+	for _, id in ipairs(awardedPlayers) do
+		self:ModifyLumber(id, lumberAmount, "boss_clear_wave_" .. tostring(waveNumber))
 	end
 
 	Log:Info("economy", "BOSS REWARD: Awarded %d Lumber to %d players on Team %d for clearing Boss Wave %d",

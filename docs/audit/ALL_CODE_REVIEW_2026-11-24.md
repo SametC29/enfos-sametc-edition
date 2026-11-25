@@ -37,7 +37,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; partial Life/leak reading | Remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
-| Gold/Lumber conversion, transfers and Tomes | A002/A003 currency effects, A014 request lifecycle and A018 invalid native Gold reason repaired | Broader transaction/reentrancy/listener lifetime and actual native behavior |
+| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 request lifecycle, A018 native Gold reason and A023 temporarily disconnected Boss-reward participation repaired | Broader transaction/reentrancy/listener lifetime and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
@@ -1492,3 +1492,47 @@ three independent fixture hunks. No publication, remote push or Dota control.
 inspect actual localization loading, Unicode fonts, wrapping/scrolling, tooltip
 and button readability. VM-assigned text is not rendered Panorama acceptance.
 Broader localization, UI reconnect and the whole-code audit remain OPEN.
+
+## A023 — P2: temporarily disconnected teammates lose Boss Lumber
+
+**Requirement/flow.** Game design sections24/26 grant Boss Lumber to each active
+team member and preserve temporary disconnect participation. `WaveManager` and
+`waves/rewards:Players` keep a non-abandoned offline/reloading player with a
+selected hero in the active budget and Gold/XP shares. `AwardBossLumber` instead
+requires CONNECTED, so the same earned kill gives Gold/XP but permanently loses
+Lumber for that player; reconnect only syncs the deficient balance. The limited
+A002 test deliberately preserved the old eligibility while integrating Dividend;
+A023 supersedes that expectation after tracing the broader reconnect contract.
+
+**Research/reproduction.** MCP `DOTAConnectionState_t` and
+`CDOTA_PlayerResource:GetConnectionState` distinguish CONNECTED2, DISCONNECTED3,
+ABANDONED4 and LOADING5. The
+[current server enum declaration](https://docs.moddota.com/lua_server_enums/)
+corroborates them; unlike older Panorama phase enums, these are server queries.
+Reference-library combined query found no example; no external code/assets or
+new native method is imported. Three actual-module regressions fail before
+repair for offline Boss kill/reconnect, reloading eligibility and all12 payouts:
+`%TEMP%/enfos-boss-reconnect-before-2026-11-25.log`.
+
+**Repair.** Existing EconomyManager now lazily calls the existing
+`waves/rewards:Players(team)` query. There is no new manager, participant copy,
+timer, offline reward queue or reconnect grant. Connected-without-hero behavior
+stays as before; offline without selected hero and abandoned players remain
+excluded. The existing per-Boss10..21 amount, Dividend+3/stack,186 run total,
+team isolation and death-registration replay guards stay unchanged. Eligibility
+is evaluated at the actual Boss death, not retroactively after abandonment.
+
+**Source verification.** Twelve focused reconnect/Boon economy/death-order cases
+pass: `%TEMP%/enfos-boss-reconnect-after-2026-11-25.log`. The integration exercises
+actual WaveManager death dispatch, shared Gold/XP, EconomyManager and Boss cleanup;
+reconnect resyncs the already-earned10L without a second grant. All12 Bosses with
+three Dividend stacks grant294L to both connected and temporarily disconnected
+eligible teammates, exactly once, and none to the opponent. Loading/abandonment/
+absent-offline-hero boundaries are explicit. Full `npm run check` exits0/zero
+failed checks: `%TEMP%/enfos-all-code-audit-2026-11-25-boss-reconnect.log`.
+No hero skill/rank, asset, UI string, balance magnitude or publication change.
+
+**Owner runtime pending.** Disconnect/reload during a Boss death, reconnect and
+compare actual Gold/XP/Lumber/economy UI. Test confirmed abandonment separately;
+record native state transitions, selected-hero lifetime and VConsole. Source
+fixtures do not establish native reconnect timing or overall reconnect acceptance.
