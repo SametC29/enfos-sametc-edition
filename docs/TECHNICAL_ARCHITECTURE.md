@@ -60,6 +60,14 @@ Adapt concrete paths/API calls to the actual repository and current Workshop Too
 - custom unequal-team normalization,
 - cap-safe extra-unit behavior.
 
+Spellbringer lifetime (2026-11-25): new casts and the periodic mana/cooldown
+thinker consult the existing `Boons:StopIfFinished` boundary. LifeCore's final
+result stops them before native POST_GAME advances; the external game-state
+handler is not required to run first. The final authored-wave VICTORY marker
+alone is not a terminal match result. Existing effect expiry/cleanup remains
+owned by modifiers/native timed life, without refunding committed casts or
+destroying all units as a side effect of this service gate.
+
 `EconomyService`
 - Gold share,
 - killer bonus,

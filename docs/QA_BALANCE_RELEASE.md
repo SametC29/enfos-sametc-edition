@@ -134,6 +134,13 @@ Targets:
 - deep Endless may support additional upgrades.
 
 ## 6. Combat benchmarks
+
+Spellbringer terminal regression: `tools/tests/spellbringer_lifecycle.test.mjs`
+must cover all8 new-cast entry paths, the registered client callback and thinker
+after actual LifeCore elimination while native phase remains live. No new mana
+spend, cooldown, effect, regen or late registration; native terminal phase,
+live pause/resume and the nonterminal wave60 marker are separate cases. Native
+SetGameWinner timing and actual VFX/SFX/cleanup remain owner Dota checks.
 Per hero/build measure:
 - single-target DPS,
 - AoE clear,

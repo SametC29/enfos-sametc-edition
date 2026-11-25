@@ -39,7 +39,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 request lifecycle, A018 native Gold reason and A023 temporarily disconnected Boss-reward participation repaired | Broader transaction/reentrancy/listener lifetime and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
-| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
+| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 authoritative terminal gate repaired | Temporary-disconnect normalization, summon/count decisions, all8 native effects, authority/modes/cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
@@ -1580,3 +1580,55 @@ the unchanged source; they do not validate Endless. Owner Dota/multiplayer pacin
 late crowd performance, actual native62+ resources and VConsole remain PENDING.
 The complete audit stays active; unrelated source work can progress while the
 material tuning choice is pending. No live promotion, Workshop upload or push.
+
+## A025 — P2: Spellbringer ignores the authoritative Life result
+
+**Pre-change classification.** TUNE shared service lifetime only; KEEP all eight
+authored ability definitions, costs/cooldowns, targeting, effects, native assets
+and modifiers. This is not a hero-kit or numerical balance change. Shared ability
+guidelines and GDD section12 were read; no hero skill is changed by this gate.
+
+**Cause/scope.** LifeCore ends BoonManager immediately before native winner/phase
+advancement. Spellbringer `CanCast` and `OnThink` check native phase alone, so
+they can still accept casts, regenerate mana, tick cooldowns and register new
+players after that authoritative result. Reuse `Boons:StopIfFinished`, already
+used by economy/Boon lifecycle repairs, instead of inventing another end flag.
+Actual native phase-change timing remains owner Dota PENDING; reproduce the
+source boundary using the real LifeCore result and delayed native phase.
+
+**Research/reproduction.** MCP confirms `CDOTAGameRules:SetGameWinner(team)`
+and `State_Get(): DOTA_GameState`; the
+[generated server API](https://docs.moddota.com/lua_server/) corroborates them.
+Valve's method page was inaccessible. Reference-library searches find native
+POST_GAME guards but do not prove synchronous native winner/phase ordering;
+no external code/assets imported. Twelve new source cases exercise real
+LifeCore/Boon/Spellbringer modules. Ten fail before repair (all8 casts, late
+registered request, thinker), while the two live/native-boundary controls pass:
+`%TEMP%/enfos-spellbringer-lifecycle-before-2026-11-25.log`.
+The native phase intentionally remains10 after the Life result in this fixture;
+that establishes the missing source gate, not a measured live timing interval.
+
+**Repair/verification.** `CanCast` rejects the existing authoritative end flag
+with existing INVALID_PHASE feedback; the registered thinker returnsnil before
+registration, mode/normalization, regen or cooldown work. No new flag, timer,
+resource/state manager or eight-ability rewrite. Existing committed-effect
+cleanup is unchanged. Twenty-seven focused Spellbringer/Boon lifecycle/mana/UI
+cases pass: `%TEMP%/enfos-spellbringer-lifecycle-after-2026-11-25.log`.
+
+The first full check exposed legacy test contamination: earlier Life defeat
+fixtures leave Boons.finished=true, then the Spellbringer group simulates a new
+live match without the separate Boon initialization used by production Activate.
+The fixture now initializes that new-match dependency; it does not bypass the
+gate or restore production state after a real defeat. All46 legacy Lua behavior
+cases pass afterward. Final full `npm run check` exits0/zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-spellbringer-lifecycle-final.log`.
+The12 new cases cover zero terminal resource/effect writes, no late player
+registration, retained localized error feedback, native end before external
+handler, pause/resume and still-live authored-wave60 behavior. Costs, magnitudes,
+targets, units, modifiers, VFX/SFX and hero ability/rank data are unchanged.
+
+**Owner runtime pending.** At actual elimination, inspect any queued cast request,
+Spellbringer mana/cooldown HUD, summons/thinker cleanup and VConsole; verify no
+new cast or regen during native end transition. Existing8 effect acceptance and
+native SetGameWinner phase timing are not certified by these callback spies.
+No Dota control, Workshop/live publication or remote Git push.

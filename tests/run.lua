@@ -425,6 +425,9 @@ GameRules.State_Get=function() return 7 end
 GameRules.IsGamePaused=function() return false end
 DOTA_GAMERULES_STATE_GAME_IN_PROGRESS=7
 DOTA_GAMERULES_STATE_POST_GAME=8
+-- This group represents a fresh live match after the earlier Life defeat
+-- fixtures. Production Activate initializes Boons separately from Spellbringer.
+require("boons/boon_manager"):Init(nil, nil, SpellbringerService)
 test("spellbringer initializes with 100 mana and regenerates over time", function()
     SpellbringerService:Init(nil)
     assert(SpellbringerService:GetMana(0) == 100, "Starting mana should be 100")

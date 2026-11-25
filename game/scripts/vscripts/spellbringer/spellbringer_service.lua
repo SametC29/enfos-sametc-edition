@@ -305,7 +305,8 @@ end
 -- Periodic Thinker (Regen & Cooldown Decay)
 --------------------------------------------------------------------------------
 function SpellbringerService:OnThink(dt)
-	if GameRules:State_Get()>=DOTA_GAMERULES_STATE_POST_GAME then return nil end
+	-- Life elimination is authoritative before the native phase advances.
+	if Boons:StopIfFinished() then return nil end
 	if GameRules:State_Get()<DOTA_GAMERULES_STATE_GAME_IN_PROGRESS then return self.THINK_INTERVAL end
 	for id=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
 		if PlayerResource:IsValidPlayerID(id) and (PlayerResource:GetTeam(id)==2 or PlayerResource:GetTeam(id)==3) then self:EnsurePlayer(id) end
@@ -379,7 +380,8 @@ function SpellbringerService:CanCast(playerID, abilityName, targetPos)
 	if type(playerID)~="number" or not PlayerResource:IsValidPlayerID(playerID) then return false,"INVALID_PLAYER" end
 	local team=PlayerResource:GetTeam(playerID)
 	if team~=2 and team~=3 then return false,"INVALID_PLAYER" end
-	if GameRules:State_Get()~=DOTA_GAMERULES_STATE_GAME_IN_PROGRESS or GameRules:IsGamePaused() then return false,"INVALID_PHASE" end
+	if Boons:StopIfFinished() or GameRules:State_Get()~=DOTA_GAMERULES_STATE_GAME_IN_PROGRESS
+		or GameRules:IsGamePaused() then return false,"INVALID_PHASE" end
 	local def = self.ABILITY_DEFS[abilityName]
 	if not def then
 		return false, "UNKNOWN_ABILITY"
