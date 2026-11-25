@@ -13,6 +13,7 @@ MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS=76;MODIFIER_PROPERTY_MAGICAL_RESISTANCE_B
 MODIFIER_PROPERTY_STATUS_RESISTANCE_STACKING=69;MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT=16
 MODIFIER_PROPERTY_HEALTH_BONUS=95;MODIFIER_PROPERTY_HEAL_AMPLIFY_PERCENTAGE_TARGET=51
 MODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE=52;MODIFIER_PROPERTY_HEAL_AMPLIFY_PERCENTAGE_SOURCE=50
+MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE=46
 local links={}
 function LinkLuaModifier(name,path) links[name]=path end
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
@@ -41,7 +42,7 @@ local function hero(id,name,team)
   local m=self.modifiers[name]
   if m then refreshes=refreshes+1;m:OnRefresh(kv);return m end
   additions=additions+1
-  m=setmetatable({parent=self,IsNull=function() return false end,
+  m=setmetatable({parent=self,IsNull=function() return false end,GetParent=function(self) return self.parent end,
    SetHasCustomTransmitterData=function(self,on) self.transmitting=on end,
    SendBuffRefreshToClients=function(self) self.transmitted=self:AddCustomTransmitterData() end},modifier_enfos_team_boons)
   self.modifiers[name]=m;m:OnCreated(kv);return m
@@ -60,6 +61,24 @@ CustomNetTables={SetTableValue=function() end}
 CustomGameEventManager={RegisterListener=function() end}
 local B=require('boons/boon_manager');B:Init()
 local function bonus(h) local m=h:FindModifierByName(NAME);return m and m:GetModifierAttackSpeedBonus_Constant() or 0 end
+local function damageTarget(options)
+ local t=options or {}
+ function t:IsNull() return self.null or false end
+ function t:GetTeamNumber() return self.team or 4 end
+ function t:IsCreep() return not self.hero and not self.building and not self.other end
+ function t:IsBuilding() return self.building or false end
+ function t:IsCourier() return self.courier or false end
+ function t:IsIllusion() return self.illusion or false end
+ function t:GetPlayerOwnerID() return self.owner or -1 end
+ function t:IsControllableByAnyPlayer() return self.controlled or false end
+ return t
+end
+local function damageBonus(h,target,extra)
+ local m=h:FindModifierByName(NAME)
+ if not m or not m.GetModifierTotalDamageOutgoing_Percentage then return 0 end
+ local params=extra or {};params.target=target
+ return m:GetModifierTotalDamageOutgoing_Percentage(params)
+end
 `;
   const r = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', '-'], {
     input: setup + body + "\nprint('QUICKENING_PASS')\n", encoding: 'utf8'
@@ -247,4 +266,77 @@ client:HandleCustomTransmitterData(m:AddCustomTransmitterData())
 assert(client:GetModifierHealthBonus()==250 and client:GetModifierHealAmplify_PercentageTarget()==20 and client:GetModifierHPRegenAmplify_Percentage()==20)
 server=true
 assert(h.health==77 and h.mana==44 and h.points==4)
+`));
+
+for (const [id, amount, boss] of [['war_training', 10, false], ['boss_slayers', 25, true]])
+test(`${id} supplies its authored three ranks on eligible PvE targets without another boon`, () => lua(`
+local target=damageTarget({hero=${boss},isBoss=${boss}})
+for rank=1,3 do
+ assert(B:ApplyBoon(2,'${id}',rank*5))
+ for player=0,3 do
+  assert(damageBonus(selected[player],target)==${amount}*rank,'${id} has no authored damage component')
+  assert(selected[player].health==77 and selected[player].mana==44 and selected[player].points==4)
+ end
+ assert(damageBonus(selected[4],target)==0)
+end
+assert(not B:ApplyBoon(2,'${id}',20) and additions==4 and refreshes==8)
+B:Init();assert(removals==4 and damageBonus(selected[0],target)==0)
+`));
+
+test('War Training covers PvE creeps and native hero Bosses; Boss Slayers excludes normal and Boss-summoned creeps', () => lua(`
+assert(B:ApplyBoon(2,'boss_slayers',5))
+local normal=damageTarget({defendingTeam=2,waveNumber=1})
+local boss=damageTarget({hero=true,isBoss=true,defendingTeam=2,waveNumber=5})
+local summon=damageTarget({}) -- Native Boss summons need not carry wave tags.
+assert(damageBonus(selected[0],normal)==0 and damageBonus(selected[0],summon)==0)
+assert(damageBonus(selected[0],boss)==25,'native Boss is a hero entity, not a basic creep')
+assert(B:ApplyBoon(2,'war_training',10))
+assert(damageBonus(selected[0],normal)==10 and damageBonus(selected[0],summon)==10)
+assert(damageBonus(selected[0],boss)==35,'eligible Boon contributions share one native percentage property')
+local m=selected[0]:FindModifierByName(NAME);local count=0
+for _,property in ipairs(m:DeclareFunctions()) do
+ if property==MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE then count=count+1 end
+end
+assert(count==1,'shared damage property must be declared exactly once')
+`));
+
+test('PvE damage excludes player heroes, player-owned or controlled creatures, allies, illusions, structures and stale targets', () => lua(`
+assert(B:ApplyBoon(2,'war_training',5));assert(B:ApplyBoon(2,'boss_slayers',10))
+for _,options in ipairs({{hero=true,team=3},{owner=0},{controlled=true},{team=2},
+ {illusion=true},{building=true},{courier=true},{other=true},{null=true},
+ {hero=true,isBoss=true,owner=0},{isBoss=true,controlled=true}}) do
+ assert(damageBonus(selected[0],damageTarget(options))==0,'ineligible target received PvE damage')
+end
+assert(damageBonus(selected[0],nil)==0)
+local m=selected[0]:FindModifierByName(NAME)
+assert(m:GetModifierTotalDamageOutgoing_Percentage(nil)==0)
+local converted=damageTarget({defendingTeam=2,waveNumber=1})
+assert(damageBonus(selected[0],converted)==10)
+converted.owner=0;assert(damageBonus(selected[0],converted)==0,'stale wave tags cannot override current player ownership')
+converted.owner=nil;converted.controlled=true;assert(damageBonus(selected[0],converted)==0)
+server=false
+assert(damageBonus(selected[0],damageTarget({}))==0,'client must not evaluate server-owned target classifications')
+`));
+
+test('PvE native damage component is independent of attack/spell type and never emits a second damage event', () => lua(`
+function ApplyDamage() error('Boon must not recursively emit damage') end
+assert(B:ApplyBoon(2,'war_training',5));assert(B:ApplyBoon(2,'boss_slayers',10))
+local target=damageTarget({isBoss=true,hero=true})
+for _,params in ipairs({{damage_type=1},{damage_type=2,inflictor={}},{damage_type=4,inflictor={}}}) do
+ assert(damageBonus(selected[0],target,params)==35)
+end
+`));
+
+test('damage bonuses coexist with health/stat Boons, restore a late selected hero and transmit only authoritative fields', () => lua(`
+for _,id in ipairs({'war_training','boss_slayers','vitality','quickening'}) do assert(B:ApplyBoon(2,id,5)) end
+local h=hero(0,'npc_dota_hero_lina');selected[0]=h;assert(B:RefreshHero(h))
+local m=h:FindModifierByName(NAME)
+assert(damageBonus(h,damageTarget({isBoss=true,hero=true}))==35)
+assert(m:GetModifierHealthBonus()==250 and m:GetModifierAttackSpeedBonus_Constant()==25)
+local previous=refreshes;for n=1,16 do assert(not B:RefreshHero(h)) end;assert(refreshes==previous)
+server=false
+local client=setmetatable({},modifier_enfos_team_boons);client:OnCreated({pve_damage=999,boss_damage=999})
+assert(client:Value('pve_damage')==0 and client:Value('boss_damage')==0)
+client:HandleCustomTransmitterData(m:AddCustomTransmitterData())
+assert(client:Value('pve_damage')==10 and client:Value('boss_damage')==25 and client:GetModifierHealthBonus()==250)
 `));

@@ -1,4 +1,4 @@
--- Explicit native stat adapters. Numerical values/rank caps stay in DEFINITIONS.
+-- Explicit native hero-effect adapters. Numerical values/rank caps stay in DEFINITIONS.
 return {
     {boon = "quickening", key = "attack_speed", property = MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT},
     {boon = "reinforced_armor", key = "armor", property = MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS},
@@ -8,4 +8,6 @@ return {
     {boon = "vitality", key = "health", property = MODIFIER_PROPERTY_HEALTH_BONUS},
     {boon = "field_medicine", key = "heal_amp", property = MODIFIER_PROPERTY_HEAL_AMPLIFY_PERCENTAGE_TARGET},
     {boon = "field_medicine", key = "regen_amp", property = MODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE},
+    {boon = "war_training", key = "pve_damage", property = MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE},
+    {boon = "boss_slayers", key = "boss_damage", property = MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE},
 }

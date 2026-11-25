@@ -1259,6 +1259,9 @@ end)
 -- Boons & Pacts Tests (Phase 9)
 -- =========================================================================
 local BoonManager = require("boons/boon_manager")
+-- Vote/cap cases run before hero selection; do not reuse the preceding
+-- shop-only entity as a live hero. Native hero effects have their own suite.
+PlayerResource.heroes = {}
 
 test("boon candidate generation offers 2 cards with category diversity and respects wave limits and stack caps", function()
     BoonManager:Init(nil, EconomyManager, nil)

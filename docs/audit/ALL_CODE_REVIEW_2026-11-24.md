@@ -36,7 +36,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; partial Life/leak reading | Required Endless implementation/tuning, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
-| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A037 inventory all27 and implement seven missing stat/restoration effects | Nine newly found definition-only effects still open, plus Mastery's earlier decision; Second Wind conflict pending; tally/input review and owner runtime |
+| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A038 inventory all27 and implement nine missing stat/restoration/PvE damage effects | Seven newly found definition-only effects still open, plus Mastery's earlier decision; Second Wind conflict pending; tally/input review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards and A033 player-ID boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
@@ -2488,3 +2488,96 @@ of the hero audit; they are not silently reclassified by this modifier.
 Nine newly discovered effects remain absent, plus Mastery separately pending;
 Second Wind's owner question is unchanged. No new asset, VFX/SFX, hero KV, native
 revival change, Dota control, remote push or Workshop/live publication.
+
+## A038 — P1 continuation: War Training and Boss Slayers have no damage consumers
+
+**Baseline/reproduction.** Both definitions grant ranks/history but no outgoing
+damage component. Existing localized promises are10% PvE-creature damage/rank
+and25% Boss damage/rank, each capped at3; those numbers remain unchanged. Six
+new cases fail against the unmodified source while14 earlier stat/restoration
+controls pass: `%TEMP%/enfos-boon-pve-damage-before-2026-11-25.log`.
+
+**Scope and research.** Extend the existing selected-real-hero match modifier;
+no Q/W/E/R/D, hero KV or kit classification changes. WaveManager creates neutral
+enemies with no player owner and tags the actual wave Boss `isBoss=true` even
+though its native entity is a hero. Native Boss summons may lack wave metadata.
+Spellbringer's `defendingTeam` is also assigned to friendly player reinforcements,
+so that tag alone cannot establish an eligible hostile. There is no existing
+global damage filter to replace or chain. PvE eligibility uses hostile team,
+native creep classification or canonical Boss identity, plus current absence
+of player ownership/control. Allies, player heroes/units, illusions, buildings,
+couriers and stale targets are excluded. Boss Slayers requires the actual Boss;
+a Boss's ordinary summon can benefit only from War Training. Converted creatures
+cannot keep PvE eligibility merely because their old wave tags remain.
+
+MCP documents the native outgoing-total-damage callback, `IsCreep`,
+`GetPlayerOwnerID` and `IsControllableByAnyPlayer`; the latter alone excludes only
+non-bot player control, so owner ID is checked as well. Current primary generated
+[API declarations](https://docs.moddota.com/lua_server/declaration) expose that
+callback. Valve's method page returns403, not affirmative engine evidence. The
+ModDota TypeScriptDeclarations revision `df7722b560d5c616f7b2f6be42480aa5053baec8`,
+`packages/dota-lua-types/types/common.d.ts`, explicitly declares the event's
+native `target` handle (distinct from damage-instance `unit`). The
+configured SDK has the symbolic property at46; production uses the symbol, not
+that cached ordinal. Installed build6996/SourceRevision11274611, Nov24 17:06:56,
+server DLL SHA256 `7fa59ee021d8da607a8524d2a4eeb861b767663c5beee935dac1feff5caf0534`,
+contains the property and three target-API symbols. Existing Enfos native-scaling
+modifiers use the outgoing-total callback. Reference-only inspection of World
+of Dota2880603428, `heroes/npc_dota_hero_chen_custom/chen_creep_innate.lua`,
+confirms its `params.target`/team pattern. The corpus has no runtime/version
+certification here; no external implementation, balance data or assets imported.
+
+**Implementation.** Register two explicit definition-backed damage fields in
+`boons/hero_effects`. The same bounded grant/reset/spawn path owns their values,
+client transmission and idempotent refresh. Declare the shared native damage
+property once. One server-only callback returns the sum of eligible Boon
+percentage contributions (rank1 War Training10 plus Boss Slayers25 gives35
+against a Boss). Native engine stacking with other modifiers, damage flags and
+mitigation stay native; no recursive `ApplyDamage`, post-hit event, new filter,
+global entity scan, timer or target lifetime cache. Skip target evaluation when
+neither damage Boon is present. Match snapshot advances the existing
+`boonHeroVersion` to `boon-hero-effects-2026-11-25-4`. Existing localized promises
+remain accurate, with no new visible string/asset to generate or compile.
+
+**Source validation.** The shared stat/damage suite now has20 cases. New coverage
+checks ranks1/2/3 and cap/reset without another Boon, four selected pilot heroes
+and no opponent grant, ordinary creeps/native hero Bosses/untagged Boss summons,
+one property registration, current conversion ownership, ineligible target
+classes, nil/deleted handles, client-side exclusion, attack and magical/pure
+spell inputs, no second damage event, health/stat coexistence, late selected
+hero restore and authoritative transmitted fields. These are callback component
+and lifecycle tests; they do not invent a C++ combat simulation or certify
+individual hero kits. Focused and final verification results are recorded below.
+
+The first full check exposes an unrelated shop-only fixture left in
+`PlayerResource.heroes` by the preceding sellback test. The now-implemented War
+Training correctly enters selected-hero refresh, where that incomplete table
+lacks native `IsRealHero`. Isolate the vote/cap test group as pre-selection
+(empty selected heroes), retaining every assertion and the dedicated20-case
+real-hero-effect fixture. Do not weaken the production ownership guard or claim
+the mock was an engine crash. Initial full log exits1 with that one failure:
+`%TEMP%/enfos-all-code-audit-2026-11-25-boon-pve-damage.log`. After fixture
+isolation all46 Lua behavior tests reach their completion marker:
+`%TEMP%/enfos-boon-pve-damage-lua-behavior-2026-11-25.log`. The focused integration
+suite passes63 cases:
+`%TEMP%/enfos-boon-pve-damage-integration-2026-11-25.log`.
+
+**Final verification.** The repeated full `npm run check` exits0 with zero failed
+checks: `%TEMP%/enfos-all-code-audit-2026-11-25-boon-pve-damage-final.log`.
+It includes the20-case native stat/damage suite,46 earlier Lua behavior cases,
+remaining regression/asset/source gates, wave-growth sanity and12 native Boss
+kit/toggle mocks. The seven protected contributor sentinels match with A019's
+documented normalization. Diff whitespace checks pass. No Panorama or asset
+source changed, so no extra resource compilation is warranted. These passing
+source/mock checks do not change any owner-runtime acceptance status.
+
+**Owner runtime / remaining scope.** Fully reload the changed modifier function
+declarations. Test actual attack/spell damage at all ranks on normal creeps,
+native hero Bosses and their summons; item and native scaling-modifier stacking,
+critical/pure/magical/physical routes, reflection/HP-loss/no-amplification flags,
+immunity/armor/resistance, current player control and illusions. Verify repeated
+spawn/death/reconnect, client presentation, dense-wave performance and VConsole.
+Source predicates and coefficient tests do not establish engine classification,
+final damage, native flag semantics or live balance. Seven newly discovered
+effects remain absent, plus Mastery separately pending; Second Wind/Endless/count
+questions remain unchanged. No Dota control, remote push or Workshop publication.

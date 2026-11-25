@@ -328,18 +328,26 @@ Response30movement speed per stack. Values/caps come from existing definitions;
 Vitality adds250native maximum-health bonus per stack. Field Medicine supplies
 20incoming-heal amplification and20HP-regen amplification per stack to those
 same hero beneficiaries; no additional outgoing-heal coefficient or direct heal.
-native modifier properties own stacking with other sources/caps. Server values replicate
+War Training contributes10% PvE damage per rank and Boss Slayers25% against the
+actual wave Boss. One server-side native outgoing-total-damage property sums
+eligible Boon contributions. PvE targets are hostile, unowned/uncontrolled
+creeps or the canonical `isBoss` hero entity; player heroes/summons, allies,
+illusions, structures/couriers and stale handles receive none. Boss summons
+can receive War Training but are not themselves Bosses. Current player ownership
+overrides stale wave metadata. No second damage event or global damage filter.
+Native modifier properties own stacking with other sources/caps. Server values replicate
 through modifier custom transmitter data. Acquisition/reset performs bounded
 player-slot refreshes (reset visits only previously affected teams); the existing
 hero spawn handler restores one selected
 hero without granting another Boon, healing or changing skills. Repeated equal
 refreshes are idempotent. Exclude illusions/clones/doubles, Bosses, opponents and
 unselected handles; reset removes only this modifier. No thinker or new assets.
-Capture `boonHeroVersion` in the match snapshot (current effect version3). This
-does not complete all combat Boons: A035/A036 track16 newly absent effects
-before repair,9 still absent after these seven, plus the separately pending
+Capture `boonHeroVersion` in the match snapshot (current effect version4). This
+does not complete all combat Boons: A035–A038 track16 newly absent effects
+before repair,7 still absent after these nine, plus the separately pending
 Mastery decision. Native property/replication/stacking acceptance remains pending
-owner Dota, including native maximum/current-HP behavior and restoration math.
+owner Dota, including native maximum/current-HP behavior, restoration math and
+damage flags, native mitigation, native Boss/creep classification and item stacking.
 Full reload is required before testing changed modifier declarations.
 
 ## 6. RNG
