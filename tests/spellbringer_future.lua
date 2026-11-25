@@ -16,6 +16,7 @@ service.CanCast=function() return true end
 local spawned={}
 function CreateUnitByName(name,pos,_,owner,_,team)
  local u={name=name,pos=pos,team=team}
+ function u:IsNull() return false end
  function u:SetOwner(v) self.owner=v end
  function u:SetControllableByPlayer(id) self.controller=id end
  function u:SetBaseMaxHealth(v) self.hp=v end

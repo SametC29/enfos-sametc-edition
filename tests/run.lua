@@ -587,6 +587,7 @@ test("future reinforcements summons exactly 5 allied fighters with wave scaling 
             name = unitName,
             position = pos,
             owner = npcOwner,
+            IsNull = function() return false end,
             SetOwner = function(self, v) self.owner = v end,
             SetControllableByPlayer = function(self, id, enabled) self.controller = id; self.controlled = enabled end,
             SetBaseMaxHealth = function(self, v) self.maxHp = v end,

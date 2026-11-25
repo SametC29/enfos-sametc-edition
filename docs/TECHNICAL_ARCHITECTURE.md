@@ -89,6 +89,15 @@ or deletes units. Native timed-life modifiers still own actor expiry; live
 summons have no new population cap. This prevents historical-handle growth even
 when players use only support/surge spells and never request an area lookup.
 
+Spellbringer creation-result handling (2026-11-25): nil/deleted source handles
+fail before setup. Rift Surge/Future Reinforcements stop on the first failed
+member and discard only that cast's already-created handles, unregistering exact
+matching temporary entries. CastSpell then performs its existing paid-cost
+refund and cooldown cancellation, without success audio/FX or Tools observation.
+Earlier successful groups and scheduled hostile registries remain intact. This
+does not add a deferred spawn service or guarantee recovery from arbitrary native
+setup/removal exceptions; real removal/callback timing remains an engine gate.
+
 `EconomyService`
 - Gold share,
 - killer bonus,

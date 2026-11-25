@@ -162,6 +162,14 @@ covers512 repeated support casts per team without hostile-query spells, idle
 thinker cleanup, deleted-handle short-circuit, retained living actors, untouched
 scheduled pending deaths and pause/query behavior. This is registry lifecycle
 evidence, not a native entity soak test or measured frame-time improvement.
+
+Spellbringer creation failures: `tools/tests/spellbringer_spawn_failure.test.mjs`
+injects nil/deleted returns at first/middle/last group positions, verifies exact
+discounted refunds, no success publication, no stale temporary registration,
+fresh full retry and preserved earlier groups. Single-source War/Thorn guards
+are separate controls. Keep all60 successful Future profiles, ownership and
+formation/lifetime checks. Native deletion/OnDeath timing and generic setup/
+removal exceptions remain separate owner Dota/implementation acceptance work.
 Per hero/build measure:
 - single-target DPS,
 - AoE clear,

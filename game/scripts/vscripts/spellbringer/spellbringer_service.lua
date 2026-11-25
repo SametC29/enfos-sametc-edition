@@ -527,13 +527,14 @@ end
 function SpellbringerService:CastWarStandard(casterTeam, opponentTeam, def, targetPos)
 	local pos = targetPos or self:GetDefaultLanePos(opponentTeam)
 	local standard = CreateUnitByName("enfos_spellbringer_war_standard", pos, true, nil, nil, DOTA_TEAM_NEUTRALS or 4)
-	if standard then
+	if standard and not standard:IsNull() then
 		self:RegisterSummon(standard, opponentTeam)
 		standard:AddNewModifier(standard, nil, "modifier_spellbringer_war_standard_aura", {})
 		standard:AddNewModifier(standard, nil, "modifier_kill", { duration = def.duration })
 		standard:EmitSound("Hero_LegionCommander.Duel.Cast")
+		return true
 	end
-	return standard ~= nil
+	return false
 end
 
 --------------------------------------------------------------------------------
@@ -543,13 +544,14 @@ end
 function SpellbringerService:CastThornIdol(casterTeam, opponentTeam, def, targetPos)
 	local pos = targetPos or self:GetDefaultLanePos(opponentTeam)
 	local idol = CreateUnitByName("enfos_spellbringer_thorn_idol", pos, true, nil, nil, DOTA_TEAM_NEUTRALS or 4)
-	if idol then
+	if idol and not idol:IsNull() then
 		self:RegisterSummon(idol, opponentTeam)
 		idol:AddNewModifier(idol, nil, "modifier_spellbringer_thorn_idol_aura", {})
 		idol:AddNewModifier(idol, nil, "modifier_kill", { duration = def.duration })
 		idol:EmitSound("DOTA_Item.BladeMail.Activate")
+		return true
 	end
-	return idol ~= nil
+	return false
 end
 
 --------------------------------------------------------------------------------
@@ -560,11 +562,17 @@ function SpellbringerService:CastRiftSurge(casterTeam, opponentTeam, def, target
 	local spawnPos = targetPos or self:GetSpawnPos(opponentTeam)
 	local CreepAI = require("waves/creep_ai")
 	local created=0
+	local spawnedUnits={}
 
 	for i = 1, def.count do
 		local unit = CreateUnitByName(def.unit_name, spawnPos + Vector(RandomFloat(-50, 50), RandomFloat(-50, 50), 0), true, nil, nil, DOTA_TEAM_NEUTRALS or 4)
+		if not unit or unit:IsNull() then
+			self:DiscardSpawnGroup(spawnedUnits, opponentTeam)
+			return false
+		end
 		if unit then
 			created=created+1
+			spawnedUnits[#spawnedUnits+1]=unit
 			self:RegisterSummon(unit, opponentTeam)
 			unit:SetIdleAcquire(true)
 			unit:SetAcquisitionRange(650)
@@ -701,6 +709,10 @@ function SpellbringerService:CastFutureReinforcements(casterTeam, def, targetPos
 		-- spaced 160 apart and moved normally. Keep the five allies in a compact
 		-- ring with >149 units between neighbours, preserving the chosen target.
 		local unit = CreateUnitByName(future.unit, reinforcementSpawnPosition(spawnPos, i, def.count), true, owner, owner, casterTeam)
+		if not unit or unit:IsNull() then
+			self:DiscardSpawnGroup(spawnedUnits, casterTeam)
+			return false
+		end
 		if unit then
 			created=created+1
 			if owner then unit:SetOwner(owner);unit:SetControllableByPlayer(playerID,true) end
@@ -742,6 +754,20 @@ end
 --------------------------------------------------------------------------------
 -- Helpers
 --------------------------------------------------------------------------------
+-- Remove only this failed cast's entities; never kill a previous paid group.
+-- CastSpell owns the existing mana/cooldown refund after cancellation returns.
+function SpellbringerService:DiscardSpawnGroup(units, defendingTeam)
+	for _, unit in ipairs(units) do
+		if unit and not unit:IsNull() then
+			local id = unit:entindex()
+			UTIL_Remove(unit)
+			local tracked = self.summons and self.summons[defendingTeam]
+			if tracked and tracked[id] == unit then tracked[id] = nil end
+		end
+	end
+	self:PruneSummons(defendingTeam)
+end
+
 function SpellbringerService:PruneSummons(defendingTeam)
 	local summons = self.summons and self.summons[defendingTeam]
 	if summons then

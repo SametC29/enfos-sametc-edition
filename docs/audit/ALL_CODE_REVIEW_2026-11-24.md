@@ -39,7 +39,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 request lifecycle, A018 native Gold reason and A023 temporarily disconnected Boss-reward participation repaired | Broader transaction/reentrancy/listener lifetime and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
-| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura classification and A028 temporary registry cleanup repaired | True-unequal aggregate balance, summon/count decisions, remaining8-effect/native lifetime and owner runtime |
+| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
@@ -1791,3 +1791,76 @@ other area spells. Confirm live summons and scheduled waves remain unchanged.
 Native actor lifetime, full8 ability acceptance and broader performance are still
 OPEN. Contributor contents remain preserved; no hero/asset/localization change,
 live promotion, Workshop upload, remote push or Dota control.
+
+## A029 — P2: partial Spellbringer spawn groups report full success
+
+**Pre-change classification.** TUNE Future Reinforcements/Rift Surge failure
+handling only; retain exactly5/2 actors on success, profiles/formation/stats,
+native effects/lifetimes, costs/cooldowns and existing failed-cast refund. No
+player hero kit or balance magnitude changes. Shared ability guidelines and
+GDD section12 were read. The hero-only summon helper clears an existing owner's
+group and does not implement Spellbringer partial-batch rollback; it must not
+be transplanted or used to delete earlier successful groups.
+
+**Cause/scope.** Both loops skip failed creations and return `created>0`, so a
+1..4 ally group or1 Stalker is called successful and charged in full. Handle
+nil/deleted creation results as failure, remove only this cast's already-created
+units through documented UTIL_Remove, and use CastSpell's existing exact-cost
+refund/no-success-event path. This focused unit does not claim general recovery
+from arbitrary native setup/removal exceptions or introduce a retry manager.
+
+The same validation pass finds War Standard/Thorn Idol's single-source paths
+accept a deleted returned handle as truthy. Their primary classification is
+also TUNE creation-result handling only; preserve their authored successful
+auras. Two single-source nil controls pass and two deleted-handle cases fail
+before those guards are changed. Reveal's thinker creation already checks
+IsNull and its expected modifier, so it requires no rewrite here.
+
+**Research/reproduction.** Current MCP documents synchronous CreateUnitByName,
+UTIL_Remove and ForceKill; the
+[generated server API](https://docs.moddota.com/lua_server/) corroborates them.
+The existing spawn code already anticipates nil; the defect is its partial-
+success policy. No observed engine failure rate is claimed. The helper in
+`heroes/summons` is per-ability/player-hero ownership and clears earlier groups,
+so it is not a compatible rollback owner. Combined reference-library query
+found no match; no external implementation/assets imported.
+
+Eight new batch cases fail before repair at creation positions1/3/5 for the
+five allies,1/2 for the two Stalkers, deleted returned handles and a failed
+second group after a paid first group:
+`%TEMP%/enfos-spellbringer-spawn-failure-before-2026-11-25.log`.
+Four additional single-source cases are checked before their guards: nil
+controls pass, deleted-handle cases fail:
+`%TEMP%/enfos-spellbringer-single-source-before-2026-11-25.log`.
+These inject API-boundary results; they are not actual Dota spawn-failure traces.
+
+**Repair.** War Standard/Thorn Idol reject nil/deleted handles before modifier,
+sound or success. Rift Surge/Future Reinforcements stop their loop immediately
+on a failed creation, discard only that invocation's valid created handles via
+UTIL_Remove and remove only matching temporary-registry references. No ForceKill,
+previous-group clear, new retry timer/journal, additional actor or normal wave
+cap. Returning false lets the existing CastSpell path refund exactly its saved
+discounted cost and clear cooldown. Failure exits precede sound/FX/Tools success
+feedback; subsequent full retry creates2/5 actors as before.
+
+**Source verification.** Twenty-five focused creation/60-profile/aura/registry
+cases pass: `%TEMP%/enfos-spellbringer-spawn-failure-after-2026-11-25.log`.
+Tests execute actual cast helpers, resource/state path, NPC configuration and
+Rift route attachment with native boundaries mocked. Actual authored NPC KV
+confirms all three hostile source templates have zero Gold/XP bounty; allied
+normal-wave actors are explicitly zeroed. Tests verify no rewarded kill call,
+no partial success event or diagnostic, correct paid-cost refund, full retry,
+zero stale failed-group registrations and retained earlier paid units. Existing
+all60 Future profiles keep formation, scaling, control,30s life and exact count.
+Two legacy valid-NPC fixtures now expose their native IsNull method; production
+guards are not weakened to accommodate them.
+Final full `npm run check` exits0/zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-spellbringer-spawn-failure.log`.
+
+**Limits/owner runtime pending.** Verify actual failed-creation cancellation,
+native removal/death-event timing, no reward/ability/particle residue, exact
+mana/cooldown UI and normal successful5/2 groups. Generic native setup/removal
+exceptions remain open; this repair does not assert a universal transaction
+guarantee or immediate native deletion from a mock. Costs, successful lifetimes,
+profiles/assets and hero ranks are unchanged. Contributor work stays preserved;
+no Dota control, live/Workshop promotion or remote push performed.
