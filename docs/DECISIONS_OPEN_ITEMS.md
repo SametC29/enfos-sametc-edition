@@ -28,6 +28,17 @@ retain5and choose another Boon effect. Keep the existing5until a reply resolves
 this material difference. This does not block other Spellbringer/Boon repairs.
 A004 records the implemented mana Boons/Pact; A005 records terminal cleanup.
 
+### Pending owner choice — Second Wind versus fixed normal-death curve
+
+Whole-code audit A035 confirms Second Wind's4s-per-stack promise has no runtime
+consumer. The later owner decision below fixes the normal30–50s curve and
+preserves native revival. The owner has been asked whether Second Wind may
+subtract4s per stack from that base curve, or the curve must remain unchanged
+and the Boon be redesigned. No answer yet: retain the current death calculation
+and do not silently grant an exception or replace the Boon. Other missing Boon
+effects and Quickening work proceed independently. See
+[effect coverage](audit/BOON_EFFECT_COVERAGE_2026-11-25.json).
+
 ## 2026-11-23 owner extends roster48 to56 and defers playtests
 
 Owner confirms the48-hero version has not been tested and explicitly requests

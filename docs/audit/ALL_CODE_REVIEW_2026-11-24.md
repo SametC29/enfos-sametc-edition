@@ -36,7 +36,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; partial Life/leak reading | Required Endless implementation/tuning, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
-| Boon/Pact voting | A001 overlap, A005 terminal cleanup and A034 deadline/card/identity HUD repaired; A002–A004 selected effects integrated | Connected-participant tally presentation, remaining effect/input review and owner runtime; unreachable empty-pool edge must not imply an authored12-vote defect |
+| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035 inventories all27 effects and implements previously absent Quickening | Fifteen newly found definition-only effects still open, plus Mastery's earlier decision; Second Wind conflict pending; tally/input review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards and A033 player-ID boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
@@ -2253,3 +2253,96 @@ pause test. Raw displayed votes versus connected-at-resolution eligibility
 still require separate review; tally/gameplay policy is unchanged here. Existing
 request payload/ID/rate limits and remaining Boon effect audits are not closed.
 No Dota control, map rebuild, remote Git push, packaging or live publication.
+
+## A035 — P1: many selectable Boons have no effect; Quickening implementation
+
+**Global inventory / remaining scope.** Reviewing all27 definitions against
+actual consumers exposes16 previously unrecorded definition-only effects:
+war_training, quickening, arcane_knowledge, execution_training, boss_slayers,
+battle_rhythm, vitality, reinforced_armor, arcane_protection, recovery,
+second_wind, resilience, swift_response, field_medicine, blood_pact, greed_pact.
+Definitions, votes/history and four-language promises exist, but no damage,
+stat, healing, respawn or Pact consumer reads these values. The initial15-entry
+pass omitted Greed Pact; its Gold and hostile-HP fields are also unused, making
+the corrected newly found total16. Existing Reinforcement Mastery is separately
+known/decision-pending and is not counted in that16. Five economy effects,
+four mana effects and Emergency Seal have existing consumers; that is not their
+engine certification. See the complete source/evidence inventory:
+[BOON_EFFECT_COVERAGE_2026-11-25.json](BOON_EFFECT_COVERAGE_2026-11-25.json).
+
+**Evidence/root cause.** `ApplyBoon` stores stacks/history and only dispatches
+Emergency Seal, selected economy and mana refreshes. At baseline `GetBonus` has no consumers
+for the16 IDs; no other server reader of `boon_state`/`teamStacks` supplies them.
+The existing hero-power modifier uses a separate match snapshot, not Boon values.
+Player spawn applies that power/passive/level pipeline but no team Boon modifier.
+Thus voting can select a promise whose actual modifier/combat effect is absent.
+This is a missing runtime integration, not grounds for changing the approved
+percentages or claiming balance from static numbers. All missing effects remain
+open until individually implemented and verified; no bulk generic multiplier.
+
+**Focused authorized repair.** Implement Quickening first: its declared25
+attack-speed units per stack, ordinary3-stack cap and whole-team hero scope are
+unambiguous. Keep all Q/W/E/R/D skills and classifications intact; this is an
+external match Boon, not a hero-kit rewrite. Four representative source pilots:
+Sven melee/Tank, Lina caster/Mage, Dazzle Support, Sniper ranged/Carry. Their kit
+code is unchanged; source pilots and the56-name attachment loop do not replace
+individual kit/engine acceptance. Second Wind conflicts with the later fixed
+normal-death curve; an owner question is pending and no respawn change is made.
+
+**Research/reproduction.** Native first: MCP documents AddNewModifier, the flat
+attack-speed property/callback, SetHasCustomTransmitterData and
+SendBuffRefreshToClients. The
+[generated server declarations](https://docs.moddota.com/lua_server/declaration)
+corroborate that modifier interface. Existing `heroes/modifier_hero_power.lua`
+uses the same native property/transmitter pattern. Reference-only query locates
+the standard attack-speed callback in Aghanim's Pathfinders creature modifiers;
+no source/assets imported. Six new actual-Lua cases fail before repair:
+`%TEMP%/enfos-boon-quickening-before-2026-11-25.log`. In particular, actual
+Quickening grants succeed/store ranks while the selected pilot hero's modifier
+attack-speed contribution remains0 instead of25/50/75. Other absent effects
+are established by call-flow/source inventory, not invented combat simulations.
+
+**Implementation/lifetime.** The Boon manager links one match-owned hidden
+modifier, refreshes the chosen team's bounded player slots on acquisition and
+previously affected teams on reset, and restores a single hero through the existing spawn hook.
+Require the actual selected real player hero on a playing team; exclude Bosses,
+illusions, clones/doubles and unselected entities. The modifier declares only
+the native flat attack-speed property, persists on death, cannot be purged or
+duplicated to illusions, and transmits its server-owned value to the client.
+Equal refreshes do not add/refresh again. Reset removes only this modifier; no
+HP/Mana writes, skill changes, inventory changes, entity scan, summon, thinker,
+VFX/SFX or new precache dependency. Choice/history remains the existing localized
+presentation. Failed native attachment returns false/logs; a subsequent spawn or
+explicit refresh can retry without granting stacks/history again. There is no
+new automatic failure-retry service or native timing guarantee. The match
+snapshot records `boonHeroVersion` and initialization logs that effect version.
+
+**Verification.** Six new regressions plus existing vote/lifecycle, bonus-Lumber,
+economy lifecycle and spawn-failure suites pass49 tests:
+`%TEMP%/enfos-boon-quickening-after-2026-11-25.log`. Cover rank cap,
+four pilot names, opponent isolation, one modifier,16 repeated actual spawn
+events without another award, reset preserving unrelated item modifiers,
+ownership/exclusions, failed-add recovery, authoritative client transmission
+and56 roster names through the same binding. This is mocked native execution;
+it does not measure attack rate, cap interactions or engine replication.
+Resource validation exits0:
+`%TEMP%/enfos-model-check-2026-11-25-boon-quickening.log`.
+The initial full run exposes three failing groups because fresh zero-stack Init
+unnecessarily queried generic non-hero economy fixtures. Preserve strict hero
+guards and change reset cleanup to visit only previously accepted Quickening
+teams; fresh initialization has no owned hero modifier to clean. No fixture
+API was weakened or made to impersonate a hero. Initial failure log:
+`%TEMP%/enfos-all-code-audit-2026-11-25-boon-quickening-initial.log`.
+Final full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-boon-quickening.log`. All seven protected
+contributor sentinels match with A019's recorded fixture normalization. No new
+Panorama source/assets require compilation in this unit.
+
+**Still open / owner runtime.** After this focused repair,15 of the newly found
+16 effects remain definition-only; Reinforcement Mastery is also still pending
+separately. Verify actual25/50/75 native AS, item/hero skill coexistence and cap,
+no opponent/illusion/Boss benefit, native refresh/death/reconnect and client stat
+visibility on the four pilots. Other skills/modifiers/assets are unchanged and
+not newly certified. No guessed balancing, native revival override, new owner
+decision, Dota control, remote push or publication. This P1 finding stays open
+for the remaining effect integrations and all required engine gates.

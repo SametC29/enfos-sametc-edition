@@ -228,6 +228,7 @@ function EnfosSametC:OnNPCSpawned(event)
 		and playerId and playerId >= 0 then
 		require("map/hero_spawns"):ConfigureHero(spawnedUnit)
 		require("heroes/hero_power"):Apply(spawnedUnit)
+		require("boons/boon_manager"):RefreshHero(spawnedUnit)
 		require("heroes/innates"):Apply(spawnedUnit)
 		require("heroes/match_levels"):InitializeStartingAbilityPoints(
 			spawnedUnit, self.initializedHeroAbilityPoints)

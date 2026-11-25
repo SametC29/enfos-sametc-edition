@@ -1,0 +1,254 @@
+{
+  "date": "2026-11-25",
+  "baselineCommit": "2b03fac4fac4c9c33d24681eefb7605f6172524b",
+  "baselineManagerSha256": "664791477bae25171f40066850d5aca22adc73f28e7b25f2bec193341d3699e8",
+  "scope": "Call-flow/source inventory of all27 definitions; no runtime/numerical acceptance. Existing Mastery decision is separate from16 newly confirmed absent effects; Greed Pact has neither Gold nor hostile HP hook.",
+  "beforeNewDefinedOnly": 16,
+  "implementedThisUnit": [
+    "quickening"
+  ],
+  "remainingNewDefinedOnly": 15,
+  "separatelyPendingMasteryCount": true,
+  "records": [
+    {
+      "id": "war_training",
+      "category": "offensive",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "quickening",
+      "category": "offensive",
+      "before": "DEFINED_ONLY",
+      "current": "SOURCE_AND_MOCK_PASS",
+      "consumers": [
+        "game/scripts/vscripts/boons/boon_manager.lua",
+        "game/scripts/vscripts/boons/hero_modifier.lua",
+        "game/scripts/vscripts/enfos_sametc.lua"
+      ],
+      "engine": "PENDING"
+    },
+    {
+      "id": "arcane_knowledge",
+      "category": "offensive",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "execution_training",
+      "category": "offensive",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "boss_slayers",
+      "category": "offensive",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "battle_rhythm",
+      "category": "offensive",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "vitality",
+      "category": "defensive",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "reinforced_armor",
+      "category": "defensive",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "arcane_protection",
+      "category": "defensive",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "recovery",
+      "category": "defensive",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "second_wind",
+      "category": "defensive",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY_PENDING_RESPAWN_DECISION",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "emergency_seal",
+      "category": "defensive",
+      "before": "SOURCE_HOOK_PRESENT",
+      "current": "SOURCE_HOOK_PRESENT",
+      "consumers": [
+        "game/scripts/vscripts/boons/boon_manager.lua"
+      ],
+      "engine": "PENDING"
+    },
+    {
+      "id": "resilience",
+      "category": "defensive",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "prosperity",
+      "category": "economy",
+      "before": "SOURCE_HOOK_PRESENT",
+      "current": "SOURCE_HOOK_PRESENT",
+      "consumers": [
+        "game/scripts/vscripts/waves/rewards.lua"
+      ],
+      "engine": "PENDING"
+    },
+    {
+      "id": "boss_dividend",
+      "category": "economy",
+      "before": "SOURCE_HOOK_PRESENT",
+      "current": "SOURCE_HOOK_PRESENT",
+      "consumers": [
+        "game/scripts/vscripts/economy/economy_manager.lua"
+      ],
+      "engine": "PENDING"
+    },
+    {
+      "id": "efficient_exchange",
+      "category": "economy",
+      "before": "SOURCE_HOOK_PRESENT",
+      "current": "SOURCE_HOOK_PRESENT",
+      "consumers": [
+        "game/scripts/vscripts/economy/economy_manager.lua"
+      ],
+      "engine": "PENDING"
+    },
+    {
+      "id": "tome_knowledge",
+      "category": "economy",
+      "before": "SOURCE_HOOK_PRESENT",
+      "current": "SOURCE_HOOK_PRESENT",
+      "consumers": [
+        "game/scripts/vscripts/economy/economy_manager.lua"
+      ],
+      "engine": "PENDING"
+    },
+    {
+      "id": "merchants_favor",
+      "category": "economy",
+      "before": "SOURCE_HOOK_PRESENT",
+      "current": "SOURCE_HOOK_PRESENT",
+      "consumers": [
+        "game/scripts/vscripts/economy/ascended_shop.lua"
+      ],
+      "engine": "PENDING"
+    },
+    {
+      "id": "swift_response",
+      "category": "utility",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "field_medicine",
+      "category": "utility",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "mana_spring",
+      "category": "spellbringer",
+      "before": "SOURCE_HOOK_PRESENT",
+      "current": "SOURCE_HOOK_PRESENT",
+      "consumers": [
+        "game/scripts/vscripts/spellbringer/spellbringer_service.lua"
+      ],
+      "engine": "PENDING"
+    },
+    {
+      "id": "deep_reservoir",
+      "category": "spellbringer",
+      "before": "SOURCE_HOOK_PRESENT",
+      "current": "SOURCE_HOOK_PRESENT",
+      "consumers": [
+        "game/scripts/vscripts/spellbringer/spellbringer_service.lua"
+      ],
+      "engine": "PENDING"
+    },
+    {
+      "id": "efficient_invocation",
+      "category": "spellbringer",
+      "before": "SOURCE_HOOK_PRESENT",
+      "current": "SOURCE_HOOK_PRESENT",
+      "consumers": [
+        "game/scripts/vscripts/spellbringer/spellbringer_service.lua"
+      ],
+      "engine": "PENDING"
+    },
+    {
+      "id": "reinforcement_mastery",
+      "category": "spellbringer",
+      "before": "PENDING_OWNER_COUNT_DECISION",
+      "current": "PENDING_OWNER_COUNT_DECISION",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "blood_pact",
+      "category": "pact",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "greed_pact",
+      "category": "pact",
+      "before": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY",
+      "consumers": [],
+      "engine": "PENDING"
+    },
+    {
+      "id": "arcane_pact",
+      "category": "pact",
+      "before": "SOURCE_HOOK_PRESENT",
+      "current": "SOURCE_HOOK_PRESENT",
+      "consumers": [
+        "game/scripts/vscripts/spellbringer/spellbringer_service.lua"
+      ],
+      "engine": "PENDING"
+    }
+  ]
+}

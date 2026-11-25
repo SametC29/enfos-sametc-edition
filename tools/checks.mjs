@@ -457,6 +457,10 @@ check('Boon HUD deadline, identity and authoritative card metadata', () => {
  const result=spawnSync(process.execPath,['--test','tools/tests/boon_hud.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
+check('Quickening native property, selected-hero ownership and spawn restoration', () => {
+ const result=spawnSync(process.execPath,['--test','tools/tests/boon_quickening.test.mjs'],{encoding:'utf8'});
+ if(result.status!==0)throw Error(result.stderr||result.stdout);
+});
 check('overlapping Boss Boon vote and UI session regressions', () => {
  const result=spawnSync(process.execPath,['--test','tools/tests/boon_vote.test.mjs','tools/tests/boon_economy.test.mjs','tools/tests/bonus_lumber.test.mjs','tools/tests/boon_spellbringer.test.mjs','tools/tests/boon_lifecycle.test.mjs','tools/tests/spellbringer_lifecycle.test.mjs','tools/tests/spellbringer_boss_auras.test.mjs','tools/tests/spellbringer_summon_cleanup.test.mjs','tools/tests/spellbringer_spawn_failure.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);

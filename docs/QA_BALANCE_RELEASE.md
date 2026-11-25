@@ -142,6 +142,17 @@ Targets:
 - record Lumber and Gold by wave for solo and team sizes 2–5,
 - deep Endless may support additional upgrades.
 
+Quickening source regressions: `tools/tests/boon_quickening.test.mjs` drives real
+Boon acquisition and the actual hero spawn handler with native boundaries mocked.
+Check25/50/75AS on Sven/Lina/Dazzle/Sniper selected-hero pilots, rank cap, opposing
+team, no duplicate modifier/award/heal, stale/illusion/clone/double/Boss exclusion,
+late spawn, reset, failed-add retry, client transmission and56 roster-name binding.
+The roster loop is ownership/plumbing coverage, not a56-kit combat review. Owner
+Dota must verify native attack speed/rate and cap, item/ability coexistence,
+death/reconnect persistence and actual transmitter refresh. No new VFX/SFX/assets
+are authored; existing four-language Quickening text/choice presentation remains.
+See A035 and the full27-definition effect coverage ledger.
+
 ## 6. Combat benchmarks
 
 Spellbringer terminal regression: `tools/tests/spellbringer_lifecycle.test.mjs`

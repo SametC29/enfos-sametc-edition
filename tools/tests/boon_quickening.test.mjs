@@ -1,0 +1,147 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+
+function lua(body) {
+  const setup = `
+package.path='game/scripts/vscripts/?.lua;'..package.path
+function class(t) t.__index=t;return t end
+local server=true
+function IsServer() return server end
+LUA_MODIFIER_MOTION_NONE=0;MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT=33
+local links={}
+function LinkLuaModifier(name,path) links[name]=path end
+require('lib/log');Log.Info=function() end;Log.Warn=function() end
+DOTA_GAMERULES_STATE_POST_GAME=11;DOTA_TEAM_GOODGUYS=2;DOTA_TEAM_BADGUYS=3
+GameRules={State_Get=function() return 10 end,GetGameTime=function() return 100 end}
+local selected,units={},{}
+local additions,refreshes,removals=0,0,0
+local NAME='modifier_enfos_team_boons'
+local function hero(id,name,team)
+ local h={id=id,name=name,team=team or 2,health=77,mana=44,points=4,modifiers={}}
+ function h:IsNull() return self.null or false end
+ function h:IsRealHero() return not self.creep end
+ function h:IsIllusion() return self.illusion or false end
+ function h:IsClone() return self.clone or false end
+ function h:IsTempestDouble() return self.double or false end
+ function h:IsCourier() return false end
+ function h:GetPlayerID() return self.id end
+ function h:GetTeamNumber() return self.team end
+ function h:GetUnitName() return self.name end
+ function h:FindModifierByName(name) return self.modifiers[name] end
+ function h:RemoveModifierByName(name) removals=removals+1;self.modifiers[name]=nil end
+ function h:AddNewModifier(caster,ability,name,kv)
+  assert(caster==self and ability==nil and name==NAME,'match Boon must not take over a hero ability')
+  if self.failAdd then return nil end
+  require('boons/hero_modifier')
+  local m=self.modifiers[name]
+  if m then refreshes=refreshes+1;m:OnRefresh(kv);return m end
+  additions=additions+1
+  m=setmetatable({parent=self,IsNull=function() return false end,
+   SetHasCustomTransmitterData=function(self,on) self.transmitting=on end,
+   SendBuffRefreshToClients=function(self) self.transmitted=self:AddCustomTransmitterData() end},modifier_enfos_team_boons)
+  self.modifiers[name]=m;m:OnCreated(kv);return m
+ end
+ function h:SetHealth() error('Boon refresh must not heal') end
+ function h:SetMana() error('Boon refresh must not refill mana') end
+ return h
+end
+for id,name in ipairs({'npc_dota_hero_sven','npc_dota_hero_lina','npc_dota_hero_dazzle','npc_dota_hero_sniper','npc_dota_hero_lich'}) do
+ selected[id-1]=hero(id-1,name,id==5 and 3 or 2)
+end
+PlayerResource={IsValidPlayerID=function(_,id) return type(id)=='number' and id>=0 and id<=4 end,
+ GetTeam=function(_,id) return id==4 and 3 or 2 end,
+ GetSelectedHeroEntity=function(_,id) return selected[id] end}
+CustomNetTables={SetTableValue=function() end}
+CustomGameEventManager={RegisterListener=function() end}
+local B=require('boons/boon_manager');B:Init()
+local function bonus(h) local m=h:FindModifierByName(NAME);return m and m:GetModifierAttackSpeedBonus_Constant() or 0 end
+`;
+  const r = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', '-'], {
+    input: setup + body + "\nprint('QUICKENING_PASS')\n", encoding: 'utf8'
+  });
+  assert.equal(r.status, 0, r.stdout + r.stderr); assert.equal(r.stderr, '', r.stdout + r.stderr);
+  assert.match(r.stdout, /QUICKENING_PASS/);
+}
+
+test('Quickening grants 25/50/75 native attack speed to four selected pilot heroes and no opponent', () => lua(`
+local snapshot=require('waves/balance_config').Snapshot('normal',4,1)
+assert(type(snapshot.boonHeroVersion)=='string' and snapshot.boonHeroVersion==B.HERO_EFFECTS_VERSION)
+for rank=1,3 do
+ assert(B:ApplyBoon(2,'quickening',5*rank))
+ for id=0,3 do
+  assert(bonus(selected[id])==25*rank,'selected '..selected[id].name..' must receive the authored rank bonus')
+  assert(selected[id].health==77 and selected[id].mana==44 and selected[id].points==4)
+ end
+ assert(bonus(selected[4])==0)
+end
+assert(not B:ApplyBoon(2,'quickening',20) and B:GetStackCount(2,'quickening')==3)
+assert(additions==4 and refreshes==8,'one modifier per selected hero; later ranks refresh it')
+`));
+
+test('late hero spawn restores the existing Boon through the real spawn handler without a second grant', () => lua(`
+local delayed=selected[0];selected[0]=nil
+assert(B:ApplyBoon(2,'quickening',5));assert(bonus(delayed)==0)
+for _,module in ipairs({'map/hero_spawns','heroes/hero_power','heroes/innates','heroes/match_levels','heroes/health','tools/hero_test_room'}) do
+ package.loaded[module]={ConfigureHero=function() end,Apply=function() end,
+  InitializeStartingAbilityPoints=function() end,OnSpawn=function() end}
+end
+selected[0]=delayed;units[10]=delayed
+function EntIndexToHScript(id) return units[id] end
+require('enfos_sametc');EnfosSametC.playerHeroes={}
+for n=1,16 do EnfosSametC:OnNPCSpawned({entindex=10}) end
+assert(bonus(delayed)==25 and additions==4 and B:GetStackCount(2,'quickening')==1)
+assert(#B.teamHistory[2]==1 and EnfosSametC.playerHeroes[0]==delayed)
+assert(not delayed:FindModifierByName(NAME):RemoveOnDeath())
+`));
+
+test('only selected real player heroes receive the Boon; reset removes only the Boon modifier', () => lua(`
+assert(type(B.RefreshHero)=='function','Boon manager needs an authoritative hero refresh path')
+assert(B:ApplyBoon(2,'quickening',5))
+for _,flag in ipairs({'null','creep','illusion','clone','double','isBoss'}) do
+ local h=hero(0,'npc_dota_hero_sven');h[flag]=true
+ assert(not B:RefreshHero(h) and bonus(h)==0,flag..' must not receive the team hero Boon')
+end
+local unselected=hero(0,'npc_dota_hero_sven');assert(not B:RefreshHero(unselected))
+assert(not B:RefreshHero(hero(-1,'npc_dota_hero_sven')))
+local h=selected[0];h.modifiers.other_item_modifier={}
+B:Init();assert(bonus(h)==0 and h.modifiers.other_item_modifier~=nil)
+assert(removals==4 and next(B.teamHistory[2])==nil)
+`));
+
+test('a failed native attachment can recover on a later hero refresh without new stacks or history', () => lua(`
+assert(type(B.RefreshHero)=='function')
+selected[0].failAdd=true
+assert(B:ApplyBoon(2,'quickening',5));assert(bonus(selected[0])==0)
+selected[0].failAdd=false;assert(B:RefreshHero(selected[0]))
+assert(bonus(selected[0])==25 and B:GetStackCount(2,'quickening')==1 and #B.teamHistory[2]==1)
+assert(not B:RefreshHero(selected[0]))
+`));
+
+test('native attack-speed property uses transmitted authoritative data on the client', () => lua(`
+assert(B:ApplyBoon(2,'quickening',5))
+local m=selected[0]:FindModifierByName(NAME);assert(m and m.transmitting)
+assert(m:DeclareFunctions()[1]==MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT)
+assert(not m:IsPurgable() and not m:AllowIllusionDuplicate())
+assert(B:ApplyBoon(2,'quickening',10))
+assert(m.transmitted and m.transmitted.attack_speed==50)
+server=false
+local client=setmetatable({},modifier_enfos_team_boons);client:OnCreated({attack_speed=999})
+assert(client:GetModifierAttackSpeedBonus_Constant()==0,'client cannot take creation KV as authority')
+client:HandleCustomTransmitterData(m.transmitted)
+assert(client:GetModifierAttackSpeedBonus_Constant()==50)
+client:OnRefresh({attack_speed=999});assert(client:GetModifierAttackSpeedBonus_Constant()==50)
+`));
+
+test('all 56 authored roster names use the same selected-player attachment path without skill changes', () => lua(`
+assert(type(B.RefreshHero)=='function')
+assert(B:ApplyBoon(2,'quickening',5))
+local count=0
+for _,entry in ipairs(require('heroes/roster')) do
+ local h=hero(0,entry.id);selected[0]=h
+ assert(B:RefreshHero(h) and bonus(h)==25,entry.id)
+ assert(h.health==77 and h.mana==44 and h.points==4)
+ count=count+1
+end
+assert(count==56)
+`));
