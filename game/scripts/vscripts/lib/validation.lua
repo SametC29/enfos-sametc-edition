@@ -1,4 +1,11 @@
 local Validation = {}
+-- Match ledgers use non-spectator slots, not all 64 connected-client IDs.
+-- Validate shape/range before invoking native APIs with an int parameter.
+function Validation.PlayerID(value)
+    return type(value) == "number" and value >= 0 and value < (DOTA_MAX_TEAM_PLAYERS or 24)
+        and value == math.floor(value) and PlayerResource ~= nil
+        and PlayerResource:IsValidPlayerID(value) or false
+end
 function Validation.Finite(value)
     local n = tonumber(value)
     return n and n == n and n > -math.huge and n < math.huge and n or nil

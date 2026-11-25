@@ -95,6 +95,15 @@ kill Gold counted and sale returns excluded. Source regression:
 `tools/tests/gold_reason_contract.test.mjs`; audit A018 records native binary/API
 corroboration and the remaining owner Dota binding check.
 
+Economy identity regressions: `tools/tests/economy_player_ids.test.mjs` exercises
+actual direct services and all seven registered economy callbacks with malformed
+or out-of-ledger sender/recipient values. Native int boundaries must receive no
+malformed values; rejected requests leave Gold/Lumber/bonus/stats/items intact.
+Cover native-valid non-team slots, native-invalid occupied-range slots, first/
+last initialized slots and Ascended's early sell-slot lookup. These are strict
+API-boundary fixtures, not proof of native coercion, transport spoofability or
+an observed in-game exploit. Owner Dota acceptance remains pending; see A033.
+
 Boss reconnect awards: run `tools/tests/boss_reward_reconnect.test.mjs` through
 actual wave-death/reward/economy callbacks. Verify temporary disconnect/loading
 with selected hero, abandonment, absent offline hero, opponent isolation,

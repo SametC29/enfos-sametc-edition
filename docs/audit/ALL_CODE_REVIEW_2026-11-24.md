@@ -37,7 +37,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; partial Life/leak reading | Required Endless implementation/tuning, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
-| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 request lifecycle, A018 native Gold reason and A023 temporarily disconnected Boss-reward participation repaired | Broader transaction/reentrancy/listener lifetime and actual native/reconnect behavior |
+| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards and A033 player-ID boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
@@ -2095,3 +2095,77 @@ actual one-click money movement with pause/end/team/funds rejection. Compile
 success and VM/Lua execution do not prove any of these runtime gates. Shared
 server input hardening and remaining UI gaps remain part of the broad audit;
 no claim of whole-code, economy or gameplay acceptance.
+
+## A033 — P2: economy IDs reach native int APIs before shape/ledger validation
+
+**Cause/impact.** Transfers accept a client-supplied `recipient_id` and pass it
+directly to `IsValidPlayerID`, which requires an int. Conversion/Tome sender
+guards similarly check nil/native validity without checking type, integral value
+or the ledger domain. Ascended eligibility checks only numeric type; its sale
+callback queries the hero before the service can validate an ID. Numeric strings,
+tables, fractions, nonfinite or extreme values can therefore reach native int
+boundaries. Native validity alone also does not express the smaller initialized
+economy-key domain. This is a source/API-contract defect, not evidence of a
+particular native coercion, crash or observed in-game exploitation. Client
+recipient input and synthetic malformed sender/direct-call tests are distinct;
+the latter do not prove a client can spoof the transport's PlayerID.
+
+**Research.** Trace actual seven registered callbacks, both transfer helpers,
+conversion/Tome/Ascended methods and the two native-backed lookups. Economy
+initializes IDs0..`DOTA_MAX_TEAM_PLAYERS-1`, falling back to24 slots. MCP's
+current `IsValidPlayerID` signature takes int; the
+[generated server API](https://docs.moddota.com/lua_server/) corroborates it.
+MCP and [server limits](https://docs.moddota.com/lua_server_enums/) define24
+non-spectator players versus64 connected players including spectators. These
+are declared counts, not proof of a particular lobby's live ID allocation or
+native conversion behavior. Installed Dota remains6996/SourceRevision11274611.
+The existing setup and Boon predicates check numeric/integral IDs but do not
+fully handle infinity/range; Spellbringer has a numeric-type gate. Those other
+systems are follow-up scope, not silently certified or rewritten by this unit.
+Reference-library lookup for a matching `function IsValidPlayerID` helper found
+no reusable implementation. No external code/assets imported.
+
+**Reproduction.** `tools/tests/economy_player_ids.test.mjs` runs real Lua services
+and callbacks with native boundaries mocked to their documented int contract.
+Four rejection suites fail before repair, with one additional independent
+outside-ledger case failing when an engine-valid24/63 fixture is accepted by
+Gold conversion and creates an uninitialized ledger key. The normal first/last
+slot control passes. Log:
+`%TEMP%/enfos-economy-player-ids-before-2026-11-25.log` (5fail/1pass).
+The outside-ledger fixture deliberately supplies funds/native validity; it does
+not claim real spectators have that balance/team/entity. Strict native int
+fixtures demonstrate the unsupported argument path, not the engine's exact
+handling of an unsupported value.
+
+**Repair.** Add `Validation.PlayerID`: numeric, nonnegative, integral, below the
+same declared limit used to initialize economy ledgers, then native validity.
+Type/range comparisons short-circuit NaN, infinities and extreme values before
+floor/native calls. Do not coerce numeric strings into a different Lua key.
+Use it in both conversions, both transfer endpoints, Tome purchase, Ascended
+eligibility and direct sellback. The registered Ascended sell callback checks
+before its early hero/slot lookup. Preserve existing phase/pause/end, connection,
+same-team, ownership, amount, funds, provenance and item checks. No transport
+rewrite, new cooldown/rate policy, account state or currency rebalance.
+
+**Verification.** Six new cases cover14 malformed/outside/native-invalid ID
+variants through direct services and seven registered callbacks; rejected calls
+perform no Gold/Lumber/bonus/stat/item mutation or malformed native int call.
+No orphan ledger keys. Native-invalid occupied-range slots still reject;0/23
+retain untaxed837G/17L transfer, both conversions, Tome stats/count and Ascended
+eligibility with original bonus balances. Together with economy lifecycle,
+custom transfer UI and bonus-ledger regressions,45 tests pass:
+`%TEMP%/enfos-economy-player-ids-after-2026-11-25.log`.
+The normal check command now includes the new file. Its final full log reports
+zero failed checks and both final native Boss mock gates pass:
+`%TEMP%/enfos-all-code-audit-2026-11-25-economy-player-ids.log`.
+Model/resource validation exits0:
+`%TEMP%/enfos-model-check-2026-11-25-economy-player-ids.log`.
+
+**Owner runtime pending / audit limits.** Confirm ordinary native transport IDs,
+valid first/last-slot behavior, spectator/nonplaying transitions, rejection of
+malformed recipient requests without VConsole errors and no resource changes.
+Actual out-of-contract engine coercion need not be relied on after this guard;
+it has not been measured. This predicate does not replace active-team/connection
+or sender-authentication policy, certify non-table event envelopes, other custom
+request handlers or rate limits. Remaining voting/setup/Spellbringer boundaries
+stay open for contextual review. No Dota control, remote push or publication.

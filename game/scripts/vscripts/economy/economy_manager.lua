@@ -137,7 +137,7 @@ end
 --------------------------------------------------------------------------------
 function EconomyManager:ConvertGoldToLumber(playerId, goldAmount)
 	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false, 0, 0 end
-	if playerId == nil or not PlayerResource:IsValidPlayerID(playerId) then return false, 0, 0 end
+	if not Validation.PlayerID(playerId) then return false, 0, 0 end
 	goldAmount = Validation.Amount(goldAmount)
 	if not goldAmount then return false, 0 end
 	if goldAmount < self.GOLD_TO_LUMBER_RATE then
@@ -166,7 +166,7 @@ end
 
 function EconomyManager:ConvertLumberToGold(playerId, lumberAmount)
 	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false, 0 end
-	if playerId == nil or not PlayerResource:IsValidPlayerID(playerId) then return false, 0 end
+	if not Validation.PlayerID(playerId) then return false, 0 end
 	lumberAmount = Validation.Amount(lumberAmount)
 	if not lumberAmount then return false, 0 end
 	if lumberAmount < 1 then return false, 0 end
@@ -193,7 +193,7 @@ end
 function EconomyManager:TransferGold(senderId, recipientId, amount)
 	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
 	if senderId == nil or recipientId == nil or senderId == recipientId then return false end
-	if not PlayerResource:IsValidPlayerID(senderId) or not PlayerResource:IsValidPlayerID(recipientId) then return false end
+	if not Validation.PlayerID(senderId) or not Validation.PlayerID(recipientId) then return false end
 
 	-- Must be on the same team
 	if PlayerResource:GetTeam(senderId) ~= PlayerResource:GetTeam(recipientId) then
@@ -227,7 +227,7 @@ end
 function EconomyManager:TransferLumber(senderId, recipientId, amount)
 	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
 	if senderId == nil or recipientId == nil or senderId == recipientId then return false end
-	if not PlayerResource:IsValidPlayerID(senderId) or not PlayerResource:IsValidPlayerID(recipientId) then return false end
+	if not Validation.PlayerID(senderId) or not Validation.PlayerID(recipientId) then return false end
 
 	-- Must be on the same team
 	if PlayerResource:GetTeam(senderId) ~= PlayerResource:GetTeam(recipientId) then
@@ -298,7 +298,7 @@ end
 
 function EconomyManager:PurchaseTome(playerId, tomeType)
 	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
-	if playerId == nil or not PlayerResource:IsValidPlayerID(playerId) then return false end
+	if not Validation.PlayerID(playerId) then return false end
 	if tomeType ~= "str" and tomeType ~= "agi" and tomeType ~= "int" then return false end
 
 	local hero = PlayerResource:GetSelectedHeroEntity(playerId)

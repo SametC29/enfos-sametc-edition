@@ -200,7 +200,7 @@ function AscendedShop:CanUpgrade(playerId, ascendedId)
 	if not entry then return false, "unknown_item" end
 	if not entry.available then return false, "not_available" end
 
-	if type(playerId)~="number" or not PlayerResource:IsValidPlayerID(playerId) then
+	if not Validation.PlayerID(playerId) then
 		return false, "invalid_player"
 	end
 
@@ -325,6 +325,7 @@ end
 --------------------------------------------------------------------------------
 function AscendedShop:Sellback(playerId, item)
 	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false, 0, 0 end
+	if not Validation.PlayerID(playerId) then return false, 0, 0 end
 	if not item or item:IsNull() then return false, 0, 0 end
 	if item.enfosAscendedSaleResolved then return false, 0, 0 end
 	local itemName = item:GetAbilityName()
@@ -390,6 +391,7 @@ function AscendedShop:RegisterEventHandlers()
 
 	CustomGameEventManager:RegisterListener("enfos_sell_ascended_item", function(_, event)
 		local playerId = event.PlayerID
+		if not Validation.PlayerID(playerId) then return end
 		local slot = tonumber(event.slot)
 		if not slot or slot~=math.floor(slot) or slot<0 or slot>14 then return end
 		local hero = PlayerResource:GetSelectedHeroEntity(playerId)

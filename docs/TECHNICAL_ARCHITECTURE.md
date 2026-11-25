@@ -297,6 +297,17 @@ normal pregame availability and resume without service reset. Internal reward
 mutations and read-only quotes/catalog remain separate from player requests.
 See whole-code audit A014; native UI/order timing still needs owner Dota proof.
 
+Economy player-ID boundary (2026-11-25): `Validation.PlayerID` accepts only
+numeric, nonnegative integral IDs below the same `DOTA_MAX_TEAM_PLAYERS` bound
+used to initialize match ledgers, then asks native `IsValidPlayerID`. This
+short-circuits malformed/nonfinite/large values before native int APIs and
+does not coerce numeric strings into another ledger key. Conversion, transfers,
+Tomes and Ascended eligibility/sellback share it. The registered Ascended sell
+callback checks before its early hero lookup as well. It is a shape/slot/native
+validity predicate, not a replacement for team, owner, connection, phase, funds
+or item checks. Other request systems still require their own boundary review;
+see whole-code audit A033 and the pending owner native-input verification.
+
 ## 6. RNG
 
 Use match-seeded RNG when feasible for:
