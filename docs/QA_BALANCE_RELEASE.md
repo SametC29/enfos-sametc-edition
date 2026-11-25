@@ -156,6 +156,12 @@ opposite-arena exclusion, both defending sides and HP-relative reflect caps.
 Actual aura application, movement/damage effects, stacking/dispel/expiry and
 native Boss interactions remain owner Dota checks; name coverage is not12 kits
 of combat acceptance.
+
+Spellbringer summon registry: `tools/tests/spellbringer_summon_cleanup.test.mjs`
+covers512 repeated support casts per team without hostile-query spells, idle
+thinker cleanup, deleted-handle short-circuit, retained living actors, untouched
+scheduled pending deaths and pause/query behavior. This is registry lifecycle
+evidence, not a native entity soak test or measured frame-time improvement.
 Per hero/build measure:
 - single-target DPS,
 - AoE clear,

@@ -81,6 +81,14 @@ The existing FRIENDLY engine-team filter and matching `defendingTeam` predicate
 still isolate the defended arena and exclude player heroes/untagged neutrals.
 This changes classification coverage, not buff magnitude or a native Boss kit.
 
+Spellbringer registry lifetime (2026-11-25): one `PruneSummons` predicate drops
+dead/deleted handles from the service's own two team maps on registration,
+hostile lookup and the existing live half-second thinker. It never scans or
+changes WaveManager's scheduled-hostile/pending-death registry and never kills
+or deletes units. Native timed-life modifiers still own actor expiry; live
+summons have no new population cap. This prevents historical-handle growth even
+when players use only support/surge spells and never request an area lookup.
+
 `EconomyService`
 - Gold share,
 - killer bonus,

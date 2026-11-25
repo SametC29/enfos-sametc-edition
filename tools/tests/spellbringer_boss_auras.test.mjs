@@ -25,6 +25,7 @@ local spawned,damage={},{}
 function CreateUnitByName(name,pos,_,_,_,team)
  local index=#spawned+1;local unit={name=name,team=team,modifiers={}}
  function unit:IsNull()return false end
+ function unit:IsAlive()return true end
  function unit:GetTeamNumber()return self.team end
  function unit:entindex()return index end
  function unit:SetMinimumGoldBounty(n)assert(n==0)end

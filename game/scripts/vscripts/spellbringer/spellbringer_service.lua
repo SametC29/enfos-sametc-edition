@@ -313,6 +313,9 @@ function SpellbringerService:OnThink(dt)
 	if GameRules and GameRules.IsGamePaused and GameRules:IsGamePaused() then
 		return self.THINK_INTERVAL
 	end
+	-- Sweep only this service's temporary handles, never scheduled hostiles.
+	self:PruneSummons(2)
+	self:PruneSummons(3)
 	-- Active participation can change after every player has been registered.
 	self:UpdateNormalization()
 
@@ -739,6 +742,16 @@ end
 --------------------------------------------------------------------------------
 -- Helpers
 --------------------------------------------------------------------------------
+function SpellbringerService:PruneSummons(defendingTeam)
+	local summons = self.summons and self.summons[defendingTeam]
+	if summons then
+		for id, unit in pairs(summons) do
+			if not unit or unit:IsNull() or not unit:IsAlive() then summons[id] = nil end
+		end
+	end
+	return summons
+end
+
 function SpellbringerService:RegisterSummon(unit, defendingTeam)
 	if not unit or unit:IsNull() then return false end
 	unit.defendingTeam = defendingTeam
@@ -746,6 +759,7 @@ function SpellbringerService:RegisterSummon(unit, defendingTeam)
 	unit.enfosNoReward = true
 	self.summons = self.summons or { [2] = {}, [3] = {} }
 	self.summons[defendingTeam] = self.summons[defendingTeam] or {}
+	self:PruneSummons(defendingTeam)
 	self.summons[defendingTeam][unit:entindex()] = unit
 	return true
 end
@@ -770,12 +784,9 @@ function SpellbringerService:GetActiveHostiles(defendingTeam, center, radius)
 
 	local active = self.waveManager and self.waveManager.activeCreeps and self.waveManager.activeCreeps[defendingTeam]
 	if active then for _, unit in pairs(active) do consider(unit) end end
-	local summons = self.summons and self.summons[defendingTeam]
+	local summons = self:PruneSummons(defendingTeam)
 	if summons then
-		for id, unit in pairs(summons) do
-			if not unit or unit:IsNull() or not unit:IsAlive() then summons[id] = nil
-			else consider(unit) end
-		end
+		for _, unit in pairs(summons) do consider(unit) end
 	end
 
 	if active == nil and FindUnitsInRadius then

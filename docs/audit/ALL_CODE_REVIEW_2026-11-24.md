@@ -39,7 +39,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 request lifecycle, A018 native Gold reason and A023 temporarily disconnected Boss-reward participation repaired | Broader transaction/reentrancy/listener lifetime and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
-| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization and A027 native Boss aura classification repaired | True-unequal aggregate balance, summon/count decisions, remaining8-effect/native cleanup and owner runtime |
+| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura classification and A028 temporary registry cleanup repaired | True-unequal aggregate balance, summon/count decisions, remaining8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
@@ -1742,3 +1742,52 @@ other arena/player exclusions, dispel/reapplication, expiry/cleanup and VConsole
 Buffing Bosses changes realized difficulty where the old mask silently omitted
 them; the preserved authored numbers are not a new runtime balance certificate.
 No Dota control, Workshop/live promotion or remote push performed.
+
+## A028 — P2: temporary Spellbringer registry retains expired history
+
+**Pre-change scope/classification.** TUNE registry lifetime only; authored casts,
+spawn counts, native timed-life modifiers, rewards and all live entities stay
+unchanged. War Standard/Thorn Idol/Rift Surge add handles to `self.summons`, but
+only GetActiveHostiles removes dead/invalid handles. Repeated support/surge casts
+without Arcane Barrier/Displacement/Purification queries can retain the whole
+expired history; later queries pay for that history. Reuse the existing validity
+predicate, prune tracked summons on registration and the existing live thinker,
+and keep scheduled hostile/death registrations outside this cleanup.
+
+**Research/reproduction.** Existing GetActiveHostiles already uses IsNull before
+IsAlive to discard expired entries; MCP's current CEntityInstance:IsNull and
+CBaseEntity/CDOTA_BaseNPC:IsAlive signatures confirm the same validity contract.
+The [generated server API](https://docs.moddota.com/lua_server/) corroborates
+alive queries. No new native API or external implementation/assets are imported.
+Four new cases exercise actual CastSpell/support creation/registration and the
+registered thinker. Three fail before repair (growth, idle cleanup, preserving
+live/scheduled state while removing expired entries); query/pause control passes:
+`%TEMP%/enfos-spellbringer-summon-cleanup-before-2026-11-25.log`.
+
+**Repair.** Extract the existing dead/deleted predicate into `PruneSummons` and
+reuse it on registration, GetActiveHostiles and the existing live thinker after
+pause/terminal guards. Only the Spellbringer tracked maps are scanned. No new
+timer/global unit scan, live-unit deletion, kill call, population cap, effect
+expiry change or reward-registration cleanup. Registration bounds retained
+history even between thinker calls; the thinker also cleans the final expired
+entries when no later spell/area query occurs. A native NPC fixture now supplies
+its existing IsAlive method; no production guard is weakened for a mock.
+
+**Source verification.** Thirty-three focused registry/aura/lifecycle/Boon cases
+pass: `%TEMP%/enfos-spellbringer-summon-cleanup-after-2026-11-25.log`. After512
+actual support-call paths per team with explicit simulated expiry/cooldown
+windows and no area queries, at most the most recently expired handle remains
+until the next cleanup. Idle thinker removes dead/deleted entries; IsAlive is
+never queried on a deleted handle. Living support units remain registered and
+authored pending-death reward state is unchanged. No native ForceKill/UTIL_Remove
+is called by cleanup. These are source lifecycle boundaries, not actual512-cast
+Dota combat or frame-time measurements. Final full `npm run check` exits0/zero
+failed checks: `%TEMP%/enfos-all-code-audit-2026-11-25-spellbringer-summon-cleanup.log`.
+
+**Owner runtime pending.** Repeatedly cast War Standard, Thorn Idol and Rift Surge
+across their actual cooldowns, let sources die/expire, and inspect registry/native
+entity counts, frame time, modifier/particle cleanup and VConsole without using
+other area spells. Confirm live summons and scheduled waves remain unchanged.
+Native actor lifetime, full8 ability acceptance and broader performance are still
+OPEN. Contributor contents remain preserved; no hero/asset/localization change,
+live promotion, Workshop upload, remote push or Dota control.
