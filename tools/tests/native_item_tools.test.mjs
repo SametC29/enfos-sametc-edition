@@ -107,6 +107,42 @@ test('a late missing native locale name aborts before any output write',t=>{
   assert.deepEqual(f.hashes(),before);
 });
 
+function allAttributesFixture(t) {
+  const f=fixture(t),file=path.join(f.root,'bundle.json');
+  const bundle=JSON.parse(fs.readFileSync(file,'utf8'));
+  bundle['scripts/npc/items.txt']=bundle['scripts/npc/items.txt'].replaceAll('"bonus_damage" "10"','"bonus_all_stats" "10"');
+  fs.writeFileSync(file,JSON.stringify(bundle));
+  return f;
+}
+
+for(const missing of ['turkish','schinese']) test(`missing ${missing} stat label rejects generation before any output writes`,t=>{
+  const f=allAttributesFixture(t);
+  for(const lang of ['turkish','english','russian','schinese'].filter(x=>x!==missing)) {
+    const file=path.join(f.root,`localization/${lang}.json`),data=JSON.parse(fs.readFileSync(file));
+    data.Tokens.enfos_stat_all_stats='translated';fs.writeFileSync(file,JSON.stringify(data));
+  }
+  const ready=f.hashes();
+  const result=f.run('generate_ascended_native.mjs');
+  assert.notEqual(result.status,0,'Raw native fields must not become player-facing card labels');
+  assert.ok(result.stderr.includes(`Missing translated Ascended stat label ${missing}/enfos_stat_all_stats`),result.stderr);
+  assert.deepEqual(f.hashes(),ready);
+});
+
+test('generated all-attribute cards use each locale label and preserve native20% values',t=>{
+  const f=allAttributesFixture(t);
+  const labels={turkish:'tüm özellikler',english:'all attributes',russian:'все атрибуты',schinese:'全属性'};
+  for(const [lang,label] of Object.entries(labels)) {
+    const file=path.join(f.root,`localization/${lang}.json`),data=JSON.parse(fs.readFileSync(file));
+    data.Tokens.enfos_stat_all_stats=label;fs.writeFileSync(file,JSON.stringify(data));
+  }
+  const result=f.run('generate_ascended_native.mjs');assert.equal(result.status,0,result.stderr);
+  for(const [lang,label] of Object.entries(labels)) {
+    const {Tokens}=JSON.parse(f.read(`localization/${lang}.json`));
+    for(const {id} of f.entries) assert.equal(Tokens['enfos_ascended_card_'+id],label+': 10 → 12');
+    assert.equal(Tokens.keep,'sentinel');
+  }
+});
+
 test('ambiguous selected native data fails explicitly without writing any files',t=>{
   const f=fixture(t,{duplicateSelected:true}),before=f.hashes();
   const result=f.run('generate_ascended_native.mjs');

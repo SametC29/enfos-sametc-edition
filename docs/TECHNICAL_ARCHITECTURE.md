@@ -171,6 +171,13 @@ a multi-file filesystem transaction on I/O failure. New generation snapshots
 use schema2 with installed source hash/build. Existing runtime content is not
 silently refreshed by the checks or by this tooling repair.
 
+Ascended card stat labels (2026-11-25): every boosted native field requires a
+nonempty translated `enfos_stat_*` label in each of the four locale sources.
+The generator rejects missing labels before writing any output, including a
+failure in the last locale; it must not expose internal KV field names as UI
+fallback text. Card text is still generated and consumed by the existing shop
+localization path, without a second client formatter or runtime catalog rewrite.
+
 ## 3. Stable data definitions
 
 Prefer structured definitions for:

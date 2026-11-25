@@ -247,6 +247,11 @@ After major Dota update verify:
   value32 and its existing20% derivative38.4 change. Run both real native tools
   with `--check` after patches; the generic mock/check suite alone does not prove
   installed-data freshness. The6993 report remains historical evidence.
+  Card labels must use translated stat names. Native-tool fixtures cover first/
+  last-locale missing labels with no output writes and successful four-locale
+  all-attribute generation. `tools/tests/ascended_shop.test.mjs` executes the
+  actual shop renderer with authored locale tokens for all three affected cards;
+  this proves assigned text, not Dota layout, fonts or engine localization load.
 - Aghanim,
 - courier,
 - normal shop flow,

@@ -45,7 +45,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
-| Panorama, input, HUD and four locales | Boon vote partial review | Every active panel, reconnect, visibility/input and translations |
+| Panorama, input, HUD and four locales | Boon vote partial review; A022 native stat-name leakage in three Ascended cards repaired across four locales | Every active panel, reconnect, visibility/input and broader translation/actual layout review |
 | Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; report call-flow read | Remaining partial/end-state, scoreboard and statistical interpretation boundaries |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired | Remaining tools, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
@@ -1425,7 +1425,7 @@ are the primary source and no external custom-game implementation is imported.
 against production. Exactly one derivative KV value changes: Eye of Deep Winter
 `bonus_all_stats`42 ->38.4. All30 IDs/costs and refund catalog,29 other derivative
 definitions, Blessing/Tomes and recipe semantics remain identical. Four source
-cards and eight generated mirrors show32 ->38.4. Current snapshot/build/recipe
+cards and twelve generated mirrors show32 ->38.4. Current snapshot/build/recipe
 source hashes are refreshed; the old6993 review stays historical. No normal Dota
 item override is introduced.
 
@@ -1448,3 +1448,47 @@ the internal field `bonus_all_stats`: their generator falls back to raw keys
 because `enfos_stat_all_stats` is missing. This is a separate preexisting UI
 localization defect, not caused by Skadi's numerical update; repair it with a
 missing-label generation guard and localized labels rather than hardcoding UI.
+
+## A022 — P3: internal native stat names appear on Ascended cards
+
+**Flow/cause.** The native generator falls back to raw KV names when an
+`enfos_stat_*` label is absent. `enfos_stat_all_stats` is missing in every locale,
+so Sacred Reliquary, Astral Sphere and Eye of Deep Winter cards display
+`bonus_all_stats`. The active `ascended_shop.js:RenderCatalog` assigns the
+generated `enfos_ascended_card_*` token to `CardDesc` through `$.Localize`.
+This is player-facing text, not an unused audit label. The current shop CSS uses
+a112px scrollable description area; actual locale layout is still unobserved.
+
+**Evidence/reproduction.** The deterministic generator/native-stat source from
+A021 and actual current four-locale JSON establish the defect without guessing
+native mechanics. MCP Panorama API corroborates `DollarStatic.Localize(token,
+parent?): string`; no client formatter/API change or external code is needed.
+Three regressions fail before repair: actual shop renderer with real locale
+tokens, and generation with first/last locale missing the stat label. A fourth
+new success case confirms per-locale labels with unchanged20% numerical values.
+Log: `%TEMP%/enfos-ascended-stat-label-before-2026-11-25.log` (14cases,11pass/3fail).
+
+**Repair.** Add one all-attribute label per language: TR `tüm özellikler`, EN
+`all attributes`, RU `все атрибуты`, zh-CN `全属性`. Regenerate exactly three cards
+per locale and twelve source/game localization mirrors. Remove the raw-key
+fallback: every selected boosted field now needs a nonempty translated label;
+missing first/last-locale labels reject generation before any output write.
+No hardcoded shop strings, extra runtime formatter, panel/script/style change,
+native item definition, stat amount, cost, shop availability or refund change.
+
+**Source verification.** Fourteen focused generator/UI cases now pass:
+`%TEMP%/enfos-ascended-stat-label-after-2026-11-25.log`. The VM executes the actual
+shop renderer and reads authored tokens for all three cards in all four locales;
+first/last-locale failure fixtures verify all output hashes stay unchanged.
+Native generation and recipe `--check` both exit0 with no drift. Full
+`npm run check` exits0/zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-stat-labels.log`.
+Diff review confirms exactly one new stat token and three card text changes per
+locale; gameplay KV, Shop source, native snapshot/recipe report remain unchanged.
+Contributor contents match the original inventory after reversing only A019's
+three independent fixture hunks. No publication, remote push or Dota control.
+
+**Owner runtime pending.** Cold-load each locale, open the three cards and
+inspect actual localization loading, Unicode fonts, wrapping/scrolling, tooltip
+and button readability. VM-assigned text is not rendered Panorama acceptance.
+Broader localization, UI reconnect and the whole-code audit remain OPEN.

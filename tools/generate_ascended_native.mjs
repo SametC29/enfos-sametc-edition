@@ -76,8 +76,12 @@ for(const lang of Object.keys(suffixes)){
     data.Tokens[out+'_Description']=desc+'<br><br>'+suffixes[lang];
     data.Tokens[out+'_SummaryDescription']=data.Tokens[out+'_Description'];
     const record=audit.find(x=>x.id===id);
-    data.Tokens['enfos_ascended_card_'+id]=Object.entries(record.changes).map(([key,v])=>
-      (data.Tokens['enfos_stat_'+key.replace(/^bonus_/,'')] || key)+': '+v.base+' → '+v.ascended).join(' · ');
+    data.Tokens['enfos_ascended_card_'+id]=Object.entries(record.changes).map(([key,v])=>{
+      const labelKey='enfos_stat_'+key.replace(/^bonus_/,'');
+      const label=data.Tokens[labelKey];
+      if(typeof label!=='string'||!label.trim()) throw Error(`Missing translated Ascended stat label ${lang}/${labelKey} (${id})`);
+      return label+': '+v.base+' → '+v.ascended;
+    }).join(' · ');
   }
   data.Tokens.enfos_ascended_card_item_ascended_aghanims_blessing=data.Tokens.DOTA_Tooltip_Ability_item_ascended_aghanims_blessing_Description;
   outputs.set(file,JSON.stringify(data,null,2)+'\n');
