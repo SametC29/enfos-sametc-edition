@@ -36,7 +36,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; partial Life/leak reading | Required Endless implementation/tuning, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
-| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035/A036 inventory all27 and implement five missing native stat effects | Eleven newly found definition-only effects still open, plus Mastery's earlier decision; Second Wind conflict pending; tally/input review and owner runtime |
+| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A037 inventory all27 and implement seven missing stat/restoration effects | Nine newly found definition-only effects still open, plus Mastery's earlier decision; Second Wind conflict pending; tally/input review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards and A033 player-ID boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
@@ -2417,3 +2417,74 @@ reconnect on the four representative pilots. Source mocks do not simulate these
 native semantics or certify56 hero kits. No new visible asset/FX/sound or locale
 value is needed for these existing passive promises. No Dota control, remote
 push, Workshop/live publication or completion claim for the broader P1 gap.
+
+## A037 — P1 continuation: Vitality and Field Medicine have no health properties
+
+**Baseline/reproduction.** The effect inventory marks both definitions as
+unconsumed. Existing promises specify250maximum HP and20%healing/HP-regeneration
+effectiveness per stack, each capped at3. Before repair, the actual grant stores
+ranks but the shared modifier supplies no such native component. Three added
+cases fail while the preceding11 stat controls pass:
+`%TEMP%/enfos-boon-health-before-2026-11-25.log`. Existing resources and skill
+state are retained; there is no invented combat/healing simulation in this proof.
+
+**Scope/native research.** Bind Vitality to the native flat health-bonus property.
+Operationalize the team-restoration promise on its buffed hero beneficiaries:
+Field Medicine contributes received-heal amplification and HP-regeneration
+amplification, without also adding an outgoing caster coefficient. The four-
+language description now explicitly says allied heroes' healing received and
+regeneration; its20%/three-stack numbers are unchanged. This is a match-owned
+passive modifier, not an individual hero ability rewrite. Dazzle's dossier/
+instructions and existing received-healing modifier provide contextual reference;
+no Dazzle/Mars skill, ability identifier, kit decision or resource is modified.
+
+MCP confirms the exact health/received-heal/regen property names and callbacks;
+the installed6996 server DLL contains all three property symbols (same native
+binary hash as A036). Existing hero-power and Dazzle/Mars modifiers use those
+native interfaces. MCP documents `Heal(amount,inflictor)` and reference-only
+lookup locates Oracle Rain of Destiny's received-heal callback in World of Dota.
+No implementation/assets imported; the current primary API declarations cited
+in A035 remain the interface reference. Symbol/property discovery does not
+establish exact native healing, HP-deficit or stacking behavior; those require
+owner engine verification. No arbitrary direct HP fill or manual healing formula.
+
+**Implementation.** Add three explicit native-property adapters for two Boons
+to the same data-driven registry and persistent selected-hero modifier. All
+numeric values/rank caps still come from existing definitions. The established
+acquisition/reset/spawn ownership gates, one-modifier lifetime, eight-field
+server/client cache and idempotent comparison apply without another manager,
+thinker or entity scan. The Field Medicine definition maps to two distinct
+native channels; acquisition still invokes one team refresh. Direct `Heal`,
+`SetHealth`, `SetMana`, attribute/point or inventory writes are not added.
+Native maximum/current-HP adjustment remains the engine's responsibility.
+Advance the snapshotted effect version to `boon-hero-effects-2026-11-25-3`.
+Generate all12 locale mirrors after clarifying the existing description key.
+
+**Source verification.** The expanded stat suite now has14 cases. New cases
+check Vitality's250/500/750 property, no source-level refill across16 identical
+refreshes or an unrelated Quickening acquisition, Field Medicine's20/40/60
+target-heal/regen coefficients with no additional outgoing property, fourth-rank
+rejection, same/opposing-team behavior, reset, a late selected Dazzle handle and
+authoritative client fields. They assert no explicit resource/point writes; the
+native boundary is mocked and no real max HP/heal result is claimed.
+Together with existing lifecycle/vote/economy/bonus/spawn-failure coverage,
+57 tests pass: `%TEMP%/enfos-boon-health-after-2026-11-25.log`.
+Generated localization is synchronized. Resource validation exits0:
+`%TEMP%/enfos-model-check-2026-11-25-boon-health.log`.
+Final full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-boon-health.log`. All seven protected
+contributor sentinels match with A019's documented normalization. Each of the
+four authored locales/twelve generated mirrors changes only the one clarified
+Field Medicine description. No Panorama layout/script/style compilation is
+needed; modifier declaration changes require owner full reload.
+
+**Owner runtime / remaining scope.** After full reload, verify actual max/current
+HP on full-health, wounded and dead heroes; no free refill from repeated spawn
+or unrelated Boon refresh; item/hero coexistence; native heal/regen results and
+their engine stacking/caps; death/reconnect/client visibility and all exclusions.
+Do not equate component coefficients with measured final healing. Individual
+custom ability routes that directly set HP versus native healing remain part
+of the hero audit; they are not silently reclassified by this modifier.
+Nine newly discovered effects remain absent, plus Mastery separately pending;
+Second Wind's owner question is unchanged. No new asset, VFX/SFX, hero KV, native
+revival change, Dota control, remote push or Workshop/live publication.

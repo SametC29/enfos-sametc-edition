@@ -11,6 +11,8 @@ function IsServer() return server end
 LUA_MODIFIER_MOTION_NONE=0;MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT=33
 MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS=76;MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS=84
 MODIFIER_PROPERTY_STATUS_RESISTANCE_STACKING=69;MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT=16
+MODIFIER_PROPERTY_HEALTH_BONUS=95;MODIFIER_PROPERTY_HEAL_AMPLIFY_PERCENTAGE_TARGET=51
+MODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE=52;MODIFIER_PROPERTY_HEAL_AMPLIFY_PERCENTAGE_SOURCE=50
 local links={}
 function LinkLuaModifier(name,path) links[name]=path end
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
@@ -195,4 +197,54 @@ assert(client:GetModifierMagicalResistanceBonus()==30 and client:GetModifierStat
 assert(client:GetModifierMoveSpeedBonus_Constant()==60)
 server=true;B:Init()
 assert(not restored:FindModifierByName(NAME) and removals==4)
+`));
+
+test('Vitality contributes 250/500/750 maximum-health bonus without explicit healing or duplicate spawn grants', () => lua(`
+for rank=1,3 do
+ assert(B:ApplyBoon(2,'vitality',rank*5))
+ for id=0,3 do
+  local m=selected[id]:FindModifierByName(NAME)
+  assert(m and m.GetModifierHealthBonus and m:GetModifierHealthBonus()==250*rank,'Vitality native health property is missing')
+  assert(selected[id].health==77 and selected[id].mana==44 and selected[id].points==4,'no manual heal/resource/point write')
+ end
+end
+assert(not B:ApplyBoon(2,'vitality',20) and not selected[4]:FindModifierByName(NAME))
+local m=selected[0]:FindModifierByName(NAME);local previous=refreshes
+for n=1,16 do assert(not B:RefreshHero(selected[0])) end
+assert(refreshes==previous and m:GetModifierHealthBonus()==750)
+assert(B:ApplyBoon(2,'quickening',25))
+assert(m:GetModifierHealthBonus()==750 and m:GetModifierAttackSpeedBonus_Constant()==25)
+B:Init();assert(not selected[0]:FindModifierByName(NAME))
+`));
+
+test('Field Medicine supplies one native incoming-heal coefficient and one regeneration coefficient at each rank', () => lua(`
+for rank=1,3 do
+ assert(B:ApplyBoon(2,'field_medicine',rank*5))
+ for id=0,3 do
+  local m=selected[id]:FindModifierByName(NAME)
+  assert(m and m.GetModifierHealAmplify_PercentageTarget,'Field Medicine needs a native incoming-heal property')
+  assert(m:GetModifierHealAmplify_PercentageTarget()==20*rank)
+  assert(m:GetModifierHPRegenAmplify_Percentage()==20*rank)
+  local declared={};for _,property in ipairs(m:DeclareFunctions()) do declared[property]=true end
+  assert(declared[51] and declared[52] and not declared[50],'no additional outgoing coefficient')
+  assert(selected[id].health==77 and selected[id].mana==44 and selected[id].points==4)
+ end
+end
+assert(additions==4 and refreshes==8 and not B:ApplyBoon(2,'field_medicine',20))
+assert(not selected[4]:FindModifierByName(NAME))
+B:Init();assert(removals==4)
+`));
+
+test('health and restoration fields coexist, restore late selected heroes and reach client properties', () => lua(`
+assert(B:ApplyBoon(2,'vitality',5));assert(B:ApplyBoon(2,'field_medicine',10))
+local h=hero(0,'npc_dota_hero_dazzle');selected[0]=h
+assert(B:RefreshHero(h));local m=h:FindModifierByName(NAME)
+assert(m:GetModifierHealthBonus()==250 and m:GetModifierHealAmplify_PercentageTarget()==20 and m:GetModifierHPRegenAmplify_Percentage()==20)
+server=false
+local client=setmetatable({},modifier_enfos_team_boons);client:OnCreated({health=999,heal_amp=999,regen_amp=999})
+assert(client:GetModifierHealthBonus()==0 and client:GetModifierHealAmplify_PercentageTarget()==0)
+client:HandleCustomTransmitterData(m:AddCustomTransmitterData())
+assert(client:GetModifierHealthBonus()==250 and client:GetModifierHealAmplify_PercentageTarget()==20 and client:GetModifierHPRegenAmplify_Percentage()==20)
+server=true
+assert(h.health==77 and h.mana==44 and h.points==4)
 `));

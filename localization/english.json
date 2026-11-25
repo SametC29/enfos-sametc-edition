@@ -1687,7 +1687,7 @@
     "enfos_boon_efficient_invocation_desc": "Reduces the mana cost of all Spellbringer abilities by 10 per stack (up to 3 stacks).",
     "enfos_boon_reinforcement_mastery_desc": "The Future Reinforcements spell summons +2 additional defenders to protect the lane (unique).",
     "enfos_boon_swift_response_desc": "Grants all allied heroes +30 movement speed per stack (up to 3 stacks).",
-    "enfos_boon_field_medicine_desc": "Increases the team’s healing and health regeneration effectiveness by 20% per stack (up to 3 stacks).",
+    "enfos_boon_field_medicine_desc": "Increases allied heroes’ healing received and health regeneration by 20% per stack (up to 3 stacks).",
     "enfos_boon_blood_pact_desc": "Grants the team +30% PvE damage, but reduces maximum health by 20% (risk/reward pact).",
     "enfos_boon_greed_pact_desc": "Increases gold earned by 35%, but raises incoming wave creatures’ health by 25% (risk/reward pact).",
     "enfos_boon_arcane_pact_desc": "Increases Spellbringer mana regeneration by +4.0 per second, but reduces its maximum mana by 50 (risk/reward pact).",

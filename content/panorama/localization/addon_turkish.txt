@@ -3348,7 +3348,7 @@
 		"enfos_boon_execution_training" "İnfaz Talimi"
 		"enfos_boon_execution_training_desc" "Canı %35'in altına inen normal dalga yaratıklarına kademe başına %30 ilave hasar verir (Azami 3 kademe)."
 		"enfos_boon_field_medicine" "Saha Tıbbı"
-		"enfos_boon_field_medicine_desc" "Takımın tüm iyileştirme ve can yenilenme verimliliğini kademe başına %20 artırır (Azami 3 kademe)."
+		"enfos_boon_field_medicine_desc" "Dost kahramanların aldığı iyileştirmeleri ve can yenilenmesini kademe başına %20 artırır (Azami 3 kademe)."
 		"enfos_boon_greed_pact" "Açgözlülük Paktı"
 		"enfos_boon_greed_pact_desc" "Kazanılan altını %35 artırır, ancak gelen dalga yaratıklarının canını %25 yükseltir (Risk / Ödül Paktı)."
 		"enfos_boon_mana_spring" "Mana Pınarı"

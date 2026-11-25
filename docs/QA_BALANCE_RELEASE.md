@@ -163,6 +163,16 @@ not a combat/stacking/cap simulation. After a full reload, owner Dota verifies
 actual totals, damage/disable duration, movement and item/hero interaction on
 the four pilots. No stat formulas or native caps are overridden; see A036.
 
+Health/restoration additions in the same suite verify250/500/750 Vitality
+property values and20/40/60 received-heal/HP-regen coefficients, rank caps,
+opponent isolation, repeated/combined refresh, reset, late-hero restoration and
+client data. No test models native final max/current HP or multiplies healing
+into a pretend engine result. Owner Dota must test wounded/full/dead heroes,
+repeat spawn/unrelated stat refresh without a refill, real native heal/regen
+sources, item/ability stacking and caps. Field Medicine has no added outgoing
+source coefficient; ordinary native healing behavior remains authoritative.
+Fully reload the expanded modifier declarations; see A037.
+
 ## 6. Combat benchmarks
 
 Spellbringer terminal regression: `tools/tests/spellbringer_lifecycle.test.mjs`

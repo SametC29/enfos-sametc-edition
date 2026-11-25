@@ -5,4 +5,7 @@ return {
     {boon = "arcane_protection", key = "magic_resistance", property = MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS},
     {boon = "resilience", key = "status_resistance", property = MODIFIER_PROPERTY_STATUS_RESISTANCE_STACKING},
     {boon = "swift_response", key = "move_speed", property = MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT},
+    {boon = "vitality", key = "health", property = MODIFIER_PROPERTY_HEALTH_BONUS},
+    {boon = "field_medicine", key = "heal_amp", property = MODIFIER_PROPERTY_HEAL_AMPLIFY_PERCENTAGE_TARGET},
+    {boon = "field_medicine", key = "regen_amp", property = MODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE},
 }

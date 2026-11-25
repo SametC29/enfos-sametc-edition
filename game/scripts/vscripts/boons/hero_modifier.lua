@@ -1,5 +1,5 @@
 -- Match-owned team bonuses coexist with hero abilities/items; the native engine
--- owns property stacking and caps. No resource grant, particle or thinker.
+-- owns property stacking and caps. No direct HP/Mana grant, particle or thinker.
 modifier_enfos_team_boons = class({})
 local M = modifier_enfos_team_boons
 local Stats = require("boons/hero_effects")
@@ -37,3 +37,6 @@ function M:GetModifierPhysicalArmorBonus() return self:Value("armor") end
 function M:GetModifierMagicalResistanceBonus() return self:Value("magic_resistance") end
 function M:GetModifierStatusResistanceStacking() return self:Value("status_resistance") end
 function M:GetModifierMoveSpeedBonus_Constant() return self:Value("move_speed") end
+function M:GetModifierHealthBonus() return self:Value("health") end
+function M:GetModifierHealAmplify_PercentageTarget() return self:Value("heal_amp") end
+function M:GetModifierHPRegenAmplify_Percentage() return self:Value("regen_amp") end

@@ -20,7 +20,7 @@ BoonManager.VOTE_DURATION = 10.0 -- 10 seconds voting window
 BoonManager.DEFAULT_MAX_STACKS = 3
 BoonManager.ECONOMY_EFFECTS_VERSION = "boon-economy-2026-11-24-2"
 BoonManager.SPELLBRINGER_EFFECTS_VERSION = "spellbringer-boons-2026-11-24-1"
-BoonManager.HERO_EFFECTS_VERSION = "boon-hero-effects-2026-11-25-2"
+BoonManager.HERO_EFFECTS_VERSION = "boon-hero-effects-2026-11-25-3"
 
 -- Registry of 24 Authored Boons + 3 Pacts (docs/GAME_DESIGN_MASTER.md § 24)
 BoonManager.DEFINITIONS = {

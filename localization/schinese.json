@@ -1627,7 +1627,7 @@
     "enfos_boon_efficient_invocation_desc": "每层使Spellbringer所有技能的法力消耗降低10（最多3层）。",
     "enfos_boon_reinforcement_mastery_desc": "“未来援军”技能额外召唤2名守卫防守兵线（唯一）。",
     "enfos_boon_swift_response_desc": "每层为所有友方英雄提供+30移动速度（最多3层）。",
-    "enfos_boon_field_medicine_desc": "每层使队伍的治疗和生命恢复效果提高20%（最多3层）。",
+    "enfos_boon_field_medicine_desc": "每层使友方英雄受到的治疗和生命恢复效果提高20%（最多3层）。",
     "enfos_boon_blood_pact_desc": "使全队PvE伤害提高30%，但最大生命值降低20%（风险／收益契约）。",
     "enfos_boon_greed_pact_desc": "金币获取提高35%，但后续波次生物的生命值提高25%（风险／收益契约）。",
     "enfos_boon_arcane_pact_desc": "Spellbringer每秒法力恢复提高4.0，但最大法力值降低50（风险／收益契约）。",

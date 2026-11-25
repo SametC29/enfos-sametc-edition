@@ -3352,7 +3352,7 @@
 		"enfos_boon_execution_training" "Подготовка к добиванию"
 		"enfos_boon_execution_training_desc" "每层对生命值低于35%的普通波次生物造成的伤害提高30%（最多3层）。"
 		"enfos_boon_field_medicine" "战地医疗"
-		"enfos_boon_field_medicine_desc" "每层使队伍的治疗和生命恢复效果提高20%（最多3层）。"
+		"enfos_boon_field_medicine_desc" "每层使友方英雄受到的治疗和生命恢复效果提高20%（最多3层）。"
 		"enfos_boon_greed_pact" "贪婪契约"
 		"enfos_boon_greed_pact_desc" "金币获取提高35%，但后续波次生物的生命值提高25%（风险／收益契约）。"
 		"enfos_boon_mana_spring" "法力之泉"

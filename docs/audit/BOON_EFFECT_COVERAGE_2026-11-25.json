@@ -7,7 +7,7 @@
   "implementedThisUnit": [
     "quickening"
   ],
-  "remainingNewDefinedOnly": 11,
+  "remainingNewDefinedOnly": 9,
   "separatelyPendingMasteryCount": true,
   "records": [
     {
@@ -67,8 +67,13 @@
       "id": "vitality",
       "category": "defensive",
       "before": "DEFINED_ONLY",
-      "current": "DEFINED_ONLY",
-      "consumers": [],
+      "current": "SOURCE_AND_MOCK_PASS",
+      "consumers": [
+        "game/scripts/vscripts/boons/boon_manager.lua",
+        "game/scripts/vscripts/boons/hero_effects.lua",
+        "game/scripts/vscripts/boons/hero_modifier.lua",
+        "game/scripts/vscripts/enfos_sametc.lua"
+      ],
       "engine": "PENDING"
     },
     {
@@ -203,9 +208,15 @@
       "id": "field_medicine",
       "category": "utility",
       "before": "DEFINED_ONLY",
-      "current": "DEFINED_ONLY",
-      "consumers": [],
-      "engine": "PENDING"
+      "current": "SOURCE_AND_MOCK_PASS",
+      "consumers": [
+        "game/scripts/vscripts/boons/boon_manager.lua",
+        "game/scripts/vscripts/boons/hero_effects.lua",
+        "game/scripts/vscripts/boons/hero_modifier.lua",
+        "game/scripts/vscripts/enfos_sametc.lua"
+      ],
+      "engine": "PENDING",
+      "scope": "Native healing received and HP regeneration amplification on selected allied real player heroes; no additional outgoing-heal coefficient. Native semantics remain pending."
     },
     {
       "id": "mana_spring",
@@ -283,6 +294,16 @@
       ],
       "heroEffectsVersion": "boon-hero-effects-2026-11-25-2",
       "remainingNewDefinedOnly": 11,
+      "engine": "PENDING"
+    },
+    {
+      "audit": "A037",
+      "implemented": [
+        "vitality",
+        "field_medicine"
+      ],
+      "heroEffectsVersion": "boon-hero-effects-2026-11-25-3",
+      "remainingNewDefinedOnly": 9,
       "engine": "PENDING"
     }
   ]

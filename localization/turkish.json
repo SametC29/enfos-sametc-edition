@@ -591,7 +591,7 @@
     "enfos_boon_swift_response": "Çevik Müdahale",
     "enfos_boon_swift_response_desc": "Tüm dost kahramanlara kademe başına +30 hareket hızı sağlar (Azami 3 kademe).",
     "enfos_boon_field_medicine": "Saha Tıbbı",
-    "enfos_boon_field_medicine_desc": "Takımın tüm iyileştirme ve can yenilenme verimliliğini kademe başına %20 artırır (Azami 3 kademe).",
+    "enfos_boon_field_medicine_desc": "Dost kahramanların aldığı iyileştirmeleri ve can yenilenmesini kademe başına %20 artırır (Azami 3 kademe).",
     "enfos_boon_blood_pact": "Kan Paktı",
     "enfos_boon_blood_pact_desc": "Tüm takıma +%30 PvE hasarı sağlar, ancak azami canı %20 azaltır (Risk / Ödül Paktı).",
     "enfos_boon_greed_pact": "Açgözlülük Paktı",
