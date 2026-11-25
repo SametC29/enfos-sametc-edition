@@ -267,6 +267,14 @@ not certify native panel IDs/placement, replication timing or the level/rank
 HUD. Owner Dota checks those separately, including reconnect and Tools hero
 replacement. See whole-code audit A030.
 
+Economy HUD lifecycle: `tools/tests/economy_hud_lifecycle.test.mjs` runs both JS
+mirrors through late team/local-ID availability, joining/leaving teammates,
+team/spectator transitions, renamed players, unchanged/reordered snapshots,
+closed/reopened dialogs and existing balance recovery without a second server
+notification. Retain one timer, unchanged row identity and exact recipient/
+amount for each preset click; refresh must send no mutation request. Actual
+focus/hover, input and network delivery timing remain owner Dota gates. See A031.
+
 ## 12. Accessibility/readability
 Test:
 - common resolutions,

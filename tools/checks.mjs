@@ -445,8 +445,8 @@ check('opening balance regressions',()=>{
  const r=spawnSync(process.execPath,['--test','tools/tests/opening_balance.test.mjs'],{stdio:'inherit'});
  if(r.status!==0) throw new Error('Opening balance regressions failed');
 });
-check('authoritative Enfos passive HUD and stale-tooltip regressions',()=>{
- const r=spawnSync(process.execPath,['--test','tools/tests/passive_hud.test.mjs'],{encoding:'utf8'});
+check('authoritative passive and economy HUD lifecycle regressions',()=>{
+ const r=spawnSync(process.execPath,['--test','tools/tests/passive_hud.test.mjs','tools/tests/economy_hud_lifecycle.test.mjs'],{encoding:'utf8'});
  if(r.status!==0)throw Error(r.stderr||r.stdout);
 });
 check('scoreboard stats regressions',()=>{

@@ -1,6 +1,7 @@
 "use strict";
 
 var g_EconomyPanelOpen = false;
+var g_EconomyTeammateSignature = null;
 
 function EconomyText(token, values) {
 	var text = $.Localize("#" + token);
@@ -13,6 +14,16 @@ function ToggleEconomyPanel() {
 	if (!panel) return;
 	g_EconomyPanelOpen = !g_EconomyPanelOpen;
 	panel.SetHasClass("Hidden", !g_EconomyPanelOpen);
+	if (g_EconomyPanelOpen) {
+		RefreshEconomyState();
+		UpdateTeammateList();
+	}
+}
+
+function RefreshEconomyState() {
+	var localPlayerId = Players.GetLocalPlayer();
+	var data = CustomNetTables.GetTableValue("economy_state", String(localPlayerId));
+	if (data) OnEconomyStateChanged("economy_state", String(localPlayerId), data);
 }
 
 function ConvertGoldToLumber(amount) {
@@ -97,22 +108,32 @@ function OnEconomyStateChanged(table_name, key, data) {
 function UpdateTeammateList() {
 	var container = $("#TeammateList");
 	if (!container) return;
-	container.RemoveAndDeleteChildren();
 
 	var localPlayerId = Players.GetLocalPlayer();
 	var localTeam = Players.GetTeam(localPlayerId);
+	var teammates = [];
+	if (localPlayerId >= 0 && (localTeam === 2 || localTeam === 3)) {
+		var playerIds = (Game.GetPlayerIDsOnTeam(localTeam) || []).slice().sort(function(a, b) { return a - b; });
+		for (var i = 0; i < playerIds.length; ++i) {
+			var pid = playerIds[i];
+			if (pid === localPlayerId) continue;
+			teammates.push({id: pid, name: Players.GetPlayerName(pid) || ($.Localize("#enfos_player") + " " + pid)});
+		}
+	}
+	var signature = JSON.stringify([localPlayerId, localTeam, teammates]);
+	if (signature === g_EconomyTeammateSignature) return;
+	g_EconomyTeammateSignature = signature;
+	container.RemoveAndDeleteChildren();
 
-	var playerIds = Game.GetPlayerIDsOnTeam(localTeam);
-	for (var i = 0; i < playerIds.length; ++i) {
-		var pid = playerIds[i];
-		if (pid === localPlayerId) continue;
+	for (var j = 0; j < teammates.length; ++j) {
+		var pid = teammates[j].id;
 
 		var row = $.CreatePanel("Panel", container, "TeammateRow_" + pid);
 		row.AddClass("TeammateRow");
 
 		var nameLabel = $.CreatePanel("Label", row, "");
 		nameLabel.AddClass("TeammateName");
-		nameLabel.text = Players.GetPlayerName(pid) || ($.Localize("#enfos_player") + " " + pid);
+		nameLabel.text = teammates[j].name;
 
 		// Gold send buttons
 		var goldBtn500 = $.CreatePanel("Button", row, "");
@@ -141,12 +162,14 @@ function UpdateTeammateList() {
 (function() {
 	CustomNetTables.SubscribeNetTableListener("economy_state", OnEconomyStateChanged);
 
-	// Read initial state
-	var localPlayerId = Players.GetLocalPlayer();
-	var initialData = CustomNetTables.GetTableValue("economy_state", localPlayerId.toString());
-	if (initialData) {
-		OnEconomyStateChanged("economy_state", localPlayerId.toString(), initialData);
+	RefreshEconomyState();
+	var lastPlayerId = Players.GetLocalPlayer();
+	function RefreshEconomyUI() {
+		var localPlayerId = Players.GetLocalPlayer();
+		if (g_EconomyPanelOpen || localPlayerId !== lastPlayerId) RefreshEconomyState();
+		lastPlayerId = localPlayerId;
+		if (g_EconomyPanelOpen) UpdateTeammateList();
+		$.Schedule(1.0, RefreshEconomyUI);
 	}
-
-	$.Schedule(1.0, UpdateTeammateList);
+	$.Schedule(1.0, RefreshEconomyUI);
 })();

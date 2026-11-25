@@ -411,6 +411,16 @@ icon and tooltip. This is a presentation binding, not a native Innate flag,
 rank/point grant or ability modification. Actual native HUD placement/visibility
 and owner reconnect acceptance remain pending; see whole-code audit A030.
 
+Economy HUD snapshot lifetime (2026-11-25): opening the existing dialog reads
+the local authoritative balance and current team membership immediately. One
+one-second client callback refreshes balance/recipients while open and restores
+a preexisting balance if the local player ID becomes available late. Closed
+dialogs do not scan teams. A signature of local ID/team and sorted recipient
+IDs/names prevents rebuilding unchanged rows; team/spectator changes retire old
+recipients. Snapshot reads never send an economy request. Existing server
+validation and the restricted bonus-Lumber policy remain authoritative.
+Actual native replication/input timing remains pending; see audit A031.
+
 ## 12. Localization namespaces
 
 Suggested:

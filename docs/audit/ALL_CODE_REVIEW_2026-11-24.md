@@ -45,7 +45,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
-| Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage and A030 stale passive HUD bindings repaired | Remaining panels and full server/client transitions, reconnect, visibility/input and broader translation/actual layout review; native panel acceptance |
+| Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings and A031 stale economy roster/snapshot repaired | Remaining panels and full server/client transitions, custom-amount transfer inputs, remaining currency/Tome localization, visibility/input and actual layout/native acceptance |
 | Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; report call-flow read | Remaining partial/end-state, scoreboard and statistical interpretation boundaries |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired | Remaining tools, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
@@ -1932,3 +1932,75 @@ when there is no matching Enfos hero. Verify the existing free passive rank and
 rank-up HUD independently; VM lookup results do not establish native alias
 replication, layout or C++ acceptance. Broader UI/server transition coverage
 remains open. No Dota control, publication or remote push is performed.
+
+## A031 — P2: economy transfer roster is one-shot and ignores late local identity
+
+**Cause/impact.** The active `economy.xml` loads `economy.js`, whose only
+`UpdateTeammateList` call is a single scheduled callback one second after load.
+Opening the dialog only toggles a CSS class. No team/name/member change can
+update the list afterward, and no retry occurs if team data was unavailable at
+that first callback. Existing transfer rows can therefore be absent or stale.
+The separate initial economy snapshot is read once for the then-current local
+ID. If a valid player's table arrives while that ID is unavailable, its event
+is ignored; later obtaining that ID does not reread the already-delivered
+balance. Reproduction injects these timing boundaries rather than assuming an
+observed native event order. Server transfer callbacks still reject cross-team
+requests; this is a usability/state-recovery defect, not a bypass of that check.
+
+**Research/reproduction.** Trace from manifest/layout → panel button and
+one-shot callback → `Game.GetPlayerIDsOnTeam`/name rendering → per-row closures
+→ existing `enfos_transfer_gold/lumber` callbacks. The server retains identity,
+phase, pause/end, same-team, sender-connection, amount and funds checks; bonus
+Lumber remains unavailable for transfer. `GAME_DESIGN_MASTER.md`§20 requires
+teammate transfers and architecture§11 requires restoration of authoritative UI.
+MCP's current Panorama API confirms `Game.GetPlayerIDsOnTeam(team)` and
+`Players.GetTeam(player)`. Installed Valve Overthrow
+`content/dota_addons/overthrow/panorama/scripts/custom_game/multiteam_hero_select_overlay.js`
+reads the same membership API and updates selection via its own notifications;
+that selection-only event contract is not assumed for this HUD. Reference-only
+library lookup also locates membership reads in Aghanim's Pathfinders; no code
+or assets imported. Internet search for the exact official membership/event
+pair returned no results. Installed build6996/SourceRevision11274611 is unchanged.
+No engine timing guarantee or native regression is inferred from those sources.
+
+Ten initial VM cases across both JS mirrors fail before repair:
+`%TEMP%/enfos-economy-hud-before-2026-11-25.log`. Opening after late team data
+leaves zero rows instead of the known teammate; later refresh attempts encounter
+the consumed one-shot callback; late local identity leaves the counter absent.
+These execute production JS with native UI/network boundaries mocked.
+
+**Repair.** Opening the panel immediately reads the local server snapshot and
+current membership. Replace the one-shot callback with one self-scheduled,
+one-second refresh: query the current snapshot and roster while open, and reread
+the snapshot if local ID changes even when closed. Closed panels skip team
+queries. Sort the bounded team IDs and compare local ID/team/recipient IDs/names
+before rebuilding rows, preserving unchanged panel identity and avoiding focus
+churn from recurring deletion. Unknown local ID and nonplaying teams yield no
+transfer recipients. Closing/reopening does not create a second timer. Existing
+preset closures, server events, amounts, balances and money validation remain
+unchanged; reads do not send server requests or grant/reset currency.
+
+**Source verification.** Twelve final lifecycle cases (both mirrors) plus
+existing bonus-Lumber and server economy-lifecycle regressions pass31 tests:
+`%TEMP%/enfos-economy-hud-after-2026-11-25.log`. Assert delayed initialization,
+membership/name changes, opponent/self exclusion, team/spectator transitions,
+64 stable refreshes without rebuilding, order-only changes,16 closed ticks
+without membership queries, immediate reopen, exact one-event preset payload,
+existing restricted-balance display recovery and no request during refresh.
+Normal checks include the new tests. The model/resource check exits0:
+`%TEMP%/enfos-model-check-2026-11-25-economy-hud.log`; resource presence does not
+prove rendering or native UI behavior.
+Final full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-economy-hud.log`. All seven protected
+contributor sentinels match the inventory with A019's documented normalization;
+contributor hunks remain unstaged.
+
+**Owner runtime pending / remaining UI scope.** Verify actual cold-load and
+reconnect delivery, native team membership replication, dialog focus/hover,
+panel close/reopen and one successful transfer to the displayed recipient.
+Runtime tests must still prove the server balances/restriction and pause/end
+rejection. Existing custom-amount inputs are absent despite the design's
+presets-plus-custom requirement; remaining hard-coded currency/Tome labels also
+need further implementation/localization review. This focused lifecycle repair
+does not mark the economy UI or broader whole-code goal complete. Contributor
+changes remain protected; no Dota control, remote push or live publication.
