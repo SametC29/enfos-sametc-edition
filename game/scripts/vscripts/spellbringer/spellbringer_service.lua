@@ -854,7 +854,7 @@ modifier_spellbringer_war_standard_aura = class({})
 function modifier_spellbringer_war_standard_aura:IsAura() return true end
 function modifier_spellbringer_war_standard_aura:GetAuraRadius() return 800 end
 function modifier_spellbringer_war_standard_aura:GetAuraSearchTeam() return DOTA_UNIT_TARGET_TEAM_FRIENDLY end
-function modifier_spellbringer_war_standard_aura:GetAuraSearchType() return DOTA_UNIT_TARGET_BASIC end
+function modifier_spellbringer_war_standard_aura:GetAuraSearchType() return DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC end
 function modifier_spellbringer_war_standard_aura:GetModifierAura() return "modifier_spellbringer_war_standard_buff" end
 function modifier_spellbringer_war_standard_aura:GetAuraEntityReject(target)
 	return not target or target.defendingTeam ~= self:GetParent().defendingTeam
@@ -873,7 +873,7 @@ modifier_spellbringer_thorn_idol_aura = class({})
 function modifier_spellbringer_thorn_idol_aura:IsAura() return true end
 function modifier_spellbringer_thorn_idol_aura:GetAuraRadius() return 800 end
 function modifier_spellbringer_thorn_idol_aura:GetAuraSearchTeam() return DOTA_UNIT_TARGET_TEAM_FRIENDLY end
-function modifier_spellbringer_thorn_idol_aura:GetAuraSearchType() return DOTA_UNIT_TARGET_BASIC end
+function modifier_spellbringer_thorn_idol_aura:GetAuraSearchType() return DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC end
 function modifier_spellbringer_thorn_idol_aura:GetModifierAura() return "modifier_spellbringer_thorn_idol_buff" end
 function modifier_spellbringer_thorn_idol_aura:GetAuraEntityReject(target)
 	return not target or target.defendingTeam ~= self:GetParent().defendingTeam

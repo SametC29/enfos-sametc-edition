@@ -148,6 +148,14 @@ abandonment and absent offline slots. Check actual WaveManager/reward membership
 live2v2 regen, current Boons, reconnect without refill/cooldown reset, spectator
 exclusion and preserved true-unequal-team formula. Numerical fairness of that
 formula remains a separate balance decision, not proved by membership mocks.
+
+Spellbringer support aura regression: `tools/tests/spellbringer_boss_auras.test.mjs`
+uses current server HERO1/CREEP2/BASIC18 masks (not simplified BASIC2 fixtures).
+Check all12 mapped native hero Boss classifications, normal creeps, player and
+opposite-arena exclusion, both defending sides and HP-relative reflect caps.
+Actual aura application, movement/damage effects, stacking/dispel/expiry and
+native Boss interactions remain owner Dota checks; name coverage is not12 kits
+of combat acceptance.
 Per hero/build measure:
 - single-target DPS,
 - AoE clear,

@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "date": "2026-11-25",
+  "baselineCommit": "b7e20ce",
+  "scope": "Spellbringer aura classification contract for neutral native-hero Bosses; source/mocks only",
+  "build": "ClientVersion=6996\r\nServerVersion=6996\r\nProductName=dota2_workshop\r\nappID=570\r\nServerAppID=373310\r\nCustomGameServerAppID=471280\r\nToolsAppID=316570\r\nSourceRevision=11274611\r\nVersionDate=Nov 24 2026\r\nVersionTime=17:06:56",
+  "api": {
+    "method": "CDOTA_Modifier_Lua:GetAuraSearchType(): DOTA_UNIT_TARGET_TYPE",
+    "description": "Return the unit classifications this aura applies its buff to.",
+    "members": {
+      "DOTA_UNIT_TARGET_HERO": 1,
+      "DOTA_UNIT_TARGET_CREEP": 2,
+      "DOTA_UNIT_TARGET_COURIER": 16,
+      "DOTA_UNIT_TARGET_BASIC": 18
+    }
+  },
+  "previousMask": 18,
+  "repairedMask": 19,
+  "heroBit": 1,
+  "classification": {
+    "war_standard": "TUNE engine mask only; authored25% damage/40speed/800radius/20s retained",
+    "thorn_idol": "TUNE engine mask only; authored25% damage reflect/25%-parent-maxHP per-hit cap/800radius/15s retained"
+  },
+  "sourceFlow": [
+    "WaveManager creates mapped hero on neutral team4 and tags isBoss/defendingTeam.",
+    "NativeHeroBosses.Prepare rejects entities that are not IsHero().",
+    "War/Thorn aura search is FRIENDLY relative to neutral source, then filters defendingTeam.",
+    "BASIC mask omits HERO before relationship guard can accept Boss."
+  ],
+  "nativeHeroes": [
+    {
+      "template": "enfos_boss_stonebreaker",
+      "hero": "npc_dota_hero_sven",
+      "path": "scripts/npc/heroes/npc_dota_hero_sven.txt",
+      "sha256": "f42fe6b4e8bf6e9d73e80e53def6183d368e1728075510fa203f08916a0afbf4",
+      "nativeHeroID": "18"
+    },
+    {
+      "template": "enfos_boss_brood_matron",
+      "hero": "npc_dota_hero_axe",
+      "path": "scripts/npc/heroes/npc_dota_hero_axe.txt",
+      "sha256": "d5587829e48d24c17e965abbf0438f5dfcc06e5c6b50595ee1ccd80f2a12a38e",
+      "nativeHeroID": "2"
+    },
+    {
+      "template": "enfos_boss_bloodfang_alpha",
+      "hero": "npc_dota_hero_juggernaut",
+      "path": "scripts/npc/heroes/npc_dota_hero_juggernaut.txt",
+      "sha256": "b05de021e9e64bd4d9bc1fbbe1bfbb532fd46efe93ea9dee48a859da79e46f32",
+      "nativeHeroID": "8"
+    },
+    {
+      "template": "enfos_boss_frost_warden",
+      "hero": "npc_dota_hero_drow_ranger",
+      "path": "scripts/npc/heroes/npc_dota_hero_drow_ranger.txt",
+      "sha256": "d3483dbbc6a28682c9c9f2502db1fa65fd9dd223e9bd2b7022a1d67316573c92",
+      "nativeHeroID": "6"
+    },
+    {
+      "template": "enfos_boss_mind_devourer",
+      "hero": "npc_dota_hero_lina",
+      "path": "scripts/npc/heroes/npc_dota_hero_lina.txt",
+      "sha256": "5e81cf0c1c7bcfc6aba89340800b646332011e5822e19cbbacbb108129e4742e",
+      "nativeHeroID": "25"
+    },
+    {
+      "template": "enfos_boss_iron_colossus",
+      "hero": "npc_dota_hero_omniknight",
+      "path": "scripts/npc/heroes/npc_dota_hero_omniknight.txt",
+      "sha256": "cca9a09fbe281f187ddcb55ee0c45748dc9631daaa1302f3ce2f70db482fa378",
+      "nativeHeroID": "57"
+    },
+    {
+      "template": "enfos_boss_gravecaller",
+      "hero": "npc_dota_hero_sniper",
+      "path": "scripts/npc/heroes/npc_dota_hero_sniper.txt",
+      "sha256": "f1b047fb8e5db8363a4b2dea0b83709b73ee61d08467a4900b40fa0b5898438b",
+      "nativeHeroID": "35"
+    },
+    {
+      "template": "enfos_boss_storm_tyrant",
+      "hero": "npc_dota_hero_crystal_maiden",
+      "path": "scripts/npc/heroes/npc_dota_hero_crystal_maiden.txt",
+      "sha256": "ff05c7519c37dc2951582b96b1fa6638270e3aff0b29d6b3b3db20cbd6aa617b",
+      "nativeHeroID": "5"
+    },
+    {
+      "template": "enfos_boss_shadow_huntress",
+      "hero": "npc_dota_hero_dazzle",
+      "path": "scripts/npc/heroes/npc_dota_hero_dazzle.txt",
+      "sha256": "3117da4770b26cb8528e3934a8fbf98e090ee4260b65ac94336152796d3dc270",
+      "nativeHeroID": "50"
+    },
+    {
+      "template": "enfos_boss_plague_behemoth",
+      "hero": "npc_dota_hero_witch_doctor",
+      "path": "scripts/npc/heroes/npc_dota_hero_witch_doctor.txt",
+      "sha256": "fa694cef969750b2caa3ebfde252514175e5ddadaa14c1f2a60b6bf02bf18a6b",
+      "nativeHeroID": "30"
+    },
+    {
+      "template": "enfos_boss_rift_lord",
+      "hero": "npc_dota_hero_luna",
+      "path": "scripts/npc/heroes/npc_dota_hero_luna.txt",
+      "sha256": "0444bc2cd466d8436758115eae0eaf6b19fe7f2abc68ed998be0b84503d2bd7b",
+      "nativeHeroID": "48"
+    },
+    {
+      "template": "enfos_boss_ascendant_gatekeeper",
+      "hero": "npc_dota_hero_dragon_knight",
+      "path": "scripts/npc/heroes/npc_dota_hero_dragon_knight.txt",
+      "sha256": "c0ee1253a4d86c0d1e1ad591ae8a56c656ac809364860eb88e457def62d3b986",
+      "nativeHeroID": "49"
+    }
+  ],
+  "research": {
+    "mcp": [
+      "lua_api_get DOTA_UNIT_TARGET_TYPE",
+      "lua_api_search GetAuraSearchType"
+    ],
+    "apiDocs": "https://docs.moddota.com/lua_server/declaration",
+    "referenceSearch": "Combined GetAuraSearchType DOTA_UNIT_TARGET_HERO returned no library match; no external code/assets imported.",
+    "nativeToolLimit": "base_kv_entry npc_dota_hero_sven does not follow #base includes; native hero files were read directly instead of interpreting found=false as absence."
+  },
+  "tests": {
+    "before": "%TEMP%/enfos-spellbringer-boss-auras-before-2026-11-25.log",
+    "beforeCases": 8,
+    "beforeFailures": 6,
+    "after": "%TEMP%/enfos-spellbringer-boss-auras-after-2026-11-25.log",
+    "focusedPasses": 30
+  },
+  "limits": [
+    "No native hero kit, NPC KV, asset, cost or numeric buff change.",
+    "All12 names are discovered roster coverage for a common type gate, not12 combat playtests.",
+    "Four named NPC fixtures vary defending side and maximum health, not native ability execution.",
+    "Actual aura application, stacking, dispel/expiry, Boss interaction, VFX/SFX and performance remain owner Dota pending.",
+    "Other historical enum simplifications in legacy fixtures are not globally repaired or certified here."
+  ]
+}

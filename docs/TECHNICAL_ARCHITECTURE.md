@@ -75,6 +75,12 @@ do not participate. The existing `opponent/own` regen multiplier and Boon values
 remain unchanged. Recompute participation through the existing half-second
 thinker; do not refill mana/reset cooldowns or add a new connection listener.
 
+Spellbringer hostile support auras (2026-11-25): War Standard/Thorn Idol search
+HERO+BASIC because scheduled Bosses are actual neutral-team native heroes.
+The existing FRIENDLY engine-team filter and matching `defendingTeam` predicate
+still isolate the defended arena and exclude player heroes/untagged neutrals.
+This changes classification coverage, not buff magnitude or a native Boss kit.
+
 `EconomyService`
 - Gold share,
 - killer bonus,

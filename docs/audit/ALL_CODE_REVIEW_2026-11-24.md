@@ -39,7 +39,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 request lifecycle, A018 native Gold reason and A023 temporarily disconnected Boss-reward participation repaired | Broader transaction/reentrancy/listener lifetime and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
-| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate and A026 temporary-disconnect normalization repaired | True-unequal aggregate balance, summon/count decisions, all8 native effects, authority/modes/cleanup and owner runtime |
+| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization and A027 native Boss aura classification repaired | True-unequal aggregate balance, summon/count decisions, remaining8-effect/native cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
@@ -1684,3 +1684,61 @@ abandonment. Confirm active-player budget/rewards agree and inspect VConsole.
 No claim of live reconnect timing, fairness or all8 native-effect acceptance.
 Contributor content remains preserved; no hero/asset/localization change,
 publication, remote push or Dota control.
+
+## A027 — P2: offensive support auras omit native hero Bosses
+
+**Pre-change classification.** TUNE War Standard and Thorn Idol's engine target
+classification only. Their authored buff amounts, radius/duration, native aura
+mechanism and recipient relationship are preserved. No player hero ability or
+Boss native kit is changed; shared ability guidelines/reference and GDD section12
+plus native Boss identity/setup were reviewed. Existing descriptions say nearby
+hostile wave creatures; no Boss exclusion is authored for these auras (unlike
+Whole Displacement's explicit exclusion), and Arcane Barrier already includes
+registered Bosses through GetActiveHostiles.
+
+**Cause.** Both aura masks return BASIC only. Native Boss preparation explicitly
+requires `unit:IsHero()`, and WaveManager spawns the roster hero on neutral team4
+with authoritative `isBoss`/`defendingTeam` metadata. The hero type is absent
+from BASIC, so the aura engine never reaches the otherwise-valid relationship
+filter. Current SDK distinguishes HERO1, CREEP2, BASIC18; use named constants,
+not historical fixtures' simplified BASIC2 or guessed numeric masks.
+
+**Research/reproduction.** [Current-build evidence](SPELLBRINGER_BOSS_AURA_TYPES_2026-11-25.json)
+records6996/source11274611, native identity/hash for all12 Boss hero files, MCP
+target enum and aura callback contract. The
+[generated server declaration](https://docs.moddota.com/lua_server/declaration)
+corroborates that GetAuraSearchType selects unit classifications. Native hero
+lookup does not follow #base includes in the MCP convenience tool; the actual
+included files were read directly, not declared missing. Combined reference-
+library search found no example; no external code/assets imported.
+
+Eight strict-type source cases reproduce the missing bit: six fail before
+repair, two ordinary/relationship controls pass. Log:
+`%TEMP%/enfos-spellbringer-boss-auras-before-2026-11-25.log`. The fixture models
+only documented type/team filtering plus actual Lua relationship rejection;
+it is not a native aura engine simulation. Twelve roster names share that
+classification gate; four named NPC fixtures vary defending side and HP to
+exercise the unchanged buff callbacks and parent-relative reflect cap, not
+native hero skills or combat balance.
+
+**Repair/verification.** Both masks now return named HERO+BASIC (current19),
+while existing team/defendingTeam filters, radius800,20s/15s lifetimes, War25%
+damage/+40speed and Thorn25% damage/25%-parent-maxHP per-hit cap remain. Native
+player heroes and the opposite arena stay excluded; no normal player ability,
+Boss kit, NPC definition, localization or resource changes. No blanket enum/mock
+rewrite: these tests use verified masks, other historical simplifications remain
+a separate test-fidelity review.
+
+Thirty focused aura/Spellbringer lifecycle/Boon/UI cases pass:
+`%TEMP%/enfos-spellbringer-boss-auras-after-2026-11-25.log`. Final full
+`npm run check` exits0/zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-spellbringer-boss-auras.log`.
+Contributor contents remain preserved; only two production mask returns change.
+
+**Owner runtime pending.** Cold-start a Boss wave, place both offensive sources
+in range, verify actual native aura application on Sven/Drow/Lina/Omniknight
+Boss pilots and normal creeps, inspect damage/speed/reflect caps and recursion,
+other arena/player exclusions, dispel/reapplication, expiry/cleanup and VConsole.
+Buffing Bosses changes realized difficulty where the old mask silently omitted
+them; the preserved authored numbers are not a new runtime balance certificate.
+No Dota control, Workshop/live promotion or remote push performed.
