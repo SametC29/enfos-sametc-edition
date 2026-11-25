@@ -2164,6 +2164,10 @@
     "enfos_economy_custom_gold": "Altın",
     "enfos_economy_custom_lumber": "Odun",
     "enfos_economy_custom_hint": "Miktarı girip göndermek için Altın veya aktarılabilir Odun seçin.",
-    "enfos_economy_invalid_amount": "1 ile 100000000 arasında bir tam sayı girin."
+    "enfos_economy_invalid_amount": "1 ile 100000000 arasında bir tam sayı girin.",
+    "enfos_boon_utility": "Destek",
+    "enfos_boon_economy": "Ekonomi",
+    "enfos_boon_spellbringer": "Spellbringer",
+    "enfos_boon_pact": "Anlaşma"
   }
 }

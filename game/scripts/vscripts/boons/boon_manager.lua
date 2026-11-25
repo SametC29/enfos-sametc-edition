@@ -251,6 +251,7 @@ function BoonManager:OpenVote(team, waveNumber)
 		card1 = card1,
 		card2 = card2,
 		votes = {}, -- [playerId] = 1 or 2
+		startedAt = now,
 		expiresAt = expiresAt,
 		timerName = "BoonVote_" .. tostring(team) .. "_" .. tostring(waveNumber),
 	}
@@ -424,8 +425,15 @@ function BoonManager:SyncNetTable(team)
 	if activeVote then
 		activeVoteData = {
 			wave = activeVote.wave,
+			started_at = activeVote.startedAt or (activeVote.expiresAt - self.VOTE_DURATION),
 			card1_id = activeVote.card1.id,
 			card2_id = activeVote.card2.id,
+			card1_category = activeVote.card1.category,
+			card2_category = activeVote.card2.category,
+			card1_max_stacks = activeVote.card1.maxStacks or (activeVote.card1.isUnique and 1 or self.DEFAULT_MAX_STACKS),
+			card2_max_stacks = activeVote.card2.maxStacks or (activeVote.card2.isUnique and 1 or self.DEFAULT_MAX_STACKS),
+			card1_unique = activeVote.card1.isUnique and 1 or 0,
+			card2_unique = activeVote.card2.isUnique and 1 or 0,
 			expires_at = activeVote.expiresAt,
 			votes = activeVote.votes,
 		}

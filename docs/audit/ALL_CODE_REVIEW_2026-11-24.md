@@ -36,7 +36,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; partial Life/leak reading | Required Endless implementation/tuning, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
-| Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
+| Boon/Pact voting | A001 overlap, A005 terminal cleanup and A034 deadline/card/identity HUD repaired; A002–A004 selected effects integrated | Connected-participant tally presentation, remaining effect/input review and owner runtime; unreachable empty-pool edge must not imply an authored12-vote defect |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards and A033 player-ID boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
@@ -2169,3 +2169,87 @@ it has not been measured. This predicate does not replace active-team/connection
 or sender-authentication policy, certify non-table event envelopes, other custom
 request handlers or rate limits. Remaining voting/setup/Spellbringer boundaries
 stay open for contextual review. No Dota control, remote push or publication.
+
+## A034 — P2: Boon HUD freezes its countdown and mislabels card definitions
+
+**Source defects.** The active Boon layout starts `TimerNumber` at literal10s
+and `TimerBar` at100%; JS never updates either, despite receiving a server
+`expires_at`. Every card shows a hard-coded stack cap3, including one-time
+Unique/Pact cards capped at1. Category labels are static offensive/defensive
+placeholders and tags are never populated from definitions. Four actual category
+labels are absent from locales. Finally, the initial team snapshot is read only
+once: late local identity/team data can leave an existing vote unavailable or
+the previous team visible. A034 repairs this coherent presentation unit;
+incomplete request-ID hardening from A033 remains separate follow-up scope.
+
+**Trace/research.** Manifest → `boon_vote.xml`/CSS/JS → `boon_state/team_<team>`
+→ server `OpenVote`/`SyncNetTable` → unchanged `CastVote`/`ResolveVote`/`ApplyBoon`.
+The server already records an absolute deadline from `GameRules:GetGameTime`.
+MCP confirms client `Game.GetGameTime`; installed Valve Overthrow's
+`multiteam_hero_select_overlay.js:89` subtracts that clock from a native deadline
+and refreshes with a0.1s scheduled callback. Reference-only search finds the same
+clock in Aghanim's Pathfinders `aghanim_top_bar.js` for displayed timers. No code
+or assets imported. Internet search for an official Panorama/pause explanation
+returns no result; native pause/cross-clock behavior is explicitly pending.
+Installed Dota remains6996/SourceRevision11274611. Existing Boon gameplay
+classification/effects are unchanged; this is metadata and UI state, not a hero
+ability conversion or a balance change.
+
+**Before-repair proof.** Twelve new Lua/VM/localization cases fail:
+`%TEMP%/enfos-boon-hud-before-2026-11-25.log`. Source execution shows no timer
+update, false cap/category presentation, absent metadata, missing labels and no
+identity recovery. An additional two-mirror test exposes clicking the old
+team's card before the next identity refresh:
+`%TEMP%/enfos-boon-team-click-before-2026-11-25.log`. These are source/mock
+reproductions, not screenshots or actual native timing observations.
+
+**Repair.** Capture `startedAt` on vote creation; publish start/deadline and
+each existing card's category/max-stack/Unique fields. Retain existing IDs,
+votes, history and all award/expiry rules. A vote created before this field
+existed derives its start from its existing deadline and server duration.
+Render categories/caps/Pact-or-Unique tags from the snapshot; four missing
+category strings are translated into EN/TR/RU/zh-CN and all12 generated mirrors.
+Clear the literal10s default and define explicit badge/disabled-button styling.
+
+The client derives remaining seconds/bar proportion from server timestamps and
+the game clock. Expiry disables buttons and direct card activation but waits
+for the authoritative server result; no local winner or automatic vote. Exactly
+one callback chain per panel reads current state:0.1s for live votes,1s when
+inactive/expired, with no callback spawned per snapshot. Local identity changes
+read the existing new-team snapshot or hide old state without another network
+write. Clicks whose identity no longer matches the rendered state are ignored.
+Changing/repeated/queued snapshots therefore cannot reset deadlines, accumulate
+timer chains or let an old timer act on another reward. No server polling loop,
+new population/reward/cooldown policy or changed Boon numerical value.
+
+**Verification.** All12 new checks and existing vote/terminal suites pass24
+tests: `%TEMP%/enfos-boon-hud-after-2026-11-25.log`. Actual Lua publication is
+checked for every authored definition against its category/cap/Unique fields.
+Both production JS mirrors execute deadline/bar/expiry,20s replacement duration,
+40 repeated snapshots with one pending callback, frozen supplied clock, real
+card labels/tags, team/local-ID snapshot recovery and pre-refresh team-change
+click tests. Twelve generated localization mirrors contain all six category
+labels and the existing localized seconds suffix. The legacy UI fixture now
+exposes the actual clock/deadline/style API rather than requiring production
+fallbacks for missing native methods.
+
+Only changed Boon XML/CSS/JS compiled via the verified existing content junction:
+`%TEMP%/enfos-boon-hud-compile-2026-11-25.log`. XML reports1compiled/0failed;
+explicit style/script follow-ups each report0compiled/0failed/1skipped. The
+compiler's existing `Leaked KeyValues blocks:164` shutdown diagnostic remains;
+it is not a Lua or real-match result. Model/resource validation exits0:
+`%TEMP%/enfos-model-check-2026-11-25-boon-hud.log`.
+Final full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-boon-hud.log`. All three compiled Boon
+resources are current relative to source. All seven contributor preservation
+sentinels match with A019's documented fixture normalization; contributor work
+remains unstaged.
+
+**Owner runtime pending / scope limits.** Verify both-team live countdown and
+server/client clock alignment through pause/unpause, queued Boss rewards,
+disconnect/reconnect, late local identity, expired click behavior, text/badge
+fitting and native hidden/disabled styling. Mock clock freezing is not a native
+pause test. Raw displayed votes versus connected-at-resolution eligibility
+still require separate review; tally/gameplay policy is unchanged here. Existing
+request payload/ID/rate limits and remaining Boon effect audits are not closed.
+No Dota control, map rebuild, remote Git push, packaging or live publication.

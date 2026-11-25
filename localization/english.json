@@ -2167,6 +2167,10 @@
     "enfos_economy_custom_gold": "Gold",
     "enfos_economy_custom_lumber": "Lumber",
     "enfos_economy_custom_hint": "Enter an amount, then choose Gold or transferable Lumber to send.",
-    "enfos_economy_invalid_amount": "Enter a whole number from 1 to 100000000."
+    "enfos_economy_invalid_amount": "Enter a whole number from 1 to 100000000.",
+    "enfos_boon_utility": "Utility",
+    "enfos_boon_economy": "Economy",
+    "enfos_boon_spellbringer": "Spellbringer",
+    "enfos_boon_pact": "Pact"
   }
 }

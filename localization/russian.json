@@ -2167,6 +2167,10 @@
     "enfos_economy_custom_gold": "Золото",
     "enfos_economy_custom_lumber": "Древесина",
     "enfos_economy_custom_hint": "Введите сумму и выберите золото или передаваемую древесину для отправки.",
-    "enfos_economy_invalid_amount": "Введите целое число от 1 до 100000000."
+    "enfos_economy_invalid_amount": "Введите целое число от 1 до 100000000.",
+    "enfos_boon_utility": "Поддержка",
+    "enfos_boon_economy": "Экономика",
+    "enfos_boon_spellbringer": "Заклинатель",
+    "enfos_boon_pact": "Пакт"
   }
 }

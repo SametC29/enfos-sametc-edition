@@ -296,6 +296,15 @@ the changed economy layout/script/style and inspect actual native focus, text
 entry, scrolling and one-click effects in owner Dota. Audit A032 distinguishes
 source/compile passes from pending runtime acceptance.
 
+Boon HUD: `tools/tests/boon_hud.test.mjs` verifies actual server publication
+against every authored card, both mirrored JS consumers, deadline/bar/expiry
+input, changed duration, repeated snapshots, one callback chain, frozen supplied
+game clock, local ID/team recovery and stale-team clicks. All six category labels
+must exist in four locales/twelve generated mirrors. These fixtures do not prove
+native pause semantics or server/client clock alignment. Owner Dota must verify
+pause/unpause, queued rewards, reconnect, real badge/cap/category labels and
+expiry clicks. Only compile the changed Boon layout/script/style; see A034.
+
 ## 12. Accessibility/readability
 Test:
 - common resolutions,

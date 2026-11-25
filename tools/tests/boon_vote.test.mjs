@@ -79,16 +79,16 @@ assert(B.activeVotes[2].votes[0]==1)
 test('Boon UI resets selection for the next reward and sends its server wave identity', () => {
   const panels = new Map(), sent = [];
   function $(id) {
-    if (!panels.has(id)) panels.set(id, {SetHasClass() {}, AddClass() {}, RemoveClass() {}});
+    if (!panels.has(id)) panels.set(id, {style: {}, SetHasClass() {}, AddClass() {}, RemoveClass() {}});
     return panels.get(id);
   }
   $.Localize = key => key;
-  const context = vm.createContext({$, Players: {GetLocalPlayer: () => 0, GetTeam: () => 2},
+  const context = vm.createContext({$, Game: {GetGameTime: () => 100}, Players: {GetLocalPlayer: () => 0, GetTeam: () => 2},
     CustomNetTables: {SubscribeNetTableListener() {}, GetTableValue() {return null;}},
     GameEvents: {SendCustomGameEventToServer: (name, data) => sent.push({name, ...data})}});
   vm.runInContext(fs.readFileSync('content/panorama/scripts/custom_game/boon_vote.js', 'utf8'), context);
   const update = (wave, votes) => context.OnBoonStateChanged('boon_state', 'team_2', {
-    stacks: {}, active_vote: {wave, card1_id: 'war_training', card2_id: 'quickening', votes}});
+    stacks: {}, active_vote: {wave, started_at: 100, expires_at: 110, card1_id: 'war_training', card2_id: 'quickening', votes}});
   update(5, {'0': 2});
   assert.equal(context.g_LocalPlayerVote, 2);
   update(10, {});

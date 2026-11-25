@@ -97,6 +97,21 @@
 	width: fill-parent-flow(1.0);
 }
 
+.TagBadge {
+	font-size: 10px;
+	color: #ffe1a0;
+	margin-left: 6px;
+	vertical-align: center;
+}
+
+.TagBadge.Hidden {
+	visibility: collapse;
+}
+
+.VoteBtn:disabled {
+	opacity: 0.45;
+}
+
 .CardTitle {
 	font-size: 18px;
 	font-weight: bold;

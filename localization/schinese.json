@@ -2167,6 +2167,10 @@
     "enfos_economy_custom_gold": "金币",
     "enfos_economy_custom_lumber": "木材",
     "enfos_economy_custom_hint": "输入数量，然后选择要赠送的金币或可转让木材。",
-    "enfos_economy_invalid_amount": "请输入1至100000000之间的整数。"
+    "enfos_economy_invalid_amount": "请输入1至100000000之间的整数。",
+    "enfos_boon_utility": "辅助",
+    "enfos_boon_economy": "经济",
+    "enfos_boon_spellbringer": "唤法者",
+    "enfos_boon_pact": "契约"
   }
 }

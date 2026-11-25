@@ -15,7 +15,7 @@
 				<Panel class="TimerTrack">
 					<Panel id="TimerBar" class="TimerBar" />
 				</Panel>
-				<Label id="TimerNumber" class="TimerNumber" text="10s" />
+				<Label id="TimerNumber" class="TimerNumber" text="" />
 			</Panel>
 
 			<!-- 2-Card Selection Container -->

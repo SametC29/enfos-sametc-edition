@@ -308,6 +308,18 @@ validity predicate, not a replacement for team, owner, connection, phase, funds
 or item checks. Other request systems still require their own boundary review;
 see whole-code audit A033 and the pending owner native-input verification.
 
+Boon HUD metadata/deadline (2026-11-25): a vote captures its server game-clock
+start and publishes it alongside the existing deadline, card IDs/votes and each
+card's actual category/max-stack/Unique metadata. The HUD reads `Game.GetGameTime`
+to display remaining seconds and normalized bar width; client expiry disables
+requests but never selects a winner or hides an unresolved vote. One panel
+callback chain refreshes at0.1s during a live vote and1s otherwise, recovering an
+already-published snapshot after local ID/team changes. Matching network updates
+remain immediate; a click for a stale local identity is ignored. Categories,
+caps and Pact/Unique badges use published definitions, not another client registry.
+Selection, ten-second server deadline, weighting, eligibility and tally policy
+are unchanged. Native clock/pause/layout acceptance remains pending; see A034.
+
 ## 6. RNG
 
 Use match-seeded RNG when feasible for:
