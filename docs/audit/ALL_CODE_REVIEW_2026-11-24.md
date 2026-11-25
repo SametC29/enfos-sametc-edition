@@ -41,7 +41,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
-| Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source and current fixtures read; no new defect established in those specific paths | Broader initialization/restore/point flow, live rank-up and owner HUD acceptance |
+| Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
@@ -1351,3 +1351,56 @@ damage bonus while R retains cooldown reduction. Then validate remaining fallbac
 heroes, native/unique exclusions, cooldown stacking, death/reconnect and VConsole.
 Buff/passive/summon damage attribution and unique-upgrade design gaps remain
 separate open work; this fix does not certify hero balance or all56 kits.
+
+## A020 — P2: approved no-Gold-loss death rule was not configured
+
+**Requirement/flow.** Game design section25 explicitly forbids direct Gold,
+XP or Life loss from hero death. The actual `EnfosSametC:InitGameMode` configures
+levels/respawn/listeners, native shop and Gold filter but never tells the native
+game mode to disable death Gold loss. `heroes/respawn` controls only the timer;
+the scoreboard filter allows native negative Gold events. No other production
+setter was found. This is a missing explicit native policy; no unobserved default
+value or measured pre-repair in-engine deduction is claimed.
+
+**Research.** [Native/API evidence](DEATH_GOLD_POLICY_2026-11-25.json) records MCP
+`CDOTABaseGameMode:SetLoseGoldOnDeath(enabled: bool)` and current
+[generated server API](https://docs.moddota.com/lua_server/), plus the installed
+6996/source11274611 binary hash/method-name presence. Valve page fetch was
+inaccessible. Three reference games explicitly disable it during startup; no
+external code or assets imported, nor reference runtime certification inferred.
+
+**Before/repair.** Both new full-startup integration cases fail before repair at
+the real respawn listener registration because no explicit policy was supplied:
+`%TEMP%/enfos-death-gold-before-2026-11-25.log`. The engine default is deliberately
+unknown in the fixture; it does not simulate engine Gold deductions. Startup
+now calls `gameMode:SetLoseGoldOnDeath(false)` before progression/death handling.
+No compensation Gold/refund listener, economy override or new manager is added.
+Respawn/reincarnation behavior,49 points/level50, ordinary/test starting levels,
+Life and reward rules are unchanged.
+
+**Source verification.** Six focused startup/respawn/native-Gold-reason cases
+pass: `%TEMP%/enfos-death-gold-after-2026-11-25.log`. Both maps execute the actual
+startup, MatchLevels, Respawn and Scoreboard modules while isolating unrelated
+map/shop side effects; explicit false precedes death handling, and existing XP,
+death/spawn/state listeners, order/Gold filters and update callbacks remain.
+Full `npm run check` exits0/zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-death-gold.log`. That suite does not
+certify current native-derived data freshness; see the new drift below.
+Original contributor work remains unchanged; the A019 fixture-only exception
+still reverses to its original inventory hash. No Dota control or publication.
+
+**Owner runtime pending.** Test actual ordinary deaths at multiple levels with
+both reliable and unreliable Gold, then respawn/reincarnate and reconnect.
+Observe unchanged direct Gold/XP/Lumber/Life and absence of VConsole errors;
+allow elapsed income and combat leaks to be distinguished. Native prevention
+must not be certified from the API-call fixture alone.
+
+**New patch discovery (2026-11-25).** Installed Dota advanced from6993 to6996
+while the audit continued; `server.dll` changed and current `items.txt` SHA256 is
+`7ee050c97496e801c50d28b18b327c9d079fa910972c1e74e8d3dbcc6ca04499`.
+Read-only Ascended generation now exits1 with six stale outputs (item definitions,
+snapshot and four locale sources); native recipe audit exits1 with report drift,
+130 recipes/89 paid/zero local overrides/unresolved components. These are real
+native freshness failures, not undone A020 behavior or a claim of engine failure.
+Next coherent unit must inspect the exact native changes before regeneration.
+Earlier6993 compatibility records remain historical; do not relabel them6996.

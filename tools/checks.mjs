@@ -367,6 +367,11 @@ check('wave and portal runtime regressions', () => {
   console.log(result.stdout);
   if (result.status !== 0 || result.stderr || !result.stdout.includes('runtime regression tests passed')) throw new Error('Runtime regression tests failed: ' + result.stderr);
 });
+check('native no-Gold-loss death policy at complete game-mode startup', () => {
+  const result=spawnSync(process.execPath,['--test','tools/tests/death_gold_policy.test.mjs'],{encoding:'utf8'});
+  if(result.status!==0 || result.stderr)throw Error(result.stderr||result.stdout);
+  console.log(result.stdout);
+});
 check('hero spawn regressions', () => {
   const result = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', 'tests/hero_spawns.lua'], { encoding: 'utf8' });
   console.log(result.stdout);

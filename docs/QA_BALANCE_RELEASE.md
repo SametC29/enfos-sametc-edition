@@ -39,6 +39,14 @@ ownership exclusions and Shadow Shaman's retained cooldown-only fallback.
 The all-roster fixture is not hero-wide acceptance. Audit A019 records native6993
 and API evidence; owner Dota must still verify actual R classification, damage
 attribution (including summons/passives), cooldown stacking and item lifecycle.
+
+Game-mode startup must call native `SetLoseGoldOnDeath(false)` before installing
+death handlers, as required by game design section25. Execute the real startup,
+progression, respawn and stats paths for both `enfos` and `enfos_test` with
+`tools/tests/death_gold_policy.test.mjs`. This verifies explicit API configuration,
+not an assumed native default or simulated engine Gold loss. Owner Dota must
+compare reliable/unreliable Gold, XP, Lumber and Life across actual deaths,
+respawns and reincarnation; do not replace native prevention with refund payments.
 Assert:
 - stable ID,
 - valid role,

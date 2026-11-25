@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "date": "2026-11-25",
+  "requirement": "GAME_DESIGN_MASTER.md section25: no direct Gold, XP or Life loss from hero death.",
+  "scope": "Explicit native death Gold policy, not respawn-timer or hero-kit changes",
+  "api": {
+    "owner": "CDOTABaseGameMode",
+    "method": "SetLoseGoldOnDeath",
+    "signature": "SetLoseGoldOnDeath(enabled: bool): nil",
+    "availability": "server",
+    "documentedPurpose": "Use to disable gold loss on death.",
+    "argument": false
+  },
+  "installedBuild": "ClientVersion=6996\r\nServerVersion=6996\r\nProductName=dota2_workshop\r\nappID=570\r\nServerAppID=373310\r\nCustomGameServerAppID=471280\r\nToolsAppID=316570\r\nSourceRevision=11274611\r\nVersionDate=Nov 24 2026\r\nVersionTime=17:06:56",
+  "serverBinary": {
+    "path": "C:/Program Files (x86)/Steam/steamapps/common/dota 2 beta/game/dota/bin/win64/server.dll",
+    "bytes": 90164888,
+    "sha256": "7fa59ee021d8da607a8524d2a4eeb861b767663c5beee935dac1feff5caf0534",
+    "methodNamePresent": true
+  },
+  "sources": [
+    {
+      "source": "MCP lua_api_search/lua_api_get CDOTABaseGameMode:SetLoseGoldOnDeath",
+      "finding": "Supported native server setter accepts boolean; false disables loss"
+    },
+    {
+      "url": "https://docs.moddota.com/lua_server/",
+      "section": "CDOTABaseGameMode.SetLoseGoldOnDeath",
+      "finding": "Current generated API agrees"
+    },
+    {
+      "url": "https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Scripting/API/CDOTABaseGameMode.SetLoseGoldOnDeath",
+      "finding": "Fetch inaccessible; not used as fresh proof"
+    },
+    {
+      "source": "MCP ref_search SetLoseGoldOnDeath",
+      "finding": "Startup false examples in Aghanims Pathfinders2208582400, Boss Survival Adventure1571786267 and World of Dota2880603428. No external code imported or runtime certification inferred."
+    }
+  ],
+  "reproduction": {
+    "before": "%TEMP%/enfos-death-gold-before-2026-11-25.log",
+    "failedCases": 2,
+    "reason": "Actual game-mode startup installs death listeners without explicitly configuring no-loss policy; native default intentionally unknown in fixture."
+  },
+  "verification": {
+    "focusedLog": "%TEMP%/enfos-death-gold-after-2026-11-25.log",
+    "focusedPasses": 6,
+    "startupMaps": [
+      "enfos",
+      "enfos_test"
+    ],
+    "realModules": [
+      "enfos_sametc",
+      "heroes/match_levels",
+      "heroes/respawn",
+      "stats/scoreboard_manager"
+    ],
+    "isolatedUnrelatedManagers": [
+      "map/hero_spawns",
+      "map/retired_triggers",
+      "economy/native_shop"
+    ]
+  },
+  "pending": [
+    "No measured in-engine Gold loss before repair is claimed.",
+    "Binary strings do not establish native default or runtime setter effect.",
+    "Owner actual deaths, reliable/unreliable balances, XP/Lumber/Life, respawn/reincarnation, VConsole and reconnect checks remain pending."
+  ],
+  "buildTransition": "Installed Dota advanced from6993/source11269454 used by A018/A019 to6996/source11274611 during continued audit. The present binary was hashed afresh; previous compatibility records remain historical, not6996 acceptance."
+}

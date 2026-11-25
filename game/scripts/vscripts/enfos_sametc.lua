@@ -27,6 +27,8 @@ function EnfosSametC:InitGameMode()
 	Log:Info("system", "========================================")
 
 	local gameMode = GameRules:GetGameModeEntity()
+	-- Hero death costs defensive uptime, never Gold (game design section25).
+	gameMode:SetLoseGoldOnDeath(false)
 	-- Hero levels and ability ranks belong to this match only.
 	require("heroes/match_levels"):Configure(gameMode)
 	require("heroes/respawn"):Init()
