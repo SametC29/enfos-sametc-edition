@@ -59,6 +59,7 @@
 			<!-- Section 3: Teammate Transfers -->
 			<Panel class="EconomySection">
 				<Label class="SectionHeader" text="#enfos_economy_transfer_header" />
+				<Label class="TransferHint" text="#enfos_economy_custom_hint" />
 				<Panel id="TeammateList" class="TeammateList">
 					<!-- Dynamically populated teammate rows -->
 				</Panel>

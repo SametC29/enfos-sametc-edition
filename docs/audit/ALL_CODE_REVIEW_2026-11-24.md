@@ -45,7 +45,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
-| Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings and A031 stale economy roster/snapshot repaired | Remaining panels and full server/client transitions, custom-amount transfer inputs, remaining currency/Tome localization, visibility/input and actual layout/native acceptance |
+| Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
 | Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; report call-flow read | Remaining partial/end-state, scoreboard and statistical interpretation boundaries |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired | Remaining tools, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
@@ -2004,3 +2004,94 @@ presets-plus-custom requirement; remaining hard-coded currency/Tome labels also
 need further implementation/localization review. This focused lifecycle repair
 does not mark the economy UI or broader whole-code goal complete. Contributor
 changes remain protected; no Dota control, remote push or live publication.
+
+## A032 — P2: approved custom-amount transfers have no player input
+
+**Gap/call flow.** `GAME_DESIGN_MASTER.md`§20 requires presets plus custom
+amounts for teammate Gold/Lumber transfers. The actual economy dialog creates
+only500G/10L buttons. Existing JS helpers and registered server callbacks already
+accept an amount; no field or submission control exposes that path. A031
+records this independently of its lifetime repair. Complete the approved input
+feature using those existing handlers, without another economy service/event
+or changing conversion, costs, transfer tax or currency permissions.
+
+**Research/reproduction.** Read layout/CSS/JS, `EconomyManager`'s two transfer
+functions/listeners, `lib/validation` and the A003 bonus-ledger source/tests.
+Current amount validation already caps at100000000 and rejects nonpositive or
+nonfinite values. The UI additionally requires a whole-number string instead
+of silently flooring decimals. MCP documents `TextEntry.text`, `SetMaxChars`,
+`RaiseChangeEvents` and `SetPanelEvent`. Reference-only search finds dynamic
+TextEntry creation and `ontextentrychange` in Boss Survival Adventure
+`casv2/js/space_key_handler.js:121–130`; its unrelated key-handler implementation
+is not imported. Installed Valve workshop_testbed has a commented TextEntry
+example; that is discovery, not working runtime proof. The official Controls
+page could not be fetched and internet results did not provide usable additional
+evidence. Installed build6996/SourceRevision11274611 is unchanged.
+Six new cases fail before implementation, while all12 A031 controls pass:
+`%TEMP%/enfos-custom-transfer-before-2026-11-25.log`. The failure is the absent
+per-recipient input, not a fabricated native engine behavior.
+
+**Implementation.** Add a header and second row to each existing teammate card:
+one empty TextEntry and explicit localized Gold/Lumber buttons. The32-character
+entry limit is only a UI bound; digits, positive whole value and the server's
+existing100000000 limit are checked before sending. Invalid input raises the
+existing localized Dota HUD error event. The client sends only recipient/amount
+on the existing event; native transport supplies sender identity. No Enter
+submission, typing mutation, optimistic balance edit, automatic repeat, new
+server grant or success claim. Inputs remain after a click, since only the
+server can accept/reject it. Exact same500G/10L presets remain, with localized
+labels replacing their former hard-coded currency suffixes.
+
+Same-owner input drafts survive ordinary name/member refreshes. Draft storage
+is pruned to current teammates and reset on local player/team changes. Existing
+unchanged rows still retain identity. The team-list region has a240px scroll
+limit so additional input rows do not grow without bound. Seven new strings
+exist in EN/TR/RU/zh-CN and all12 generated localization mirrors. This does not
+finish the broader conversion/Tome label audit.
+
+**Source/integration verification.** `tools/tests/economy_hud_lifecycle.test.mjs`
+now has20 cases across both JS mirrors; with existing bonus and server lifecycle
+coverage,39 tests pass:
+`%TEMP%/enfos-custom-transfer-after-2026-11-25.log`. Tests drive actual generated
+buttons/input handlers, not just call a new helper. Reject13 invalid input forms;
+accept1, trimmed837, zero-padded17 and100000000. Check exact target/payload,
+absence of client PlayerID, no submission on typing/refresh, draft preservation/
+ownership reset/pruning and localized controls plus12 generated resources.
+Actual UI-produced837G/17L requests feed registered production Lua callbacks:
+sender/recipient Gold becomes9163/937, no tax; sender23L including3bonus becomes
+6L including the same3bonus, recipient5L becomes22L. A subsequent4L request is
+rejected because only3ordinaryL remain. Existing lifecycle regressions retain
+pause/end/reconnect policy and the restricted-funding sale/refund checks.
+Native API boundaries are mocked; this is not an actual multiplayer transfer.
+
+**Native compilation.** Compile only economy XML/CSS/JS via installed Valve
+resourcecompiler after verifying the existing content junction resolves to this
+workspace. The XML build lists those dependencies and reports1compiled/0failed;
+explicit CSS/JS follow-ups report0compiled/0failed/1skipped each. All three
+outputs are newer than their sources. Log:
+`%TEMP%/enfos-custom-transfer-compile-2026-11-25.log`.
+The compiler's existing shutdown diagnostic is `Leaked KeyValues blocks:164`;
+it is not a Lua error or an engine acceptance result. Generated ignored outputs:
+
+| Output under game/panorama | SHA256 |
+| --- | --- |
+| layout/custom_game/economy.vxml_c | 369fc6270f1d909be926683a7122a5abd707e140fd1218c5f0ca7dcd83070f0f |
+| styles/custom_game/economy.vcss_c | 9acda45440495dab8fdc3b2d7cf355d0a5d146758b9cf83d15ea6bcc4f406f7a |
+| scripts/custom_game/economy.vjs_c | 44ca66af9fd1840494f3ab620d79e978560780723d535d5f9f348088221c97ff |
+
+The separate model/resource validator exits0:
+`%TEMP%/enfos-model-check-2026-11-25-custom-transfer.log`.
+Final full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-custom-transfer.log`. Seven contributor
+sentinels match their preserved hashes with A019's recorded normalization, and
+the approved map SHA256 remains unchanged. Only the seven new translation
+entries changed in each generated locale file; contributor hunks stay unstaged.
+No map rebuild, Dota launch/control, Workshop package/upload or live promotion.
+
+**Owner runtime pending.** Verify native text input/focus, mouse activation,
+maximum/invalid paste handling, localized errors/label fitting, roster scroll
+at supported resolutions, native change-event delivery/draft retention and
+actual one-click money movement with pause/end/team/funds rejection. Compile
+success and VM/Lua execution do not prove any of these runtime gates. Shared
+server input hardening and remaining UI gaps remain part of the broad audit;
+no claim of whole-code, economy or gameplay acceptance.

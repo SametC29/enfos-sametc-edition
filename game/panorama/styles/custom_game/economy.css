@@ -169,15 +169,55 @@
 .TeammateList {
 	width: 100%;
 	flow-children: down;
+	max-height: 240px;
+	overflow: squish scroll;
 }
 
 .TeammateRow {
 	width: 100%;
-	flow-children: right;
+	flow-children: down;
 	margin-bottom: 4px;
 	background-color: rgba(255, 255, 255, 0.05);
 	padding: 4px;
 	border-radius: 2px;
+}
+
+.TeammateHeader, .CustomTransferRow {
+	width: 100%;
+	flow-children: right;
+}
+
+.CustomTransferRow {
+	margin-top: 4px;
+	vertical-align: center;
+}
+
+.TransferHint {
+	width: 100%;
+	font-size: 11px;
+	color: #cccccc;
+	margin-bottom: 6px;
+}
+
+.TransferAmountLabel {
+	width: 50px;
+	font-size: 11px;
+	color: #dddddd;
+	vertical-align: center;
+}
+
+.TransferAmountEntry {
+	width: 86px;
+	height: 28px;
+	padding: 3px 4px;
+	font-size: 13px;
+	color: #ffffff;
+	background-color: #121820;
+	border: 1px solid #7b889c;
+}
+
+.CustomTransferBtn {
+	vertical-align: center;
 }
 
 .TeammateName {

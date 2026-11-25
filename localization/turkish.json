@@ -2157,6 +2157,13 @@
     "npc_tree_shop_keeper": "Tüccar",
     "npc_tree_shop_keeper_dire": "Tüccar",
     "npc_tp_radiant": "Radiant Işınlanma Noktası",
-    "npc_tp_dire": "Dire Işınlanma Noktası"
+    "npc_tp_dire": "Dire Işınlanma Noktası",
+    "enfos_economy_transfer_gold": "+{amount} Altın",
+    "enfos_economy_transfer_lumber": "+{amount} Odun",
+    "enfos_economy_custom_amount": "Miktar",
+    "enfos_economy_custom_gold": "Altın",
+    "enfos_economy_custom_lumber": "Odun",
+    "enfos_economy_custom_hint": "Miktarı girip göndermek için Altın veya aktarılabilir Odun seçin.",
+    "enfos_economy_invalid_amount": "1 ile 100000000 arasında bir tam sayı girin."
   }
 }

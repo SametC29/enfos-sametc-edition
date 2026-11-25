@@ -2160,6 +2160,13 @@
     "npc_tree_shop_keeper": "商人",
     "npc_tree_shop_keeper_dire": "商人",
     "npc_tp_radiant": "天辉传送点",
-    "npc_tp_dire": "夜魇传送点"
+    "npc_tp_dire": "夜魇传送点",
+    "enfos_economy_transfer_gold": "+{amount} 金币",
+    "enfos_economy_transfer_lumber": "+{amount} 木材",
+    "enfos_economy_custom_amount": "数量",
+    "enfos_economy_custom_gold": "金币",
+    "enfos_economy_custom_lumber": "木材",
+    "enfos_economy_custom_hint": "输入数量，然后选择要赠送的金币或可转让木材。",
+    "enfos_economy_invalid_amount": "请输入1至100000000之间的整数。"
   }
 }

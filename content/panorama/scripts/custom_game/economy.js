@@ -2,6 +2,8 @@
 
 var g_EconomyPanelOpen = false;
 var g_EconomyTeammateSignature = null;
+var g_EconomyDraftOwner = null;
+var g_EconomyTransferDrafts = {};
 
 function EconomyText(token, values) {
 	var text = $.Localize("#" + token);
@@ -55,6 +57,42 @@ function TransferLumber(recipientId, amount) {
 	GameEvents.SendCustomGameEventToServer("enfos_transfer_lumber", {
 		recipient_id: recipientId,
 		amount: amount
+	});
+}
+
+function TransferCustomResource(recipientId, currency, entry) {
+	var text = String(entry.text || "").trim();
+	var amount = Number(text);
+	if (!/^[0-9]+$/.test(text) || amount < 1 || amount > 100000000) {
+		GameEvents.SendEventClientSide("dota_hud_error_message", {
+			splitscreenplayer: 0, reason: 80, message: "#enfos_economy_invalid_amount"
+		});
+		return;
+	}
+	if (currency === "gold") TransferGold(recipientId, amount);
+	if (currency === "lumber") TransferLumber(recipientId, amount);
+}
+
+function AddCustomTransferControls(row, recipientId) {
+	var controls = $.CreatePanel("Panel", row, "");
+	controls.AddClass("CustomTransferRow");
+	var label = $.CreatePanel("Label", controls, "");
+	label.AddClass("TransferAmountLabel");
+	label.text = $.Localize("#enfos_economy_custom_amount");
+	var entry = $.CreatePanel("TextEntry", controls, "TransferAmount_" + recipientId);
+	entry.AddClass("TransferAmountEntry");
+	entry.SetMaxChars(32);
+	entry.text = g_EconomyTransferDrafts[recipientId] || "";
+	entry.SetPanelEvent("ontextentrychange", function() { g_EconomyTransferDrafts[recipientId] = entry.text; });
+	entry.RaiseChangeEvents(true);
+	["gold", "lumber"].forEach(function(currency) {
+		var button = $.CreatePanel("Button", controls, (currency === "gold" ? "CustomGold_" : "CustomLumber_") + recipientId);
+		button.AddClass("TransferBtn");
+		button.AddClass(currency === "gold" ? "Gold" : "Lumber");
+		button.AddClass("CustomTransferBtn");
+		var title = $.CreatePanel("Label", button, "");
+		title.text = $.Localize("#enfos_economy_custom_" + currency);
+		button.SetPanelEvent("onactivate", function() { TransferCustomResource(recipientId, currency, entry); });
 	});
 }
 
@@ -123,6 +161,12 @@ function UpdateTeammateList() {
 	var signature = JSON.stringify([localPlayerId, localTeam, teammates]);
 	if (signature === g_EconomyTeammateSignature) return;
 	g_EconomyTeammateSignature = signature;
+	var owner = localPlayerId + ":" + localTeam;
+	if (owner !== g_EconomyDraftOwner) g_EconomyTransferDrafts = {};
+	g_EconomyDraftOwner = owner;
+	var drafts = {};
+	for (var k = 0; k < teammates.length; k++) drafts[teammates[k].id] = g_EconomyTransferDrafts[teammates[k].id] || "";
+	g_EconomyTransferDrafts = drafts;
 	container.RemoveAndDeleteChildren();
 
 	for (var j = 0; j < teammates.length; ++j) {
@@ -130,16 +174,18 @@ function UpdateTeammateList() {
 
 		var row = $.CreatePanel("Panel", container, "TeammateRow_" + pid);
 		row.AddClass("TeammateRow");
+		var header = $.CreatePanel("Panel", row, "");
+		header.AddClass("TeammateHeader");
 
-		var nameLabel = $.CreatePanel("Label", row, "");
+		var nameLabel = $.CreatePanel("Label", header, "");
 		nameLabel.AddClass("TeammateName");
 		nameLabel.text = teammates[j].name;
 
 		// Gold send buttons
-		var goldBtn500 = $.CreatePanel("Button", row, "");
+		var goldBtn500 = $.CreatePanel("Button", header, "");
 		goldBtn500.AddClass("TransferBtn Gold");
 		var g500Lbl = $.CreatePanel("Label", goldBtn500, "");
-		g500Lbl.text = "+500 G";
+		g500Lbl.text = EconomyText("enfos_economy_transfer_gold", {amount: 500});
 		(function(targetId) {
 			goldBtn500.SetPanelEvent("onactivate", function() {
 				TransferGold(targetId, 500);
@@ -147,15 +193,16 @@ function UpdateTeammateList() {
 		})(pid);
 
 		// Lumber send buttons
-		var lumBtn10 = $.CreatePanel("Button", row, "");
+		var lumBtn10 = $.CreatePanel("Button", header, "");
 		lumBtn10.AddClass("TransferBtn Lumber");
 		var l10Lbl = $.CreatePanel("Label", lumBtn10, "");
-		l10Lbl.text = "+10 L";
+		l10Lbl.text = EconomyText("enfos_economy_transfer_lumber", {amount: 10});
 		(function(targetId) {
 			lumBtn10.SetPanelEvent("onactivate", function() {
 				TransferLumber(targetId, 10);
 			});
 		})(pid);
+		AddCustomTransferControls(row, pid);
 	}
 }
 

@@ -275,6 +275,18 @@ notification. Retain one timer, unchanged row identity and exact recipient/
 amount for each preset click; refresh must send no mutation request. Actual
 focus/hover, input and network delivery timing remain owner Dota gates. See A031.
 
+Custom transfer additions in the same lifecycle suite cover blank/zero/negative,
+decimal, nonnumeric, nonfinite, hex, exponent, comma and over-cap input; accept
+trimmed/zero-padded positive integers and the existing100000000 cap. Check exact
+recipient/event/amount, no client sender ID or automatic submission, bounded
+draft retention/reset and all four translations/twelve generated mirrors.
+Feed actual UI payloads into registered production Lua listeners:837G and17L
+transfer exactly without tax; the remaining3ordinary+3bonusL cannot fund a4L
+transfer. Existing pause/end/connection/funds checks still apply. Compile only
+the changed economy layout/script/style and inspect actual native focus, text
+entry, scrolling and one-click effects in owner Dota. Audit A032 distinguishes
+source/compile passes from pending runtime acceptance.
+
 ## 12. Accessibility/readability
 Test:
 - common resolutions,

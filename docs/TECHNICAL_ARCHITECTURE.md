@@ -421,6 +421,18 @@ recipients. Snapshot reads never send an economy request. Existing server
 validation and the restricted bonus-Lumber policy remain authoritative.
 Actual native replication/input timing remains pending; see audit A031.
 
+Custom teammate transfer inputs (2026-11-25): each recipient has one amount
+entry and explicit Gold/Lumber buttons alongside the existing500G/10L presets.
+The client accepts decimal-digit whole numbers1..100000000 (the existing server
+amount cap), then sends the existing transfer request; it never edits balances
+or supplies sender identity. Server funds/team/phase/connection checks and bonus
+Lumber restrictions remain unchanged. Inputs start empty, keep drafts through
+same-owner roster/name refresh, prune to current teammates and clear on local
+ID/team change. Typing, refresh and Enter do not submit; button clicks do.
+Preset/custom labels, instructions and invalid-input feedback use all four
+locales. The roster area scrolls after240px. Actual input/layout/hover and network
+acceptance remain pending owner Dota; see whole-code audit A032.
+
 ## 12. Localization namespaces
 
 Suggested:

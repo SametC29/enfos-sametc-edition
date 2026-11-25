@@ -2160,6 +2160,13 @@
     "npc_tree_shop_keeper": "Торговец",
     "npc_tree_shop_keeper_dire": "Торговец",
     "npc_tp_radiant": "Точка телепортации Света",
-    "npc_tp_dire": "Точка телепортации Тьмы"
+    "npc_tp_dire": "Точка телепортации Тьмы",
+    "enfos_economy_transfer_gold": "+{amount} золота",
+    "enfos_economy_transfer_lumber": "+{amount} древесины",
+    "enfos_economy_custom_amount": "Сумма",
+    "enfos_economy_custom_gold": "Золото",
+    "enfos_economy_custom_lumber": "Древесина",
+    "enfos_economy_custom_hint": "Введите сумму и выберите золото или передаваемую древесину для отправки.",
+    "enfos_economy_invalid_amount": "Введите целое число от 1 до 100000000."
   }
 }

@@ -2160,6 +2160,13 @@
     "npc_tree_shop_keeper": "Merchant",
     "npc_tree_shop_keeper_dire": "Merchant",
     "npc_tp_radiant": "Radiant Teleport Point",
-    "npc_tp_dire": "Dire Teleport Point"
+    "npc_tp_dire": "Dire Teleport Point",
+    "enfos_economy_transfer_gold": "+{amount} Gold",
+    "enfos_economy_transfer_lumber": "+{amount} Lumber",
+    "enfos_economy_custom_amount": "Amount",
+    "enfos_economy_custom_gold": "Gold",
+    "enfos_economy_custom_lumber": "Lumber",
+    "enfos_economy_custom_hint": "Enter an amount, then choose Gold or transferable Lumber to send.",
+    "enfos_economy_invalid_amount": "Enter a whole number from 1 to 100000000."
   }
 }
