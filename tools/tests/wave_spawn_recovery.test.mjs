@@ -66,6 +66,16 @@ W:Init();Report:Init()
   assert.match(result.stdout, /PASS spawn recovery/);
 }
 
+test('accepted wave starts publish the authoritative Boon window once; duplicate or rejected starts cannot renew it', () => run(`
+local B=require('boons/boon_manager');B:Init(W)
+W:StartWave(1)
+assert(B.rhythmWave==1 and B.rhythmStartedAt==100,'wave start must reach the Boon manager even before the Boon is owned')
+GameRules.GetGameTime=function() return 102 end
+W:StartWave(1);assert(B.rhythmStartedAt==100,'duplicate start must not renew the Boon window')
+W:StartWave(2);assert(B.rhythmWave==2 and B.rhythmStartedAt==102)
+W:StartWave(61);assert(B.rhythmWave==2 and B.rhythmStartedAt==102,'no window for a rejected authored wave')
+`));
+
 test('native creation failure retains the undelivered batch and reports only actual spawns', () => run(`
 W:StartWave(1)
 local batches=#W.pendingBatches

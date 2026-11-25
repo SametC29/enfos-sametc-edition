@@ -49,17 +49,22 @@ function M:GetModifierTotalDamageOutgoing_Percentage(params)
     if not IsServer() or not params then return 0 end
     local pve, boss = self:Value("pve_damage"), self:Value("boss_damage")
     local magic, execution = self:Value("ability_magic"), self:Value("execution_damage")
-    if pve == 0 and boss == 0 and magic == 0 and execution == 0 then return 0 end
+    local rhythm = self:Value("rhythm_damage")
+    if pve == 0 and boss == 0 and magic == 0 and execution == 0 and rhythm == 0 then return 0 end
     local parent, target = self:GetParent(), params.target
     if not parent or parent:IsNull() or not target or target:IsNull() then return 0 end
     if target:GetTeamNumber() == parent:GetTeamNumber() then return 0 end
     local bonus = 0
+    if rhythm ~= 0 then
+        local window = parent:FindModifierByName("modifier_enfos_battle_rhythm")
+        if window and not window:IsNull() and window:GetRemainingTime() > 0 then bonus = rhythm end
+    end
     -- Arcane Knowledge promises magical ability damage, not item damage or
     -- physical/pure spells. Its target scope is broader than the PvE Boons.
     if magic ~= 0 and params.damage_type == DAMAGE_TYPE_MAGICAL then
         local ability = params.inflictor
         if ability and not ability:IsNull() and not ability:IsItem() and ability:GetCaster() == parent then
-            bonus = magic
+            bonus = bonus + magic
         end
     end
     if target:IsBuilding()

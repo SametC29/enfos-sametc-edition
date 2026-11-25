@@ -7,7 +7,7 @@
   "implementedThisUnit": [
     "quickening"
   ],
-  "remainingNewDefinedOnly": 5,
+  "remainingNewDefinedOnly": 4,
   "separatelyPendingMasteryCount": true,
   "records": [
     {
@@ -79,8 +79,15 @@
       "id": "battle_rhythm",
       "category": "offensive",
       "before": "DEFINED_ONLY",
-      "current": "DEFINED_ONLY",
-      "consumers": [],
+      "current": "SOURCE_AND_MOCK_PASS",
+      "consumers": [
+        "game/scripts/vscripts/boons/boon_manager.lua",
+        "game/scripts/vscripts/boons/hero_effects.lua",
+        "game/scripts/vscripts/boons/hero_modifier.lua",
+        "game/scripts/vscripts/boons/battle_rhythm_modifier.lua",
+        "game/scripts/vscripts/waves/wave_manager.lua",
+        "game/scripts/vscripts/enfos_sametc.lua"
+      ],
       "engine": "PENDING"
     },
     {
@@ -344,6 +351,16 @@
       ],
       "heroEffectsVersion": "boon-hero-effects-2026-11-25-5",
       "remainingNewDefinedOnly": 5,
+      "engine": "PENDING"
+    },
+    {
+      "audit": "A040",
+      "date": "2026-11-26",
+      "implemented": [
+        "battle_rhythm"
+      ],
+      "heroEffectsVersion": "boon-hero-effects-2026-11-26-6",
+      "remainingNewDefinedOnly": 4,
       "engine": "PENDING"
     }
   ]

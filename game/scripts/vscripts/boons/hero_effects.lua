@@ -13,4 +13,5 @@ return {
     {boon = "arcane_knowledge", key = "ability_magic", property = MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE},
     {boon = "execution_training", key = "execution_damage", property = MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE},
     {boon = "execution_training", key = "execution_threshold", fixedField = "healthThresholdPercent"},
+    {boon = "battle_rhythm", key = "rhythm_damage", property = MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE},
 }

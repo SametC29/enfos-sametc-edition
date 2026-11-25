@@ -173,6 +173,19 @@ sources, item/ability stacking and caps. Field Medicine has no added outgoing
 source coefficient; ordinary native healing behavior remains authoritative.
 Fully reload the expanded modifier declarations; see A037.
 
+Conditional damage/window additions in the same suite cover War Training,
+Boss Slayers, Arcane Knowledge and Execution Training; verify actual native
+creep/Boss/player classifications, magical non-item inflictors, strict35% HP
+boundaries and combined components in Dota rather than treating coefficients
+as measured final damage. Battle Rhythm adds an actual WaveManager start
+regression and a native15second movement window. Verify its actual expiry/
+movement invalidation, pause and resource-blocked starts, mid-window acquisition,
+death/reconnect/hero replacement, no renewed time on repeats, next forward wave,
+end/reset cleanup and client replication. Full reload for the new linked class;
+all relevant Dota/VConsole/dense-wave/stacking gates remain pending. The hidden
+window has no new particle/sound/icon; check existing card text in four locales.
+See A038–A040 and the effect ledger; Recovery and Pacts are not certified by these tests.
+
 ## 6. Combat benchmarks
 
 Spellbringer terminal regression: `tools/tests/spellbringer_lifecycle.test.mjs`

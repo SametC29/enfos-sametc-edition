@@ -18,7 +18,8 @@ function PrecacheUnitByNameAsync(_, callback) callback() end -- Mock only; delay
 local thinker
 local mode={SetContextThink=function(_,name,fn,delay) assert(type(fn)=='function'); thinker=fn end}
 GameRules={state=7,paused=false,GetGameModeEntity=function() return mode end,
- State_Get=function(self) return self.state end, IsGamePaused=function(self) return self.paused end}
+ State_Get=function(self) return self.state end, IsGamePaused=function(self) return self.paused end,
+ GetGameTime=function() return 0 end}
 CustomNetTables={SetTableValue=function() end}
 CustomGameEventManager={RegisterListener=function() end,Send_ServerToAllClients=function() end}
 PlayerResource={IsValidPlayerID=function(_,id) return id==0 end,GetTeam=function() return 2 end,

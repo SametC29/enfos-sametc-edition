@@ -11,7 +11,9 @@ require("lib/log")
 local Validation = require("lib/validation")
 local HeroStats = require("boons/hero_effects")
 local HERO_MODIFIER = "modifier_enfos_team_boons"
+local RHYTHM_MODIFIER = "modifier_enfos_battle_rhythm"
 if LinkLuaModifier then LinkLuaModifier(HERO_MODIFIER, "boons/hero_modifier", LUA_MODIFIER_MOTION_NONE) end
+if LinkLuaModifier then LinkLuaModifier(RHYTHM_MODIFIER, "boons/battle_rhythm_modifier", LUA_MODIFIER_MOTION_NONE) end
 
 local BoonManager = {}
 BoonManager.__index = BoonManager
@@ -20,7 +22,7 @@ BoonManager.VOTE_DURATION = 10.0 -- 10 seconds voting window
 BoonManager.DEFAULT_MAX_STACKS = 3
 BoonManager.ECONOMY_EFFECTS_VERSION = "boon-economy-2026-11-24-2"
 BoonManager.SPELLBRINGER_EFFECTS_VERSION = "spellbringer-boons-2026-11-24-1"
-BoonManager.HERO_EFFECTS_VERSION = "boon-hero-effects-2026-11-25-5"
+BoonManager.HERO_EFFECTS_VERSION = "boon-hero-effects-2026-11-26-6"
 
 -- Registry of 24 Authored Boons + 3 Pacts (docs/GAME_DESIGN_MASTER.md § 24)
 BoonManager.DEFINITIONS = {
@@ -30,7 +32,7 @@ BoonManager.DEFINITIONS = {
 	{ id = "arcane_knowledge", category = "offensive", isUnique = false, maxStacks = 3, minWave = 1, bonus = 12 },
 	{ id = "execution_training", category = "offensive", isUnique = false, maxStacks = 3, minWave = 1, bonus = 30, healthThresholdPercent = 35 },
 	{ id = "boss_slayers", category = "offensive", isUnique = false, maxStacks = 3, minWave = 1, bonus = 25 },
-	{ id = "battle_rhythm", category = "offensive", isUnique = true, maxStacks = 1, minWave = 1, bonus = 35 },
+	{ id = "battle_rhythm", category = "offensive", isUnique = true, maxStacks = 1, minWave = 1, bonus = 35, duration = 15, moveSpeed = 40 },
 
 	-- Defensive Boons
 	{ id = "vitality", category = "defensive", isUnique = false, maxStacks = 3, minWave = 1, bonus = 250 },
@@ -88,6 +90,7 @@ function BoonManager:Init(waveManager, economyManager, spellbringerService)
 	self.pendingVotes = { [2] = {}, [3] = {} }
 	self.voteWaves = { [2] = {}, [3] = {} }
 	self.finished = false
+	self.rhythmWave, self.rhythmStartedAt = nil, nil
 
 	for _, team in ipairs({ 2, 3 }) do
 		for _, b in ipairs(self.DEFINITIONS) do
@@ -149,16 +152,66 @@ function BoonManager:RefreshHero(hero)
 	local values, active = self:GetHeroBonuses(team)
 	local existing = hero:FindModifierByName(HERO_MODIFIER)
 	if not active then
+		local changed = self:RefreshBattleRhythm(hero)
 		if existing and not existing:IsNull() then hero:RemoveModifierByName(HERO_MODIFIER);return true end
-		return false
+		return changed
 	end
-	if existing and not existing:IsNull() and existing:Matches(values) then return false end
+	if existing and not existing:IsNull() and existing:Matches(values) then return self:RefreshBattleRhythm(hero) end
 	local modifier = hero:AddNewModifier(hero, nil, HERO_MODIFIER, values)
 	if not modifier or modifier:IsNull() then
 		Log:Warn("boon_manager", "Hero Boon attachment failed: player=%d version=%s", id, self.HERO_EFFECTS_VERSION)
 		return false
 	end
+	self:RefreshBattleRhythm(hero)
 	return true
+end
+
+-- One window per accepted wave; acquiring/restoring the Boon can only use its
+-- remaining game-clock time. Duplicate/old notifications cannot renew it.
+function BoonManager:OnWaveStarted(wave)
+	if self:StopIfFinished() or type(wave) ~= "number" or wave < 1 or wave % 1 ~= 0
+		or (self.rhythmWave and wave <= self.rhythmWave) then return false end
+	self.rhythmWave, self.rhythmStartedAt = wave, GameRules:GetGameTime()
+	for _, team in ipairs({2, 3}) do
+		if self:HasBoon(team, "battle_rhythm") then self:RefreshTeamHeroes(team) end
+	end
+	return true
+end
+
+-- Called only after RefreshHero's selected-real-player ownership checks.
+function BoonManager:RefreshBattleRhythm(hero)
+	local existing = hero:FindModifierByName(RHYTHM_MODIFIER)
+	if existing and existing:IsNull() then existing = nil end
+	local remaining = 0
+	if self:HasBoon(hero:GetTeamNumber(), "battle_rhythm") and self.rhythmStartedAt then
+		remaining = self.rhythmStartedAt + self.LOOKUP.battle_rhythm.duration - GameRules:GetGameTime()
+	end
+	if remaining <= 0 then
+		if existing then hero:RemoveModifierByName(RHYTHM_MODIFIER);return true end
+		return false
+	end
+	if existing and existing:GetWave() == self.rhythmWave and existing:GetRemainingTime() > 0 then return false end
+	local modifier = hero:AddNewModifier(hero, nil, RHYTHM_MODIFIER, {
+		duration = remaining, wave = self.rhythmWave,
+		move_speed = self:GetBonus(hero:GetTeamNumber(), "battle_rhythm", "moveSpeed"),
+	})
+	if not modifier or modifier:IsNull() then
+		Log:Warn("boon_manager", "Battle Rhythm attachment failed: player=%d wave=%d", hero:GetPlayerID(), self.rhythmWave)
+		return false
+	end
+	return true
+end
+
+function BoonManager:ClearBattleRhythm(team)
+	if not PlayerResource or not PlayerResource.GetSelectedHeroEntity then return end
+	for id = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
+		if Validation.PlayerID(id) and PlayerResource:GetTeam(id) == team then
+			local hero = PlayerResource:GetSelectedHeroEntity(id)
+			if hero and not hero:IsNull() and hero:FindModifierByName(RHYTHM_MODIFIER) then
+				hero:RemoveModifierByName(RHYTHM_MODIFIER)
+			end
+		end
+	end
 end
 
 function BoonManager:RefreshTeamHeroes(team)
@@ -173,6 +226,13 @@ end
 function BoonManager:EndMatch()
 	if self.finished then return end
 	self.finished = true
+	self.rhythmStartedAt = nil
+	for _, team in ipairs({2, 3}) do
+		if self:HasBoon(team, "battle_rhythm") then
+			local ok, err = pcall(self.ClearBattleRhythm, self, team)
+			if not ok then Log:Warn("boon_manager", "Could not clear ended Battle Rhythm: %s", tostring(err)) end
+		end
+	end
 	if not self.activeVotes then return end
 	self.activeVotes = { [2] = nil, [3] = nil }
 	self.pendingVotes = { [2] = {}, [3] = {} }

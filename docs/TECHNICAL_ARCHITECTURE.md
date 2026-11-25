@@ -345,6 +345,16 @@ reinforcements do not. Wave number alone is insufficient because friendly
 reinforcements also carry it. The existing threshold becomes a definition field
 and an unscaled cached parameter; damage ranks scale, the threshold does not.
 These conditional contributions share the one outgoing-total native property.
+Battle Rhythm contributes35% in that same component while one native timed
+`modifier_enfos_battle_rhythm` window is live. Its separate flat40movement-speed
+property expires natively; it adds no second damage multiplier or Lua thinker.
+An accepted WaveManager start records one pause-aware game-clock origin, even
+before anyone owns the Boon. Acquisition/spawn/restore uses only the remaining
+part of its15second window; repeated/older notifications do not renew it. A new
+forward wave refreshes the one timed modifier. Native expiry owns movement
+invalidation, and damage additionally requires positive native remaining time.
+End/reset removes only the owned window. The existing selected-real-hero scope
+is retained; death/reconnect cannot grant another15seconds or another Boon.
 Native modifier properties own stacking with other sources/caps. Server values replicate
 through modifier custom transmitter data. Acquisition/reset performs bounded
 player-slot refreshes (reset visits only previously affected teams); the existing
@@ -352,13 +362,13 @@ hero spawn handler restores one selected
 hero without granting another Boon, healing or changing skills. Repeated equal
 refreshes are idempotent. Exclude illusions/clones/doubles, Bosses, opponents and
 unselected handles; reset removes only this modifier. No thinker or new assets.
-Capture `boonHeroVersion` in the match snapshot (current effect version5). This
-does not complete all combat Boons: A035–A039 track16 newly absent effects
-before repair,5 still absent after these eleven, plus the separately pending
+Capture `boonHeroVersion` in the match snapshot (current effect version6). This
+does not complete all combat Boons: A035–A040 track16 newly absent effects
+before repair,4 still absent after these twelve, plus the separately pending
 Mastery decision. Native property/replication/stacking acceptance remains pending
 owner Dota, including native maximum/current-HP behavior, restoration math and
 damage flags, native mitigation, native Boss/creep classification and item stacking.
-Full reload is required before testing changed modifier declarations.
+Full reload is required before testing changed modifier declarations/new classes.
 
 ## 6. RNG
 

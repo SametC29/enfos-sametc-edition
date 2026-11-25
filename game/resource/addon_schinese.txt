@@ -3330,7 +3330,7 @@
 		"enfos_boon_arcane_pact_desc" "Spellbringer每秒法力恢复提高4.0，但最大法力值降低50（风险／收益契约）。"
 		"enfos_boon_arcane_protection" "奥术防护"
 		"enfos_boon_arcane_protection_desc" "每层为所有友方英雄提供+15%魔法抗性（最多3层）。"
-		"enfos_boon_battle_rhythm" "Боевой ритм"
+		"enfos_boon_battle_rhythm" "战斗节奏"
 		"enfos_boon_battle_rhythm_desc" "每波开始后的前15秒为全队提供+35%伤害和+40移动速度（唯一）。"
 		"enfos_boon_blood_pact" "鲜血契约"
 		"enfos_boon_blood_pact_desc" "使全队PvE伤害提高30%，但最大生命值降低20%（风险／收益契约）。"

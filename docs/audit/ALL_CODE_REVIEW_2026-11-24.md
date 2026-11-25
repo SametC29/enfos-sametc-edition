@@ -36,7 +36,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; partial Life/leak reading | Required Endless implementation/tuning, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
-| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A039 inventory all27 and implement eleven missing stat/restoration/conditional damage effects | Five newly found definition-only effects still open, plus Mastery's earlier decision; Second Wind conflict pending; tally/input review and owner runtime |
+| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A040 inventory all27 and implement twelve missing stat/restoration/conditional wave effects | Four newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs actual overlap-aware clear handling; Second Wind conflict pending; tally/input review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards and A033 player-ID boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
@@ -2678,3 +2678,107 @@ whitespace and the seven protected contributor sentinels also pass with A019's
 documented normalization. No asset or Panorama source changed, so no additional
 resource compilation is required. All applicable actual Dota/VConsole gates
 above remain PENDING, not inferred from these passing mocks.
+
+## A040 — P1 continuation: Battle Rhythm has no wave window or timed properties (2026-11-26)
+
+**Baseline/reproduction.** At `9b8c9d7`, the Unique card accepts a stack/history
+entry but has no damage/movement consumer or wave-start hook. The four authored
+descriptions promise35% damage and40movement for the first15seconds of each wave.
+The selected-hero/native-stat architecture from A035–A039 is reused; no hero
+ability/KV, rank/point or roster change. Eight new hero-window cases and one
+actual WaveManager start case fail while36 preceding controls pass:
+`%TEMP%/enfos-boon-rhythm-before-2026-11-26.log` (45 cases,9 failures).
+
+**Research / lifecycle.** An accepted `WaveManager:StartWave` already defines the
+authoritative start used by wave state/reporting. Boss-warning and rejected
+post60 starts are distinct; native resource/creation recovery may hold the
+combat deadline after this accepted start. The Boon's15second window is anchored
+to that actual existing start event, not to acquisition, spawn, reconnect or
+an invented kill event. MCP documents `GameRules:GetGameTime` as pause-aware and
+documents `AddNewModifier`, native duration/remaining time and movement property.
+Current generated [native API declarations](https://docs.moddota.com/lua_server/declaration)
+expose the same interfaces. Installed6996/11274611 remains unchanged. The A038/
+A039 symbol/property provenance is reused; cached SDK16 is only a fixture value.
+Reference-only Aghanim's Pathfinders2208582400
+`abilities/creatures/aghsfort_dragon_knight_elder_dragon_form.lua` supplies a
+native constant-movement property from modifier-owned data. Its class/frames/
+assets are not imported, and this corpus is not runtime certification here.
+Native timed expiry is preferred over a per-hero polling thinker or an unchanged
+permanent movement getter whose time-dependent value might not invalidate C++
+movement caches at the deadline.
+
+**Implementation.** The existing definition now authors its already-promised
+duration15 and movement40 alongside damage35. Each accepted forward wave records
+one game-clock origin in the existing Boon manager, even with no current owner,
+and refreshes only teams owning this Unique card. Duplicate/older notifications
+are ignored. The validated selected-real-hero refresh applies one hidden native
+timed window using only the remaining duration. Late acquisition/respawn/hero
+restore therefore cannot restart15seconds. The same window refreshes on a new
+forward wave and cannot stack multiple copies. Existing attachment failure
+handling permits later restore within the original deadline without a new rank,
+history grant or resource write.
+
+The new `boons/battle_rhythm_modifier` carries only the native flat movement
+property and authoritative server/client values. It is nonpurgable, persists
+through death for only its remaining duration, has no illusion duplication,
+thinker, particle, sound or separate damage callback. The shared hero modifier
+caches the damage field and adds it to the same single outgoing-total percentage
+component only while that marker has positive native remaining time. It applies
+to hostile-target damage independently of the PvE/magical restrictions on other
+Boons. Arcane Knowledge adds to this component rather than overwriting it.
+Native expiry invalidates movement; the damage callback rejects even a stale
+zero-duration marker. Match end removes windows through bounded selected-player
+cleanup protected from interrupting final match resolution; reset clears the
+clock/window as well. Existing unrelated native stats/modifiers are retained.
+Advance the snapshotted version to `boon-hero-effects-2026-11-26-6`.
+
+**Localization.** The same card's `schinese` title was Russian while its full
+description was Chinese. Correct that one authored title
+to `战斗节奏` and regenerate mirrors. EN/TR/RU names and all numerical descriptions
+stay unchanged. No new localization key, modifier icon or asset is introduced.
+
+**Source verification.** The hero-effect suite now has36 cases. New cases cover
+pre-wave acquisition, first15seconds, damage/movement/native-property separation,
+opponent exclusion, unchanged resources/points, mid-window/expired acquisition,
+exact expiry, frozen game time, repeated/older starts and16 identical restores,
+new forward windows, late selected-hero restore, shared combined damage values,
+Swift Response coexistence, end/reset ownership, native attachment retry within
+the remaining window and client-authoritative movement values. Native expiry is
+a mocked interface, not a simulated C++ movement/real-damage acceptance claim.
+The actual WaveManager start regression proves the hook without requiring any
+Boon owner and rejects duplicate/rejected window renewal. Its inherited runtime
+fixture initially lacks the newly exercised native `GetGameTime` method; add
+that real interface to the fixture instead of weakening production timing.
+This initial9 nested fixture failures are in
+`%TEMP%/enfos-boon-rhythm-after-2026-11-26.log`; all36 hero-effect cases already
+pass there. With that fixture corrected,88 focused vote/lifecycle/economy/
+bonus/Spellbringer spawn/wave-delivery cases pass:
+`%TEMP%/enfos-boon-rhythm-integration-2026-11-26.log`. Existing all60 wave delivery,
+late-failure, frozen-team/lane and no-duplicate-spawn controls remain intact.
+
+**Owner runtime / remaining scope.** Full reload for the new linked class.
+Verify actual15second expiry and movement cache/caps; damage before/after expiry,
+normal/Boss/player targets, physical/magical/pure/item routes and native damage
+flags/mitigation; coexistence with other Boons/items/hero scalers; pause, resource-
+blocked starts, early/late acquisition, death/reconnect/hero replacement and new
+forward waves. Check actual client replication, no repeated refill/grant,
+VConsole and dense-wave performance. No visual/audio asset was added, so no new
+particle/sound acceptance is claimed or required for this hidden passive window.
+Four newly discovered effects remain absent: Recovery, Second Wind, Blood Pact
+and Greed Pact, plus the earlier Mastery decision. Recovery cannot be completed
+merely by attaching to global `OnWaveCleared`: overlapping old waves and late
+resolution bypass that transition, while optional telemetry cannot own mandatory
+restoration. Its real clear semantics/mandatory tracking remain to implement.
+No Dota control, remote push or Workshop/live promotion; whole-code acceptance
+and applicable owner runtime remain open.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-boon-rhythm.log`. It includes the36-case
+hero-effect suite, actual wave-start/delivery controls, other source/asset/
+regression gates, scheduled-wave sanity and12 native Boss kit/toggle mocks.
+The88-case focused integration log above also exits0. Diff whitespace checks
+and all seven contributor sentinels pass with A019's documented normalization.
+Only the one Chinese key differs in the authored locale and each of its three
+generated mirrors. No Panorama script/layout/style or asset source changed,
+so no extra resource compilation is warranted. These are source/mock and locale
+generation results; actual Dota/VConsole acceptance above remains PENDING.

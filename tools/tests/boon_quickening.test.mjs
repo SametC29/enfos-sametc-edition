@@ -19,10 +19,12 @@ local links={}
 function LinkLuaModifier(name,path) links[name]=path end
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
 DOTA_GAMERULES_STATE_POST_GAME=11;DOTA_TEAM_GOODGUYS=2;DOTA_TEAM_BADGUYS=3
-GameRules={State_Get=function() return 10 end,GetGameTime=function() return 100 end}
+local now=100
+GameRules={State_Get=function() return 10 end,GetGameTime=function() return now end}
 local selected,units={},{}
 local additions,refreshes,removals=0,0,0
 local NAME='modifier_enfos_team_boons'
+local RHYTHM='modifier_enfos_battle_rhythm'
 local function hero(id,name,team)
  local h={id=id,name=name,team=team or 2,health=77,mana=44,points=4,modifiers={}}
  function h:IsNull() return self.null or false end
@@ -37,15 +39,23 @@ local function hero(id,name,team)
  function h:FindModifierByName(name) return self.modifiers[name] end
  function h:RemoveModifierByName(name) removals=removals+1;self.modifiers[name]=nil end
  function h:AddNewModifier(caster,ability,name,kv)
-  assert(caster==self and ability==nil and name==NAME,'match Boon must not take over a hero ability')
-  if self.failAdd then return nil end
-  require('boons/hero_modifier')
+  assert(caster==self and ability==nil and (name==NAME or name==RHYTHM),'match Boon must not take over a hero ability')
+  if self.failAdd or (name==RHYTHM and self.failRhythm) then return nil end
+  local cls
+  if name==NAME then require('boons/hero_modifier');cls=modifier_enfos_team_boons
+  else require('boons/battle_rhythm_modifier');cls=modifier_enfos_battle_rhythm end
   local m=self.modifiers[name]
-  if m then refreshes=refreshes+1;m:OnRefresh(kv);return m end
+  if m then
+   refreshes=refreshes+1
+   if kv.duration then m.expiresAt=now+kv.duration end
+   m:OnRefresh(kv);return m
+  end
   additions=additions+1
-  m=setmetatable({parent=self,IsNull=function() return false end,GetParent=function(self) return self.parent end,
+  m=setmetatable({parent=self,expiresAt=kv.duration and now+kv.duration,
+   IsNull=function() return false end,GetParent=function(self) return self.parent end,
+   GetRemainingTime=function(self) return self.expiresAt and self.expiresAt-now or -1 end,
    SetHasCustomTransmitterData=function(self,on) self.transmitting=on end,
-   SendBuffRefreshToClients=function(self) self.transmitted=self:AddCustomTransmitterData() end},modifier_enfos_team_boons)
+   SendBuffRefreshToClients=function(self) self.transmitted=self:AddCustomTransmitterData() end},cls)
   self.modifiers[name]=m;m:OnCreated(kv);return m
  end
  function h:SetHealth() error('Boon refresh must not heal') end
@@ -474,4 +484,111 @@ assert(client:Value('ability_magic')==0 and client:Value('execution_damage')==0 
 client:HandleCustomTransmitterData(m:AddCustomTransmitterData())
 assert(client:Value('ability_magic')==12 and client:Value('execution_damage')==30 and client:Value('execution_threshold')==35)
 assert(client:GetModifierHealthBonus()==250 and client:GetModifierTotalDamageOutgoing_Percentage({target=target})==0)
+`));
+
+test('Battle Rhythm adds its authored damage and a native timed movement modifier for selected heroes during the wave opening', () => lua(`
+assert(type(B.OnWaveStarted)=='function','Battle Rhythm needs the authoritative wave-start hook')
+assert(B:ApplyBoon(2,'battle_rhythm',5))
+assert(not selected[0]:FindModifierByName(RHYTHM) and damageBonus(selected[0],damageTarget({}))==0)
+assert(B:OnWaveStarted(6))
+for id=0,3 do
+ local m=selected[id]:FindModifierByName(RHYTHM)
+ assert(m and m:GetRemainingTime()==15 and m:GetModifierMoveSpeedBonus_Constant()==40)
+ assert(m:DeclareFunctions()[1]==MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT)
+ assert(not m:IsPurgable() and not m:RemoveOnDeath() and not m:AllowIllusionDuplicate())
+ assert(damageBonus(selected[id],damageTarget({}))==35)
+ assert(damageBonus(selected[id],damageTarget({hero=true,team=3,owner=4}),{damage_type=DAMAGE_TYPE_PURE})==35)
+ assert(selected[id].health==77 and selected[id].mana==44 and selected[id].points==4)
+end
+assert(links[RHYTHM]=='boons/battle_rhythm_modifier')
+assert(not selected[4]:FindModifierByName(RHYTHM) and not B:ApplyBoon(2,'battle_rhythm',10))
+`));
+
+test('mid-window acquisition and repeated refresh share the original deadline instead of granting another 15 seconds', () => lua(`
+assert(type(B.OnWaveStarted)=='function');assert(B:OnWaveStarted(6))
+now=105;assert(B:ApplyBoon(2,'battle_rhythm',5))
+local m=selected[0]:FindModifierByName(RHYTHM);assert(m and m:GetRemainingTime()==10 and m.expiresAt==115)
+local previous=refreshes
+now=106
+for n=1,16 do assert(not B:RefreshHero(selected[0])) end
+assert(not B:OnWaveStarted(6) and not B:OnWaveStarted(5))
+assert(refreshes==previous and m.expiresAt==115 and m:GetRemainingTime()==9)
+assert(#B.teamHistory[2]==1 and B:GetStackCount(2,'battle_rhythm')==1)
+`));
+
+test('expired Battle Rhythm cannot contribute damage or renew itself; a later wave opens a new window', () => lua(`
+assert(type(B.OnWaveStarted)=='function');assert(B:OnWaveStarted(6))
+now=116;assert(B:ApplyBoon(2,'battle_rhythm',5))
+assert(not selected[0]:FindModifierByName(RHYTHM) and damageBonus(selected[0],damageTarget({}))==0)
+assert(B:OnWaveStarted(7));local m=selected[0]:FindModifierByName(RHYTHM)
+assert(m:GetRemainingTime()==15)
+now=130.9;assert(damageBonus(selected[0],damageTarget({}))==35)
+now=131;assert(m:GetRemainingTime()==0 and damageBonus(selected[0],damageTarget({}))==0)
+assert(B:RefreshHero(selected[0]) and not selected[0]:FindModifierByName(RHYTHM))
+assert(not B:OnWaveStarted(7) and not selected[0]:FindModifierByName(RHYTHM))
+`));
+
+test('forward wave transition refreshes the one native window while duplicate starts and paused game time do not extend it', () => lua(`
+assert(type(B.OnWaveStarted)=='function');assert(B:ApplyBoon(2,'battle_rhythm',5));assert(B:OnWaveStarted(6))
+local m=selected[0]:FindModifierByName(RHYTHM)
+for n=1,16 do B:RefreshHero(selected[0]) end -- The game clock has not advanced, as during a pause.
+assert(m:GetRemainingTime()==15 and additions==8 and refreshes==0)
+now=110;assert(B:OnWaveStarted(7))
+assert(selected[0]:FindModifierByName(RHYTHM)==m and m:GetWave()==7 and m.expiresAt==125)
+assert(additions==8 and refreshes==4,'one timed modifier per hero; only its forward window refreshes')
+assert(not B:OnWaveStarted(7) and m.expiresAt==125)
+`));
+
+test('late selected hero restore receives only remaining Battle Rhythm time without new history or resource grants', () => lua(`
+assert(type(B.OnWaveStarted)=='function');assert(B:ApplyBoon(2,'battle_rhythm',5));assert(B:OnWaveStarted(6))
+now=108
+local h=hero(0,'npc_dota_hero_lina');selected[0]=h
+assert(B:RefreshHero(h));local m=h:FindModifierByName(RHYTHM)
+assert(m and m:GetRemainingTime()==7 and m.expiresAt==115 and damageBonus(h,damageTarget({}))==35)
+local previous=refreshes;for n=1,16 do assert(not B:RefreshHero(h)) end
+assert(refreshes==previous and #B.teamHistory[2]==1)
+assert(h.health==77 and h.mana==44 and h.points==4)
+`));
+
+test('Battle Rhythm damage shares the existing percentage component and leaves Swift Response as a separate flat movement contribution', () => lua(`
+assert(type(B.OnWaveStarted)=='function')
+for _,id in ipairs({'war_training','boss_slayers','arcane_knowledge','execution_training','swift_response','battle_rhythm'}) do
+ assert(B:ApplyBoon(2,id,5))
+end
+assert(B:OnWaveStarted(6))
+local h=selected[0];local spell={damage_type=DAMAGE_TYPE_MAGICAL,inflictor=damageAbility(h)}
+assert(damageBonus(h,damageTarget({waveNumber=6,defendingTeam=2,health=10}),spell)==87)
+assert(damageBonus(h,damageTarget({isBoss=true,hero=true}),spell)==82)
+assert(damageBonus(h,damageTarget({hero=true,team=3,owner=4}),spell)==47)
+assert(damageBonus(h,damageTarget({team=2}),spell)==0)
+assert(h:FindModifierByName(NAME):GetModifierMoveSpeedBonus_Constant()==30)
+assert(h:FindModifierByName(RHYTHM):GetModifierMoveSpeedBonus_Constant()==40)
+assert(not modifier_enfos_battle_rhythm.GetModifierTotalDamageOutgoing_Percentage,'no second native damage multiplier')
+`));
+
+test('match end and initialization remove owned Battle Rhythm windows without touching unrelated modifiers', () => lua(`
+assert(type(B.OnWaveStarted)=='function');assert(B:ApplyBoon(2,'battle_rhythm',5));assert(B:OnWaveStarted(6))
+selected[0].modifiers.other_item_modifier={}
+B:EndMatch()
+assert(not selected[0]:FindModifierByName(RHYTHM) and selected[0].modifiers.other_item_modifier)
+assert(damageBonus(selected[0],damageTarget({}))==0 and not B:OnWaveStarted(7))
+local previous=removals;B:EndMatch();assert(removals==previous)
+B:Init();assert(not selected[0]:FindModifierByName(NAME) and not B.rhythmWave and not B.rhythmStartedAt)
+assert(B:ApplyBoon(2,'battle_rhythm',5));assert(not selected[0]:FindModifierByName(RHYTHM))
+assert(B:OnWaveStarted(1));assert(selected[0]:FindModifierByName(RHYTHM))
+B:Init();assert(not selected[0]:FindModifierByName(RHYTHM) and selected[0].modifiers.other_item_modifier)
+`));
+
+test('Battle Rhythm native attachment failure retries only the remaining window and its movement data is server authoritative', () => lua(`
+assert(type(B.OnWaveStarted)=='function');assert(B:ApplyBoon(2,'battle_rhythm',5))
+selected[0].failRhythm=true;assert(B:OnWaveStarted(6))
+assert(not selected[0]:FindModifierByName(RHYTHM) and damageBonus(selected[0],damageTarget({}))==0)
+now=102;selected[0].failRhythm=false;assert(B:RefreshHero(selected[0]))
+local m=selected[0]:FindModifierByName(RHYTHM);assert(m:GetRemainingTime()==13 and #B.teamHistory[2]==1)
+server=false
+local client=setmetatable({},modifier_enfos_battle_rhythm);client:OnCreated({move_speed=999})
+assert(client:GetModifierMoveSpeedBonus_Constant()==0)
+client:HandleCustomTransmitterData(m:AddCustomTransmitterData())
+assert(client:GetModifierMoveSpeedBonus_Constant()==40)
+client:OnRefresh({move_speed=999});assert(client:GetModifierMoveSpeedBonus_Constant()==40)
 `));

@@ -327,6 +327,7 @@ function WaveManager:StartWave(waveNumber)
 	end
 
 	self.batchSpawnTimer = 0 -- Spawn first batch immediately
+	BoonManager:OnWaveStarted(waveNumber)
 	self:SyncNetTable()
 end
 
