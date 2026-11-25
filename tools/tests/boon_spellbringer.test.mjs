@@ -14,12 +14,13 @@ function Vector(x,y,z) return {x=x,y=y,z=z} end
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
 DOTA_CONNECTION_STATE_CONNECTED=2
 DOTA_GAMERULES_STATE_GAME_IN_PROGRESS=7;DOTA_GAMERULES_STATE_POST_GAME=8
-local teams,connections,tables={[0]=2,[1]=3},{[0]=2,[1]=2},{}
+local teams,connections,tables,heroes={[0]=2,[1]=3},{[0]=2,[1]=2},{},{}
 local phase,paused=7,false
 GameRules={State_Get=function() return phase end,IsGamePaused=function() return paused end,
     GetGameTime=function() return 100 end,GetGameModeEntity=function() return {SetContextThink=function() end} end}
 PlayerResource={IsValidPlayerID=function(_,id) return teams[id]~=nil end,
-    GetTeam=function(_,id) return teams[id] end,GetConnectionState=function(_,id) return connections[id] end}
+    GetTeam=function(_,id) return teams[id] end,GetConnectionState=function(_,id) return connections[id] end,
+    GetSelectedHeroEntity=function(_,id) return heroes[id] end}
 CustomGameEventManager={RegisterListener=function() end}
 CustomNetTables={SetTableValue=function(_,name,key,data) tables[name..'/'..key]=data end}
 local B=require('boons/boon_manager')
@@ -102,18 +103,57 @@ assert(S:GetMana(0)==19 and S:GetMaxMana(0)==270 and not B:ApplyBoon(2,'arcane_p
 assert(S:GetMaxMana(1)==200 and S.playerState[1].regen==2.5)
 `));
 
-test('live disconnect/reconnect updates the existing normalization without resetting mana or cooldowns; pause and post-game do not tick', () => lua(`
+test('an offline slot without a selected hero updates participation without resetting resources; pause and post-game do not tick', () => lua(`
 teams[2]=2;connections[2]=2
 S:EnsurePlayer(0);S:EnsurePlayer(1);S:EnsurePlayer(2)
 assert(B:ApplyBoon(2,'mana_spring',5))
 assert(S.playerState[0].regen==1.75 and S.playerState[1].regen==5)
 S:SetMana(0,50);S.playerState[0].cooldowns.spellbringer_reveal=8
 connections[2]=3;S:OnThink(0)
-assert(S.playerState[0].regen==3.5 and S.playerState[1].regen==2.5,'normalization must follow current connected players')
+assert(S.playerState[0].regen==3.5 and S.playerState[1].regen==2.5,'offline slot without a selected hero is not an active participant')
 assert(S:GetMana(0)==50 and S:GetCooldownRemaining(0,'spellbringer_reveal')==8)
 connections[2]=2;S:OnThink(0);assert(S.playerState[0].regen==1.75)
 paused=true;S:OnThink(10);assert(S:GetMana(0)==50 and S:GetCooldownRemaining(0,'spellbringer_reveal')==8)
 paused=false;phase=8;assert(S:OnThink(10)==nil and S:GetMana(0)==50)
+`));
+
+test('temporary disconnect in a live2v2 keeps wave, reward and Spellbringer participation consistent',()=>lua(`
+for id=0,3 do teams[id]=id<2 and 2 or 3;connections[id]=2;heroes[id]={IsNull=function()return false end}end
+local W=require('waves/wave_manager');local R=require('waves/rewards')
+S:Init(W);B:Init(W,nil,S);S:EnsurePlayer(0);S:EnsurePlayer(2)
+assert(S.playerState[0].regen==2.5 and S.playerState[2].regen==2.5)
+S:SetMana(0,50);S.playerState[0].cooldowns.spellbringer_reveal=8
+connections[1]=3
+assert(W:GetActivePlayerCount(2)==2 and #R:Players(2)==2)
+S:OnThink(2)
+assert(S.playerState[0].regen==2.5 and S.playerState[2].regen==2.5,'Temporary disconnect cannot rescale a still-active2v2')
+assert(S:GetMana(0)==55 and S:GetCooldownRemaining(0,'spellbringer_reveal')==6)
+assert(not S.isCoop and tables['spellbringer_state/0'].regen==2.5)
+`));
+
+test('reload retains earned mana Boons and abandonment alone updates existing unequal-team formula',()=>lua(`
+for id=0,3 do teams[id]=id<2 and 2 or 3;connections[id]=2;heroes[id]={IsNull=function()return false end}end
+S:Init();B:Init(nil,nil,S);S:EnsurePlayer(0);S:EnsurePlayer(2)
+assert(B:ApplyBoon(2,'mana_spring',5))
+S:SetMana(0,50);S.playerState[0].cooldowns.spellbringer_reveal=8
+connections[1]=5
+for i=1,20 do S:OnThink(0);S:RefreshTeam(2)end
+assert(S.playerState[0].regen==3.5 and S.playerState[2].regen==2.5,'Reload with selected hero stays active')
+connections[1]=4;S:OnThink(0)
+assert(S.playerState[0].regen==7 and S.playerState[2].regen==1.25,'Confirmed abandonment uses existing multiplier; no coefficient retuning')
+connections[1]=2;S:OnThink(0)
+assert(S.playerState[0].regen==3.5 and S.playerState[2].regen==2.5)
+assert(S:GetMana(0)==50 and S:GetCooldownRemaining(0,'spellbringer_reveal')==8,'Reconnect cannot refill mana or reset cooldown')
+`));
+
+test('offline slot without selected hero and spectator slots do not join normalization counts',()=>lua(`
+for id=0,3 do teams[id]=id<2 and 2 or 3;connections[id]=2;heroes[id]={IsNull=function()return false end}end
+teams[4]=1;connections[4]=2;heroes[4]={IsNull=function()return false end}
+connections[1]=3;heroes[1]=nil
+S:Init();B:Init(nil,nil,S);S:EnsurePlayer(0);S:EnsurePlayer(2);S:UpdateNormalization()
+assert(S.playerState[0].regen==5 and S.playerState[2].regen==1.25)
+connections[1]=2;S:UpdateNormalization()
+assert(S.playerState[0].regen==2.5 and S.playerState[2].regen==2.5,'Connected-without-hero eligibility stays as before')
 `));
 
 test('the HUD uses the authoritative zero-cost override in targeting and tooltips without changing static metadata', () => {

@@ -39,7 +39,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 request lifecycle, A018 native Gold reason and A023 temporarily disconnected Boss-reward participation repaired | Broader transaction/reentrancy/listener lifetime and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
-| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 authoritative terminal gate repaired | Temporary-disconnect normalization, summon/count decisions, all8 native effects, authority/modes/cleanup and owner runtime |
+| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate and A026 temporary-disconnect normalization repaired | True-unequal aggregate balance, summon/count decisions, all8 native effects, authority/modes/cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
@@ -1632,3 +1632,55 @@ Spellbringer mana/cooldown HUD, summons/thinker cleanup and VConsole; verify no
 new cast or regen during native end transition. Existing8 effect acceptance and
 native SetGameWinner phase timing are not certified by these callback spies.
 No Dota control, Workshop/live publication or remote Git push.
+
+## A026 — P2: temporary disconnect incorrectly rescales Spellbringer mana
+
+**Pre-change classification.** TUNE shared participation only; KEEP all eight
+Spellbringer abilities, base/Boon mana values and existing unequal-team formula.
+GDD section26 explicitly says not to instantly rescale temporary disconnects.
+Wave budgets and shared rewards retain non-abandoned selected-hero participants;
+Spellbringer instead counts connected slots while regenerating every stored
+player state. In a2v2 temporary disconnect this increases both stored Radiant
+players to5mana/s and reduces both Dire players to1.25 rather than preserving
+2.5 each. Reuse the existing reward-participant query; do not duplicate managers
+or silently retune the separate true-unequal-team compensation formula.
+
+**Evidence/reproduction.** A023's current server connection-state/API research
+applies unchanged: CONNECTED2 / DISCONNECTED3 / ABANDONED4 / LOADING5, selected
+hero retained across temporary absence. The mismatch is in project predicates,
+not a guessed engine reconnect guarantee. Two new cases fail before repair:
+actual2v2 WaveManager/reward membership agrees on2 participants while Spellbringer
+rescales, and reloading with a selected hero also changes earned-Boon regen.
+An absent-offline-hero/spectator control passes. Log:
+`%TEMP%/enfos-spellbringer-reconnect-before-2026-11-25.log` (9cases,7pass/2fail).
+
+**Repair/verification.** Replace the private connected-only counter with the
+existing `waves/rewards:Players` query for both teams. It is also the query A023
+uses for Boss Lumber; no new manager, actor scan, timer or reconnect grant.
+All existing mana/cap/Boon values, opponent/own multiplier, initial mode freeze
+and cooldown rules remain. The helper scans the bounded player slots, not world
+units. Two24-slot queries per normalization replace one; no per-frame scan or
+additional polling service is introduced.
+
+Twenty-four focused participation/Boss reconnect/Spellbringer lifecycle cases
+pass: `%TEMP%/enfos-spellbringer-reconnect-after-2026-11-25.log`. A live2v2 retains
+2.5mana/s each during temporary absence;50mana becomes55 over2seconds, cooldown8
+becomes6. Reload with earned Spring retains3.5 without compounding; confirmed
+abandonment activates the existing unequal multipliers, and reconnect restores
+normal membership without refilling50mana or resetting cooldown8. Offline slots
+without selected hero and spectators stay excluded. The older disconnect fixture
+has no selected hero; its previous behavior remains and its title now says so.
+Full `npm run check` exits0/zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-spellbringer-reconnect.log`.
+
+**Separate balance question.** Existing true1v2 formula yields5mana/s total for
+the1-player side and2.5 total for the2-player side (at base2.5). This is not
+aggregate equality; intention is not established. It is recorded in open
+decisions, without silently retuning a numerical balance policy in this repair.
+
+**Owner runtime pending.** Observe actual selected-hero and connection states,
+regeneration HUD, mana/cooldowns through disconnect/reload/reconnect and confirmed
+abandonment. Confirm active-player budget/rewards agree and inspect VConsole.
+No claim of live reconnect timing, fairness or all8 native-effect acceptance.
+Contributor content remains preserved; no hero/asset/localization change,
+publication, remote push or Dota control.

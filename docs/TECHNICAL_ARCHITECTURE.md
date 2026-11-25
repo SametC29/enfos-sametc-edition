@@ -68,6 +68,13 @@ alone is not a terminal match result. Existing effect expiry/cleanup remains
 owned by modifiers/native timed life, without refunding committed casts or
 destroying all units as a side effect of this service gate.
 
+Spellbringer participation (2026-11-25): normalization also reuses
+`waves/rewards:Players` for both teams. A selected hero remains active across
+temporary disconnect/reload; confirmed abandonment and offline-without-hero slots
+do not participate. The existing `opponent/own` regen multiplier and Boon values
+remain unchanged. Recompute participation through the existing half-second
+thinker; do not refill mana/reset cooldowns or add a new connection listener.
+
 `EconomyService`
 - Gold share,
 - killer bonus,

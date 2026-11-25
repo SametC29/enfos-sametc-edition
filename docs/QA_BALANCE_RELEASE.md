@@ -141,6 +141,13 @@ after actual LifeCore elimination while native phase remains live. No new mana
 spend, cooldown, effect, regen or late registration; native terminal phase,
 live pause/resume and the nonterminal wave60 marker are separate cases. Native
 SetGameWinner timing and actual VFX/SFX/cleanup remain owner Dota checks.
+
+Spellbringer reconnect regression in `tools/tests/boon_spellbringer.test.mjs`
+must distinguish temporary disconnect/loading with selected hero from confirmed
+abandonment and absent offline slots. Check actual WaveManager/reward membership,
+live2v2 regen, current Boons, reconnect without refill/cooldown reset, spectator
+exclusion and preserved true-unequal-team formula. Numerical fairness of that
+formula remains a separate balance decision, not proved by membership mocks.
 Per hero/build measure:
 - single-target DPS,
 - AoE clear,

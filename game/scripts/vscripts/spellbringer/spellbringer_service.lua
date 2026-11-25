@@ -266,16 +266,10 @@ end
 --------------------------------------------------------------------------------
 function SpellbringerService:UpdateNormalization()
 	if not PlayerResource then return end
-	local radiantCount, direCount = 0, 0
-	local maxPlayers = (DOTA_MAX_TEAM_PLAYERS or 24) - 1
-
-	for id = 0, maxPlayers do
-		if PlayerResource:IsValidPlayerID(id) and PlayerResource:GetConnectionState(id) == (DOTA_CONNECTION_STATE_CONNECTED or 2) then
-			local team = PlayerResource:GetTeam(id)
-			if team == (DOTA_TEAM_GOODGUYS or 2) then radiantCount = radiantCount + 1 end
-			if team == (DOTA_TEAM_BADGUYS or 3) then direCount = direCount + 1 end
-		end
-	end
+	-- Match participants survive temporary disconnect/reload with a selected
+	-- hero. Use the same eligibility as wave Gold/XP and Boss Lumber.
+	local rewards = require("waves/rewards")
+	local radiantCount, direCount = #rewards:Players(2), #rewards:Players(3)
 
 	for id, state in pairs(self.playerState) do
 		local team = PlayerResource:IsValidPlayerID(id) and PlayerResource:GetTeam(id) or 2
@@ -319,7 +313,7 @@ function SpellbringerService:OnThink(dt)
 	if GameRules and GameRules.IsGamePaused and GameRules:IsGamePaused() then
 		return self.THINK_INTERVAL
 	end
-	-- Connected-team counts can change after every player has been registered.
+	-- Active participation can change after every player has been registered.
 	self:UpdateNormalization()
 
 	for playerID, state in pairs(self.playerState) do

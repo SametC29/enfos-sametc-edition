@@ -352,6 +352,19 @@ May change without reopening core design (legacy persistent XP formulas are reti
 - Spellbringer costs,
 - creep threat costs.
 
+## Spellbringer unequal-team aggregate policy — open2026-11-25
+
+A026 repairs temporary-disconnect membership only; it preserves the existing
+`baseRegen * opponentCount / ownCount` formula for truly unequal active teams.
+That formula does not equalize total team regeneration: with base2.5, a1-player
+team against2 gets5 total mana/s, while the2-player team gets1.25 each /2.5 total.
+Thus the smaller team receives twice the larger team's aggregate regen, before
+individual Boons. This may be deliberate compensation for other unequal-team
+disadvantages; no existing evidence locks aggregate equality as the goal.
+Record the intended policy before changing coefficients or applying a guessed
+balance fix. Owner gameplay and burst/starting-pool/cooldown comparisons remain
+needed; source membership correctness does not certify competitive balance.
+
 ## Owner respawn and publication decision — 2026-10-01
 Owner decision (2026-10-01, start level revised 2026-10-04): player hero normal death respawn stays at 30 seconds
 through level 6, then rises linearly with level (rounded to nearest second),
