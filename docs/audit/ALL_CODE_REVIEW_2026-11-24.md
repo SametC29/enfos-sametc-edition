@@ -45,7 +45,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
-| Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
+| Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
 | Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; report call-flow read | Remaining partial/end-state, scoreboard and statistical interpretation boundaries |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired | Remaining tools, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
@@ -2782,3 +2782,32 @@ Only the one Chinese key differs in the authored locale and each of its three
 generated mirrors. No Panorama script/layout/style or asset source changed,
 so no extra resource compilation is warranted. These are source/mock and locale
 generation results; actual Dota/VConsole acceptance above remains PENDING.
+
+## A041 — P2: seven more Russian titles in the Simplified Chinese source (2026-11-26)
+
+**Baseline/evidence.** After A040's Battle Rhythm correction, baseline `a34a750`
+still has seven Cyrillic-valued entries in `localization/schinese.json`: War
+Training, Quickening, Arcane Knowledge, Execution Training, Boss Slayers and
+both Arcane Barrier tooltip-name aliases. Compare their explicit English names
+and neighboring Chinese descriptions; these are stale Russian-language authored
+values, not missing keys or a new native API failure. The canonical generator
+faithfully mirrors them to all three Chinese runtime copies, so green key/
+placeholder checks cannot establish that the correct language was authored.
+The existing Boon title lookup and Spellbringer's `$.Localize` tooltip prefix
+resolve these exact tokens. No loader or fallback rewrite is justified.
+
+**Correction/verification.** Author Chinese names for precisely those seven
+existing keys and regenerate through `tools/localization.mjs`; all descriptions,
+numbers, placeholders, IDs, gameplay and the other three locales are retained.
+This follows the same language-only correction as A040 and introduces no new
+keys, fonts or imported translation/assets. Inspect the authored diff and all
+three generated mirrors; each differs in those seven entries plus the expected
+generated lowercase tooltip alias (eight entries per mirror). Existing
+localization generation/check validates all four locales and the12 mirrors.
+The targeted Cyrillic scan now finds none in this authored Chinese file; that
+bounded check does not certify every translation or all56 hero text. No new
+behavioral test is added for a reversible text correction. A040's full source/
+runtime-boundary checks remain the unchanged gameplay baseline; do not rerun
+unrelated combat suites merely for these names. Native rendering, font fit,
+tooltip layout and language switching remain owner Dota pending. No Panorama
+script/layout/style changed and no compilation/publication is performed.
