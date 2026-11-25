@@ -3294,7 +3294,7 @@
 		"enfos_ascended_card_item_ascended_chrono_disk" "生命值: 250 → 300 · 魔法值: 300 → 360"
 		"enfos_ascended_card_item_ascended_chronocore" "生命值: 450 → 540 · 魔法值: 450 → 540 · 魔法恢复/秒: 6 → 7.2"
 		"enfos_ascended_card_item_ascended_eternity_orb" "生命恢复/秒: 14 → 16.8 · 魔法恢复/秒: 7 → 8.4"
-		"enfos_ascended_card_item_ascended_eye_of_deep_winter" "bonus_all_stats: 35 → 42"
+		"enfos_ascended_card_item_ascended_eye_of_deep_winter" "bonus_all_stats: 32 → 38.4"
 		"enfos_ascended_card_item_ascended_grand_vyse" "智力: 30 → 36 · 魔法恢复/秒: 8.5 → 10.2"
 		"enfos_ascended_card_item_ascended_heavenpiercer" "攻击力: 55 → 66 · 攻击速度: 50 → 60"
 		"enfos_ascended_card_item_ascended_legion_cuirass" "攻击速度: 30 → 36 · 护甲: 10 → 12"

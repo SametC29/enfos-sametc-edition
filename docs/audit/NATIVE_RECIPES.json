@@ -1,6 +1,6 @@
 {
   "source": "Installed Valve scripts/npc/items.txt",
-  "sourceSHA256": "d4923ea8d11f55147140eeda13924ec9deed7bbdc675a0c04c3c6dbf20eaa8be",
+  "sourceSHA256": "7ee050c97496e801c50d28b18b327c9d079fa910972c1e74e8d3dbcc6ca04499",
   "limitation": "Ingredient/override audit only; native shop interaction needs engine testing.",
   "recipes": [
     {

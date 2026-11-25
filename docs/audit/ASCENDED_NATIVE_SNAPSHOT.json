@@ -1,8 +1,8 @@
 {
   "schema": 2,
   "source": "Installed Valve scripts/npc/items.txt",
-  "sourceSHA256": "d4923ea8d11f55147140eeda13924ec9deed7bbdc675a0c04c3c6dbf20eaa8be",
-  "build": "ClientVersion=6993\r\nServerVersion=6993\r\nProductName=dota2_workshop\r\nappID=570\r\nServerAppID=373310\r\nCustomGameServerAppID=471280\r\nToolsAppID=316570\r\nSourceRevision=11269454\r\nVersionDate=Nov 23 2026\r\nVersionTime=16:01:57",
+  "sourceSHA256": "7ee050c97496e801c50d28b18b327c9d079fa910972c1e74e8d3dbcc6ca04499",
+  "build": "ClientVersion=6996\r\nServerVersion=6996\r\nProductName=dota2_workshop\r\nappID=570\r\nServerAppID=373310\r\nCustomGameServerAppID=471280\r\nToolsAppID=316570\r\nSourceRevision=11274611\r\nVersionDate=Nov 24 2026\r\nVersionTime=17:06:56",
   "items": [
     {
       "id": "item_ascended_thornplate",
@@ -428,8 +428,8 @@
       "nativeCost": 5900,
       "changes": {
         "bonus_all_stats": {
-          "base": 35,
-          "ascended": 42
+          "base": 32,
+          "ascended": 38.4
         }
       }
     },

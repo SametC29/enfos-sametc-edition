@@ -786,7 +786,7 @@
 		"SuggestLategame" "1"
 		"AbilityValues"
 		{
-			"bonus_all_stats" "42"
+			"bonus_all_stats" "38.4"
 			"bonus_health" "0"
 			"bonus_mana" "0"
 			"cold_slow_melee"

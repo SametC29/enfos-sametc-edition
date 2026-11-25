@@ -3294,7 +3294,7 @@
 		"enfos_ascended_card_item_ascended_chrono_disk" "здоровья: 250 → 300 · маны: 300 → 360"
 		"enfos_ascended_card_item_ascended_chronocore" "здоровья: 450 → 540 · маны: 450 → 540 · маны/сек: 6 → 7.2"
 		"enfos_ascended_card_item_ascended_eternity_orb" "здоровья/сек: 14 → 16.8 · маны/сек: 7 → 8.4"
-		"enfos_ascended_card_item_ascended_eye_of_deep_winter" "bonus_all_stats: 35 → 42"
+		"enfos_ascended_card_item_ascended_eye_of_deep_winter" "bonus_all_stats: 32 → 38.4"
 		"enfos_ascended_card_item_ascended_grand_vyse" "интеллекта: 30 → 36 · маны/сек: 8.5 → 10.2"
 		"enfos_ascended_card_item_ascended_heavenpiercer" "урона атаки: 55 → 66 · скорости атаки: 50 → 60"
 		"enfos_ascended_card_item_ascended_legion_cuirass" "скорости атаки: 30 → 36 · брони: 10 → 12"

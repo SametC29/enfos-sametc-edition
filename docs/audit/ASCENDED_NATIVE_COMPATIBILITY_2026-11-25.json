@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "date": "2026-11-25",
+  "baselineCommit": "73210ca",
+  "scope": "Current installed6996 native item data only; no engine acceptance",
+  "classification": "Retained TUNE: native BaseClass plus20% selected positive flat stats",
+  "build": "ClientVersion=6996\r\nServerVersion=6996\r\nProductName=dota2_workshop\r\nappID=570\r\nServerAppID=373310\r\nCustomGameServerAppID=471280\r\nToolsAppID=316570\r\nSourceRevision=11274611\r\nVersionDate=Nov 24 2026\r\nVersionTime=17:06:56",
+  "source": "Installed Valve scripts/npc/items.txt",
+  "sourceSHA256": "7ee050c97496e801c50d28b18b327c9d079fa910972c1e74e8d3dbcc6ca04499",
+  "previousBuild": "ClientVersion=6993\r\nServerVersion=6993\r\nProductName=dota2_workshop\r\nappID=570\r\nServerAppID=373310\r\nCustomGameServerAppID=471280\r\nToolsAppID=316570\r\nSourceRevision=11269454\r\nVersionDate=Nov 23 2026\r\nVersionTime=16:01:57",
+  "previousSourceSHA256": "d4923ea8d11f55147140eeda13924ec9deed7bbdc675a0c04c3c6dbf20eaa8be",
+  "changes": [
+    {
+      "id": "item_ascended_eye_of_deep_winter",
+      "fields": [
+        {
+          "field": "AbilityValues.bonus_all_stats",
+          "before": "42",
+          "after": "38.4"
+        }
+      ]
+    }
+  ],
+  "localeChanges": {
+    "english": [
+      {
+        "field": "Tokens.enfos_ascended_card_item_ascended_eye_of_deep_winter",
+        "before": "bonus_all_stats: 35 → 42",
+        "after": "bonus_all_stats: 32 → 38.4"
+      }
+    ],
+    "turkish": [
+      {
+        "field": "Tokens.enfos_ascended_card_item_ascended_eye_of_deep_winter",
+        "before": "bonus_all_stats: 35 → 42",
+        "after": "bonus_all_stats: 32 → 38.4"
+      }
+    ],
+    "russian": [
+      {
+        "field": "Tokens.enfos_ascended_card_item_ascended_eye_of_deep_winter",
+        "before": "bonus_all_stats: 35 → 42",
+        "after": "bonus_all_stats: 32 → 38.4"
+      }
+    ],
+    "schinese": [
+      {
+        "field": "Tokens.enfos_ascended_card_item_ascended_eye_of_deep_winter",
+        "before": "bonus_all_stats: 35 → 42",
+        "after": "bonus_all_stats: 32 → 38.4"
+      }
+    ]
+  },
+  "nativeSkadi": {
+    "cost": "5900",
+    "bonus_all_stats": "32"
+  },
+  "recipeSemanticChanges": [],
+  "readOnlyBefore": {
+    "ascendedExit": 1,
+    "staleOutputs": 6,
+    "recipeExit": 1,
+    "recipeCount": 130,
+    "paid": 89,
+    "localOverrides": 0,
+    "unresolved": []
+  },
+  "staging": "Generated in isolated TEMP tree first; reviewed exact recursive KV/token/recipe diffs before production generation.",
+  "untouched": "All30 IDs/native costs/refund catalog,29 other derivative definitions, Blessing and Tome definitions, active/target/charge/cooldown rules unchanged.",
+  "apiToolLimitation": "MCP base_kv_entry items item_skadi failed with unterminated quoted string at native line8890; scoped native reader succeeded. No absent/invalid native-item inference from tool parse failure.",
+  "pending": [
+    "Actual native C++ inheritance and fractional-stat presentation require owner Dota.",
+    "Skadi slow/healing reduction, backpack/stash, target type, break/illusion/native item interactions, costs and mixed restricted refund require engine checks.",
+    "Previously reviewed6993 heroes, models and particles are not automatically6996-certified."
+  ]
+}

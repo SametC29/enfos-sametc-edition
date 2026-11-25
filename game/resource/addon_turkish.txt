@@ -3290,7 +3290,7 @@
 		"enfos_ascended_card_item_ascended_chrono_disk" "can: 250 → 300 · mana: 300 → 360"
 		"enfos_ascended_card_item_ascended_chronocore" "can: 450 → 540 · mana: 450 → 540 · mana/sn yenilenmesi: 6 → 7.2"
 		"enfos_ascended_card_item_ascended_eternity_orb" "can/sn yenilenmesi: 14 → 16.8 · mana/sn yenilenmesi: 7 → 8.4"
-		"enfos_ascended_card_item_ascended_eye_of_deep_winter" "bonus_all_stats: 35 → 42"
+		"enfos_ascended_card_item_ascended_eye_of_deep_winter" "bonus_all_stats: 32 → 38.4"
 		"enfos_ascended_card_item_ascended_grand_vyse" "zekâ: 30 → 36 · mana/sn yenilenmesi: 8.5 → 10.2"
 		"enfos_ascended_card_item_ascended_heavenpiercer" "saldırı hasarı: 55 → 66 · saldırı hızı: 50 → 60"
 		"enfos_ascended_card_item_ascended_legion_cuirass" "saldırı hızı: 30 → 36 · zırh: 10 → 12"

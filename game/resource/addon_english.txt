@@ -3294,7 +3294,7 @@
 		"enfos_ascended_card_item_ascended_chrono_disk" "health: 250 → 300 · mana: 300 → 360"
 		"enfos_ascended_card_item_ascended_chronocore" "health: 450 → 540 · mana: 450 → 540 · mana/s regeneration: 6 → 7.2"
 		"enfos_ascended_card_item_ascended_eternity_orb" "HP/s regeneration: 14 → 16.8 · mana/s regeneration: 7 → 8.4"
-		"enfos_ascended_card_item_ascended_eye_of_deep_winter" "bonus_all_stats: 35 → 42"
+		"enfos_ascended_card_item_ascended_eye_of_deep_winter" "bonus_all_stats: 32 → 38.4"
 		"enfos_ascended_card_item_ascended_grand_vyse" "intelligence: 30 → 36 · mana/s regeneration: 8.5 → 10.2"
 		"enfos_ascended_card_item_ascended_heavenpiercer" "attack damage: 55 → 66 · attack speed: 50 → 60"
 		"enfos_ascended_card_item_ascended_legion_cuirass" "attack speed: 30 → 36 · armor: 10 → 12"

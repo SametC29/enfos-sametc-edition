@@ -38,7 +38,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap and A005 terminal cleanup repaired; A002–A004 selected effects integrated | Empty-pool/remaining effect review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 currency effects, A014 request lifecycle and A018 invalid native Gold reason repaired | Broader transaction/reentrancy/listener lifetime and actual native behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
+| Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact and live normalization integrated | Remaining summon/count decisions, all8 effects, authority, modes, cleanup and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
@@ -1404,3 +1404,47 @@ snapshot and four locale sources); native recipe audit exits1 with report drift,
 native freshness failures, not undone A020 behavior or a claim of engine failure.
 Next coherent unit must inspect the exact native changes before regeneration.
 Earlier6993 compatibility records remain historical; do not relabel them6996.
+
+## A021 — P2: Ascended Skadi retained pre-patch native stats
+
+**Cause/reproduction.** A020's fresh installed-build check detected6996/source
+11274611. The native20%-flat-stat derivative still used Skadi's previous35
+all attributes ->42. Installed Skadi now uses32 ->38.4 under the existing rule.
+Read-only generator exits1 with six stale files; recipe report exits1 because
+its source hash changed. This is detected data drift, not a guessed balance nerf.
+
+**Research/classification.** Retain existing TUNE (native BaseClass plus20%
+selected positive flat stats). [Current-build evidence](ASCENDED_NATIVE_COMPATIBILITY_2026-11-25.json)
+records the source/build/hash and recursive diffs. Native `item_skadi` is read
+with the already-reviewed scoped KV reader; MCP `base_kv_entry` fails parsing
+an unrelated unterminated quote and does not prove item absence. No API, active,
+targeting, charge, cooldown or asset behavior is changed; current native files
+are the primary source and no external custom-game implementation is imported.
+
+**Repair.** First generate in an isolated TEMP tree and inspect recursive diffs
+against production. Exactly one derivative KV value changes: Eye of Deep Winter
+`bonus_all_stats`42 ->38.4. All30 IDs/costs and refund catalog,29 other derivative
+definitions, Blessing/Tomes and recipe semantics remain identical. Four source
+cards and eight generated mirrors show32 ->38.4. Current snapshot/build/recipe
+source hashes are refreshed; the old6993 review stays historical. No normal Dota
+item override is introduced.
+
+**Source verification.** Both real native tools now exit0 read-only: Ascended
+changed[];130 recipes/89 paid/zero overrides/zero unresolved, report changedfalse.
+Full `npm run check` exits0/zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-native6996.log`. Regeneration matches the
+pre-reviewed TEMP candidate byte-for-byte for the eight owned generator outputs;
+localization mirrors are synchronized. Contributor work remains preserved.
+
+**Owner runtime pending.** Check actual native inherited stats/fractional display,
+Skadi attack slow/healing reduction/target rules, backpack/stash, normal/Ascended
+interaction, upgrade and sellback with ordinary/restricted funding. No new native
+C++ or6996 hero/particle/model compatibility acceptance follows from this one
+item-data comparison. No Dota control, publication or remote push.
+
+**Next discovered source gap.** The live shop's `CardDesc` localizes generated
+`enfos_ascended_card_*` tokens. Three cards in all four locales currently show
+the internal field `bonus_all_stats`: their generator falls back to raw keys
+because `enfos_stat_all_stats` is missing. This is a separate preexisting UI
+localization defect, not caused by Skadi's numerical update; repair it with a
+missing-label generation guard and localized labels rather than hardcoding UI.

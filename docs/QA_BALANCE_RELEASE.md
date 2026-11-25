@@ -243,6 +243,10 @@ After major Dota update verify:
   non-stacking, Skadi targeting/structured slows; then all30 derivatives,
   Holy Locket/Bearing charges, shared cooldowns, four-language tooltips and
   both90%/95% refunds with mixed restricted Lumber funding.
+  A021 records the later6996/source11274611 data refresh: only Skadi all-attribute
+  value32 and its existing20% derivative38.4 change. Run both real native tools
+  with `--check` after patches; the generic mock/check suite alone does not prove
+  installed-data freshness. The6993 report remains historical evidence.
 - Aghanim,
 - courier,
 - normal shop flow,
