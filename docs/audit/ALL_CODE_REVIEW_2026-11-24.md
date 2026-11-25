@@ -45,7 +45,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
-| Panorama, input, HUD and four locales | Boon vote partial review; A022 native stat-name leakage in three Ascended cards repaired across four locales | Every active panel, reconnect, visibility/input and broader translation/actual layout review |
+| Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage and A030 stale passive HUD bindings repaired | Remaining panels and full server/client transitions, reconnect, visibility/input and broader translation/actual layout review; native panel acceptance |
 | Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; report call-flow read | Remaining partial/end-state, scoreboard and statistical interpretation boundaries |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired | Remaining tools, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
@@ -1864,3 +1864,71 @@ exceptions remain open; this repair does not assert a universal transaction
 guarantee or immediate native deletion from a mock. Costs, successful lifetimes,
 profiles/assets and hero ranks are unchanged. Contributor work stays preserved;
 no Dota control, live/Workshop promotion or remote push performed.
+
+## A030 — P2: passive HUD uses an obsolete40-hero lookup and retains old icons
+
+**Cause/impact.** The active manifest loads `wave_hud.xml` and its mirrored
+`wave_hud.js`. That script duplicates a40-entry hero-to-passive map instead of
+using the authoritative generated roster already published by setup. Comparing
+it with current NPC KV proves six wrong bindings: Wraith King skeletons instead
+of Vampiric Aura, Phantom Assassin Fan of Knives instead of Immaterial, Zeus
+Heavenly Jump instead of Static Field, Witch Doctor Voodoo Switcheroo instead of
+Gris-Gris, Bristleback Hairball instead of Warpath and Luna Lunar Orbit instead
+of Moon Glaives. The other16 roster heroes have no binding at all (Necrophos,
+Sand King, Dawnbreaker, Oracle, Gyrocopter, Lifestealer, Mars, Kunkka, Death
+Prophet, Abaddon, Magnus, Bloodseeker, Queen of Pain, Disruptor, Spectre, Winter
+Wyvern). The updater does nothing when lookup fails, leaving a previously
+created icon and mouse handlers active after hero/data changes. An old tooltip
+also survives a change between two mapped heroes until another hover.
+
+**Scope/classification.** Presentation binding only; no skill implementation,
+KV, localization, rank, free-point, native Innate flag, asset or ability
+KEEP/TUNE/PVE-CONVERT/REPLACE classification changes. Existing hero evidence
+gates remain pending. The Enfos fifth ability stays distinct from Dota's innate.
+
+**Research/evidence.** Source flow is NPC `Ability1`–`Ability5` → `tools/roster.mjs`
+→ `heroes/roster.lua` → setup's five `hero_selection_state/roster_<role>` chunks.
+Existing hero selection already decodes numeric-key network arrays. MCP's
+current Panorama API documents `Entities.GetAbilityByName(entity,name)` and
+`Panel.ClearPanelEvent(event)`; reference-only searches locate name-based
+ability lookup in Aghanim's Pathfinders `custom_chat.js:46` and Boss Survival
+Adventure `effects.js:214` (missing result `-1`). No code/assets imported. The
+official Valve Panorama API page returned403; the internet lookup did not
+establish engine acceptance. Installed Dota remains6996/SourceRevision11274611;
+this source defect is independent of native ability balance. Do not infer native
+Innate ownership or authored passive identity from an arbitrary runtime slot.
+
+**Reproduction/repair.** Eight JS VM cases initially fail across both mirrors:
+`%TEMP%/enfos-passive-hud-before-2026-11-25.log`. They execute the actual HUD
+tick/icon/tooltip code with API boundaries mocked; no real client reproduction
+is claimed. Remove the hard-coded map. Resolve the fifth authored name from the
+existing server roster, require a valid local hero and successful name-based
+ownership lookup, and reuse the existing half-second refresh. Numeric network
+keys and normalized JS arrays both work. Missing metadata/entity/ability retires
+the custom icon and handlers, hides the old ability tooltip and clears this
+override's native/facet icon visibility. Switching to another valid passive also
+hides a previous tooltip. Reuse one custom icon; add no polling loop, remote
+request, global entity scan or server state. Work is bounded by the56 roster
+entries and five role chunks, without caching stale metadata.
+
+**Source verification.** `tools/tests/passive_hud.test.mjs` covers every current
+NPC Ability5 plus icon/tooltip identity in each mirror, metadata arriving after
+panel creation, hero replacement, invalid entity, absent owned ability, unknown
+hero, tooltip retirement, single-icon reuse and normalized arrays. With existing
+HUD release tests,11 cases pass:
+`%TEMP%/enfos-passive-hud-after-2026-11-25.log`. The new tests are included in
+the normal checks command. Model/resource validation exits0:
+`%TEMP%/enfos-model-check-2026-11-25-passive-hud.log` (303ability icons and318
+literal runtime resource paths resolve; this is presence, not rendering proof).
+Final full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-passive-hud.log`. All seven protected
+contributor sentinels match the inventory (with the recorded A019 fixture-only
+normalization); contributor hunks remain unstaged.
+
+**Owner runtime pending.** Cold-load and reconnect in actual Dota, normal late
+replication and Tools hero replacement; verify the native `InnateDisplay` host,
+all affected icons/tooltips, hover changes/cleanup and native icon visibility
+when there is no matching Enfos hero. Verify the existing free passive rank and
+rank-up HUD independently; VM lookup results do not establish native alias
+replication, layout or C++ acceptance. Broader UI/server transition coverage
+remains open. No Dota control, publication or remote push is performed.

@@ -445,6 +445,10 @@ check('opening balance regressions',()=>{
  const r=spawnSync(process.execPath,['--test','tools/tests/opening_balance.test.mjs'],{stdio:'inherit'});
  if(r.status!==0) throw new Error('Opening balance regressions failed');
 });
+check('authoritative Enfos passive HUD and stale-tooltip regressions',()=>{
+ const r=spawnSync(process.execPath,['--test','tools/tests/passive_hud.test.mjs'],{encoding:'utf8'});
+ if(r.status!==0)throw Error(r.stderr||r.stdout);
+});
 check('scoreboard stats regressions',()=>{
  const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','tests/scoreboard_regressions.lua'],{encoding:'utf8'});
  if(r.status!==0||r.stderr||!r.stdout.includes('Scoreboard regression tests passed'))throw Error(r.stderr||r.stdout);

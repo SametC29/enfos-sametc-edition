@@ -401,6 +401,16 @@ native names and does not register duplicate input/native listeners. Automatic
 setup expiry retains the thinker through the final selection snapshot. Actual
 native acknowledgement latency and duplicate arbitration remain owner Dota gates.
 
+Enfos passive HUD binding (2026-11-25): the wave HUD resolves the authored fifth
+ability from the existing `hero_selection_state/roster_<role>` chunks generated
+from NPC KV, then verifies that the local hero owns it with
+`Entities.GetAbilityByName`. No second hero-to-passive list or runtime slot-order
+assumption. The existing half-second tick recovers after late metadata/entity
+delivery and hero replacement; missing ownership/data retires the old custom
+icon and tooltip. This is a presentation binding, not a native Innate flag,
+rank/point grant or ability modification. Actual native HUD placement/visibility
+and owner reconnect acceptance remain pending; see whole-code audit A030.
+
 ## 12. Localization namespaces
 
 Suggested:

@@ -258,6 +258,15 @@ Reconnect during:
 
 No duplicate/missing state.
 
+Passive HUD regression: `tools/tests/passive_hud.test.mjs` executes both shipped
+JS mirrors against all56 production Ability5 assignments, numeric-key NetTable
+objects/normalized arrays, delayed roster delivery, hero replacement, absent
+entity/owned ability and unknown heroes. Assert icon plus tooltip identity,
+retirement of previous hero tooltips and reuse of one custom icon. This does
+not certify native panel IDs/placement, replication timing or the level/rank
+HUD. Owner Dota checks those separately, including reconnect and Tools hero
+replacement. See whole-code audit A030.
+
 ## 12. Accessibility/readability
 Test:
 - common resolutions,

@@ -9,48 +9,29 @@ function ToggleEnfosScoreboard() {
 }
 
 (function () {
-    var HERO_INNATES = {
-        npc_dota_hero_sven: "bulwark_unbreakable",
-        npc_dota_hero_juggernaut: "enfos_juggernaut_duelist",
-        npc_dota_hero_drow_ranger: "enfos_drow_precision_aura",
-        npc_dota_hero_lina: "enfos_lina_combustion",
-        npc_dota_hero_omniknight: "enfos_omni_hammer_of_purity",
-        npc_dota_hero_axe: "enfos_axe_blood_armor",
-        npc_dota_hero_legion_commander: "enfos_legion_commanders_banner",
-        npc_dota_hero_sniper: "enfos_sniper_keen_eye",
-        npc_dota_hero_crystal_maiden: "enfos_cm_glacial_mastery",
-        npc_dota_hero_dazzle: "enfos_dazzle_nothl_weave",
-        npc_dota_hero_centaur: "enfos_centaur_colossal_hide",
-        npc_dota_hero_skeleton_king: "enfos_wk_skeleton_army",
-        npc_dota_hero_phantom_assassin: "enfos_pa_fan_of_knives",
-        npc_dota_hero_zuus: "enfos_zeus_heavenly_jump",
-        npc_dota_hero_witch_doctor: "enfos_wd_voodoo_switcheroo",
-        npc_dota_hero_bristleback: "enfos_bb_hairball",
-        npc_dota_hero_slark: "enfos_slark_fish_bait",
-        npc_dota_hero_luna: "enfos_luna_lunar_orbit",
-        npc_dota_hero_nevermore: "enfos_sf_feast_of_souls",
-        npc_dota_hero_shadow_shaman: "enfos_ss_fowl_play",
-        npc_dota_hero_tidehunter: "enfos_tide_colossal_presence",
-        npc_dota_hero_dragon_knight: "enfos_dk_wyrm_vigor",
-        npc_dota_hero_pudge: "enfos_pudge_meat_shield",
-        npc_dota_hero_abyssal_underlord: "enfos_underlord_abyssal_carapace",
-        npc_dota_hero_ursa: "enfos_ursa_ursa_minor",
-        npc_dota_hero_monkey_king: "enfos_mk_mischief",
-        npc_dota_hero_troll_warlord: "enfos_troll_rampage",
-        npc_dota_hero_chaos_knight: "enfos_ck_entropy",
-        npc_dota_hero_antimage: "enfos_am_spellbreaker",
-        npc_dota_hero_faceless_void: "enfos_void_backtrack",
-        npc_dota_hero_medusa: "enfos_medusa_gorgon_gaze",
-        npc_dota_hero_terrorblade: "enfos_tb_demon_zeal",
-        npc_dota_hero_storm_spirit: "enfos_storm_galvanic_core",
-        npc_dota_hero_leshrac: "enfos_leshrac_defilement",
-        npc_dota_hero_invoker: "enfos_invoker_alacrity",
-        npc_dota_hero_puck: "enfos_puck_faerie_magic",
-        npc_dota_hero_lion: "enfos_lion_demon_soul",
-        npc_dota_hero_jakiro: "enfos_jakiro_double_trouble",
-        npc_dota_hero_vengefulspirit: "enfos_vs_retribution",
-        npc_dota_hero_lich: "enfos_lich_ice_aura"
-    };
+    function orderedValues(table) {
+        return Object.keys(table || {}).sort(function (a, b) { return Number(a) - Number(b); })
+            .map(function (key) { return table[key]; });
+    }
+
+    function EnfosPassiveForHero(heroIdx) {
+        if (!(heroIdx > 0) || typeof Entities === "undefined" || !Entities.GetUnitName ||
+            !Entities.GetAbilityByName || typeof CustomNetTables === "undefined") return "";
+        var heroName = Entities.GetUnitName(heroIdx);
+        var roles = ["Tank", "Fighter", "Carry", "Mage", "Support"];
+        // Reuse the server roster already published for selection. Runtime slot order
+        // can change; resolve the authored fifth ability by name and verify ownership.
+        for (var i = 0; i < roles.length; i++) {
+            var chunk = CustomNetTables.GetTableValue("hero_selection_state", "roster_" + roles[i]);
+            var heroes = orderedValues(chunk && chunk.heroes);
+            for (var j = 0; j < heroes.length; j++) {
+                if (heroes[j].id !== heroName) continue;
+                var passive = orderedValues(heroes[j].abilities)[4];
+                return passive && Entities.GetAbilityByName(heroIdx, passive) >= 0 ? passive : "";
+            }
+        }
+        return "";
+    }
 
     // Hide native Dota 2 top bar clutter (Day/Night sun/moon, default timer, 0-0 scores)
     function HideNativeTopBarClutter() {
@@ -239,23 +220,34 @@ function ToggleEnfosScoreboard() {
     function UpdateInnatePassiveDisplay() {
         var localPlayerId = (typeof Players !== "undefined" && Players.GetLocalPlayer) ? Players.GetLocalPlayer() : 0;
         var heroIdx = (typeof Players !== "undefined" && Players.GetPlayerHeroEntityIndex) ? Players.GetPlayerHeroEntityIndex(localPlayerId) : null;
-        var heroName = "";
-        if (heroIdx && typeof Entities !== "undefined" && Entities.GetUnitName) {
-            heroName = Entities.GetUnitName(heroIdx);
-        } else if (typeof Players !== "undefined" && Players.GetSelectedHeroName) {
-            heroName = Players.GetSelectedHeroName(localPlayerId);
-        }
-
-        var innate = HERO_INNATES[heroName] || "";
+        var innate = EnfosPassiveForHero(heroIdx);
 
         // Hook native Dota #InnateDisplay
         var hudRoot = ($.GetContextPanel && typeof $.GetContextPanel === "function") ? $.GetContextPanel().GetParent() : null;
         while (hudRoot && hudRoot.GetParent()) {
             hudRoot = hudRoot.GetParent();
         }
-        if (hudRoot && innate) {
+        if (hudRoot) {
             var innateDisplay = hudRoot.FindChildTraverse("InnateDisplay");
             if (innateDisplay) {
+                var icon = innateDisplay.FindChildTraverse("EnfosInnateIcon");
+                if (!innate) {
+                    if (icon && icon.abilityname) {
+                        icon.abilityname = "";
+                        icon.style.visibility = "collapse";
+                        icon.ClearPanelEvent("onmouseover");
+                        icon.ClearPanelEvent("onmouseout");
+                        $.DispatchEvent("DOTAHideAbilityTooltip");
+                        var previousNative = innateDisplay.FindChildTraverse("InnateIcon");
+                        var previousFacet = innateDisplay.FindChildTraverse("FacetIcon");
+                        if (previousNative) previousNative.style.visibility = "";
+                        if (previousFacet) previousFacet.style.visibility = "";
+                    }
+                    return;
+                }
+                if (icon && icon.abilityname && icon.abilityname !== innate) {
+                    $.DispatchEvent("DOTAHideAbilityTooltip");
+                }
                 innateDisplay.RemoveClass("HasNothing");
                 innateDisplay.style.visibility = "visible";
 
@@ -267,7 +259,6 @@ function ToggleEnfosScoreboard() {
 
                 var nativeIcon = innateDisplay.FindChildTraverse("InnateIcon");
                 if(nativeIcon) nativeIcon.style.visibility="collapse";
-                var icon = innateDisplay.FindChildTraverse("EnfosInnateIcon");
                 if(!icon) {
                     icon=$.CreatePanel("DOTAAbilityImage",innateDisplay,"EnfosInnateIcon");
                     icon.style.width="36px";icon.style.height="36px";
