@@ -320,20 +320,23 @@ caps and Pact/Unique badges use published definitions, not another client regist
 Selection, ten-second server deadline, weighting, eligibility and tally policy
 are unchanged. Native clock/pause/layout acceptance remains pending; see A034.
 
-Quickening team effect (2026-11-25): the existing Boon manager owns one hidden,
+Native team stat effects (2026-11-25): the existing Boon manager owns one hidden,
 nonpurgable/persistent `modifier_enfos_team_boons` on selected real player heroes.
-It currently implements only Quickening, using the authored25AS per stack and
-native `MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT`. Server values replicate
+The explicit `boons/hero_effects` adapters implement Quickening25AS, Reinforced
+Armor5armor, Arcane Protection15MR, Resilience25status resistance and Swift
+Response30movement speed per stack. Values/caps come from existing definitions;
+native modifier properties own stacking with other sources/caps. Server values replicate
 through modifier custom transmitter data. Acquisition/reset performs bounded
 player-slot refreshes (reset visits only previously affected teams); the existing
 hero spawn handler restores one selected
 hero without granting another Boon, healing or changing skills. Repeated equal
 refreshes are idempotent. Exclude illusions/clones/doubles, Bosses, opponents and
 unselected handles; reset removes only this modifier. No thinker or new assets.
-Capture `boonHeroVersion` in the match snapshot. This is not a generic completion
-of all combat Boons: A035 records16 newly absent effects before repair,15 still
-absent after Quickening, plus the separately pending Mastery decision. Native
-property/replication/attack-rate acceptance remains pending owner Dota.
+Capture `boonHeroVersion` in the match snapshot (current effect version2). This
+does not complete all combat Boons: A035/A036 track16 newly absent effects
+before repair,11 still absent after these five, plus the separately pending
+Mastery decision. Native property/replication/stacking acceptance remains pending
+owner Dota. Full reload is required before testing changed modifier declarations.
 
 ## 6. RNG
 

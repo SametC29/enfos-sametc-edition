@@ -9,6 +9,8 @@ function class(t) t.__index=t;return t end
 local server=true
 function IsServer() return server end
 LUA_MODIFIER_MOTION_NONE=0;MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT=33
+MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS=76;MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS=84
+MODIFIER_PROPERTY_STATUS_RESISTANCE_STACKING=69;MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT=16
 local links={}
 function LinkLuaModifier(name,path) links[name]=path end
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
@@ -144,4 +146,53 @@ for _,entry in ipairs(require('heroes/roster')) do
  count=count+1
 end
 assert(count==56)
+`));
+
+for (const [id, getter, amount] of [
+  ['reinforced_armor', 'GetModifierPhysicalArmorBonus', 5],
+  ['arcane_protection', 'GetModifierMagicalResistanceBonus', 15],
+  ['resilience', 'GetModifierStatusResistanceStacking', 25],
+  ['swift_response', 'GetModifierMoveSpeedBonus_Constant', 30]
+]) test(`${id} grants its authored three ranks to selected heroes without another boon or opponent benefit`, () => lua(`
+for rank=1,3 do
+ assert(B:ApplyBoon(2,'${id}',rank*5))
+ for player=0,3 do
+  local m=selected[player]:FindModifierByName(NAME)
+  local value=m and m.${getter} and m:${getter}() or 0
+  assert(value==${amount}*rank,'${id} must contribute its exact authored property at each rank')
+  assert(m:GetModifierAttackSpeedBonus_Constant()==0,'a different Boon is not required')
+  assert(selected[player].health==77 and selected[player].mana==44 and selected[player].points==4)
+ end
+ assert(not selected[4]:FindModifierByName(NAME),'opponent must remain untouched')
+end
+assert(not B:ApplyBoon(2,'${id}',20))
+assert(additions==4 and refreshes==8)
+B:Init()
+for player=0,3 do assert(not selected[player]:FindModifierByName(NAME),'reset without Quickening must remove the stat modifier') end
+assert(removals==4)
+`));
+
+test('five stat Boons coexist in one modifier, replicate all values, restore late heroes and reset together', () => lua(`
+for _,id in ipairs({'quickening','reinforced_armor','arcane_protection','resilience','swift_response'}) do
+ assert(B:ApplyBoon(2,id,5));assert(B:ApplyBoon(2,id,10))
+end
+local m=selected[0]:FindModifierByName(NAME)
+assert(m:GetModifierAttackSpeedBonus_Constant()==50 and m:GetModifierPhysicalArmorBonus()==10)
+assert(m:GetModifierMagicalResistanceBonus()==30 and m:GetModifierStatusResistanceStacking()==50)
+assert(m:GetModifierMoveSpeedBonus_Constant()==60 and additions==4)
+local declared={}
+for _,property in ipairs(m:DeclareFunctions()) do declared[property]=true end
+for _,property in ipairs({33,76,84,69,16}) do assert(declared[property],'all native stat properties must be registered') end
+local restored=hero(0,'npc_dota_hero_sven');selected[0]=restored
+assert(B:RefreshHero(restored));local restoredModifier=restored:FindModifierByName(NAME)
+assert(restoredModifier:GetModifierPhysicalArmorBonus()==10 and restoredModifier:GetModifierMoveSpeedBonus_Constant()==60)
+server=false
+local client=setmetatable({},modifier_enfos_team_boons);client:OnCreated({armor=999,move_speed=999})
+assert(client:GetModifierPhysicalArmorBonus()==0)
+client:HandleCustomTransmitterData(m:AddCustomTransmitterData())
+assert(client:GetModifierAttackSpeedBonus_Constant()==50 and client:GetModifierPhysicalArmorBonus()==10)
+assert(client:GetModifierMagicalResistanceBonus()==30 and client:GetModifierStatusResistanceStacking()==50)
+assert(client:GetModifierMoveSpeedBonus_Constant()==60)
+server=true;B:Init()
+assert(not restored:FindModifierByName(NAME) and removals==4)
 `));

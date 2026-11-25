@@ -36,7 +36,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; partial Life/leak reading | Required Endless implementation/tuning, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
-| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035 inventories all27 effects and implements previously absent Quickening | Fifteen newly found definition-only effects still open, plus Mastery's earlier decision; Second Wind conflict pending; tally/input review and owner runtime |
+| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035/A036 inventory all27 and implement five missing native stat effects | Eleven newly found definition-only effects still open, plus Mastery's earlier decision; Second Wind conflict pending; tally/input review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards and A033 player-ID boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
@@ -2346,3 +2346,74 @@ visibility on the four pilots. Other skills/modifiers/assets are unchanged and
 not newly certified. No guessed balancing, native revival override, new owner
 decision, Dota control, remote push or publication. This P1 finding stays open
 for the remaining effect integrations and all required engine gates.
+
+## A036 — P1 continuation: four more promised passive Boons have no property hook
+
+**Evidence/scope.** A035's27-definition ledger shows Reinforced Armor, Arcane
+Protection, Resilience and Swift Response as definition-only. Their unchanged
+four-language promises/definitions specify5armor,15%magic resistance,25%status
+resistance and30movement speed per stack, each capped at3. `ApplyBoon` currently
+refreshes only Quickening's native stat effect, and its modifier declares only
+attack speed. Five added tests fail before repair while the six Quickening
+controls pass: `%TEMP%/enfos-boon-passive-stats-before-2026-11-25.log`.
+The actual grant stores ranks but contributes0 instead of each promised stat.
+This unit adds those four explicit adapters; no hero Q/W/E/R/D implementation,
+numeric curve, health/regen/heal policy or native cap is changed.
+
+**Native research.** MCP's current modifier enum maps the symbolic native
+properties to their exact callbacks: physical armor bonus, magical resistance
+bonus, stacking status resistance and flat movement-speed bonus. The installed
+6996/SourceRevision11274611 server DLL contains all four symbol strings, SHA256
+`7fa59ee021d8da607a8524d2a4eeb861b767663c5beee935dac1feff5caf0534`.
+[Generated native enum documentation](https://docs.moddota.com/lua_server_enums/)
+corroborates the symbolic property/callback names, but its numeric ordinals
+are older than the configured MCP enum. Production references native globals,
+never copies those numeric ordinals; tests use the configured SDK fixture.
+Existing hero modifiers use the same callbacks. Reference-only lookup finds
+status-resistance handling in Aghanim's Pathfinders' NPC extension; its manual
+combination algorithm is not imported. Native engine stacking/caps remain
+authoritative. Symbol presence/API fixtures do not prove native execution.
+
+**Implementation.** A small pure-data `boons/hero_effects.lua` registry maps only
+five supported IDs (including Quickening) to cached fields/native properties.
+There are no balance numbers in this adapter registry; the existing definitions
+remain the numerical source. Acquisition, refresh, reset and late spawn reuse
+the selected-hero ownership path from A035, still one hidden persistent modifier
+per hero and no thinker/global entity scan. Reset now detects any previously
+active supported stat, so a team with armor/movement alone is cleaned correctly;
+fresh zero-stack initialization still performs no actor scan. Identical five-
+field refreshes are idempotent. Native declared functions and server/client
+custom transmission now carry all five fields. The match snapshot records
+effect version `boon-hero-effects-2026-11-25-2` through its existing version key.
+No damage/CC-duration arithmetic, movement/attack cap override or separate team
+buff manager. Other missing Boons are not approximated by these properties.
+
+**Verification.** Expanded `tools/tests/boon_quickening.test.mjs` has11 cases:
+the prior six, independent rank1/2/3 cases for each new effect without another
+Boon, and a combined-property/late-hero/client-transmission/reset case. All four
+selected pilot names retain their own resource/skill state and the opponent
+receives none. Each new effect alone creates one modifier per hero, refreshes
+that handle on further ranks, rejects a fourth rank and removes cleanly on
+reset without requiring Quickening. Combined properties remain50AS/10armor/
+30MR/50SR/60MS at rank2, representing native callback contributions, not final
+engine totals. The five native properties are registered and all fields reach
+the client fixture. No new data path changes rank points, HP/Mana or kits.
+With existing vote/lifecycle/economy/bonus/spawn-failure coverage,54 cases pass:
+`%TEMP%/enfos-boon-passive-stats-after-2026-11-25.log`.
+Resource validation exits0:
+`%TEMP%/enfos-model-check-2026-11-25-boon-passive-stats.log`.
+Final full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-25-boon-passive-stats.log`. Seven protected
+contributor sentinels match with A019's documented normalization. No Panorama
+or asset source changes require compilation in this unit.
+
+**Remaining scope / owner runtime.** The shared effect ledger now records11
+newly found definition-only effects still open, with Mastery separately pending.
+Second Wind's pending decision is unchanged. Fully reload before testing the
+changed modifier declaration set; hot-refresh success is not assumed. Verify
+native armor/MR/SR/MS totals, movement cap, actual damage/disable-duration
+behavior, interaction with items/native skills, client stat refresh and death/
+reconnect on the four representative pilots. Source mocks do not simulate these
+native semantics or certify56 hero kits. No new visible asset/FX/sound or locale
+value is needed for these existing passive promises. No Dota control, remote
+push, Workshop/live publication or completion claim for the broader P1 gap.

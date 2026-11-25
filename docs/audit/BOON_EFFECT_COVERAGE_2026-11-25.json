@@ -7,7 +7,7 @@
   "implementedThisUnit": [
     "quickening"
   ],
-  "remainingNewDefinedOnly": 15,
+  "remainingNewDefinedOnly": 11,
   "separatelyPendingMasteryCount": true,
   "records": [
     {
@@ -25,6 +25,7 @@
       "current": "SOURCE_AND_MOCK_PASS",
       "consumers": [
         "game/scripts/vscripts/boons/boon_manager.lua",
+        "game/scripts/vscripts/boons/hero_effects.lua",
         "game/scripts/vscripts/boons/hero_modifier.lua",
         "game/scripts/vscripts/enfos_sametc.lua"
       ],
@@ -74,16 +75,26 @@
       "id": "reinforced_armor",
       "category": "defensive",
       "before": "DEFINED_ONLY",
-      "current": "DEFINED_ONLY",
-      "consumers": [],
+      "current": "SOURCE_AND_MOCK_PASS",
+      "consumers": [
+        "game/scripts/vscripts/boons/boon_manager.lua",
+        "game/scripts/vscripts/boons/hero_effects.lua",
+        "game/scripts/vscripts/boons/hero_modifier.lua",
+        "game/scripts/vscripts/enfos_sametc.lua"
+      ],
       "engine": "PENDING"
     },
     {
       "id": "arcane_protection",
       "category": "defensive",
       "before": "DEFINED_ONLY",
-      "current": "DEFINED_ONLY",
-      "consumers": [],
+      "current": "SOURCE_AND_MOCK_PASS",
+      "consumers": [
+        "game/scripts/vscripts/boons/boon_manager.lua",
+        "game/scripts/vscripts/boons/hero_effects.lua",
+        "game/scripts/vscripts/boons/hero_modifier.lua",
+        "game/scripts/vscripts/enfos_sametc.lua"
+      ],
       "engine": "PENDING"
     },
     {
@@ -116,8 +127,13 @@
       "id": "resilience",
       "category": "defensive",
       "before": "DEFINED_ONLY",
-      "current": "DEFINED_ONLY",
-      "consumers": [],
+      "current": "SOURCE_AND_MOCK_PASS",
+      "consumers": [
+        "game/scripts/vscripts/boons/boon_manager.lua",
+        "game/scripts/vscripts/boons/hero_effects.lua",
+        "game/scripts/vscripts/boons/hero_modifier.lua",
+        "game/scripts/vscripts/enfos_sametc.lua"
+      ],
       "engine": "PENDING"
     },
     {
@@ -174,8 +190,13 @@
       "id": "swift_response",
       "category": "utility",
       "before": "DEFINED_ONLY",
-      "current": "DEFINED_ONLY",
-      "consumers": [],
+      "current": "SOURCE_AND_MOCK_PASS",
+      "consumers": [
+        "game/scripts/vscripts/boons/boon_manager.lua",
+        "game/scripts/vscripts/boons/hero_effects.lua",
+        "game/scripts/vscripts/boons/hero_modifier.lua",
+        "game/scripts/vscripts/enfos_sametc.lua"
+      ],
       "engine": "PENDING"
     },
     {
@@ -248,6 +269,20 @@
       "consumers": [
         "game/scripts/vscripts/spellbringer/spellbringer_service.lua"
       ],
+      "engine": "PENDING"
+    }
+  ],
+  "followUps": [
+    {
+      "audit": "A036",
+      "implemented": [
+        "reinforced_armor",
+        "arcane_protection",
+        "resilience",
+        "swift_response"
+      ],
+      "heroEffectsVersion": "boon-hero-effects-2026-11-25-2",
+      "remainingNewDefinedOnly": 11,
       "engine": "PENDING"
     }
   ]

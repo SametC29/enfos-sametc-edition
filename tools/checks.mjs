@@ -457,7 +457,7 @@ check('Boon HUD deadline, identity and authoritative card metadata', () => {
  const result=spawnSync(process.execPath,['--test','tools/tests/boon_hud.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
-check('Quickening native property, selected-hero ownership and spawn restoration', () => {
+check('Boon native stat properties, selected-hero ownership and spawn restoration', () => {
  const result=spawnSync(process.execPath,['--test','tools/tests/boon_quickening.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });

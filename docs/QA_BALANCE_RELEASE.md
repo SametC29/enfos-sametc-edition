@@ -153,6 +153,16 @@ death/reconnect persistence and actual transmitter refresh. No new VFX/SFX/asset
 are authored; existing four-language Quickening text/choice presentation remains.
 See A035 and the full27-definition effect coverage ledger.
 
+The expanded same suite covers native armor, magic resistance, stacking status
+resistance and flat movement-speed Boons independently at all three ranks and
+without Quickening. Each shares one modifier with the other four stats and
+replicates all fields. Reset must clean a team with only a non-Quickening Boon;
+late heroes restore every accepted stat. Check native property registration,
+opponent exclusion and no health/mana/point writes. These are component values,
+not a combat/stacking/cap simulation. After a full reload, owner Dota verifies
+actual totals, damage/disable duration, movement and item/hero interaction on
+the four pilots. No stat formulas or native caps are overridden; see A036.
+
 ## 6. Combat benchmarks
 
 Spellbringer terminal regression: `tools/tests/spellbringer_lifecycle.test.mjs`

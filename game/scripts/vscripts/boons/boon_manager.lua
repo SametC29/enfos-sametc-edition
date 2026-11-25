@@ -9,6 +9,7 @@
 
 require("lib/log")
 local Validation = require("lib/validation")
+local HeroStats = require("boons/hero_effects")
 local HERO_MODIFIER = "modifier_enfos_team_boons"
 if LinkLuaModifier then LinkLuaModifier(HERO_MODIFIER, "boons/hero_modifier", LUA_MODIFIER_MOTION_NONE) end
 
@@ -19,7 +20,7 @@ BoonManager.VOTE_DURATION = 10.0 -- 10 seconds voting window
 BoonManager.DEFAULT_MAX_STACKS = 3
 BoonManager.ECONOMY_EFFECTS_VERSION = "boon-economy-2026-11-24-2"
 BoonManager.SPELLBRINGER_EFFECTS_VERSION = "spellbringer-boons-2026-11-24-1"
-BoonManager.HERO_EFFECTS_VERSION = "boon-hero-effects-2026-11-25-1"
+BoonManager.HERO_EFFECTS_VERSION = "boon-hero-effects-2026-11-25-2"
 
 -- Registry of 24 Authored Boons + 3 Pacts (docs/GAME_DESIGN_MASTER.md § 24)
 BoonManager.DEFINITIONS = {
@@ -71,8 +72,11 @@ end
 -- Initialize Boon Manager
 --------------------------------------------------------------------------------
 function BoonManager:Init(waveManager, economyManager, spellbringerService)
-	local resetRadiant = self:GetBonus(2, "quickening") > 0
-	local resetDire = self:GetBonus(3, "quickening") > 0
+	local resetTeams = {}
+	for _, team in ipairs({2, 3}) do
+		local _, active = self:GetHeroBonuses(team)
+		if active then resetTeams[#resetTeams + 1] = team end
+	end
 	self.waveManager = waveManager
 	self.economyManager = economyManager
 	self.spellbringerService = spellbringerService
@@ -95,9 +99,8 @@ function BoonManager:Init(waveManager, economyManager, spellbringerService)
 	self:SyncNetTable(2)
 	self:SyncNetTable(3)
 	-- A fresh zero-stack manager has no owned hero effect to remove. On a reset,
-	-- refresh only teams whose previously accepted Quickening could remain.
-	if resetRadiant then self:RefreshTeamHeroes(2) end
-	if resetDire then self:RefreshTeamHeroes(3) end
+	-- refresh only teams whose previously accepted native stat effects could remain.
+	for _, team in ipairs(resetTeams) do self:RefreshTeamHeroes(team) end
 
 	Log:Info("boon_manager", "BoonManager initialized with %d Boons and Pacts; hero_effects_version=%s.", #self.DEFINITIONS, self.HERO_EFFECTS_VERSION)
 end
@@ -120,25 +123,34 @@ function BoonManager:HasBoon(team, boonId)
 	return self:GetStackCount(team, boonId) > 0
 end
 
+-- Only the explicit native stat adapters are implemented here. Remaining Boons
+-- stay open rather than being approximated by one generic combat multiplier.
+function BoonManager:GetHeroBonuses(team)
+	local values, active = {}, false
+	for _, stat in ipairs(HeroStats) do
+		values[stat.key] = self:GetBonus(team, stat.boon)
+		if values[stat.key] ~= 0 then active = true end
+	end
+	return values, active
+end
+
 -- Acquisition/reset is a bounded player pass; spawn/reconnect refresh one hero.
--- Only Quickening is implemented here. Other missing combat Boons stay tracked
--- as open work rather than being silently approximated by a generic multiplier.
 function BoonManager:RefreshHero(hero)
 	if self.finished or not hero or hero:IsNull() or not hero:IsRealHero() or hero:IsIllusion()
 		or hero:IsClone() or hero:IsTempestDouble() or hero.isBoss then return false end
 	local team, id = hero:GetTeamNumber(), hero:GetPlayerID()
 	if (team ~= 2 and team ~= 3) or not Validation.PlayerID(id)
 		or PlayerResource:GetSelectedHeroEntity(id) ~= hero then return false end
-	local attackSpeed = self:GetBonus(team, "quickening")
+	local values, active = self:GetHeroBonuses(team)
 	local existing = hero:FindModifierByName(HERO_MODIFIER)
-	if attackSpeed <= 0 then
+	if not active then
 		if existing and not existing:IsNull() then hero:RemoveModifierByName(HERO_MODIFIER);return true end
 		return false
 	end
-	if existing and not existing:IsNull() and existing:Matches(attackSpeed) then return false end
-	local modifier = hero:AddNewModifier(hero, nil, HERO_MODIFIER, {attack_speed = attackSpeed})
+	if existing and not existing:IsNull() and existing:Matches(values) then return false end
+	local modifier = hero:AddNewModifier(hero, nil, HERO_MODIFIER, values)
 	if not modifier or modifier:IsNull() then
-		Log:Warn("boon_manager", "Hero Boon attachment failed: player=%d quickening=%d", id, attackSpeed)
+		Log:Warn("boon_manager", "Hero Boon attachment failed: player=%d version=%s", id, self.HERO_EFFECTS_VERSION)
 		return false
 	end
 	return true
@@ -425,7 +437,9 @@ function BoonManager:ApplyBoon(team, boonId, waveNumber)
 		id = boonId,
 		stacks = self.teamStacks[team][boonId],
 	})
-	if boonId == "quickening" then self:RefreshTeamHeroes(team) end
+	for _, stat in ipairs(HeroStats) do
+		if stat.boon == boonId then self:RefreshTeamHeroes(team);break end
+	end
 
 	-- Specific Boon Immediate Procs (e.g. Emergency Seal restores +15 Life)
 	if boonId == "emergency_seal" then
