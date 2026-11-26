@@ -46,7 +46,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
-| Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery and A051 scoreboard post-result counters/final publication repaired | Remaining report/scoreboard participant and statistical interpretation boundaries; actual native ordering/lifetime and memory/performance |
+| Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery, A051 scoreboard post-result counters/final publication and A061 respawned-unit kill latch repaired | Remaining report/scoreboard participant and statistical interpretation boundaries; actual native ordinary/reincarnation ordering/lifetime and memory/performance |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired; A053 connects twelve omitted Node suites and adds a runtime invocation inventory gate | Remaining tools, standalone Lua-file reachability, assertion/scenario coverage, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
 
@@ -4394,3 +4394,78 @@ lifecycle checks, wave pressure and12 native Boss kit/toggle mocks. All seven
 protected contributor sentinels match with A019 normalization; owned diffs pass
 whitespace review. Installed Dota remains6997/11278692. Actual gameplay/native
 presentation/VConsole/performance acceptance remains PENDING.
+
+
+## A061 — P2: entity-lifetime kill deduplication loses later deaths after respawn (2026-11-26)
+
+**Root cause / impact.** At5005807, ScoreboardManager:OnEntityKilled marks
+victim.enfosStatsKilled=true to suppress duplicate death delivery. No production
+path clears it. The same opposing hero can die again after native respawn but
+its later death is ignored for the remainder of the match. The same defect
+applies to any respawnable non-hero retaining its unit object. Trace the two
+scoreboard event subscriptions, ResolvePlayerID's existing summon-owner fallback,
+EnfosSametC's single shared npc_spawned listener/handler, the native respawn timer
+adapter and player_stats→custom_scoreboard/quick HUD. This is an accounting fix:
+it does not change which enemies qualify, awards, respawn time or combat rules.
+
+**Before reproduction.** Drive the actual shared OnNPCSpawned and registered
+scoreboard death callback with a retained unit object. The second death leaves
+kills at1 instead of2. Both hero/non-hero lifetime cases fail while six independent
+duplicate/exclusion/end/reused-index controls pass:
+%TEMP%/enfos-scoreboard-respawn-before-2026-11-26.log. The existing standalone
+scoreboard regression only kills one enemy and manually clears its flag for a
+leak case; it never models respawn. Do not mistake that pass for per-life coverage.
+No owner Dota reproduction was performed; native control remains owner-only.
+
+**Research / native contract.** Installed Dota6997/SourceRevision11278692 remains
+current locally. Its resource/game.gameevents defines npc_spawned with entindex
+(long) and is_respawn (short), plus the existing entity_hurt damage/indices.
+MCP CDOTA_BaseNPC:IsAlive reports a server boolean. Valve's current Hero Demo
+[events.lua mirrored in GameTracking](https://github.com/SteamTracking/GameTracking-Dota2/blob/master/game/dota_addons/hero_demo/scripts/vscripts/events.lua)
+uses the same spawn event/entity lookup and distinguishes initial creation with
+is_respawn==0. It does not prove every native reincarnation sequence or late
+cross-life event order. Reference-only Aghanim's Pathfinders Workshop2208582400,
+scripts/vscripts/events.lua around584, routes the shared spawn event to player
+hero/enemy-creature handlers. This supports using the existing event path, not
+copying a foreign stats/reset algorithm. No external code/assets are imported.
+
+**Repair.** The existing shared spawn handler notifies ScoreboardManager's small
+OnUnitSpawned observer. In a live match, clear only this prior duplicate-death
+latch for a valid living unit. Dead/null notifications cannot reopen a corpse's
+credit; authoritative/native end returns before changing the latch. Fresh units
+need no state. Preserve unrelated reward/death/leak fields and all existing
+killer/owner attribution and exclusions. No extra native subscription, scan,
+thinker, entity registry, reward write, hero ability or progression change.
+Snapshot scoreboardKillLifetimeVersion as scoreboard-kill-lifetime-2026-11-26-1;
+keep the A051 lifecycle version and five-field player_stats wire payload intact.
+
+**Automated verification.** Nine new cases run the real shared spawn/registered
+death flow. Both teams count four same-object opposing-hero deaths once each;
+32 non-hero lives retain summon-owner attribution. Check duplicate spawn/death,
+dead/deleted handles, unchanged HP77/mana44/points4 and damage/Gold counters,
+leak/no-reward/friendly exclusions, unrelated flags, authoritative end/native11/12,
+new handles reusing an entity index, version snapshot and exact wire fields.
+All69 focused scoreboard/lifecycle/death-policy/Boss-spawn/Boon/Gold/HUD cases
+pass, along with tests/scoreboard_regressions.lua:
+%TEMP%/enfos-scoreboard-respawn-focused-2026-11-26.log. Existing event-count checks
+still require one npc_spawned and two entity_killed subscriptions; no duplicate
+listener is added. Register the new suite in the existing scoreboard group.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner6997
+Dota must confirm two or more real deaths of the same hero, ordinary/reincarnation
+spawn/death ordering, exact killer attribution, duplicate delivery, live pause,
+reconnect/current scoreboard/HUD and VConsole. The engine event does not carry a
+new immutable life ID here: cross-life delayed death delivery remains unproven.
+Do not claim reincarnation runtime acceptance from simulated alive/dead state.
+Remaining statistical interpretation/participants, partial scoreboard startup,
+whole-addon lifetime and actual native delivery/performance are still open.
+No asset/layout compilation, owner engine control, remote push or publication.
+
+
+**Final verification.** Full npm run check exits0 with zero failed checks:
+%TEMP%/enfos-all-code-audit-2026-11-26-scoreboard-respawn.log. The invocation gate
+reports157 Node test files. Existing source/native-data/KV/localization/map/hero/
+Boon/setup/transaction/lifecycle checks, wave pressure and12 native Boss kit/toggle
+mocks pass. All seven protected contributor sentinels match with A019 normalization;
+owned diffs pass whitespace review. Installed Dota remains6997/11278692. Native
+respawn/reincarnation/event-order/HUD/VConsole/performance acceptance is PENDING.

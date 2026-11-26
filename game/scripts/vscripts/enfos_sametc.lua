@@ -221,6 +221,7 @@ end
 function EnfosSametC:OnNPCSpawned(event)
 	local spawnedUnit = EntIndexToHScript(event.entindex)
 	if not spawnedUnit or spawnedUnit:IsNull() then return end
+	require("stats/scoreboard_manager"):OnUnitSpawned(spawnedUnit)
 
 	-- Eliminate any courier spawned by engine
 	if spawnedUnit:IsCourier() then

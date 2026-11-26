@@ -19,6 +19,7 @@ end
 
 ScoreboardManager.SYNC_INTERVAL = 0.5
 ScoreboardManager.VERSION = "scoreboard-lifecycle-2026-11-26-1"
+ScoreboardManager.KILL_LIFETIME_VERSION = "scoreboard-kill-lifetime-2026-11-26-1"
 
 function ScoreboardManager:Init()
 	if self.initialized then return end
@@ -97,6 +98,15 @@ function ScoreboardManager:OnEntityHurt(event)
 			self.stats[pid].damageDealt = self.stats[pid].damageDealt + dmg
 		end
 	end
+end
+
+-- The duplicate-death latch belongs to one life, not the unit's entire match.
+-- Reuse the shared npc_spawned path without subscribing another global listener.
+function ScoreboardManager:OnUnitSpawned(unit)
+	if Boons:StopIfFinished() or not unit or unit:IsNull()
+		or not unit.enfosStatsKilled or not unit:IsAlive() then return false end
+	unit.enfosStatsKilled = nil
+	return true
 end
 
 function ScoreboardManager:OnEntityKilled(event)

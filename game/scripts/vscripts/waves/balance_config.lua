@@ -32,6 +32,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         setupAuthorityVersion=require("setup/enfos_setup_manager").AUTHORITY_VERSION,
         setupFinalizationVersion=require("setup/enfos_setup_manager").FINALIZATION_VERSION,
         scoreboardVersion=require("stats/scoreboard_manager").VERSION,
+        scoreboardKillLifetimeVersion=require("stats/scoreboard_manager").KILL_LIFETIME_VERSION,
         nativeShopVersion=require("economy/native_shop").VERSION,
         economyPublicationVersion=require("economy/economy_manager").PUBLICATION_VERSION,
         economyInitializationVersion=require("economy/economy_manager").INITIALIZATION_VERSION,

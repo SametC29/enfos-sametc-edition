@@ -770,6 +770,16 @@ historical snapshot queue or player scan beyond the existing24slot pass.
 Snapshot `scoreboardVersion` as `scoreboard-lifecycle-2026-11-26-1`; native event/
 filter/delivery ordering and performance remain owner Dota pending.
 
+Scoreboard kill lifetime (A061): the existing shared npc_spawned handler informs
+the existing scoreboard manager. Clear only its prior enfosStatsKilled latch on
+a valid, living unit in a live match, so a respawned enemy can supply its next
+single kill credit. Dead/null/terminal notifications cannot reopen that latch.
+Do not reset unrelated reward/leak flags, counters, resources or progression.
+There is no additional event subscription, scan, timer or retained unit registry;
+the existing death observer still guards duplicates and exclusions. Snapshot
+scoreboardKillLifetimeVersion separately; keep the stats wire schema and lifecycle
+version unchanged. Native ordinary/reincarnation ordering remains owner pending.
+
 ## 14. Dota patch compatibility
 
 Native shop/direct delivery (A052): universal HOME creation and per-player

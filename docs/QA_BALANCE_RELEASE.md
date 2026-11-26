@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All156 current files are registered;
+Node test processes by `tools/checks.mjs`. All157 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -364,6 +364,22 @@ actual final scoreboard and quick HUD, participant/reconnect changes and outage
 cost in owner Dota. Counter freeze does not certify native level/Lumber/client
 fallback rendering or authorize blocking normal Dota Gold events. No UI or
 resource change; engine acceptance remains PENDING.
+
+Scoreboard per-life kill accounting (A061,
+`tools/tests/scoreboard_respawn.test.mjs`) drives the actual shared NPC spawn
+handler and registered death observer. Both player teams count four deaths of
+the same opposing hero once per life;32 non-hero respawns retain existing summon
+owner attribution. Duplicate spawn notifications for a dead/null unit cannot
+clear its latch. Retain leak/no-reward/friendly exclusions and all unrelated
+reward/death flags. Native11/12 and authoritative end prevent latch mutation or
+new counters. A new handle reusing a numeric index has an independent first death.
+Check the version snapshot and unchanged five-field wire schema. All69 focused
+scoreboard/death/spawn/Boon/Gold/HUD cases plus the standalone scoreboard Lua
+regression pass offline. Owner6997 Dota must verify real same-handle ordinary
+respawn, reincarnation event ordering, kill attribution, duplicate delivery,
+reconnect/current HUD and VConsole. Native delayed death events across a new
+life remain unverified; no mock proves the native sequence. No hero ability,
+respawn timing, reward value, UI layout or asset change is included.
 
 Spellbringer terminal regression: `tools/tests/spellbringer_lifecycle.test.mjs`
 must cover all8 new-cast entry paths, the registered client callback and thinker
