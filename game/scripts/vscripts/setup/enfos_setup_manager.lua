@@ -20,6 +20,7 @@ EnfosSetupManager.DIFFICULTIES = {
 EnfosSetupManager.HERO_ROSTER = require("heroes/roster")
 EnfosSetupManager.PICK_ACK_TIMEOUT = 2.0
 EnfosSetupManager.AUTHORITY_VERSION = "setup-authority-2026-11-26-1"
+EnfosSetupManager.FINALIZATION_VERSION = "setup-finalization-2026-11-26-1"
 local HERO_IDS = {}
 for _, hero in ipairs(EnfosSetupManager.HERO_ROSTER) do HERO_IDS[hero.id] = true end
 
@@ -29,6 +30,9 @@ function EnfosSetupManager:Init(waveManager)
 	self.setupRemainingTime = 45.0
 	self.heroSelectionRemainingTime = 90.0
 	self.isSetupComplete = false
+	self.finishRequested = false
+	self.finishFailureLogged = false
+	self.pendingPublications = {}
 	self.playerPicks = {}
 	self.pendingPicks = {}
 	self.teamPicks = {
@@ -39,22 +43,23 @@ function EnfosSetupManager:Init(waveManager)
 	self:RegisterListeners()
 	GameRules:GetGameModeEntity():SetContextThink("EnfosSetupState", function()
 		local state=GameRules:State_Get()
+		if state>DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP and not self.isSetupComplete then
+			self.isSetupComplete, self.finishRequested = true, false
+			self:BroadcastSetupState()
+		end
+		self:RetryPublications()
 		if state>DOTA_GAMERULES_STATE_HERO_SELECTION then
 			self.heroSelectionRemainingTime=0
-			self:BroadcastHeroSelectionState()
-			return nil
+			local published=self:BroadcastHeroSelectionState()
+			return (not published or next(self.pendingPublications) ~= nil) and 1 or nil
 		end
 		if state==DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP and not self.isSetupComplete then
-			self.setupRemainingTime = math.max(0, self.setupRemainingTime - 1)
-			if self.setupRemainingTime <= 0 then
-				if self.waveManager and self.waveManager.SetDifficulty then
-					self.waveManager:SetDifficulty(self.selectedDifficulty)
+			if not self.finishRequested then
+				self.setupRemainingTime = math.max(0, self.setupRemainingTime - 1)
+				if self.setupRemainingTime <= 0 then
+					self:FinishSetup("timeout")
+					return 1 -- Retain selection updates or a failed native-start retry.
 				end
-				self.isSetupComplete = true
-				self:BroadcastSetupState()
-				Log:Info("setup_manager", "Setup countdown expired; starting the game with difficulty %s", self.selectedDifficulty)
-				if GameRules and GameRules.FinishCustomGameSetup then GameRules:FinishCustomGameSetup() end
-				return 1 -- Keep the existing thinker for hero-selection updates.
 			end
 			self:BroadcastSetupState()
 		end
@@ -68,11 +73,63 @@ function EnfosSetupManager:Init(waveManager)
 	for _,role in ipairs({"Tank","Fighter","Carry","Mage","Support"}) do
 		local heroes={}
 		for _,hero in ipairs(self.HERO_ROSTER) do if hero.role==role then heroes[#heroes+1]=hero end end
-		CustomNetTables:SetTableValue("hero_selection_state","roster_"..role,{heroes=heroes})
+		self:Publish("hero_selection_state","roster_"..role,{heroes=heroes})
 	end
 	self:BroadcastHeroSelectionState()
 
 	Log:Info("setup_manager", "EnfosSetupManager initialized; authority_version=%s", self.AUTHORITY_VERSION)
+end
+
+-- At most seven authored setup/selection channels. Optional UI delivery cannot
+-- gate native progression; the existing thinker retries only their latest data.
+function EnfosSetupManager:Publish(tableName, key, value)
+	local channel = tableName .. "/" .. key
+	local ok, result = false, "net-table API unavailable"
+	if CustomNetTables and CustomNetTables.SetTableValue then
+		ok, result = pcall(CustomNetTables.SetTableValue, CustomNetTables, tableName, key, value)
+	end
+	if ok and result ~= false then
+		self.pendingPublications[channel] = nil
+		return true
+	end
+	if not self.pendingPublications[channel] then
+		Log:Warn("setup_manager", "Setup publication pending: channel=%s error=%s", channel, tostring(result))
+	end
+	self.pendingPublications[channel] = {tableName=tableName, key=key, value=value}
+	return false
+end
+
+function EnfosSetupManager:RetryPublications()
+	for _, entry in pairs(self.pendingPublications) do self:Publish(entry.tableName, entry.key, entry.value) end
+end
+
+function EnfosSetupManager:FinishSetup(source)
+	if self.isSetupComplete or self.finishRequested then return true end
+	if GameRules:State_Get() ~= DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP then return false end
+	local ok, err = false, "native setup finish API unavailable"
+	if GameRules.FinishCustomGameSetup then
+		self.finishRequested = true -- Exclude reentrant host requests before native code.
+		ok, err = pcall(function()
+			if self.waveManager and self.waveManager.SetDifficulty
+				and self.waveManager:SetDifficulty(self.selectedDifficulty) == false then error("match difficulty rejected") end
+			GameRules:FinishCustomGameSetup()
+		end)
+	end
+	-- A void return is not phase acknowledgement. Observed transition also wins
+	-- when the native call raised after accepting it, as with native hero picks.
+	local complete = GameRules:State_Get() > DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP
+	if complete then self.isSetupComplete, self.finishRequested = true, false
+	elseif not ok then self.finishRequested = false end
+	if not ok and not self.finishFailureLogged then
+		Log:Warn("setup_manager", "Setup finish failed: source=%s error=%s", source, tostring(err))
+		self.finishFailureLogged = true
+	end
+	if ok or complete then
+		self.finishFailureLogged = false
+		Log:Info("setup_manager", "Setup start requested: source=%s difficulty=%s", source, self.selectedDifficulty)
+	end
+	self:BroadcastSetupState()
+	return ok or complete
 end
 
 function EnfosSetupManager:RegisterListeners()
@@ -143,8 +200,8 @@ function EnfosSetupManager:CanChooseTeam(id)
 		Log:Warn("setup_manager", "Setup action rejected: invalid PlayerID %s", tostring(id))
 		return false
 	end
-	if self.isSetupComplete then
-		Log:Warn("setup_manager", "Setup action rejected: setup is already complete (player %d)", id)
+	if self.isSetupComplete or self.finishRequested then
+		Log:Warn("setup_manager", "Setup action rejected: setup start is locked (player %d)", id)
 		return false
 	end
 	local state = GameRules:State_Get()
@@ -214,16 +271,7 @@ function EnfosSetupManager:OnStartGame(event)
 	if not self:CanConfigure(playerId) then return false end
 	Log:Info("setup_manager", "Start Game requested by player %d", playerId)
 
-	if self.waveManager and self.waveManager.SetDifficulty then
-		self.waveManager:SetDifficulty(self.selectedDifficulty)
-	end
-
-	self.isSetupComplete = true
-	self:BroadcastSetupState()
-
-	if GameRules and GameRules.FinishCustomGameSetup then
-		GameRules:FinishCustomGameSetup()
-	end
+	return self:FinishSetup("host")
 end
 
 function EnfosSetupManager:OnLockInHero(event)
@@ -299,9 +347,7 @@ function EnfosSetupManager:BroadcastSetupState()
 		players = playersData,
 	}
 
-	if CustomNetTables and CustomNetTables.SetTableValue then
-		CustomNetTables:SetTableValue("game_setup", "state", stateData)
-	end
+	return self:Publish("game_setup", "state", stateData)
 end
 
 function EnfosSetupManager:BroadcastHeroSelectionState()
@@ -316,9 +362,7 @@ function EnfosSetupManager:BroadcastHeroSelectionState()
 		picks = picksData,
 	}
 
-	if CustomNetTables and CustomNetTables.SetTableValue then
-		CustomNetTables:SetTableValue("hero_selection_state", "state", stateData)
-	end
+	return self:Publish("hero_selection_state", "state", stateData)
 end
 
 return EnfosSetupManager

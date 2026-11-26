@@ -332,6 +332,24 @@ automatic timeout, native pick acknowledgement and listener idempotency.
 Snapshot `setupAuthorityVersion` as `setup-authority-2026-11-26-1`. Native host/
 disconnect/event identity and countdown/selection timing remain owner pending.
 
+Setup finalization (A050): manual/timeout paths share one native start operation.
+Reserve the request before native code to reject reentry and setup edits. The
+void finish return leaves a pending request until the existing thinker observes
+phase exit; do not resend a successful pending call or invent an acknowledgement
+timeout. Missing API, configuration rejection/exception or pre-transition native
+exception releases that request for host/expired-countdown retry. An observed
+phase exit remains authoritative if the call raised after accepting it.
+
+Setup UI publication is optional: exceptions or explicit false results cache
+only the latest data for seven fixed channels (setup state, five role rosters,
+selection state), with one warning per currently failed channel. Retry from the
+existing one-second thinker. No request/history queue, extra timer or backend.
+Initialization/countdown/native progression cannot be stopped by UI delivery;
+the final native-pick snapshot keeps that thinker until all pending channels
+publish, then stops. Snapshot `setupFinalizationVersion` as
+`setup-finalization-2026-11-26-1`. This does not roll back arbitrary native side
+effects or certify engine clocks, acknowledgement latency or presentation.
+
 Boon HUD metadata/deadline (2026-11-25): a vote captures its server game-clock
 start and publishes it alongside the existing deadline, card IDs/votes and each
 card's actual category/max-stack/Unique metadata. The HUD reads `Game.GetGameTime`

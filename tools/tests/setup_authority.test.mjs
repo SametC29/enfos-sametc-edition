@@ -149,3 +149,110 @@ phase=2;S.isSetupComplete=true
 S:OnSetDifficulty({PlayerID=0,difficulty='hell'});S:OnJoinTeam({PlayerID=1,team=3});S:OnStartGame({PlayerID=0})
 assert(#applied==0 and assignments==0 and finish==0)
 `));
+
+test('failed setup publication cannot prevent a host start and the latest completed snapshot is retried', () => lua(`
+local publish=CustomNetTables.SetTableValue
+CustomNetTables.SetTableValue=function(_,name) if name=='game_setup' then error('injected publication failure') end end
+local ok=pcall(S.OnStartGame,S,{PlayerID=0})
+assert(ok and finish==1 and phase==4 and S.isSetupComplete,'optional setup UI blocked native start')
+assert(not S:OnStartGame({PlayerID=0}) and finish==1)
+CustomNetTables.SetTableValue=publish;assert(thinker()==1)
+assert(tables['game_setup/state'].is_setup_complete,'completed setup snapshot never recovered')
+`));
+
+test('publication outage through initialization and countdown preserves native start and all seven latest channels recover', () => lua(`
+local publish=CustomNetTables.SetTableValue
+local warnings=0;Log.Warn=function() warnings=warnings+1 end
+CustomNetTables.SetTableValue=function() error('injected publication outage') end
+local ok=pcall(S.Init,S,wave);assert(ok,'UI outage interrupted setup initialization')
+S:OnSetDifficulty({PlayerID=0,difficulty='hard'});S.setupRemainingTime=2
+assert(thinker()==1 and thinker()==1 and finish==1 and phase==4)
+selected[0]='npc_dota_hero_sven';phase=5
+for n=1,10 do assert(thinker()==1,'final snapshot failure stopped the retry loop') end
+assert(warnings==7,'publication failures must log once per bounded channel until recovery')
+CustomNetTables.SetTableValue=publish
+assert(thinker()==nil and next(S.pendingPublications)==nil)
+assert(tables['game_setup/state'].difficulty=='hard' and tables['game_setup/state'].is_setup_complete)
+assert(tables['hero_selection_state/state'].picks['0']=='npc_dota_hero_sven' and tables['hero_selection_state/state'].remaining_time==0)
+for _,role in ipairs({'Tank','Fighter','Carry','Mage','Support'}) do assert(#tables['hero_selection_state/roster_'..role].heroes>0) end
+assert(finish==1 and registrations==4 and nativeRegistrations==1)
+`));
+
+test('an explicit false net-table result is retried just like a thrown publication without blocking countdown', () => lua(`
+local publish=CustomNetTables.SetTableValue
+CustomNetTables.SetTableValue=function() return false end
+assert(pcall(S.Init,S,wave));S.setupRemainingTime=1
+assert(thinker()==1 and finish==1 and phase==4)
+CustomNetTables.SetTableValue=publish;phase=5
+assert(thinker()==nil and tables['game_setup/state'].is_setup_complete)
+for _,role in ipairs({'Tank','Fighter','Carry','Mage','Support'}) do assert(tables['hero_selection_state/roster_'..role]) end
+`));
+
+test('failed final native-pick snapshot keeps the existing thinker alive until authoritative state publishes', () => lua(`
+phase=5;selected[0]='npc_dota_hero_lina'
+local publish=CustomNetTables.SetTableValue
+CustomNetTables.SetTableValue=function(_,name,key) if name=='hero_selection_state' and key=='state' then error('injected final snapshot failure') end end
+local ok,result=pcall(thinker)
+assert(ok and result==1 and S.playerPicks[0]=='npc_dota_hero_lina')
+CustomNetTables.SetTableValue=publish
+assert(thinker()==nil and tables['hero_selection_state/state'].remaining_time==0)
+assert(tables['hero_selection_state/state'].picks['0']=='npc_dota_hero_lina')
+`));
+
+test('a missing native finish API leaves manual setup retryable instead of locking an unstarted game', () => lua(`
+local native=GameRules.FinishCustomGameSetup;GameRules.FinishCustomGameSetup=nil
+assert(not S:OnStartGame({PlayerID=0}) and not S.isSetupComplete and not S.finishRequested and finish==0)
+GameRules.FinishCustomGameSetup=native
+assert(S:OnStartGame({PlayerID=0}) and finish==1 and phase==4 and S.isSetupComplete)
+`));
+
+test('native finish failure before transition leaves a host retry and automatic timeout active', () => lua(`
+local native=GameRules.FinishCustomGameSetup;local attempts=0
+GameRules.FinishCustomGameSetup=function() attempts=attempts+1;error('injected native failure before phase change') end
+local ok,result=pcall(S.OnStartGame,S,{PlayerID=0})
+assert(ok and not result and not S.isSetupComplete and not S.finishRequested and attempts==1)
+S.setupRemainingTime=1
+assert(thinker()==1 and attempts==2 and not S.isSetupComplete)
+GameRules.FinishCustomGameSetup=native
+assert(thinker()==1 and finish==1 and phase==4 and S.isSetupComplete)
+`));
+
+test('a successful void finish request waits for native phase acknowledgement without replay or allowing setup edits', () => lua(`
+GameRules.FinishCustomGameSetup=function() finish=finish+1 end
+assert(S:OnStartGame({PlayerID=0}) and finish==1)
+assert(not S.isSetupComplete and S.finishRequested,'void return was treated as observed phase completion')
+local count=#applied
+assert(not S:OnStartGame({PlayerID=0}))
+S:OnSetDifficulty({PlayerID=0,difficulty='hell'});S:OnJoinTeam({PlayerID=1,team=3})
+for n=1,5 do assert(thinker()==1) end
+assert(finish==1 and #applied==count and assignments==0 and S.selectedDifficulty=='normal')
+phase=4;assert(thinker()==1 and S.isSetupComplete and not S.finishRequested)
+assert(tables['game_setup/state'].is_setup_complete and finish==1)
+`));
+
+test('reentrant or accepted-then-raised native finish cannot replay or revoke an observed transition', () => lua(`
+GameRules.FinishCustomGameSetup=function()
+ finish=finish+1;assert(not S:OnStartGame({PlayerID=0}),'reentrant host start was accepted')
+ phase=4;error('injected exception after native transition')
+end
+local ok,result=pcall(S.OnStartGame,S,{PlayerID=0})
+assert(ok and result and S.isSetupComplete and not S.finishRequested and finish==1)
+assert(thinker()==1 and not S:OnStartGame({PlayerID=0}) and finish==1)
+`));
+
+test('failed mandatory difficulty application cannot terminate the timeout loop or call native finish', () => lua(`
+local apply=wave.SetDifficulty;wave.SetDifficulty=function() error('injected configuration failure') end
+S.setupRemainingTime=1;local ok,result=pcall(thinker)
+assert(ok and result==1 and finish==0 and not S.isSetupComplete and not S.finishRequested)
+wave.SetDifficulty=apply
+assert(thinker()==1 and finish==1 and phase==4 and S.isSetupComplete)
+`));
+
+test('an explicit difficulty rejection blocks native finish until authoritative configuration can accept it', () => lua(`
+local apply=wave.SetDifficulty;wave.SetDifficulty=function() return false end
+assert(not S:OnStartGame({PlayerID=0}) and finish==0 and not S.isSetupComplete and not S.finishRequested)
+S.setupRemainingTime=1;assert(thinker()==1 and finish==0 and not S.isSetupComplete)
+wave.SetDifficulty=apply
+assert(thinker()==1 and finish==1 and phase==4 and S.isSetupComplete)
+assert(require('waves/balance_config').Snapshot('normal',1,1).setupFinalizationVersion=='setup-finalization-2026-11-26-1')
+`));

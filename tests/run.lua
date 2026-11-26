@@ -1413,7 +1413,10 @@ test("setup manager handles difficulty, team assignment, same-team lock preventi
     GameRules.State_Get=function() return 2 end
     -- 3. Start game
     local finishCalled = false
-    GameRules.FinishCustomGameSetup = function() finishCalled = true end
+    GameRules.FinishCustomGameSetup = function()
+        finishCalled = true
+        GameRules.State_Get = function() return DOTA_GAMERULES_STATE_HERO_SELECTION end
+    end
     EnfosSetupManager:OnStartGame({ PlayerID = 0 })
     assert(EnfosSetupManager.isSetupComplete == true)
     assert(finishCalled == true, "Must call FinishCustomGameSetup when host starts game")

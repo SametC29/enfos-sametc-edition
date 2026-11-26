@@ -40,7 +40,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary and A046 post-result reward/deferred-XP boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained; A043 rechecks installed6997 without catalog/stat drift | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
-| Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired; A049 shares bounded actor validation and rejects unavailable/null native host authority | Remaining countdown/transport/finalization boundaries; native latency/duplicate arbitration, event identity and owner reconnect tests |
+| Setup, teams, difficulty and hero selection | A008 native pick acknowledgement/listener lifetime, A049 actor/host authority and A050 native start acknowledgement, failure retry and seven-channel publication recovery repaired | Remaining engine clock/native partial-failure boundaries, latency/duplicate arbitration, event identity and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
@@ -3465,3 +3465,103 @@ contributor sentinels match with A019's documented normalization; owned diffs
 pass whitespace review. Installed Dota remains6997/11278692. No resource build,
 engine control, remote push or live publication; native authority/event/timing
 and broad project acceptance remain PENDING.
+
+## A050 — P2: setup start and selection updates stop on delivery/native failure (2026-11-26)
+
+**Baseline / reproduction.** At `0d8e655`, both manual and timeout completion
+latch isSetupComplete before publishing and before calling native finish. A
+thrown setup publication therefore prevents the native call and blocks retry.
+Other setup/roster/selection publications can also abort initialization or the
+only selection thinker; explicit false SetTableValue is ignored. Missing native
+finish locks an unstarted game, a thrown native/configuration call kills the
+timeout callback, and a void native return is treated as completed without
+observing phase. Nine new real setup cases fail while all eight A049 controls
+pass: `%TEMP%/enfos-setup-finalization-before-2026-11-26.log` (17 cases/9 failures).
+Trace initialization, all seven authored net-table channels, host/timeout call
+paths, phase/authority gates, native pick reconciliation, existing thinker,
+client visibility and the WaveManager configuration contract first.
+
+**Native/reference evidence.** Current MCP and primary
+[generated API](https://docs.moddota.com/lua_server/declaration) define
+FinishCustomGameSetup as void and SetTableValue as boolean. Installed6997/
+11278692 server.dll contains both symbols (A043 provenance); symbol presence
+does not establish native acknowledgement or delivery timing. Valve's custom
+net-table page returns403. Reference-only AGHANIM'S PATHFINDERS2208582400,
+`scripts/vscripts/addon_game_mode.lua` around336/342, publishes game-global UI
+snapshots with SetTableValue; it does not supply delivery/native-start recovery.
+No matching FinishCustomGameSetup reference is found. Reuse Enfos's A008 native
+observation and existing one-second setup thinker; do not import external code,
+assets, a new state service, forced-transition API or guessed native timeout.
+
+**Repair / start authority.** Manual and automatic paths share FinishSetup.
+Reserve finishRequested before mandatory configuration/native code, preventing
+reentrant/manual edits. A void return with phase still in setup leaves one
+pending request and no replay; the existing thinker observes phase exit before
+publishing isSetupComplete. Missing API, configuration exception or native
+exception before observed transition releases the reservation. The host may
+retry; an expired countdown retries in the existing callback. An observed phase
+exit remains authoritative when native code raised afterward. Repeated native
+failure logs once until success. All A049 actor/host/phase gates remain; a
+successful but never-acknowledged native request remains pending, without an
+invented watchdog or forced transition. Unknown native side effects are not
+claimed rolled back.
+
+**Repair / optional delivery.** One manager-local publisher handles exceptions,
+missing net-table API and explicit false returns. Keep at most the latest value
+for seven fixed setup/role-roster/selection channels. One warning per failed
+channel avoids per-tick outage logs; a later success releases its pending entry.
+Existing nil-returning legacy native test adapters remain accepted; current
+documented false is explicitly rejected. The existing thinker retries pending
+snapshots without delaying native start or rebuilding a request/history queue.
+Latest confirmed picks and zero final timer are recomputed; after selection the
+callback stays until the final snapshot and pending channels publish, then
+returnsnil. Startup/ordinary countdown/selection native logic no longer depends
+on optional transport. No new timer, unbounded channel, actor scan, backend,
+client payload/UI change, hero/point/ability mutation or asset. Snapshot
+`setup-finalization-2026-11-26-1` via `setupFinalizationVersion`.
+
+**Focused / extended evidence.** After initial repair all44 setup/selection/
+Tools-arena/startup cases pass:
+`%TEMP%/enfos-setup-finalization-after-2026-11-26.log`. The first full run has one
+legacy test failure:
+`%TEMP%/enfos-all-code-audit-2026-11-26-setup-finalization.log`. Its finish stub
+returns without phase change yet expects completed=true. Make that stub observe
+the intended native phase transition; do not restore the false completion gate.
+
+WaveManager:SetDifficulty also explicitly returnsfalse when its configuration
+is already snapshotted. A stronger mandatory-rejection case first fails against
+the intermediate repair:
+`%TEMP%/enfos-setup-finalization-config-before-2026-11-26.log`. Reject that result
+as well as exceptions before native finish; preserve nil successful legacy
+configuration returns. No production difficulty multiplier changes. Final
+focused run passes all45:
+`%TEMP%/enfos-setup-finalization-final-focused-2026-11-26.log`.
+
+Ten additions cover setup UI failure before native start, all-channel outage
+through Init/countdown/final phase, latest difficulty/picks and all five role
+rosters after recovery, explicit false delivery, one warning per failed channel,
+once-only native request/listeners, failed final snapshot callback retention,
+missing native API, manual/timeout native failure/retry, delayed void response,
+reentry, observed accepted-then-raised transition and configuration exception/
+explicit rejection. These are native-boundary models, not measured engine faults.
+
+**Owner runtime / remaining scope.** Use a fresh6997 owner match. Verify actual
+manual/automatic start, host disconnect/reconnect, native phase acknowledgement,
+delayed/failed net-table responses, recovered role rosters/latest selection and
+final snapshot, and bounded outage/retry cost. A native call that returns but
+never advances cannot be safely diagnosed from this source fixture; it remains
+pending for engine evidence. Existing GetStateTransitionTime clock ambiguity,
+arbitrary native partial effects and all live presentation/latency gates remain
+open. No Panorama/KV/locale/VFX/SFX/precache file requires compilation. No owner
+Dota control, remote Git push, Workshop upload or live promotion; broad goal
+and real gameplay acceptance remain active/PENDING.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-setup-finalization-final.log`. All45 focused
+cases pass alongside the46 corrected legacy Lua behaviors, existing authority/
+native-pick/Tools/hero/Boon/terminal/resource checks, wave pressure sanity and12
+installed-data native Boss kit/toggle mocks. All seven contributor sentinels
+match with A019's documented normalization; owned diffs pass whitespace review.
+Installed Dota remains6997/11278692. No resource compilation, engine control,
+remote Git push or live publication. Native acknowledgement/partial-effects,
+delivery/clock/presentation/performance and broad project gates remain PENDING.

@@ -96,6 +96,19 @@ native host assignment, controller disappearance/reconnect, server event identit
 team/selection replication and countdown behavior in owner6997 Dota. These mocks
 do not establish an exploitable client identity override or certify engine clocks.
 
+Setup finalization additions cover thrown/false UI delivery through initialization,
+countdown, native start and final pick snapshot; all seven latest channels recover
+without duplicated listeners/requests. Test missing/throwing native finish,
+delayed void acknowledgement, reentry, accepted-then-raised transition and
+mandatory configuration exception/explicit rejection. Ten additions fail before
+their respective repairs; all45 focused selection/setup/arena/startup cases pass
+after A050. The legacy runner's native-finish fixture now changes phase before
+expecting completion. Verify real6997 native acknowledgement and publication
+behavior, reconnect/latest roster recovery and persistent-outage cost in owner
+Dota. A never-acknowledged successful native call stays pending; mocks do not
+prove an engine timeout or authorize repeated forced transitions. No UI resource
+or hero ability changed; full engine and clock acceptance remain PENDING.
+
 Shared Scepter type dispatch must use documented Lua `ABILITY_TYPES` constants,
 without fabricating the similarly named KV text as a Lua global. Run
 `tools/tests/scepter_type_contract.test.mjs`: Lina/Juggernaut/Omniknight/Shadow
