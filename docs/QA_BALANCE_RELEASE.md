@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All151 current files are registered;
+Node test processes by `tools/checks.mjs`. All152 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -511,6 +511,18 @@ must exist in four locales/twelve generated mirrors. These fixtures do not prove
 native pause semantics or server/client clock alignment. Owner Dota must verify
 pause/unpause, queued rewards, reconnect, real badge/cap/category labels and
 expiry clicks. Only compile the changed Boon layout/script/style; see A034.
+
+Boon publication regressions (A056, `tools/tests/boon_publication.test.mjs`)
+inject thrown/false/missing and accepted-then-thrown delivery at initialization,
+vote opening, registered input, resolution/backlog and match end. Assert actual
+timer installation, unchanged game-clock deadline, latest copied choices/history,
+one award, stale-wave/timer rejection, two-channel bounds, once-per-outage warning,
+pause, final-only retries at native11/12 and delayed state-change cleanup. All79
+combined vote/HUD/lifecycle/economy/Spellbringer/scoreboard/inventory cases pass
+offline. Owner6997 Dota still verifies API return meaning, callback/transport
+ordering, pause/reconnect/latest HUD, queued rewards, native deadline, VConsole
+and persistent-outage cost. No new layout/assets require compilation. Source
+fault injection is not an observed owner outage or engine acceptance.
 
 ## 12. Accessibility/readability
 Test:

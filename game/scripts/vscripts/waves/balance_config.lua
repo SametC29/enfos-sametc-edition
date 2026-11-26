@@ -17,6 +17,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         boonEconomyVersion=require("boons/boon_manager").ECONOMY_EFFECTS_VERSION,
         boonSpellbringerVersion=require("boons/boon_manager").SPELLBRINGER_EFFECTS_VERSION,
         boonHeroVersion=require("boons/boon_manager").HERO_EFFECTS_VERSION,
+        boonPublicationVersion=require("boons/boon_manager").PUBLICATION_VERSION,
         waveSpawnVersion=Config.SPAWN_DELIVERY_VERSION,
         waveResolutionVersion=Config.WAVE_RESOLUTION_VERSION,
         reportTrackingVersion=Config.REPORT_TRACKING_VERSION,

@@ -17,6 +17,7 @@ if LinkLuaModifier then LinkLuaModifier(RHYTHM_MODIFIER, "boons/battle_rhythm_mo
 
 local BoonManager = {}
 BoonManager.__index = BoonManager
+BoonManager.PUBLICATION_VERSION = "boon-publication-2026-11-26-1"
 
 BoonManager.VOTE_DURATION = 10.0 -- 10 seconds voting window
 BoonManager.DEFAULT_MAX_STACKS = 3
@@ -91,6 +92,7 @@ function BoonManager:Init(waveManager, economyManager, spellbringerService)
 	self.voteWaves = { [2] = {}, [3] = {} }
 	self.finished = false
 	self.rhythmWave, self.rhythmStartedAt = nil, nil
+	self.pendingPublications = self.pendingPublications or {}
 
 	for _, team in ipairs({ 2, 3 }) do
 		for _, b in ipairs(self.DEFINITIONS) do
@@ -541,7 +543,8 @@ end
 -- NetTable Synchronization (Opponent-Visible History)
 --------------------------------------------------------------------------------
 function BoonManager:SyncNetTable(team)
-	if not CustomNetTables then return end
+	if team ~= 2 and team ~= 3 then return false end
+	self.pendingPublications = self.pendingPublications or {}
 
 	local activeVote = self.activeVotes[team]
 	local activeVoteData = nil
@@ -563,11 +566,36 @@ function BoonManager:SyncNetTable(team)
 	end
 
 	-- Send team state (stacks and history visible to all players / opponents)
-	CustomNetTables:SetTableValue("boon_state", "team_" .. tostring(team), {
+	local value = {
 		stacks = self.teamStacks[team] or {},
 		history = self.teamHistory[team] or {},
 		active_vote = activeVoteData,
-	})
+	}
+	-- Optional UI delivery cannot prevent the timer, accepted vote, resolution
+	-- or next earned reward from completing. Retry only the latest team state.
+	local ok, result = false, "net-table API unavailable"
+	if CustomNetTables and CustomNetTables.SetTableValue then
+		ok, result = pcall(CustomNetTables.SetTableValue, CustomNetTables, "boon_state", "team_" .. tostring(team), value)
+	end
+	if ok and result ~= false then
+		self.pendingPublications[team] = nil
+		return true
+	end
+	if not self.pendingPublications[team] then
+		Log:Warn("boon_manager", "Boon publication pending: team=%d error=%s", team, tostring(result))
+	end
+	self.pendingPublications[team] = true
+	return false
+end
+
+-- Reuse the main update, including final delivery after native POST_GAME.
+-- Close authoritative sessions first even if the state-change event is late.
+function BoonManager:RetryPublications()
+	self:StopIfFinished()
+	for _, team in ipairs({2, 3}) do
+		if self.pendingPublications and self.pendingPublications[team] then self:SyncNetTable(team) end
+	end
+	return not self.pendingPublications or next(self.pendingPublications) == nil
 end
 
 --------------------------------------------------------------------------------

@@ -388,6 +388,19 @@ caps and Pact/Unique badges use published definitions, not another client regist
 Selection, ten-second server deadline, weighting, eligibility and tally policy
 are unchanged. Native clock/pause/layout acceptance remains pending; see A034.
 
+Boon publication isolation (2026-11-26, A056): optional boon_state delivery
+cannot interrupt Init, vote timer creation, accepted choices, resolution or
+promotion of the existing Boss-reward backlog. Catch delivery exceptions,
+explicit false and missing API; retain at most two team markers and warn once
+per team/outage. The existing main quarter-second update retries each latest
+snapshot, not the request, timer or reward. Preserve the original deadline and
+stale-session guard. Reuse StopIfFinished before final delivery so a delayed
+native state-change event cannot leave the final row advertising an open vote.
+After native POST_GAME, only pending economy/Boon publication keeps this update
+alive; no vision/hero/shop work resumes. Snapshot boonPublicationVersion. This
+does not repair native timer-registration failure, arbitrary snapshot/effect
+exceptions or all Boon/Spellbringer reinitialization; owner runtime remains open.
+
 Native team stat effects (2026-11-25): the existing Boon manager owns one hidden,
 nonpurgable/persistent `modifier_enfos_team_boons` on selected real player heroes.
 The explicit `boons/hero_effects` adapters implement Quickening25AS, Reinforced

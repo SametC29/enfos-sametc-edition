@@ -181,8 +181,9 @@ end
 --------------------------------------------------------------------------------
 function EnfosSametC:OnThink()
 	local economySynced = require("economy/economy_manager"):RetryPublications()
+	local boonsSynced = require("boons/boon_manager"):RetryPublications()
 	if GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME then
-		if not economySynced then return 0.25 end
+		if not economySynced or not boonsSynced then return 0.25 end
 		return nil
 	end
 

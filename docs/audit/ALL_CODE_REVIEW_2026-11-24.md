@@ -36,7 +36,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading; A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration | Remaining other-service lifetime, selected-hero tracking, reconnect, pause/post-game, authority and whole-addon repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
-| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; tally/input review and owner runtime |
+| Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD and A056 delivery isolation/latest-row recovery repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; tally/input bounds, same-match reinitialization/listeners and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage | Remaining normal-shop restrictions, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
@@ -3984,3 +3984,80 @@ publication/lifecycle checks, wave pressure and12 native Boss kit/toggle mocks.
 All seven contributor sentinels match with A019 normalization; owned diffs pass
 whitespace review. Native callbacks, fresh-match/reload/reconnect, currency/item
 behavior, presentation, VConsole and performance still require owner evidence.
+
+## A056 — P2: optional Boon delivery prevents vote timers and stalls earned rewards (2026-11-26)
+
+**Root cause / reproduced effect.** At `5cf4354`, trace Boss reward→StartVote→
+OpenVote, registered choice input, ResolveVote→queued promotion, EndMatch and
+the actual boon_vote.js consumer. OpenVote publishes before installing its
+automatic resolution timer. A thrown SetTableValue leaves the active session
+without that timer. CastVote records the choice but escapes before returning;
+ResolveVote commits its winning stack/history and clears the active session,
+then escapes at publication before opening an already-earned queued reward.
+Later rewards can consequently overtake the stranded backlog. Init can stop
+at its first team row. False/missing delivery silently loses UI updates with
+no retry. EndMatch's existing outer pcall protects Life's result, but its final
+closed UI can remain missing. These are injected delivery-failure paths, not a
+claim that the owner's current network is failing.
+
+Seven of eight initial actual-Lua cases fail; healthy no-retry traffic passes:
+`%TEMP%/enfos-boon-publication-before-2026-11-26.log`. Preserve the existing A001
+kill-order queue, ten-second server window, stale-session guard and once-only
+reward semantics. The test transport deep-copies data so server mutations cannot
+silently update a mocked previously delivered snapshot by table aliasing.
+
+**Research.** Current MCP confirms server SetTableValue returns boolean and
+SetContextThink installs a named callback returning a float interval or nil.
+The [generated server API declaration](https://docs.moddota.com/lua_server/declaration)
+corroborates both methods; source call order explains the missing timer without
+guessing engine exception behavior. Compare the existing setup A050, scoreboard
+A051 and economy A054 isolation, retaining separate service authority. Reference-
+only Aghanim's Pathfinders2208582400 addon_game_mode.lua around336 publishes UI
+blessings beside its existing global thinker. It supplies no matching recovery
+proof; a Boon-vote corpus query returns no implementation. No external code,
+assets, hero skill, balance value, tally policy or licensed import is changed.
+
+**Repair.** Catch only optional boon_state transport; explicit false and missing
+API also retain the latest team marker. Reject non-team keys, cap pending state
+at teams2/3 and warn once per team/outage until recovery. Nil-returning legacy
+adapters remain accepted without claiming native nil semantics. Init, timer
+installation, accepted choices, stack/history commit and queued promotion can
+now continue through those failure modes. Reuse the main quarter-second update
+to rebuild only pending snapshots from authoritative state; never replay the
+input, timer or award, or extend its original deadline. Observe StopIfFinished
+before retry so native POST_GAME closes sessions even if the state-change event
+has not run. Final pending economy/Boon data alone keeps that main callback
+alive, without restarting vision/hero/shop work. No extra timer/manager or
+snapshot/history queue. Record boon-publication-2026-11-26-1 in the match snapshot
+as boonPublicationVersion.
+
+**Verification.** Nine source cases now cover Init/opponent isolation, opening
+timer/original deadline, resolution/earned backlog, actual registered choice
+messages and stale waves, false/missing API, bounded channels and warning recovery,
+live pause, native11/12 final-only delivery, accepted-then-thrown publication,
+no repeat awards/closed-session resurrection, healthy traffic and delayed native
+state-change cleanup. The control asserts final closure is once-only; it does
+not suppress the intended final closed-state publication. All79 combined Boon
+vote/HUD/lifecycle/economy/Spellbringer/scoreboard/inventory cases pass:
+`%TEMP%/enfos-boon-publication-focused-2026-11-26.log`. The new suite joins the
+main vote group. No resource compilation is needed for these Lua paths.
+
+**Acceptance / unfinished scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner
+6997/11278692 Dota must verify actual timer/network ordering and API return
+meaning, current-game-time deadline, pause/reconnect/HUD recovery, queued Boss
+rewards, final closure, VConsole and persistent-outage cost. This isolates native
+delivery, not arbitrary snapshot-building/hero-effect exceptions or failure to
+install a native timer. Boon/Spellbringer same-object Init still resets their
+own state and registers duplicate callbacks; those are separate reviewed-open
+paths, not repaired by this transport unit. Boon vote actor bounds/tally review
+also remains open. No owner engine control, remote push or Workshop/live
+publication; the complete audit and owner runtime requirements remain active.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-boon-publication.log`. The invocation gate
+reports152 Node test files; all79 focused cases and existing source/native-data/
+KV/localization/map/hero/Boon/setup/transaction/lifecycle checks, wave pressure
+and12 native Boss kit/toggle mocks pass. Keep native callbacks, presentation,
+VConsole, performance and full-project acceptance PENDING.
+All seven protected contributor sentinels match with A019 normalization and
+owned diffs pass whitespace review; installed Dota remains6997/11278692.
