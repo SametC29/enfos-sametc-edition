@@ -682,6 +682,17 @@ filter/delivery ordering and performance remain owner Dota pending.
 
 ## 14. Dota patch compatibility
 
+Native shop/direct delivery (A052): universal HOME creation and per-player
+coverage reject nil/null native triggers before setters. A missing factory does
+not prevent the main update's independent direct inventory transfer. Invalid
+cached trigger handles are released; successful personal triggers are reused
+and still move if a factory later disappears. Startup logs failed world coverage
+instead of claiming complete access. No replacement shop/item/recipe service is
+introduced. Existing same-hero SwapItems delivery retains its source priority,
+item handles and opaque state; legacy courier Move/Range is not this code path.
+Snapshot `nativeShopVersion` as `native-shop-delivery-2026-11-26-1`. Native purchase/
+combination/cooldown/access and unknown native exceptions remain owner pending.
+
 Because normal shop is intentionally vanilla:
 - do not custom-clone the entire item ecosystem,
 - run compatibility audit after major Dota patches.

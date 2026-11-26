@@ -70,7 +70,9 @@ function EnfosSametC:InitGameMode()
 	end
 
 	-- Native recipes and secret-shop components use one universal home shop.
-	require("economy/native_shop"):Init()
+	if not require("economy/native_shop"):Init() then
+		Log:Warn("native_shop", "Native shop coverage is not ready; verify trigger creation in Dota.")
+	end
 
 	-- Order Filter to intercept item sellback
 	gameMode:SetExecuteOrderFilter(Dynamic_Wrap(EnfosSametC, "OrderFilter"), self)

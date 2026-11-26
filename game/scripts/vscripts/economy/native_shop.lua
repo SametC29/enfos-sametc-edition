@@ -1,16 +1,18 @@
 -- Universal HOME shop covers both elevated arenas. Do not overlap a SECRET shop:
 -- recipes belong to HOME, and universal-shop mode already exposes secret items.
-local Shop = {playerTriggers={}}
+local Shop = {VERSION="native-shop-delivery-2026-11-26-1",playerTriggers={}}
 function Shop:Init()
     if self.trigger and not self.trigger:IsNull() then return true end
+    self.trigger=nil
     GameRules:SetUseUniversalShopMode(true)
     if not SpawnDOTAShopTriggerRadiusApproximate then return false end
     -- CDOTA_ShopTrigger inherits CBaseTrigger, not CBaseModelEntity: it has no
     -- SetSize method. Calling it aborts Activate before setup/roster publication.
     -- Let the native radius helper create the bounds around both elevated arenas.
-    self.trigger = SpawnDOTAShopTriggerRadiusApproximate(Vector(0,0,256),18000)
-    if not self.trigger then return false end
-    self.trigger:SetShopType(DOTA_SHOP_HOME or 0)
+    local trigger = SpawnDOTAShopTriggerRadiusApproximate(Vector(0,0,256),18000)
+    if not trigger or trigger:IsNull() then return false end
+    trigger:SetShopType(DOTA_SHOP_HOME or 0)
+    self.trigger=trigger
     return true
 end
 
@@ -23,8 +25,10 @@ function Shop:FollowHero(hero)
     if not id or id<0 or not PlayerResource:IsValidPlayerID(id) then return false end
     local trigger=self.playerTriggers[id]
     if not trigger or trigger:IsNull() then
+        self.playerTriggers[id]=nil
+        if not SpawnDOTAShopTriggerRadiusApproximate then return false end
         trigger=SpawnDOTAShopTriggerRadiusApproximate(hero:GetAbsOrigin(),256)
-        if not trigger then return false end
+        if not trigger or trigger:IsNull() then return false end
         trigger:SetShopType(DOTA_SHOP_HOME or 0)
         self.playerTriggers[id]=trigger
     end

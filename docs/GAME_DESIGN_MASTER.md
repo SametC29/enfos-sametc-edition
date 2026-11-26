@@ -551,23 +551,29 @@ Add a separate Ascended Shop.
 
 Normal Dota items generally follow current upstream Dota behavior. Build compatibility audits around Dota patches.
 
-## 19. Inventory and courier
+## 19. Inventory and direct delivery
 
 Hero combat inventory:
+
 - 6 primary item slots,
+- native backpack as reserve capacity,
 - do not make backpack juggling a core mode mechanic.
 
-Courier:
-- one fast flying courier per player,
-- delivery/utility role,
-- cannot enter enemy arena,
-- cannot trigger Life,
-- not targeted by ordinary PvE creeps,
-- preferably untargetable/invulnerable to avoid punitive courier micro.
+The owner's 2026-09-27 revision removes couriers. Purchases and recipes remain
+native Dota shop operations; direct delivery replaces the earlier flying-courier
+design. Do not restore courier units, micro, delivery timers or carrying buffers.
 
-Earlier design avoided a traditional long-term stash. Preserve that intention with a minimal delivery buffer/courier flow rather than encouraging hoarding outside the 6 hero slots.
+The current source moves stash slots9–14 into free primary slots0–5, then free
+backpack slots6–8, and promotes backpack items when primary space remains. It
+swaps existing item entities rather than recreating items/charges. Full primary
+inventory and backpack leave undelivered stash items in place. Special TP/neutral
+slots remain native and are outside this auto-transfer range.
 
-Exact integration with normal Dota purchase/stash behavior must be proven early.
+Native universal HOME coverage and one reused personal HOME trigger support both
+arena elevations. Failed/missing trigger creation is not proof of shop access;
+it must not interrupt the independent inventory update. Actual normal purchase,
+recipe/combination, charges, cooldown and elevation behavior still needs owner
+Dota verification. Source/mock checks do not establish engine acceptance.
 
 ## 20. Economy
 

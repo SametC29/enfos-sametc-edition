@@ -38,7 +38,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; tally/input review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary and A046 post-result reward/deferred-XP boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained; A043 rechecks installed6997 without catalog/stat drift | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
+| Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage | Remaining normal-shop restrictions, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement/listener lifetime, A049 actor/host authority and A050 native start acknowledgement, failure retry and seven-channel publication recovery repaired | Remaining engine clock/native partial-failure boundaries, latency/duplicate arbitration, event identity and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
@@ -3654,3 +3654,91 @@ pass whitespace review. Installed Dota remains6997/11278692. Use a fresh match
 for the initialized failure flags/callbacks; no engine control, resource build,
 remote push or live publication. Actual event/filter/delivery/lifetime, VConsole,
 presentation/performance and broad acceptance remain PENDING.
+
+## A052 — P2: native shop creation failure interrupts active inventory updates (2026-11-26)
+
+**Baseline / diagnosis.** At `79f8d34`, native Shop:Init already declares a missing
+factory failure, but FollowHero unconditionally calls that factory. The main
+thinker calls FollowHero before direct inventory delivery, so the declared
+failure path stops the update instead of allowing independent inventory work.
+World and personal creation also accept a non-nil deleted native trigger and
+call setters on it. Trace the full native shop, startup, actual main thinker,
+same-hero SwapItems delivery, legacy courier helper and tests before repair.
+Three new actual-loop/initialization cases fail while eight capacity/identity/
+native-cache/terminal controls pass:
+`%TEMP%/enfos-native-delivery-before-2026-11-26.log` (11 cases/3 failures).
+These are injected source failure paths, not evidence the installed helper is
+absent or current owner shop access is broken.
+
+**Native/reference evidence.** Current MCP verifies server
+SpawnDOTAShopTriggerRadiusApproximate returning CDOTA_ShopTrigger, its inherited
+null lifetime and SetShopType, plus SwapItems(int,int) exchanging slot contents.
+Current inventory enum verifies primary0–5, backpack6–8, stash9–14, TP15 and
+neutral active16/passive17. Production retains its existing supported delivery
+ranges; no guessed item identifier or recipe API is added. Installed6997/
+11278692 server.dll contains the factory, SwapItems and SetShopType (A043
+provenance), not a guarantee of geometry or engine acceptance. Valve's SwapItems
+method page returns403. Reference-only World of Dota2880603428,
+`scripts/vscripts/heroes/npc_dota_hero_monkey_king_custom/monkey_king_wukongs_command_custom.lua`
+around364, checks a valid item before swapping it. Its soldier item copies and
+charge logic are not imported or treated as same-hero delivery evidence. No
+external code/assets or hero skill changes.
+
+**Repair.** Release invalid cached coverage, reject nil/null world and personal
+trigger results before native setters, and check factory availability only when
+personal creation is needed. Valid cached personal coverage can still follow a
+hero when the factory later disappears. Startup emits a structured warning if
+world coverage is not ready. Preserve native universal HOME/18000 world coverage,
+256 personal radius/elevation/reuse, ordinary Dota recipes/items and the actual
+existing direct-transfer algorithm. Known failure returns cannot abort the real
+main update's recovery, XP, health report and subsequent same-hero delivery.
+No new trigger manager, timer, force recreation of items, refund or charge copy.
+Snapshot `native-shop-delivery-2026-11-26-1` via `nativeShopVersion`.
+
+**Active-path coverage / correction in scope.** A051 established that legacy
+lib/inventory_transfer.Move/Range is not the active delivery path. Further exact
+call-site review also locates three existing basic active-method tests in
+tests/run.lua (stash→main, fallback backpack and backpack promotion). Retain those;
+do not imply there was no active-method coverage. The new suite expands to the
+real method and actual main update, rather than inferring their behavior from
+courier tests. Twelve cases now cover all six main/three backpack capacity,
+source stash-first ordering, no extra swaps on repeats, identical item handles
+and opaque charges/secondary charges/cooldown/provenance, full stash retention,
+special-slot isolation, missing/deleted/dead actor, fresh reads after a swap's
+modeled item disappearance, missing/nil/null factory paths, deleted-cache release,
+elevation recovery and valid-cache reuse during factory outage. It forbids
+CreateItem/TakeItem/AddItem in active delivery. Disappearance is a model boundary,
+not a native recipe/charge-combination simulation.
+
+All31 combined direct delivery/Ascended recovery/startup/map cases pass:
+`%TEMP%/enfos-native-delivery-after-2026-11-26.log`. The new suite joins the main
+player-feedback check. The snapshot version is asserted. Existing paid-item
+recovery/restricted provenance and map trigger retirement behavior remain covered.
+No modified hero dossier, UI/locale/asset or compiled map is needed for these
+Lua paths.
+
+**Durable design reconciliation.** The master document's leading September27
+owner revision already says no courier, but section19 still instructs a flying
+courier. Reconcile that section to the existing approved direct/native delivery,
+six combat slots/native backpack, full-capacity retention and engine acceptance
+boundary. This is not a new inventory/courier product decision. The architecture
+and QA source/engine split are updated; no courier feature is restored.
+
+**Owner runtime / remaining scope.** Verify current6997 real normal purchase/
+recipes, combining/consumption, charges/cooldowns, backpack/special-slot behavior,
+both elevations, full capacity, respawn/reconnect and native trigger lifetime in
+owner Dota. A rejected/missing helper now leaves independent updates working but
+does not prove universal shop access. Unknown native exceptions/partial creation,
+actual geometry/restrictions and all30 Ascended acceptance stay open. No resource
+compilation, owner Dota control, remote Git push or Workshop/live promotion;
+full project/gameplay acceptance remains active/PENDING.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-native-delivery.log`. All31 focused cases
+pass; the main command includes the new twelve-case actual delivery suite,
+three preexisting basic active-method cases and existing source/native-shop/
+hero/Boon/terminal/economy/resource checks, wave pressure sanity and12 native
+Boss kit/toggle mocks. All seven contributor sentinels match with A019's
+documented normalization; owned diffs pass whitespace review. Installed Dota
+remains6997/11278692. No native engine/geometry/combination or full-project
+acceptance is inferred from these models; those owner gates remain PENDING.

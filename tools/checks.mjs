@@ -361,6 +361,8 @@ check('player feedback regressions', () => {
   const result=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','tests/player_feedback_regressions.lua'],{encoding:'utf8'});
   console.log(result.stdout);
   if(result.status!==0 || result.stderr || !result.stdout.includes('Player feedback regression tests passed')) throw new Error(result.stderr || result.stdout);
+  const delivery=spawnSync(process.execPath,['--test','tools/tests/native_inventory_delivery.test.mjs'],{encoding:'utf8'});
+  if(delivery.status!==0)throw Error(delivery.stderr||delivery.stdout);
 });
 check('wave and portal runtime regressions', () => {
   const result = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', 'tests/runtime_regressions.lua'], { encoding: 'utf8' });

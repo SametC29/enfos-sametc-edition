@@ -160,6 +160,19 @@ Assert:
   refusal; failed cleanup remains tracked and is retried with pause/end guards.
 
 ## 5. Economy simulator
+
+Native shop/direct-delivery regressions in `tools/tests/native_inventory_delivery.test.mjs`
+exercise the real same-hero method and game-mode update, beyond the three existing
+basic legacy-runner cases. Verify six primary/three backpack capacity, stash-first
+ordering, unchanged handles/charges/cooldowns/provenance, full inventory and
+special-slot isolation, disappearance during swap, repeated/dead/null actors,
+missing/nil/null shop creation, valid/deleted cache reuse and recovery. All31
+focused delivery/recovery/startup/map cases pass after A052; three injected shop
+failure cases fail before repair. A mocked swap or disappearance does not model
+native recipe/charge combination, cooldown, item restrictions or shop access.
+Owner6997 Dota verifies actual purchase/combination, altitude, capacity, respawn/
+reconnect and native failures; active delivery is not certified by courier tests.
+
 Request lifecycle regressions must separately cover all conversion/transfer,
 Tome and Ascended purchase/sale services and their registered custom callbacks:
 pause with no balances/stats/inventory/table writes; resume; pregame availability;
