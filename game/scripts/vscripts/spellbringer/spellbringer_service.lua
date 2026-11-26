@@ -15,6 +15,12 @@ local RandomFloat = _G.RandomFloat or function(a, b) return a + math.random() * 
 
 local SpellbringerService = {}
 SpellbringerService.__index = SpellbringerService
+SpellbringerService.PUBLICATION_VERSION = require("waves/balance_config").SPELLBRINGER_PUBLICATION_VERSION
+
+local function publicationPlayerID(value)
+	return type(value) == "number" and value >= 0 and value < (DOTA_MAX_TEAM_PLAYERS or 24)
+		and value == math.floor(value)
+end
 
 local REINFORCEMENT_FORMATION_RADIUS = 128
 
@@ -155,6 +161,7 @@ function SpellbringerService:Init(waveManager)
 	self.waveManager = waveManager
 	self.modeInitialized = false
 	self.playerState = {} -- [playerID] = { mana, max_mana, regen, cooldowns = {} }
+	self.pendingPublications = {}
 	self.summons = { [DOTA_TEAM_GOODGUYS or 2] = {}, [DOTA_TEAM_BADGUYS or 3] = {} }
 	self.isCoop = false
 	if GameRules and GameRules.EnfosSametC and GameRules.EnfosSametC.isCoop then
@@ -188,7 +195,6 @@ end
 -- Publish Static Metadata
 --------------------------------------------------------------------------------
 function SpellbringerService:PublishMetadata()
-	if not CustomNetTables then return end
 	local meta = {}
 	for _, id in ipairs(self.ORDERED_ABILITIES) do
 		local def = self.ABILITY_DEFS[id]
@@ -202,7 +208,38 @@ function SpellbringerService:PublishMetadata()
 			duration = def.duration or 0,
 		}
 	end
-	CustomNetTables:SetTableValue("spellbringer_meta", "abilities", meta)
+	return self:Publish("metadata", meta)
+end
+
+-- One static metadata channel and at most24 match-player rows. Transport is
+-- optional: never interrupt a paid cast, its refund or the remaining players.
+function SpellbringerService:Publish(channel, value)
+	if channel ~= "metadata" and not publicationPlayerID(channel) then return false end
+	self.pendingPublications = self.pendingPublications or {}
+	local tableName = channel == "metadata" and "spellbringer_meta" or "spellbringer_state"
+	local key = channel == "metadata" and "abilities" or tostring(channel)
+	local ok, result = false, "net-table API unavailable"
+	if CustomNetTables and CustomNetTables.SetTableValue then
+		ok, result = pcall(CustomNetTables.SetTableValue, CustomNetTables, tableName, key, value)
+	end
+	if ok and result ~= false then
+		self.pendingPublications[channel] = nil
+		return true
+	end
+	if not self.pendingPublications[channel] then
+		Log:Warn("spellbringer", "Spellbringer publication pending: channel=%s error=%s", tostring(channel), tostring(result))
+	end
+	self.pendingPublications[channel] = true
+	return false
+end
+
+-- Rebuild current state in the existing half-second thinker, not cast requests.
+function SpellbringerService:RetryPublications()
+	for channel in pairs(self.pendingPublications or {}) do
+		if channel == "metadata" then self:PublishMetadata()
+		else self:SyncNetTable(channel) end
+	end
+	return not self.pendingPublications or next(self.pendingPublications) == nil
 end
 
 --------------------------------------------------------------------------------
@@ -301,7 +338,12 @@ end
 --------------------------------------------------------------------------------
 function SpellbringerService:OnThink(dt)
 	-- Life elimination is authoritative before the native phase advances.
-	if Boons:StopIfFinished() then return nil end
+	local ending = Boons:StopIfFinished()
+	local synced = self:RetryPublications()
+	if ending then
+		if not synced then return self.THINK_INTERVAL end
+		return nil
+	end
 	if GameRules:State_Get()<DOTA_GAMERULES_STATE_GAME_IN_PROGRESS then return self.THINK_INTERVAL end
 	for id=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
 		if PlayerResource:IsValidPlayerID(id) and (PlayerResource:GetTeam(id)==2 or PlayerResource:GetTeam(id)==3) then self:EnsurePlayer(id) end
@@ -350,9 +392,9 @@ end
 -- NetTable Synchronization
 --------------------------------------------------------------------------------
 function SpellbringerService:SyncNetTable(playerID)
-	if not CustomNetTables then return end
+	if not publicationPlayerID(playerID) then return false end
 	local state = self.playerState[playerID]
-	if not state then return end
+	if not state then return false end
 
 	local cdTable = {}
 	for k, v in pairs(state.cooldowns) do
@@ -361,7 +403,7 @@ function SpellbringerService:SyncNetTable(playerID)
 	local costs = {}
 	for _, name in ipairs(self.ORDERED_ABILITIES) do costs[name] = self:GetManaCost(playerID, name) end
 
-	CustomNetTables:SetTableValue("spellbringer_state", tostring(playerID), {
+	return self:Publish(playerID, {
 		mana = math.floor(state.mana),
 		max_mana = math.floor(state.max_mana),
 		regen = math.floor(state.regen * 10) / 10,

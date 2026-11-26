@@ -68,6 +68,19 @@ alone is not a terminal match result. Existing effect expiry/cleanup remains
 owned by modifiers/native timed life, without refunding committed casts or
 destroying all units as a side effect of this service gate.
 
+Spellbringer publication (2026-11-26, A058): optional metadata/player-row delivery
+cannot abort initialization, a paid cast, its known-failure refund or another
+player's regen/cooldown update. One local publisher catches thrown/false/missing
+transport and retains only markers for metadata plus24 bounded slot rows, with
+one warning per channel/outage. Rebuild latest data in the existing half-second
+thinker, also during pregame/pause and final delivery. After authoritative end,
+only pending publication can retain that callback; no new player registration,
+regen, cooldown decay or summon/gameplay work resumes. Retry never recasts or
+refills resources. Keep the publication version in data-only balance config so
+reading match metadata does not load engine modifier classes. Snapshot
+spellbringerPublicationVersion. Native delivery/effects/ordering and service
+reinitialization remain separate owner/review gates.
+
 Spellbringer participation (2026-11-25): normalization also reuses
 `waves/rewards:Players` for both teams. A selected hero remains active across
 temporary disconnect/reload; confirmed abandonment and offline-without-hero slots

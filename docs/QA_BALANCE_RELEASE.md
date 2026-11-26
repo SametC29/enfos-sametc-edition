@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All153 current files are registered;
+Node test processes by `tools/checks.mjs`. All154 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -371,6 +371,19 @@ after actual LifeCore elimination while native phase remains live. No new mana
 spend, cooldown, effect, regen or late registration; native terminal phase,
 live pause/resume and the nonterminal wave60 marker are separate cases. Native
 SetGameWinner timing and actual VFX/SFX/cleanup remain owner Dota checks.
+
+Spellbringer publication regressions (A058,
+`tools/tests/spellbringer_publication.test.mjs`) inject thrown/false/missing and
+accepted-then-thrown metadata/player delivery. Cover listener/thinker setup,
+all eight paid dispatches on both teams, effective-cost refunds, both players'
+regen/cooldown updates, latest costs during pregame/pause/disconnect,25-channel
+bounds/warnings, final-only retries at authoritative end/native10–12 and healthy
+no-retry traffic. A separate data-only snapshot case forbids loading engine
+modifier classes just to read a version. All65 combined Spellbringer/request/
+spawn/cleanup/aura/diagnostic/preview cases pass offline. Dispatch stubs do not
+certify actual gameplay/VFX/SFX. Owner6997 Dota must verify native API results,
+initial/reconnect/current HUD, actual mana/cooldowns/effects/refunds, final
+delivery, VConsole and outage cost. No new assets/layout need compilation.
 
 Spellbringer reconnect regression in `tools/tests/boon_spellbringer.test.mjs`
 must distinguish temporary disconnect/loading with selected hero from confirmed

@@ -39,7 +39,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery and A057 actor-ID bounds repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, same-match reinitialization/listeners and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage | Remaining normal-shop restrictions, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
-| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling and A057 early actor-ID/native feedback boundary repaired | True-unequal aggregate balance, same-match Init/listeners, UI delivery, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
+| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary and A058 optional metadata/state-delivery isolation/retry repaired | True-unequal aggregate balance, same-match Init/listeners, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement/listener lifetime, A049 actor/host authority and A050 native start acknowledgement, failure retry and seven-channel publication recovery repaired | Remaining engine clock/native partial-failure boundaries, latency/duplicate arbitration, event identity and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
@@ -4138,3 +4138,86 @@ pressure and12 native Boss kit/toggle mocks pass. All seven protected contributo
 sentinels match with A019 normalization; owned diffs pass whitespace review.
 Installed Dota remains6997/11278692; actual native/gameplay/presentation/
 VConsole/performance acceptance stays PENDING.
+
+## A058 — P2: Spellbringer UI delivery aborts paid casts, refunds and service startup (2026-11-26)
+
+**Diagnosis / before evidence.** At `dfe6f8a`, trace Init→PublishMetadata→
+listener/thinker installation, EnsurePlayer/normalization, CastSpell debit→
+SyncNetTable→effect→known-failure refund and every row in OnThink. Metadata
+publication can throw before input/thinker setup. A state write can throw after
+mana/cooldown commit but before effect dispatch; it also interrupts known-failure
+refund completion or the remaining player's regen/cooldown update. False/missing
+delivery has no recovery. The existing terminal return drops pending final data.
+Read both actual client table consumers; no UI layout change is required.
+Eight of nine initial source cases fail and healthy traffic passes:
+`%TEMP%/enfos-spellbringer-publication-before-2026-11-26.log`.
+These are controlled source-failure paths, not an observed owner network outage.
+
+**Research.** Current MCP and the
+[primary generated server API](https://docs.moddota.com/lua_server/declaration)
+verify SetTableValue's boolean result and SetContextThink callback lifetime.
+Reuse the existing setup/scoreboard/economy/Boon isolation patterns without a
+new manager. Reference search for SetTableValue/mana returns mostly minified
+manager-name false positives. Locally extracted Epic Boss Fight Reborn1844502841,
+scripts/vscripts/round_manager.lua around86, publishes a countdown inside its
+round update; inspect that direct write but reject it as resource/failure-retry
+evidence. No external code/assets are imported, and no spell identifier, target,
+cost, cooldown, normalization value or gameplay/FX implementation changes.
+
+**Repair.** One private service publisher handles static metadata and existing
+player rows. Catch only optional native delivery; false or missing API also
+retains a marker, warning once per channel/outage. Bound channels to metadata
+plus24 integral match slots; the publisher uses row shape/range rather than
+requiring a current controller, preserving disconnected match data. Legacy
+nil-returning adapters remain accepted without asserting native nil semantics.
+Init can install its listener/thinker after failed metadata. Paid dispatch and
+known-failure refunds can finish despite failed state delivery. The existing
+half-second thinker retries latest metadata/costs/mana/cooldowns, also during
+pregame/pause/final delivery, without replaying a request or resource operation.
+After the authoritative end/native11–12 only pending publication retains this
+callback; no player registration, regen, cooldown decay or summon work resumes.
+No new timer, ledger, request queue or forced item/actor cleanup.
+
+**Snapshot boundary correction.** The initial new version lookup required the
+whole Spellbringer module from a data-only match snapshot, which unnecessarily
+loads engine modifier classes. A minimal class-less Fengari Snapshot call
+reproduces that agent-introduced failure:
+`%TEMP%/enfos-spellbringer-data-snapshot-before-2026-11-26.log`.
+The pressure proxy passed but does not call Snapshot, so it could not prove this
+boundary. Keep the single version constant in data-only balance_config and have
+the runtime service read that constant. A new class-less regression verifies
+Snapshot succeeds without loading the service. Record
+spellbringer-publication-2026-11-26-1 as spellbringerPublicationVersion.
+
+**Verification.** Ten new cases cover first metadata failure/setup, all eight
+paid dispatches on both teams, reduced-cost refund/cleared cooldown, two-player
+periodic updates,25 bounded channels and once-per-outage warning, missing APIs/
+nil-adapter recovery, latest Boon costs during pregame/pause/disconnect, final-only
+retry/retirement, accepted-then-thrown registered dispatch, healthy traffic and
+the data-only version boundary. All65 combined publication/lifecycle/Boon/
+request/spawn/future/preview/diagnostic/summon/aura cases pass:
+`%TEMP%/enfos-spellbringer-publication-focused-2026-11-26.log`.
+Effects are stubbed in the new dispatch tests; existing effect-specific suites
+remain separate and none certifies native gameplay/VFX/SFX. The new suite is
+wired into the main Spellbringer group and invocation inventory.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner
+6997 Dota must verify native API return meaning, actual effect/cost/refund and
+cooldown behavior, initial/reconnect/latest HUD, final transport, native callback
+ordering, VConsole and persistent-outage cost. Use a fresh match for pending
+state/version initialization. This catches delivery, not arbitrary snapshot,
+native effect, success-feedback or timer-installation exceptions. Current Init
+still resets its player/summon state and registers duplicate input callbacks;
+this unit follows that existing reset boundary for pending state and does not
+claim same-match reinitialization safety. No resource compilation, owner engine
+control, remote Git push or Workshop/live publication. The full audit and all
+unproved runtime/product requirements remain active.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-spellbringer-publication.log`. The invocation
+gate reports154 Node test files; all65 focused and existing source/native-data/
+KV/localization/map/hero/Boon/setup/transaction/lifecycle checks, wave pressure
+and12 native Boss kit/toggle mocks pass. All seven protected contributor
+sentinels match with A019 normalization; owned diffs pass whitespace review.
+Installed Dota remains6997/11278692; native/gameplay/presentation/VConsole/
+performance acceptance remains PENDING.
