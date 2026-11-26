@@ -386,6 +386,13 @@ end)
 -- Spellbringer Tests (Phase 5)
 -- =========================================================================
 local SpellbringerService = require("spellbringer/spellbringer_service")
+-- Independent tests clear their own match state; production Init preserves it.
+local function freshSpellbringerFixture()
+    SpellbringerService.playerState,SpellbringerService.summons,SpellbringerService.pendingPublications = nil,nil,nil
+    SpellbringerService.modeInitialized,SpellbringerService.isCoop,SpellbringerService.waveManager = nil,nil,nil
+    SpellbringerService.thinkerSession,SpellbringerService.thinkerRunning = nil,false
+    SpellbringerService:Init(nil)
+end
 
 DOTA_UNIT_TARGET_TEAM_FRIENDLY = 1
 DOTA_UNIT_TARGET_TEAM_ENEMY = 2
@@ -432,7 +439,7 @@ DOTA_GAMERULES_STATE_POST_GAME=8
 -- fixtures. Production Activate initializes Boons separately from Spellbringer.
 require("boons/boon_manager"):Init(nil, nil, SpellbringerService)
 test("spellbringer initializes with 100 mana and regenerates over time", function()
-    SpellbringerService:Init(nil)
+    freshSpellbringerFixture()
     assert(SpellbringerService:GetMana(0) == 100, "Starting mana should be 100")
     assert(SpellbringerService:GetMaxMana(0) == 200, "Max mana should be 200")
 
@@ -451,7 +458,7 @@ test("spellbringer initializes with 100 mana and regenerates over time", functio
 end)
 
 test("spellbringer cast enforces mana cost and cooldown, rejects duplicate/unfunded cast", function()
-    SpellbringerService:Init(nil)
+    freshSpellbringerFixture()
     SpellbringerService.isCoop = false
     SpellbringerService:SetMana(0, 50)
 
@@ -485,7 +492,7 @@ test("spellbringer cast enforces mana cost and cooldown, rejects duplicate/unfun
 end)
 
 test("coop mode disables offensive spellbringer abilities while keeping defensive", function()
-    SpellbringerService:Init(nil)
+    freshSpellbringerFixture()
     SpellbringerService.isCoop = true
     SpellbringerService:SetMana(0, 200)
 
@@ -508,7 +515,7 @@ test("coop mode disables offensive spellbringer abilities while keeping defensiv
 end)
 
 test("purification dispels spellbringer buffs and destroys summons", function()
-    SpellbringerService:Init(nil)
+    freshSpellbringerFixture()
     SpellbringerService.isCoop = false
     SpellbringerService:SetMana(0, 200)
 
@@ -579,7 +586,7 @@ test("purification dispels spellbringer buffs and destroys summons", function()
 end)
 
 test("future reinforcements summons exactly 5 allied fighters with wave scaling and 0 leak penalty", function()
-    SpellbringerService:Init(nil)
+    freshSpellbringerFixture()
     SpellbringerService.isCoop = false
     SpellbringerService:SetMana(0, 200)
 

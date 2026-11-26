@@ -16,6 +16,7 @@ local RandomFloat = _G.RandomFloat or function(a, b) return a + math.random() * 
 local SpellbringerService = {}
 SpellbringerService.__index = SpellbringerService
 SpellbringerService.PUBLICATION_VERSION = require("waves/balance_config").SPELLBRINGER_PUBLICATION_VERSION
+SpellbringerService.INITIALIZATION_VERSION = require("waves/balance_config").SPELLBRINGER_INITIALIZATION_VERSION
 
 local function publicationPlayerID(value)
 	return type(value) == "number" and value >= 0 and value < (DOTA_MAX_TEAM_PLAYERS or 24)
@@ -158,33 +159,54 @@ end
 -- Initialize Service
 --------------------------------------------------------------------------------
 function SpellbringerService:Init(waveManager)
-	self.waveManager = waveManager
-	self.modeInitialized = false
-	self.playerState = {} -- [playerID] = { mana, max_mana, regen, cooldowns = {} }
-	self.pendingPublications = {}
-	self.summons = { [DOTA_TEAM_GOODGUYS or 2] = {}, [DOTA_TEAM_BADGUYS or 3] = {} }
-	self.isCoop = false
-	if GameRules and GameRules.EnfosSametC and GameRules.EnfosSametC.isCoop then
-		self.isCoop = true
+	-- This is same-match service rebinding, not a resource or actor reset.
+	if waveManager ~= nil then self.waveManager = waveManager end
+	if self.modeInitialized == nil then self.modeInitialized = false end
+	self.playerState = self.playerState or {}
+	self.pendingPublications = self.pendingPublications or {}
+	self.summons = self.summons or {}
+	for _, team in ipairs({2, 3}) do self.summons[team] = self.summons[team] or {} end
+	if self.isCoop == nil then
+		self.isCoop = false
+		if GameRules and GameRules.EnfosSametC and GameRules.EnfosSametC.isCoop then self.isCoop = true end
 	end
 
 	-- Broadcast ability definitions metadata to client NetTable
 	self:PublishMetadata()
+	for id in pairs(self.playerState) do self:SyncNetTable(id) end
 
 	-- Register custom game event listener for client cast requests
-	if CustomGameEventManager then
-		CustomGameEventManager:RegisterListener("enfos_spellbringer_cast", function(userIdx, args)
+	if self.castListener == nil and CustomGameEventManager and CustomGameEventManager.RegisterListener then
+		local listener = CustomGameEventManager:RegisterListener("enfos_spellbringer_cast", function(userIdx, args)
 			self:OnCastRequest(userIdx, args)
 		end)
+		if listener == false then error("Spellbringer cast listener registration rejected") end
+		self.castListener = listener or true -- Legacy nil-returning local adapters.
 	end
 
 	-- Start thinker loop for mana regeneration and cooldown decay
-	if GameRules and GameRules.GetGameModeEntity then
+	if not self.thinkerRunning and GameRules and GameRules.GetGameModeEntity then
 		local mode = GameRules:GetGameModeEntity()
-		if mode and mode.SetContextThink then
-			mode:SetContextThink("SpellbringerThinker", function()
-				return self:OnThink(self.THINK_INTERVAL)
+		if mode and mode.SetContextThink and not (mode.IsNull and mode:IsNull()) then
+			local session = {}
+			self.thinkerSession, self.thinkerRunning = session, true
+			local scheduled, scheduleError = pcall(mode.SetContextThink, mode, "SpellbringerThinker", function()
+				if self.thinkerSession ~= session then return nil end
+				local tickOK, interval = pcall(self.OnThink, self, self.THINK_INTERVAL)
+				if not tickOK then
+					if self.thinkerSession == session then self.thinkerSession, self.thinkerRunning = nil, false end
+					error(interval) -- Preserve visible failure; Init may explicitly retry.
+				end
+				if self.thinkerSession ~= session then return nil end
+				if interval == nil then
+					self.thinkerSession, self.thinkerRunning = nil, false
+				end
+				return interval
 			end, self.THINK_INTERVAL)
+			if not scheduled then
+				if self.thinkerSession == session then self.thinkerSession, self.thinkerRunning = nil, false end
+				error(scheduleError)
+			end
 		end
 	end
 

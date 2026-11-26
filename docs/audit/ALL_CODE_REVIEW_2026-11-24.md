@@ -39,7 +39,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery and A057 actor-ID bounds repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, same-match reinitialization/listeners and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage | Remaining normal-shop restrictions, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
-| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary and A058 optional metadata/state-delivery isolation/retry repaired | True-unequal aggregate balance, same-match Init/listeners, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
+| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement/listener lifetime, A049 actor/host authority and A050 native start acknowledgement, failure retry and seven-channel publication recovery repaired | Remaining engine clock/native partial-failure boundaries, latency/duplicate arbitration, event identity and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
@@ -4221,3 +4221,88 @@ and12 native Boss kit/toggle mocks pass. All seven protected contributor
 sentinels match with A019 normalization; owned diffs pass whitespace review.
 Installed Dota remains6997/11278692; native/gameplay/presentation/VConsole/
 performance acceptance remains PENDING.
+
+## A059 — P2: same-match Spellbringer Init resets resources and loses live summon ownership (2026-11-26)
+
+**Root cause / before evidence.** At `3865f67`, trace Activate→Spellbringer:Init,
+mode capture, player/pending/summon tables, cast binding and its named thinker.
+Each call replaces mana/cooldown and live summon registries, discards pending
+rows, resets the locked mode and can erase the wave dependency. It also appends
+another input callback and reschedules the active context. A single received
+request then invokes several handlers, producing duplicate cooldown-error
+feedback after one accepted cast. Existing support units still live natively
+but disappear from the service's hostile/counter registry. This is same-object
+rebinding evidence, not proof that reconnect by itself calls Init.
+
+Eight of nine initial cases fail and the fresh-module100-mana control passes:
+`%TEMP%/enfos-spellbringer-initialization-before-2026-11-26.log`.
+The real support-cast case uses the actual War Standard/Thorn Idol/registration/
+hostile-query/prune paths with mocked native entities, not a fabricated separate
+registry algorithm. Actual native effects/expiry remain an owner gate.
+
+**Research.** Current MCP verifies RegisterListener returns an unregisterable
+listener ID and SetContextThink accepts a named callback returning interval/nil;
+its setter itself returns void, not success acknowledgement. The
+[generated server API](https://docs.moddota.com/lua_server/declaration)
+corroborates those contracts. Inspect existing economy A055 registration and
+Boss A048 callback-ownership patterns. Reference-only Aghanim's Pathfinders
+2208582400 scripts/vscripts/ai/ai_assault_captain.lua around20 installs one named
+half-second callback. It is not repeated-initialization/native-error proof.
+No external timer library/code/assets, hero ability change or balance value is
+imported. Keep the existing service and context instead of adding a scheduler.
+
+**Repair.** Preserve existing mana/cooldowns, cached Boon tuning, mode flags,
+pending latest rows and both summon maps; fill only missing state. An explicitly
+supplied wave dependency rebinds; absent arguments preserve the existing one.
+Republish metadata and authoritative player rows without resource operations.
+Store one cast listener, accepting native ID0 and legacy nil adapters; rejected/
+unavailable registration can retry. Leave a running context in place. One
+session token owns each context; old/retired/failed-install callbacks cannot
+execute after replacement. Release the scheduling latch on nil retirement or
+error, rethrow errors visibly and allow explicit Init to rearm. Protect a newer
+token even if an older tick fails after replacement. Failed native installation,
+including accepted-then-thrown injection, invalidates only that attempted token.
+Final UI delivery can be rearmed after end without reopening casts or gameplay.
+No extra timer, actor creation/deletion, resource reset API or backend is added.
+Keep spellbringer-initialization-2026-11-26-1 in data-only config and snapshot it
+as spellbringerInitializationVersion.
+
+**Verification / fixture distinction.** Eleven cases cover retained resources/
+mode/dependencies/Boon cap, append-only input callbacks and exact request/error
+counts, actual support-cast handle retention and expiry pruning, active scheduling,
+retired/stale token isolation, final metadata rearm, missing/null setup, pending
+row/warning recovery, before/after native scheduling failure, explicit listener
+rejection/native ID0, visible exceptional ticks/retry, replacement ownership and
+fresh-module100/200 state. The initial compatibility run passes45/46 but exposes
+one rank-loop test using Init to reset fresh-match mana. Give independent test
+scenarios explicit test-only fresh state/token setup: five Boon/participation
+call sites and five legacy scenarios. Keep all numeric assertions and native
+effect calls. The legacy suite already passed before this fixture clarification;
+do not present its log as a reproduced legacy failure.
+
+All76 combined initialization/publication/lifecycle/Boon/request/spawn/future/
+preview/diagnostic/summon/aura cases and46 legacy cases pass:
+`%TEMP%/enfos-spellbringer-initialization-focused-2026-11-26.log` and
+`%TEMP%/enfos-spellbringer-initialization-legacy-after-2026-11-26.log`.
+The new suite is registered in the main Spellbringer group. This supersedes the
+Spellbringer Init/reset/listener open item in A056/A058; Boon Init remains open.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner
+6997 Dota must verify actual listener/context identity, callback timing/retirement,
+supported same-object rebinding, real mana/cooldowns/summon expiry/counters,
+pause/reconnect/final UI, VConsole and cost. Use a fresh match for the new token/
+listener ledger; old untracked duplicate IDs are not silently unregistered.
+Do not infer a native timer acknowledgement from a void return. Whole-addon
+Activate/script_reload, native context replacement without a callback, map-restart
+VM lifetime and event registration accepted before an exception with no returned
+ID remain unproven. No resource compilation, owner engine control, remote Git
+push or Workshop/live publication. Full project/runtime/product gates stay active.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-spellbringer-initialization.log`. The
+invocation gate reports155 Node test files; all76 focused/46 legacy cases and
+existing source/native-data/KV/localization/map/hero/Boon/setup/transaction/
+lifecycle checks, wave pressure and12 native Boss kit/toggle mocks pass. All
+seven protected contributor sentinels match with A019 normalization and owned
+diffs pass whitespace review. Installed Dota remains6997/11278692; native/
+gameplay/presentation/VConsole/performance acceptance stays PENDING.

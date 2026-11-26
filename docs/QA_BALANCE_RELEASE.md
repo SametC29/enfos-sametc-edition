@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All154 current files are registered;
+Node test processes by `tools/checks.mjs`. All155 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -384,6 +384,20 @@ spawn/cleanup/aura/diagnostic/preview cases pass offline. Dispatch stubs do not
 certify actual gameplay/VFX/SFX. Owner6997 Dota must verify native API results,
 initial/reconnect/current HUD, actual mana/cooldowns/effects/refunds, final
 delivery, VConsole and outage cost. No new assets/layout need compilation.
+
+Spellbringer same-match initialization regressions (A059,
+`tools/tests/spellbringer_initialization.test.mjs`) preserve spent mana, running
+cooldowns, mode/Boon tuning, dependencies, pending rows and actual support-cast
+registry handles. Use append-only listeners and captured callbacks to check one
+request/one handler, no active reschedule, retired/stale token isolation, missing/
+null setup, accepted-then-thrown timer setup, explicit rejection/native ID0,
+visible exceptional tick/rearm and replacement ownership. Keep fresh-module100
+mana and terminal final-delivery behavior. All76 combined cases and46 legacy
+cases pass with explicit independent fresh-match test fixtures. Owner6997 Dota
+must verify native callback timing/retirement, listener lifetime, repeated supported
+service rebinding, actual resources/summon expiry/counters, reconnect, VConsole
+and cost. No mock proves whole-addon reload, map-restart VM lifetime or void
+setter acknowledgement; no new layout/assets require compilation.
 
 Spellbringer reconnect regression in `tools/tests/boon_spellbringer.test.mjs`
 must distinguish temporary disconnect/loading with selected hero from confirmed

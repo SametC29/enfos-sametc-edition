@@ -81,6 +81,20 @@ reading match metadata does not load engine modifier classes. Snapshot
 spellbringerPublicationVersion. Native delivery/effects/ordering and service
 reinitialization remain separate owner/review gates.
 
+Spellbringer same-match initialization (2026-11-26, A059): rebind a supplied wave
+dependency and republish existing state while retaining mana/cooldowns, cached
+Boon tuning, locked mode, pending rows and both live-summon registries. Missing
+dependency arguments do not erase the prior reference. Record the cast listener
+once (native ID0 included); unavailable APIs/rejected setup can be retried.
+An already running half-second context is left in place. One session token owns
+each installed callback; retired/failed/accepted-then-thrown contexts cannot act
+after replacement. Release the scheduling latch on retirement/error and rethrow
+errors so explicit Init can rearm. A finished match can rearm final data delivery
+without re-enabling casts or regen. No native-acknowledgement claim is inferred
+from the void timer setter. Snapshot spellbringerInitializationVersion in
+data-only config. Fresh modules retain100 starting mana; same-object rebinding
+is not a certified whole-addon reload or fresh-server restart.
+
 Spellbringer participation (2026-11-25): normalization also reuses
 `waves/rewards:Players` for both teams. A selected hero remains active across
 temporary disconnect/reload; confirmed abandonment and offline-without-hero slots
