@@ -43,11 +43,12 @@ function M:GetModifierMagicalResistanceBonus() return self:Value("magic_resistan
 function M:GetModifierStatusResistanceStacking() return self:Value("status_resistance") end
 function M:GetModifierMoveSpeedBonus_Constant() return self:Value("move_speed") end
 function M:GetModifierHealthBonus() return self:Value("health") end
+function M:GetModifierExtraHealthPercentage() return self:Value("health_percent") end
 function M:GetModifierHealAmplify_PercentageTarget() return self:Value("heal_amp") end
 function M:GetModifierHPRegenAmplify_Percentage() return self:Value("regen_amp") end
 function M:GetModifierTotalDamageOutgoing_Percentage(params)
     if not IsServer() or not params then return 0 end
-    local pve, boss = self:Value("pve_damage"), self:Value("boss_damage")
+    local pve, boss = self:Value("pve_damage") + self:Value("pact_pve_damage"), self:Value("boss_damage")
     local magic, execution = self:Value("ability_magic"), self:Value("execution_damage")
     local rhythm = self:Value("rhythm_damage")
     if pve == 0 and boss == 0 and magic == 0 and execution == 0 and rhythm == 0 then return 0 end

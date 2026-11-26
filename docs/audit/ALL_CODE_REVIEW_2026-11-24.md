@@ -36,7 +36,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
-| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A040 inventory all27 and implement twelve missing stat/restoration/conditional wave effects | Four newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs actual overlap-aware clear handling; Second Wind conflict pending; tally/input review and owner runtime |
+| Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; tally/input review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards and A033 player-ID boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained; A043 rechecks installed6997 without catalog/stat drift | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
@@ -3027,3 +3027,76 @@ normalization, and diff whitespace checks pass. Installed `steam.inf` still
 reports6997 after the run. No extra resource compilation is warranted for these
 Lua/state changes. Actual owner Dota/VConsole, native lifetime/identity and
 performance gates above remain PENDING; the broad audit goal remains active.
+
+## A045 — P2: Blood Pact grants neither reward nor health cost (2026-11-26)
+
+**Baseline/reproduction.** At `a5feac8` the wave20 Unique Blood Pact card and all
+four locale descriptions promise30% PvE damage for20% maximum HP. The accepted
+stack/history is recorded, but neither named definition field has a consumer:
+GetHeroBonuses reads only generic bonus/fixedField, and no modifier exposes the
+Pact's damage or HP percentage. Five new regressions fail before repair while
+all36 previous hero-effect cases pass:
+`%TEMP%/enfos-blood-pact-before-2026-11-26.log`. Their direct acquired-Pact damage
+and missing property observations are source-contract evidence, not measured
+native HP/damage. Trace the existing candidate gate, accepted acquisition,
+selected-real-hero refresh, actual spawn restoration, damage callback, client
+transmitter and reset; no new hero ability or KV is required.
+
+**Research/native evidence.** Reuse the shared hero-effect guideline and native
+first approach from A035–A040; this is a match Boon adapter, not an individual
+hero-kit rewrite. Current MCP and primary generated [native declarations](https://docs.moddota.com/lua_server/declaration)
+expose GetModifierExtraHealthPercentage and symbolic
+MODIFIER_PROPERTY_EXTRA_HEALTH_PERCENTAGE. Both symbol names are present in the
+installed6997/11278692 server.dll (A043 provenance). The SDK ordinal101 is used
+only at the test boundary; production uses the engine symbol. Do not invent a
+GetModifierHealthBonusPercentage callback or infer final engine math from symbol
+presence. Reference-only World of Dota2880603428,
+`scripts/vscripts/heroes/npc_dota_hero_warlock_custom/warlock_self_immolation_custom.lua`,
+uses the native extra-health percentage property. Its model transformation and
+manual stat calculation are not copied into this existing shared Boon modifier.
+No external code/assets or unverified engine formula are imported.
+
+**Implementation.** Two explicit registry rows read existing damageBonus and
+hpPenalty fields; the HP adapter supplies negative polarity to the native
+percentage callback. The original values, wave20 offer gate, Unique/max1 and
+four-language text stay authoritative. GetHeroBonuses supports optional named
+fields/signs while preserving generic bonus and unscaled threshold behavior.
+Blood damage joins the existing PvE contribution and one deduplicated outgoing
+percentage property; player/controlled/illusion/building/courier/allied targets
+remain excluded, including native hero Boss classification. Both sides use the
+same selected-real-hero modifier/16-field cache, bounded acquisition/reset and
+existing spawn/reconnect path. A failed native attachment supplies neither side
+and can retry on a later refresh; equal refreshes do not apply another cost.
+Negative-only fields remain active and resettable. No direct HP/Mana/point write,
+recursive damage event, new scan/thinker, UI/locale/asset or precache change.
+Snapshot `boon-hero-effects-2026-11-26-7`.
+
+**Source verification.** All41 hero-effect cases pass after repair:
+`%TEMP%/enfos-blood-pact-after-2026-11-26.log`. Five additions cover both authored
+fields together on four selected pilots, existing wave19/20 candidate boundary
+and Unique cap, normal/child/Boss target and physical/magical/pure classification,
+PvE exclusions, changed named fields17/9 and health-cost-only27, reset, combined
+native damage/flat HP/timed-window effects, native add failure/retry, late selected
+hero restore, repeated/unrelated refresh and authoritative client values. The
+fixture forbids manual health/mana writes and recursive damage; it does not
+simulate final max HP, healing/clamping, native property order or item formulas.
+The ledger now tracks13 of16 newly absent effects with source/mock repairs;
+Recovery, Second Wind and Greed Pact remain open, plus Mastery's earlier decision.
+
+**Owner runtime / remaining scope.** Fully reload expanded modifier declarations
+before owner6997 Dota/VConsole verification. Check wounded/full/dead acquisition,
+actual maximum/current HP and invalidation, Vitality/Strength/item/hero stacking,
+repeated refresh without refill, death/respawn/reconnect/reset, native damage
+flags/mitigation, Boss/creep identity and actual four-language card presentation.
+Source coefficients are not a promise about final engine stacking order or
+maximum/current HP. No new VFX/SFX resource exists to compile, but actual existing
+presentation and native behavior remain PENDING. No owner Dota control, remote
+push, Workshop upload or live promotion; the broad audit remains active.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-blood-pact.log`. Existing hero, Boon,
+wave/lifetime, locale/resource and native Boss source/mock checks pass alongside
+the41 hero-effect cases. All seven contributor sentinels match with A019's
+documented normalization; ledger parsing and owned-diff whitespace checks pass.
+Installed Dota remains6997/11278692. These results do not close the native
+HP/stacking/replication or broader audit acceptance gates above.

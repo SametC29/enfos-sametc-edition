@@ -14,6 +14,7 @@ MODIFIER_PROPERTY_STATUS_RESISTANCE_STACKING=69;MODIFIER_PROPERTY_MOVESPEED_BONU
 MODIFIER_PROPERTY_HEALTH_BONUS=95;MODIFIER_PROPERTY_HEAL_AMPLIFY_PERCENTAGE_TARGET=51
 MODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE=52;MODIFIER_PROPERTY_HEAL_AMPLIFY_PERCENTAGE_SOURCE=50
 MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE=46
+MODIFIER_PROPERTY_EXTRA_HEALTH_PERCENTAGE=101
 DAMAGE_TYPE_PHYSICAL=1;DAMAGE_TYPE_MAGICAL=2;DAMAGE_TYPE_PURE=4
 local links={}
 function LinkLuaModifier(name,path) links[name]=path end
@@ -591,4 +592,84 @@ assert(client:GetModifierMoveSpeedBonus_Constant()==0)
 client:HandleCustomTransmitterData(m:AddCustomTransmitterData())
 assert(client:GetModifierMoveSpeedBonus_Constant()==40)
 client:OnRefresh({move_speed=999});assert(client:GetModifierMoveSpeedBonus_Constant()==40)
+`));
+
+test('Blood Pact grants both authored reward and health penalty together once, after its existing offer gate', () => lua(`
+for _,entry in ipairs(B:GetAvailableCandidates(2,19)) do assert(entry.def.id~='blood_pact') end
+local available=false
+for _,entry in ipairs(B:GetAvailableCandidates(2,20)) do if entry.def.id=='blood_pact' then available=true end end
+assert(available and B:ApplyBoon(2,'blood_pact',20))
+for id=0,3 do
+ local h=selected[id];local m=h:FindModifierByName(NAME)
+ assert(m and m.GetModifierExtraHealthPercentage,'Blood Pact needs the native percentage health-cost property')
+ assert(m:GetModifierExtraHealthPercentage()==-20 and m:GetModifierHealthBonus()==0)
+ assert(damageBonus(h,damageTarget({}))==30 and damageBonus(h,damageTarget({hero=true,isBoss=true}))==30)
+ assert(h.health==77 and h.mana==44 and h.points==4,'no manual resource or skill-point write')
+end
+assert(not selected[4]:FindModifierByName(NAME) and not B:ApplyBoon(2,'blood_pact',25))
+assert(additions==4 and refreshes==0 and #B.teamHistory[2]==1)
+B:Init();assert(removals==4 and not selected[0]:FindModifierByName(NAME))
+`));
+
+test('Blood Pact keeps its health cost on beneficiaries while restricting damage to the existing PvE targets', () => lua(`
+assert(B:ApplyBoon(2,'blood_pact',20));local h=selected[0];local m=h:FindModifierByName(NAME)
+assert(m and m.GetModifierExtraHealthPercentage and m:GetModifierExtraHealthPercentage()==-20)
+for _,options in ipairs({{},{hero=true,isBoss=true},{defendingTeam=2,waveNumber=3},{is_wave_child=true}}) do
+ for _,kind in ipairs({DAMAGE_TYPE_PHYSICAL,DAMAGE_TYPE_MAGICAL,DAMAGE_TYPE_PURE}) do
+  assert(damageBonus(h,damageTarget(options),{damage_type=kind})==30)
+ end
+end
+for _,options in ipairs({{team=2},{hero=true,team=3,owner=4},{owner=0},{controlled=true},
+ {illusion=true},{building=true},{courier=true},{other=true},{null=true}}) do
+ assert(damageBonus(h,damageTarget(options))==0,'PvP/controlled or otherwise ineligible target gained Pact damage')
+end
+assert(damageBonus(h,nil)==0 and m:GetModifierExtraHealthPercentage()==-20,'ineligible damage must not waive the health cost')
+`));
+
+test('Blood Pact reads named definition fields with negative API polarity, including a health-cost-only definition', () => lua(`
+B.LOOKUP.blood_pact.damageBonus=17;B.LOOKUP.blood_pact.hpPenalty=9
+assert(B:ApplyBoon(2,'blood_pact',20));local m=selected[0]:FindModifierByName(NAME)
+assert(m and m.GetModifierExtraHealthPercentage and m:GetModifierExtraHealthPercentage()==-9)
+assert(damageBonus(selected[0],damageTarget({}))==17,'damageBonus field must not fall back to absent bonus')
+B:Init();B.LOOKUP.blood_pact.damageBonus=0;B.LOOKUP.blood_pact.hpPenalty=27
+assert(B:ApplyBoon(2,'blood_pact',20));m=selected[0]:FindModifierByName(NAME)
+assert(m and m:GetModifierExtraHealthPercentage()==-27 and damageBonus(selected[0],damageTarget({}))==0)
+B:Init();assert(not selected[0]:FindModifierByName(NAME),'negative-only properties must remain active/resettable')
+`));
+
+test('Blood Pact shares one damage component and coexists with flat health, other Boons and a timed wave window', () => lua(`
+function ApplyDamage() error('no recursive Pact hit or health-cost damage event') end
+for _,id in ipairs({'blood_pact','war_training','boss_slayers','arcane_knowledge','execution_training','battle_rhythm','vitality'}) do
+ assert(B:ApplyBoon(2,id,20))
+end
+assert(B:OnWaveStarted(21))
+local h=selected[0];local m=h:FindModifierByName(NAME)
+assert(m and m.GetModifierExtraHealthPercentage and m:GetModifierExtraHealthPercentage()==-20 and m:GetModifierHealthBonus()==250)
+local spell={damage_type=DAMAGE_TYPE_MAGICAL,inflictor=damageAbility(h)}
+assert(damageBonus(h,damageTarget({waveNumber=21,defendingTeam=2,health=10}),spell)==117)
+assert(damageBonus(h,damageTarget({isBoss=true,hero=true}),spell)==112)
+assert(damageBonus(h,damageTarget({hero=true,team=3,owner=4}),spell)==47)
+local declared={};for _,property in ipairs(m:DeclareFunctions()) do
+ assert(not declared[property]);declared[property]=true
+end
+assert(declared[MODIFIER_PROPERTY_EXTRA_HEALTH_PERCENTAGE] and declared[MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE])
+assert(h.health==77 and h.mana==44 and h.points==4)
+`));
+
+test('Blood Pact restores both sides on late selected heroes, retries a failed attachment and transmits authoritative values without repeated cost', () => lua(`
+selected[0].failAdd=true;assert(B:ApplyBoon(2,'blood_pact',20))
+assert(not selected[0]:FindModifierByName(NAME) and damageBonus(selected[0],damageTarget({}))==0)
+selected[0].failAdd=false;assert(B:RefreshHero(selected[0]))
+local h=hero(0,'npc_dota_hero_dazzle');selected[0]=h;assert(B:RefreshHero(h))
+local m=h:FindModifierByName(NAME)
+assert(m and m.GetModifierExtraHealthPercentage and m:GetModifierExtraHealthPercentage()==-20 and damageBonus(h,damageTarget({}))==30)
+local previous=refreshes;for n=1,16 do assert(not B:RefreshHero(h)) end;assert(refreshes==previous)
+assert(B:ApplyBoon(2,'quickening',25));assert(m:GetModifierExtraHealthPercentage()==-20)
+assert(#B.teamHistory[2]==2 and B:GetStackCount(2,'blood_pact')==1)
+server=false
+local client=setmetatable({},modifier_enfos_team_boons);client:OnCreated({health_percent=-99,pact_pve_damage=999})
+assert(client:GetModifierExtraHealthPercentage()==0 and client:Value('pact_pve_damage')==0)
+client:HandleCustomTransmitterData(m:AddCustomTransmitterData())
+assert(client:GetModifierExtraHealthPercentage()==-20 and client:Value('pact_pve_damage')==30)
+assert(h.health==77 and h.mana==44 and h.points==4)
 `));

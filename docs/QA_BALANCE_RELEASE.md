@@ -202,7 +202,19 @@ death/reconnect/hero replacement, no renewed time on repeats, next forward wave,
 end/reset cleanup and client replication. Full reload for the new linked class;
 all relevant Dota/VConsole/dense-wave/stacking gates remain pending. The hidden
 window has no new particle/sound/icon; check existing card text in four locales.
-See A038–A040 and the effect ledger; Recovery and Pacts are not certified by these tests.
+See A038–A040 and the effect ledger; these checks alone do not certify Recovery or Pacts.
+
+Blood Pact source regressions add its existing wave20 offer gate/Unique cap,
+paired30 PvE/-20 native HP-percentage fields, PvE exclusions, named-field changes,
+negative-only reset, four selected pilots, native attachment failure/retry, late
+restore, authoritative client transmission and combined damage/flat-HP Boons.
+All41 hero-effect cases pass after A045; the five additions fail before repair.
+No test predicts final maximum HP or current-HP clamp. After a full reload, owner
+6997 Dota must verify native negative extra-health percentage with Vitality,
+Strength/items/hero abilities, wounded/full/dead acquisition, repeated unrelated
+refresh without health refill, respawn/reconnect and reset. Check actual native
+damage/mitigation/flags and existing four-language card30/20 presentation. No new
+asset or UI resource compilation; runtime/VConsole acceptance remains PENDING.
 
 ## 6. Combat benchmarks
 

@@ -7,7 +7,7 @@
   "implementedThisUnit": [
     "quickening"
   ],
-  "remainingNewDefinedOnly": 4,
+  "remainingNewDefinedOnly": 3,
   "separatelyPendingMasteryCount": true,
   "records": [
     {
@@ -294,8 +294,13 @@
       "id": "blood_pact",
       "category": "pact",
       "before": "DEFINED_ONLY",
-      "current": "DEFINED_ONLY",
-      "consumers": [],
+      "current": "SOURCE_AND_MOCK_PASS",
+      "consumers": [
+        "game/scripts/vscripts/boons/boon_manager.lua",
+        "game/scripts/vscripts/boons/hero_effects.lua",
+        "game/scripts/vscripts/boons/hero_modifier.lua",
+        "game/scripts/vscripts/enfos_sametc.lua"
+      ],
       "engine": "PENDING"
     },
     {
@@ -368,6 +373,16 @@
       ],
       "heroEffectsVersion": "boon-hero-effects-2026-11-26-6",
       "remainingNewDefinedOnly": 4,
+      "engine": "PENDING"
+    },
+    {
+      "audit": "A045",
+      "date": "2026-11-26",
+      "implemented": [
+        "blood_pact"
+      ],
+      "heroEffectsVersion": "boon-hero-effects-2026-11-26-7",
+      "remainingNewDefinedOnly": 3,
       "engine": "PENDING"
     }
   ]

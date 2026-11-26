@@ -22,7 +22,7 @@ BoonManager.VOTE_DURATION = 10.0 -- 10 seconds voting window
 BoonManager.DEFAULT_MAX_STACKS = 3
 BoonManager.ECONOMY_EFFECTS_VERSION = "boon-economy-2026-11-24-2"
 BoonManager.SPELLBRINGER_EFFECTS_VERSION = "spellbringer-boons-2026-11-24-1"
-BoonManager.HERO_EFFECTS_VERSION = "boon-hero-effects-2026-11-26-6"
+BoonManager.HERO_EFFECTS_VERSION = "boon-hero-effects-2026-11-26-7"
 
 -- Registry of 24 Authored Boons + 3 Pacts (docs/GAME_DESIGN_MASTER.md § 24)
 BoonManager.DEFINITIONS = {
@@ -135,7 +135,7 @@ function BoonManager:GetHeroBonuses(team)
 			-- Eligibility parameters, unlike per-rank bonuses, never scale with stacks.
 			values[stat.key] = self:HasBoon(team, stat.boon) and self.LOOKUP[stat.boon][stat.fixedField] or 0
 		else
-			values[stat.key] = self:GetBonus(team, stat.boon)
+			values[stat.key] = self:GetBonus(team, stat.boon, stat.field) * (stat.sign or 1)
 		end
 		if values[stat.key] ~= 0 then active = true end
 	end

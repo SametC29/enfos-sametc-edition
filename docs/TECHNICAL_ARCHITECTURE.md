@@ -362,9 +362,15 @@ hero spawn handler restores one selected
 hero without granting another Boon, healing or changing skills. Repeated equal
 refreshes are idempotent. Exclude illusions/clones/doubles, Bosses, opponents and
 unselected handles; reset removes only this modifier. No thinker or new assets.
-Capture `boonHeroVersion` in the match snapshot (current effect version6). This
-does not complete all combat Boons: A035–A040 track16 newly absent effects
-before repair,4 still absent after these twelve, plus the separately pending
+Blood Pact adds its authored30 PvE damage to the same conditional component and
+exposes its authored20 HP penalty as negative native extra-health percentage.
+Both named definition fields share the accepted selected-hero modifier; no direct
+health write or additional damage event is used. Negative-only effects remain
+active/resettable. Native percentage stacking/current-HP adjustment is not
+simulated or overridden; wounded/dead heroes require owner verification.
+Capture `boonHeroVersion` in the match snapshot (current effect version7). This
+does not complete all combat Boons: A035–A040/A045 track16 newly absent effects
+before repair,3 still absent after these thirteen, plus the separately pending
 Mastery decision. Native property/replication/stacking acceptance remains pending
 owner Dota, including native maximum/current-HP behavior, restoration math and
 damage flags, native mitigation, native Boss/creep classification and item stacking.

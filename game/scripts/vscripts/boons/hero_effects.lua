@@ -14,4 +14,6 @@ return {
     {boon = "execution_training", key = "execution_damage", property = MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE},
     {boon = "execution_training", key = "execution_threshold", fixedField = "healthThresholdPercent"},
     {boon = "battle_rhythm", key = "rhythm_damage", property = MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE},
+    {boon = "blood_pact", key = "pact_pve_damage", field = "damageBonus", property = MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE},
+    {boon = "blood_pact", key = "health_percent", field = "hpPenalty", sign = -1, property = MODIFIER_PROPERTY_EXTRA_HEALTH_PERCENTAGE},
 }
