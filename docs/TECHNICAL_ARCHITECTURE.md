@@ -755,6 +755,22 @@ whole-batch/manual-capture fallback is retained. No gameplay completion or rewar
 depends on report success. Wire schema stays2; snapshot `reportTrackingVersion`
 identifies the correction. Native deletion/order/performance acceptance is pending.
 
+Report publication isolation (A062): match_report collection/final metric emission
+survive thrown, explicit-false or unavailable UI delivery. The existing reporter
+retains only the latest payload per canonical authored key:120 wave rows, two
+team summaries and status, at most123 pending records. Warn once per key/outage.
+The final ready=1 marker waits until all required pending rows are delivered.
+Retry through the existing main quarter-second update before gameplay work and
+retain only pending delivery after native POST_GAME. Retry snapshots, never
+replay Finish, metric logs, entity accounting, purchases or Life/reward operations.
+If the native state-change event is late, finalize once with its existing
+ended/winner0 fallback before retrying. Life elimination still supplies its
+specific result before SetGameWinner; subsequent hooks preserve that first result.
+Unexpected report logic errors still fail-stop the optional reporter, clear its
+live/pending references and permit the main callback to retire. Preserve schema2
+and snapshot matchReportPublicationVersion. Native return meaning, replication
+order, reconnect and worst-case final delivery cost remain owner Dota gates.
+
 Scoreboard lifecycle (A051): damage, kills and earned-Gold observers reuse the
 authoritative match-end/native POST_GAME gate. Ended events do not resolve/tag
 entities or alter counters. The Gold filter always returns true and leaves its

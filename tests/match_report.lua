@@ -115,8 +115,14 @@ CustomNetTables.SetTableValue = function(_, name, key, value)
     original(nil, name, key, value)
 end
 Life:ApplyDamage(2, 100, "fixture", "fixture")
-assert(Report.failed and GameRules.winner == 3 and Life.isGameOver,
-    "optional report failure must preserve match resolution")
+assert(not Report.failed and Report.finished and GameRules.winner == 3 and Life.isGameOver,
+    "optional delivery failure must preserve both the collected report and match resolution")
+local emittedBeforeRecovery = #messages
+CustomNetTables.SetTableValue = original
+assert(Report:RetryPublications() and next(Report.pendingPublications) == nil)
+assert(tables["match_report/status"].ready == 1 and tables["match_report/status"].result == "elimination")
+assert(tables["match_report/2_60"].wave == 60 and #messages == emittedBeforeRecovery,
+    "retry must deliver the bounded final history without replaying metrics")
 print("PASS bounded wave history and telemetry failure isolation")
 
 CustomNetTables.SetTableValue=original

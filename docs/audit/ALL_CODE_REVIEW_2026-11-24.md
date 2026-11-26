@@ -46,7 +46,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
-| Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery, A051 scoreboard post-result counters/final publication and A061 respawned-unit kill latch repaired | Remaining report/scoreboard participant and statistical interpretation boundaries; actual native ordinary/reincarnation ordering/lifetime and memory/performance |
+| Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery, A051 scoreboard post-result counters/final publication, A061 respawned-unit kill latch and A062 optional report publication recovery repaired | Remaining report/scoreboard participant and statistical interpretation boundaries, genuine reporting-logic failures; actual native ordinary/reincarnation/replication ordering/lifetime and memory/performance |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired; A053 connects twelve omitted Node suites and adds a runtime invocation inventory gate | Remaining tools, standalone Lua-file reachability, assertion/scenario coverage, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
 
@@ -4469,3 +4469,103 @@ Boon/setup/transaction/lifecycle checks, wave pressure and12 native Boss kit/tog
 mocks pass. All seven protected contributor sentinels match with A019 normalization;
 owned diffs pass whitespace review. Installed Dota remains6997/11278692. Native
 respawn/reincarnation/event-order/HUD/VConsole/performance acceptance is PENDING.
+
+
+## A062 — P2: optional report transport failure permanently loses collection or the final summary (2026-11-26)
+
+**Root cause / trace.** Ate12278f, Init and Finish call CustomNetTables directly
+inside the reporter's generic fail-stop wrapper. One thrown initial snapshot
+sets failed=true after initialized=true, so every later wave/death/Life/purchase
+observation is discarded. One thrown final row stops the remaining rows,
+summaries and final metric emission after finished=true, preventing recovery.
+Explicit false is ignored: status ready=1 can advertise a complete report while
+one required wave row is absent. Trace Activate→Report:Init, wave registry/
+mandatory resolution hooks, Life:CheckGameOver's report-before-native-winner
+ordering, both Ascended commit hooks, main update/native state handling,
+match_report.js's ready/status and reconnect rendering, and offline schema2 logs.
+Gameplay is failure-isolated already; this repair preserves the lost evidence/UI
+without making gameplay depend on optional reporting.
+
+**Before evidence.** Nine initial source/mock cases produce eight failures and
+one healthy/legacy control pass in
+%TEMP%/enfos-match-report-publication-before-2026-11-26.log. The first six failures
+reproduce transport/init/partial-marker problems; the additional two define the
+new bounded-publisher and retry-logic isolation contracts, which did not exist.
+Throw/false/accepted-then-thrown cases execute actual Life elimination, not a
+separate result algorithm. Current native6997/SourceRevision11278692 remains
+installed. Actual owner Dota/network reproduction is PENDING.
+
+**Research.** Current MCP CCustomNetTableManager:SetTableValue reports a server
+bool return, corroborated by the
+[generated server API](https://docs.moddota.com/lua_server/declaration).
+This does not prove native acknowledgement/replication semantics. Reference-only
+Aghanim's Pathfinders Workshop2208582400 addon_game_mode.lua around336 publishes
+small blessings/tournament tables; it is not retry/failure-recovery proof.
+Reuse the existing economy/Boon publication patterns and the main quarter-second
+update. No external code/assets, independent transport manager or timer imported.
+
+**Repair.** Isolate only optional UI transport. Preserve collection and emit
+wave/team/match metrics once despite thrown/false/unavailable delivery. Retain one
+latest payload/warn latch per canonical authored key:120 wave rows, two team
+summaries and status, bounded123 records. Reject unknown/aliased keys before
+allocation; no historical snapshot queue or unit handle is retained. The final
+ready=1 marker waits for pending rows; retry non-status rows first and the latest
+status last. Initial pending ready=0 cannot overwrite its newer final ready=1.
+Warn once per key/outage; clear each record only on accepted delivery. Legacy
+nil-returning adapters remain compatible without claiming native nil semantics.
+
+The existing main update performs these retries before gameplay work. Native
+POST_GAME retains only pending economy/Boon/report delivery, then retires. Retry
+frozen final payloads, never Life changes, entity resolution, purchases, awards
+or metric emission. Non-transport logic errors still fail-stop only the optional
+reporter, clear live/pending references and return delivery-complete to the main
+loop; a broken optional retry cannot abort gameplay or spin forever. Preserve
+schema2 and current dialog/analyzer payloads. Snapshot
+matchReportPublicationVersion=match-report-publication-2026-11-26-1.
+
+**Late native phase finding.** After the initial source repair and passing full
+check, source review reveals a separate finalization gap: the main callback can
+retire at native11/12 before the state-change event calls Finish. Two focused
+late-event regressions fail in
+%TEMP%/enfos-match-report-late-phase-before-2026-11-26.log. Finalize once before
+retry with the same ended/winner0 fallback already used by the state handler.
+An earlier specific Life result remains untouched; Life finalizes its result
+before SetGameWinner. Later state events remain idempotent. This closes a proven
+remaining connection; rerunning the full command after that new source change
+is justified. Preserve the initial passing command separately as
+%TEMP%/enfos-all-code-audit-2026-11-26-match-report-publication-first-check.log.
+
+**Automated verification / prior test correction.** Fourteen new cases cover
+initial/final throw/false/missing/method-missing/accepted-then-thrown snapshots,
+actual Life result, continued collection and exact final metrics, delayed native
+phase11/12 including pause, latest status, selective row or ready-marker failure,
+123-record bounds/canonical IDs, warning deduplication, main-loop retirement,
+healthy/legacy traffic, non-transport collection/retry failure isolation and
+schema/version. The compatibility pass67/68 exposes an older test explicitly
+expecting Report.failed from transport. Strengthen it to require preserved data,
+the final wave60 row, eventual complete delivery, unchanged winner and no metric replay;
+keep its resolution/bounded-history assertions. All73 combined report/analyzer/
+Life/wave/death/economy/Boon publication cases pass:
+%TEMP%/enfos-match-report-publication-focused-2026-11-26.log. Register the new suite
+in the existing report group; the source/mock evidence does not certify Dota.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner6997
+Dota must verify actual SetTableValue result semantics, reconnect/current dialog,
+native end/event ordering, authoritative final result, row/status replication,
+VConsole and worst-case120-row delivery cost. Server call ordering is not proof
+of cross-row client atomicity or native callback liveness. Genuine report-logic/
+logger failures remain fail-stop; statistical interpretation/participants,
+whole-addon lifetime and full runtime/performance gates remain open. No hero/
+ability, reward/balance/progression, map/asset/layout compilation, owner engine
+control, remote Git push or Workshop/live publication.
+
+
+**Final verification.** Full npm run check exits0 with zero failed checks after
+the late-state regression/repair:
+%TEMP%/enfos-all-code-audit-2026-11-26-match-report-publication.log. The invocation
+gate reports158 Node test files. All73 focused cases and existing source/native-
+data/KV/localization/map/hero/Boon/setup/transaction/lifecycle checks, wave pressure
+and12 native Boss kit/toggle mocks pass. All seven protected contributor sentinels
+match with A019 normalization; owned diffs pass whitespace review. Installed Dota
+remains6997/11278692. Native delivery/end/replication/reconnect/UI/VConsole and
+performance acceptance remains PENDING.

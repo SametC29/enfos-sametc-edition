@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All157 current files are registered;
+Node test processes by `tools/checks.mjs`. All158 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -353,6 +353,23 @@ damage/mitigation/flags and existing four-language card30/20 presentation. No ne
 asset or UI resource compilation; runtime/VConsole acceptance remains PENDING.
 
 ## 6. Combat benchmarks
+
+Optional match-report delivery regressions (A062,
+`tools/tests/match_report_publication.test.mjs`) exercise thrown/false/missing and
+accepted-then-thrown initial/final snapshots through actual Life resolution and
+the main update. Keep collection, result and metric logs once; retry latest
+snapshots only, including native11/12 and final-only delivery. Ready=1 waits for
+all missing wave/summary rows and retries its own rejection independently. Cover
+the123-record bound, canonical keys, warning deduplication, legacy nil adapters,
+schema2/version snapshot, no healthy retry traffic and fail-stop isolation for
+non-transport logic/retry errors. The older report regression now requires
+preserved data and eventual complete delivery instead of expecting permanent
+loss from a transport exception. Native11/12 with a delayed state-change event
+must finalize once before the main callback can retire; preserve earlier specific
+Life results and the existing ended/winner0 fallback. All73 focused cases pass
+offline. Actual native acceptance/replication ordering,
+reconnect/current report dialog, VConsole and full120-row delivery cost remain
+owner Dota gates. No new UI layout or asset needs compilation.
 
 Scoreboard lifecycle regressions in `tools/tests/scoreboard_lifecycle.test.mjs`
 drive actual Life defeat before native phase changes, native11/12, late hurt/

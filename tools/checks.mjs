@@ -472,7 +472,7 @@ check('overlapping Boss Boon vote and UI session regressions', () => {
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('match summary, mandatory wave resolution and terminal-event regressions', () => {
-  const result = nodeTests.run(['tools/tests/match_report.test.mjs', 'tools/tests/match_balance_report.test.mjs', 'tools/tests/wave_control.test.mjs', 'tools/tests/wave_death_rewards.test.mjs', 'tools/tests/wave_spawn_recovery.test.mjs', 'tools/tests/hostile_ai_lifecycle.test.mjs'], {encoding: 'utf8'});
+    const result = nodeTests.run(['tools/tests/match_report.test.mjs', 'tools/tests/match_report_publication.test.mjs', 'tools/tests/match_balance_report.test.mjs', 'tools/tests/wave_control.test.mjs', 'tools/tests/wave_death_rewards.test.mjs', 'tools/tests/wave_spawn_recovery.test.mjs', 'tools/tests/hostile_ai_lifecycle.test.mjs'], {encoding: 'utf8'});
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('native Boss controller, pressure, resource and spawn-boundary regressions', () => {

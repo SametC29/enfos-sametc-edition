@@ -2,6 +2,7 @@
 require("lib/log")
 
 local Report = {SCHEMA_VERSION = 2}
+Report.PUBLICATION_VERSION = "match-report-publication-2026-11-26-1"
 local LANES = {left = true, right = true, center = true, unknown = true}
 
 local function seconds(value)
@@ -29,13 +30,63 @@ function Report:Init()
     if self.initialized then return end
     self.initialized = true
     self.session, self.liveUnits = {}, {}
+    self.pendingPublications = {}
     self.teams = {}
     for _, team in ipairs({2, 3}) do
         self.teams[team] = {team = team, players = 0, waves = {}, life_lost = 0,
             left = 0, right = 0, center = 0, unknown = 0, reached_wave = 0,
             ascended_count = 0, first_ascended_s = -1, worst_wave = 0, worst_wave_life = 0}
     end
-    CustomNetTables:SetTableValue("match_report", "status", {ready = 0, schema = self.SCHEMA_VERSION})
+    self:Publish("status", {ready = 0, schema = self.SCHEMA_VERSION})
+end
+
+-- Latest snapshots only: at most120 authored wave rows, two teams and status.
+-- Transport failure must not disable collection or interrupt final metric logs.
+function Report:Publish(key, value)
+    local valid = key == "status" or key == "team_2" or key == "team_3"
+    if not valid and type(key) == "string" then
+        local team, wave = key:match("^([23])_(%d+)$")
+        local number = tonumber(wave)
+        valid = number and number >= 1 and number <= 60 and key == team .. "_" .. tostring(number)
+    end
+    if not valid or type(value) ~= "table" or self.failed then return false end
+    self.pendingPublications = self.pendingPublications or {}
+    local pending = self.pendingPublications
+    local record = pending[key] or {}
+    record.value = value
+    pending[key] = record
+    if key == "status" and value.ready == 1 then
+        -- Do not advertise a complete report while any required row is pending.
+        for other in pairs(pending) do if other ~= "status" then return false end end
+    end
+    local ok, result = false, "net-table API unavailable"
+    if CustomNetTables and CustomNetTables.SetTableValue then
+        ok, result = pcall(CustomNetTables.SetTableValue, CustomNetTables, "match_report", key, value)
+    end
+    if ok and result ~= false then
+        pending[key] = nil
+        return true
+    end
+    if not record.warned then
+        record.warned = true
+        Log:Warn("match_report", "Report publication pending: key=%s error=%s", key, tostring(result))
+    end
+    return false
+end
+
+-- Called by the existing main update, including final-only POST_GAME delivery.
+-- Never replay Finish, Life changes, purchases, entity accounting or Emit.
+function Report:RetryPublications()
+    -- Match the existing state-change fallback if that native event arrives late.
+    -- Life elimination already finalizes its specific result before SetGameWinner.
+    if not self.finished and GameRules and GameRules.State_Get and DOTA_GAMERULES_STATE_POST_GAME
+        and GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME then self:Finish("ended", 0) end
+    for key, record in pairs(self.pendingPublications or {}) do
+        if key ~= "status" then self:Publish(key, record.value) end
+    end
+    local status = self.pendingPublications and self.pendingPublications.status
+    if status then self:Publish("status", status.value) end
+    return not self.pendingPublications or next(self.pendingPublications) == nil
 end
 
 function Report:Elapsed()
@@ -186,7 +237,7 @@ function Report:Finish(result, winner)
             local row = data.waves[wave]
             if row then
                 waveIDs[#waveIDs + 1] = wave
-                CustomNetTables:SetTableValue("match_report", team .. "_" .. wave, row)
+                self:Publish(team .. "_" .. wave, row)
                 self:Emit("wave_result", row)
             end
         end
@@ -195,28 +246,32 @@ function Report:Finish(result, winner)
             if key ~= "waves" then summary[key] = value end
         end
         summary.wave_ids = table.concat(waveIDs, ",")
-        CustomNetTables:SetTableValue("match_report", "team_" .. team, summary)
+        self:Publish("team_" .. team, summary)
         self:Emit("team_result", summary)
     end
     local status = {ready = 1, schema = self.SCHEMA_VERSION, result = result,
         winner = winner or 0, duration_s = duration, balance_version = self.config.version,
         difficulty = self.config.difficulty}
-    CustomNetTables:SetTableValue("match_report", "status", status)
+    self:Publish("status", status)
     self:Emit("match_end", status)
 end
 
 -- Optional reporting must never interrupt spawning, purchases or match resolution.
 for _, name in ipairs({"Init", "WaveStarted", "Spawned", "UnitRemoved", "EntityRemoved", "SpawningFinished",
-    "LifeDamage", "AscendedPurchased", "Finish"}) do
+    "LifeDamage", "AscendedPurchased", "Finish", "RetryPublications"}) do
     local implementation = Report[name]
     Report[name] = function(self, ...)
-        if self.failed then return end
-        local ok, err = pcall(implementation, self, ...)
+        -- A disabled reporter has no valid delivery work to keep the main loop alive.
+        if self.failed then return name == "RetryPublications" or nil end
+        local ok, result = pcall(implementation, self, ...)
         if not ok then
             self.failed = true
             self.liveUnits = {}
-            Log:Error("match_report", "Reporting stopped after %s failed: %s", name, tostring(err))
+            self.pendingPublications = {}
+            Log:Error("match_report", "Reporting stopped after %s failed: %s", name, tostring(result))
+            return name == "RetryPublications" or nil
         end
+        return result
     end
 end
 
