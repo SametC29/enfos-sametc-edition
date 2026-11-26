@@ -37,7 +37,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; tally/input review and owner runtime |
-| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards and A033 player-ID boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
+| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary and A046 post-result reward/deferred-XP boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained; A043 rechecks installed6997 without catalog/stat drift | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
@@ -3100,3 +3100,93 @@ the41 hero-effect cases. All seven contributor sentinels match with A019's
 documented normalization; ledger parsing and owned-diff whitespace checks pass.
 Installed Dota remains6997/11278692. These results do not close the native
 HP/stacking/replication or broader audit acceptance gates above.
+
+## A046 — P2: queued deaths and deferred XP still pay after match result (2026-11-26)
+
+**Baseline / root cause.** At `efab9a7`, the authoritative Life result closes
+player trades, Spellbringer casts and Boon voting, but OnEntityKilled still
+calls Rewards:OnKill and AwardBossLumber. Direct reward credit and the pending
+XP flush used by hero restore also ignore the end flag and native POST_GAME.
+The stopped wave thinker does not stop event listeners. Real LifeCore defeat
+followed by ordinary/Boss death callbacks reproduces post-result currency/XP
+despite report finalization. Two production-event cases and two service-boundary
+cases fail before repair while10 controls pass:
+`%TEMP%/enfos-terminal-rewards-before-2026-11-26.log` (14 cases/4 failures).
+This is a source boundary defect; deliberately holding the native phase live
+does not establish how long native SetGameWinner actually takes to transition.
+
+**Research.** Reuse A014/A025's authoritative end model. Current MCP documents
+server SetGameWinner and ModifyGold, and native GameState10/11/12 for live/
+POST_GAME/disconnect. Primary [generated declarations](https://docs.moddota.com/lua_server/declaration)
+corroborate winner/state APIs; Valve's built-in engine event page returns403.
+Installed6997/11278692 server.dll contains SetGameWinner, ModifyGold and the
+POST_GAME symbol (A043 provenance), not proof of synchronous event ordering.
+Reference-only AGHANIM'S PATHFINDERS2208582400,
+`scripts/vscripts/addon_game_mode.lua` around1526, stops its update path at native
+POST_GAME. It does not establish queued death ordering or replace the existing
+Enfos Life-result latch. No external code, assets or gameplay values imported.
+
+**Repair.** Reuse BoonManager:StopIfFinished at the existing death-award block,
+Rewards:OnKill/Credit/FlushXP and direct AwardBossLumber entry. It honors both
+the Life-result flag and native terminal phase; no new terminal flag/service
+or global scan. Death callbacks still unregister mandatory/optional tracking
+and retire Boss state. A post-end callback cannot award Gold/XP/Lumber or open
+a Boss vote; replay remains harmless. Preserve already credited earnings and
+leave pending fractional carry untouched on blocked credit/flush. A later hero
+restore cannot turn preexisting deferred XP into post-result progression.
+Do not use the player-request mutation predicate: live paused deaths/XP flush
+still settle once. Wave60's VICTORY scheduling marker remains nonterminal and
+continues to pay its pending death callbacks. Snapshot the reward contract as
+`wave-reward-lifecycle-2026-11-26-1` via `waveRewardVersion`.
+
+**Focused evidence.** After repair all53 combined death/economy/Boon lifecycle,
+reconnect and wave-recovery cases pass:
+`%TEMP%/enfos-terminal-rewards-after-2026-11-26.log`. Strengthen the Life-result
+case with an actual earlier paid death, then prove that post-result deaths
+neither revoke it nor grant the other team anything. The standalone death
+fixture now sets current SDK10/11 after its legacy runtime-fixture import;
+POST_GAME/later therefore tests11/12, not legacy7/8 ordinals. Add a live paused
+direct-credit/missing-hero/pending-XP control and snapshot assertion. Final
+focused run passes all54:
+`%TEMP%/enfos-terminal-rewards-final-focused-2026-11-26.log`. These are real Lua
+call paths with native boundaries mocked, not native Gold/XP/phase observations.
+
+**Owner runtime / remaining scope.** Owner6997 Dota/VConsole must verify actual
+Life elimination and native winner transition, queued normal/Boss deaths, no
+post-result Gold/XP/Lumber/vote, preserved prior resources, late hero restore,
+live pause and final-wave scheduling behavior, report freeze and native cleanup.
+No progression curve, reward magnitudes, membership, normal shop or hero ability
+changes. No Panorama/locale/VFX/SFX/precache resources need compilation. Other
+post-result systems and full gameplay/performance acceptance remain open.
+
+**Full-check fixture correction.** The first full run ends with one failed
+check: the legacy Lua runner's independent reward group inherits Boons.finished
+from its preceding real Life defeat fixture, then attempts live pending-XP
+credit. Log: `%TEMP%/enfos-all-code-audit-2026-11-26-terminal-rewards.log`.
+Initialize the new-match Boon dependency before that group, matching production
+Activate; do not weaken the terminal gate or reopen a real ended match. Its46
+legacy Lua cases then complete:
+`%TEMP%/enfos-terminal-rewards-legacy-fixture-2026-11-26.log`.
+
+**Independent Greed Pact discovery.** Trace both unconsumed fields through the
+existing rewards, future wave plans, native Boss preparation, balance scaling,
+special children, four locales and match snapshots. Gold35/hostileHP25 are
+authored, but activation across overlapping old/new waves is not specified.
+The owner has been asked whether both sides start next wave or Gold starts
+immediately with HP next wave. Record PENDING, no guessed timing or one-sided
+implementation. Reference-only Boss Survival Adventure1571786267,
+`scripts/vscripts/guild_events.lua` around233, uses base/max/current-health
+setters for newly created units; current API/native symbol evidence is available
+but does not resolve this product choice. Greed remains unimplemented and is
+not counted among A045's13 source/mock repairs. Continue independent audit work
+while awaiting this choice. No Dota control, remote push or Workshop/live release.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-terminal-rewards-final.log`. It includes
+all54 focused integration/service cases,46 legacy Lua behaviors, existing
+hero/Boon/terminal/source/resource checks, wave pressure sanity and12 installed
+native Boss kit/toggle mocks. All seven contributor sentinels match with A019's
+documented normalization. Owned diffs pass whitespace review and the updated
+effect ledger parses. No required extra resource compilation for these Lua/
+state changes. Actual6997 Dota/VConsole, native phase/callback/cleanup and
+performance gates remain PENDING; the broad goal remains active.

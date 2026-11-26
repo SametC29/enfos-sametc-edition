@@ -598,7 +598,9 @@ function WaveManager:OnEntityKilled(event)
 	local defendingTeam = killedUnit.defendingTeam
 
 	if defendingTeam and self.activeCreeps[defendingTeam] then
-		if self.activeCreeps[defendingTeam][killedUnit:entindex()] == killedUnit then
+		-- Queued native deaths can arrive after LifeCore has fixed the result.
+		-- Close awards, but always retire hostile/Boss tracking below.
+		if self.activeCreeps[defendingTeam][killedUnit:entindex()] == killedUnit and not BoonManager:StopIfFinished() then
 			Rewards:OnKill(killedUnit, killerUnit)
 			if killedUnit.isBoss and not killedUnit.enfosLeaked then
 				if EconomyManager then

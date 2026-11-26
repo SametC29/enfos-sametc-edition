@@ -262,6 +262,7 @@ end
 -- Boss Lumber Award (docs/GAME_DESIGN_MASTER.md § 24)
 --------------------------------------------------------------------------------
 function EconomyManager:AwardBossLumber(team, waveNumber)
+	if Boons:StopIfFinished() then return end
 	if not team or not waveNumber then return end
 
 	-- Formula: 9 + floor(waveNumber / 5) (10..21; 186 across all 12 bosses)

@@ -19,6 +19,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         waveSpawnVersion=Config.SPAWN_DELIVERY_VERSION,
         waveResolutionVersion=Config.WAVE_RESOLUTION_VERSION,
         reportTrackingVersion=Config.REPORT_TRACKING_VERSION,
+        waveRewardVersion=require("waves/rewards").VERSION,
         fullSupportThrough=10,boonEvery=5,hostileCapEnabled=false,heroEvolutionVersion="hero-evolution-1",
         soloPreparation=20,normalPreparation=15,soloBatchInterval=5,bossHP=1.20,bossDamage=1.15}
 end

@@ -61,6 +61,39 @@ E:ModifyLumber(0,10,'fixture');E:ConvertLumberToGold(0,10)
 assert(gold[0]==987,'conversion is not a creature kill and receives no Prosperity')
 `));
 
+test('authoritative end blocks direct kill, credit, deferred XP and Boss Lumber without consuming pending fractions', () => lua(`
+R.goldCarry[0]=0.5;R.xpCarry[0]=13.25
+local pending=heroes[0].xp;local lumber=E:GetLumber(0)
+B:EndMatch()
+local unit={defendingTeam=2,enfosGold=200,enfosXP=100}
+assert(not R:OnKill(unit,nil));assert(not R:OnKill(unit,nil))
+R:Credit(0,50,10);R:FlushXP(0);E:AwardBossLumber(2,5)
+assert(gold[0]==0 and gold[1]==0 and heroes[0].xp==pending,'ended match received Gold or deferred XP')
+assert(R.goldCarry[0]==0.5 and R.xpCarry[0]==13.25,'blocked reward must not change pending carry')
+assert(E:GetLumber(0)==lumber and E:GetLumber(1)==0,'direct Boss award bypassed the match result')
+`));
+
+test('native terminal states block reward service entry points without an earlier explicit end', () => lua(`
+for _,phase in ipairs({11,12}) do
+ GameRules.State_Get=function() return 10 end;B:Init(nil,E,nil);R:Init()
+ R.xpCarry[0]=17;GameRules.State_Get=function() return phase end
+ assert(not R:OnKill({defendingTeam=2,enfosGold=200,enfosXP=100},nil))
+ R:Credit(0,50,10);R:FlushXP(0);E:AwardBossLumber(2,5)
+ assert(B.finished and gold[0]==0 and gold[1]==0 and heroes[0].xp==0)
+ assert(R.xpCarry[0]==17 and R.goldCarry[0]==nil and E:GetLumber(0)==0)
+end
+`));
+
+test('live paused reward credit and deferred hero XP still use existing fractional carry', () => lua(`
+GameRules.IsGamePaused=function() return true end
+local hero=heroes[0];heroes[0]=nil
+R:Credit(0,10.5,17.25);assert(gold[0]==10 and R.goldCarry[0]==0.5 and R.xpCarry[0]==17.25)
+heroes[0]=hero;R:FlushXP(0)
+assert(hero.xp==17 and R.xpCarry[0]==0.25 and not B.finished)
+R:Credit(0,0.5,0.75)
+assert(gold[0]==11 and hero.xp==18 and R.goldCarry[0]==0 and R.xpCarry[0]==0)
+`));
+
 test('Boss Dividend uses earned stacks on later Boss kills and shared match-participant eligibility', () => lua(`
 local base,n=E:AwardBossLumber(2,5);assert(base==10 and n==2)
 for rank=1,3 do
@@ -109,4 +142,5 @@ assert(E:GetTomeCost(0,'str')==500)
 R:Init();R:OnKill({defendingTeam=2,enfosGold=200},nil);assert(gold[0]==100 and gold[1]==100)
 local snapshot=require('waves/balance_config').Snapshot('normal',1,0)
 assert(snapshot.boonEconomyVersion==B.ECONOMY_EFFECTS_VERSION and type(snapshot.boonEconomyVersion)=='string')
+assert(snapshot.waveRewardVersion==R.VERSION and snapshot.waveRewardVersion=='wave-reward-lifecycle-2026-11-26-1')
 `));

@@ -298,6 +298,9 @@ end)
 -- =========================================================================
 LoadKeyValues = LoadKeyValues or function() return {} end
 local Rewards = require("waves/rewards")
+-- This group models a fresh live match after the preceding Life defeat tests.
+-- Production Activate initializes Boons before any reward credit/restore.
+require("boons/boon_manager"):Init()
 test("wave XP earned without a selected hero is delivered once after selection returns", function()
     local previousHero = PlayerResource.heroes[0]
     PlayerResource.heroes[0] = nil

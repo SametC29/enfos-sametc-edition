@@ -51,6 +51,18 @@ resolution bookkeeping independently of optional reporting, supporting either
 choice. It does not complete Recovery; its restoration and owner engine gates
 remain open. Continue unrelated approved audit/repair work while awaiting input.
 
+### Pending owner choice — Greed Pact activation (2026-11-26)
+
+The existing card/definition promises35% more earned Gold and25% more HP for
+incoming wave creatures, Unique/max1/minWave20. Neither field has a consumer.
+Older living waves overlap the choice and new batches may still be delivered;
+the owner has been asked whether both sides start on the next wave (only the
+enhanced enemies grant the bonus), or Gold starts immediately while hostile HP
+starts next wave. No answer yet: do not implement one side alone or silently
+choose which overlapping enemies earn bonus Gold. Keep the existing authored
+values and continue other repairs. A045's completed Blood Pact is independent;
+Greed Pact remains definition-only and all runtime acceptance remains pending.
+
 ## 2026-11-23 owner extends roster48 to56 and defers playtests
 
 Owner confirms the48-hero version has not been tested and explicitly requests

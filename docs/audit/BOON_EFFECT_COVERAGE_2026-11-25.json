@@ -307,7 +307,7 @@
       "id": "greed_pact",
       "category": "pact",
       "before": "DEFINED_ONLY",
-      "current": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY_PENDING_ACTIVATION_DECISION",
       "consumers": [],
       "engine": "PENDING"
     },

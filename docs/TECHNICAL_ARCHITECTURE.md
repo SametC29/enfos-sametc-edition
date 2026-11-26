@@ -297,6 +297,17 @@ normal pregame availability and resume without service reset. Internal reward
 mutations and read-only quotes/catalog remain separate from player requests.
 See whole-code audit A014; native UI/order timing still needs owner Dota proof.
 
+Internal wave reward lifecycle (A046): reuse the authoritative Boon end flag and
+native POST_GAME/later gate for death payouts, direct Gold/XP credit, pending XP
+flush on hero restore and Boss Lumber. Terminal death callbacks still unregister
+hostiles and retire Boss state, but cannot grant resources or request votes.
+Already credited rewards are retained; blocked direct credit does not change
+fractional carry. Do not reuse player-request pause rejection here: a queued
+live-match death or deferred XP restoration still settles during pause. The
+wave60 VICTORY marker alone is not an ended match. Snapshot `waveRewardVersion`
+as `wave-reward-lifecycle-2026-11-26-1`; actual native callback timing remains
+owner Dota pending.
+
 Economy player-ID boundary (2026-11-25): `Validation.PlayerID` accepts only
 numeric, nonnegative integral IDs below the same `DOTA_MAX_TEAM_PLAYERS` bound
 used to initialize match ledgers, then asks native `IsValidPlayerID`. This

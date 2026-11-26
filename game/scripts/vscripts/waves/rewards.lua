@@ -1,4 +1,4 @@
-local Rewards = {goldCarry={}, xpCarry={}}
+local Rewards = {VERSION="wave-reward-lifecycle-2026-11-26-1",goldCarry={}, xpCarry={}}
 local Boons = require("boons/boon_manager")
 
 function Rewards:Players(team)
@@ -42,6 +42,7 @@ function Rewards:Estimate(plan)
 end
 
 function Rewards:Credit(id, gold, xp)
+    if Boons:StopIfFinished() then return false end
     local g = (self.goldCarry[id] or 0)+gold
     local gi = math.floor(g+0.000001)
     self.goldCarry[id] = g-gi
@@ -51,6 +52,7 @@ function Rewards:Credit(id, gold, xp)
 end
 
 function Rewards:FlushXP(id)
+    if Boons:StopIfFinished() then return end
     local pending = self.xpCarry[id] or 0
     local amount = math.floor(pending+0.000001)
     if amount<=0 then return end
@@ -63,7 +65,7 @@ end
 function Rewards:OnKill(unit, killer)
     if unit.enfosRewardResolved then return false end
     unit.enfosRewardResolved = true
-    if unit.enfosLeaked then return false end
+    if unit.enfosLeaked or Boons:StopIfFinished() then return false end
     local ids = self:Players(unit.defendingTeam)
     if #ids==0 then return false end
     local killerID = killer and not killer:IsNull() and killer:GetPlayerOwnerID() or -1

@@ -47,6 +47,16 @@ terminal leak timing; see A044. Verify actual6997 HScript deletion, native handl
 equality, final report data, reconnect view and dense-wave memory/cost in Dota.
 No callback-component or snapshot test proves those engine gates.
 
+Terminal reward regressions drive actual LifeCore elimination, then queued
+normal/Boss deaths while the native phase intentionally remains live. Preserve
+prior earnings and hostile/Boss cleanup without further Gold, XP, Lumber or
+votes. Cover native POST_GAME/later, direct reward services, pending fractional
+XP on hero restoration and continued once-only settlement during live pause.
+The existing final-wave VICTORY case must still pay pending deaths. See A046,
+`tools/tests/wave_death_rewards.test.mjs` and `boon_economy.test.mjs`. Owner6997
+Dota must verify native winner/phase/event ordering, real Gold/XP/Lumber/HUD,
+late hero spawn and cleanup; fixture timing is not native race evidence.
+
 ## 3. Hero validator
 
 Shared Scepter type dispatch must use documented Lua `ABILITY_TYPES` constants,
