@@ -33,11 +33,11 @@ baseline, not proof that integration, engine behavior or all code paths work.
 
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
-| Server bootstrap, spawn and update loops | Initial reading; A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update | Remaining lifetime, selected-hero tracking, reconnect, pause/post-game, authority and repeated initialization |
+| Server bootstrap, spawn and update loops | Initial reading; A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration | Remaining other-service lifetime, selected-hero tracking, reconnect, pause/post-game, authority and whole-addon repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; tally/input review and owner runtime |
-| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary and A054 optional publication interruption/recovery repaired | Broader native transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
+| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage | Remaining normal-shop restrictions, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement/listener lifetime, A049 actor/host authority and A050 native start acknowledgement, failure retry and seven-channel publication recovery repaired | Remaining engine clock/native partial-failure boundaries, latency/duplicate arbitration, event identity and owner reconnect tests |
@@ -3900,3 +3900,87 @@ native Boss kit/toggle mocks remain passing. All seven protected contributor
 sentinels match with A019's documented normalization; owned diffs pass whitespace
 review. Actual native transport/currency/item/connection timing, presentation,
 VConsole and performance acceptance remain PENDING, not inferred from mocks.
+
+## A055 — P2: same-match economy initialization erases funds and duplicates input handlers (2026-11-26)
+
+**Diagnosis / reproduction.** At `272c9ba`, inspect Activate's economy/Ascended
+initialization, every registered input, existing original-item recovery and the
+test fixtures. Economy:Init replaces Lumber, bonus, Tome and publication tables
+with empty tables. Ascended:Init deliberately preserves pending original-item
+recovery, so rebinding both services loses its matching funding. Both services
+register custom callbacks again on every Init/RegisterEventHandlers call. Use
+an append-only listener fixture rather than a name→callback dictionary that
+hides duplicate registration. After repeated Init, a single conversion event
+charges multiple times; earned/bonus funds and Tome escalation disappear.
+Six of seven initial cases fail, while fresh-module zero state passes:
+`%TEMP%/enfos-economy-initialization-before-2026-11-26.log`.
+
+Production currently invokes these from Activate, not a dedicated reconnect
+listener. This is a reproduced same-object reinitialization defect, not evidence
+that reconnect alone invokes Init or that ordinary first startup double-charges.
+It conflicts with retained match state and existing Ascended recovery semantics.
+
+**Research.** Current MCP RegisterListener returns a native listener ID with an
+explicit unregister API; the current generated server declaration likewise
+describes registration rather than replacement by event name. Valve's Custom
+Game Events page returns403. The append fixture models that contract, not native
+network timing. Inspect the existing setup listener guard/A008 and native
+reference-only Aghanim's Pathfinders2208582400 addon_game_mode.lua around302,
+whose initialization binds selection/ping/upgrade listeners. That one-shot code
+is not reinitialization proof or an imported implementation. Corpus searches
+find no specific listener-guard/unregister example there. Installed6997/
+11278692 remains the compatibility baseline; no external code/assets are used.
+
+**Repair.** Keep existing match ledgers, protected subset, paid Tome counts and
+pending latest-row markers; initialize only missing slot state. Init still
+rebinds its supplied service reference and republishes authoritative snapshots.
+A fresh server Lua module starts with zero funds/counts. No profile/backend or
+public financial reset operation is added. Each service retains accepted native
+listener IDs by its own authored event name (five economy plus two Ascended).
+Skip accepted bindings and retry only missing events after a pre-registration
+throw/rejection. A missing event manager/method does not latch completion.
+Legacy nil-returning test adapters remain accepted; explicit false is rejected.
+Keep original recovery handles and their funded balances together. Snapshot
+economy-initialization-2026-11-26-1 as economyInitializationVersion; no new timer,
+manager, request deduplication protocol, item minting or balance-value change.
+
+**Regression and fixture evidence.** Eight source cases cover fund/bonus/Tome
+preservation, all five actual input paths, Ascended callback count with real
+upgrade/sale/protected provenance, original-item rollback→rebind→recover→purchase,
+missing registration API/method, partial throw/false registration and retry,
+once-per-outage publication warning/latest data, native snapshot version and
+fresh-module zero state. Seven named callbacks remain one each after repeated
+calls; accepted IDs are retained. All83 combined source economy/reconnect/
+item/startup cases pass:
+`%TEMP%/enfos-economy-initialization-focused-2026-11-26.log`.
+The final extended missing-API control also passes in the eight-case direct run.
+
+The first compatibility run exposed two bonus-Lumber scenarios and the legacy
+suite using Init as a fresh-test currency reset; it did not justify reverting
+same-match preservation. Give independent scenarios explicit test-only empty
+ledgers (three bonus fixture call sites and nine legacy calls), retaining all
+original numeric assertions and native call behavior. No production reset API
+or protected contributor test is modified. All46 legacy cases then pass with
+empty stderr and the completion marker:
+`%TEMP%/enfos-economy-initialization-legacy-after-2026-11-26.log`. The failed
+compatibility and legacy-before logs retain that diagnosis.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner
+6997 Dota must verify native listener identity/lifetime, one received event→one
+handler after supported service rebinding, current funds/Tome prices/protected
+provenance, native original-item recovery and reconnect/fresh-server behavior.
+Use a fresh match for the new native registration ledger; previously duplicated
+unknown listener IDs are not silently removed. Whole-addon Activate/script_reload,
+map-restart VM lifetime and callbacks accepted before an exception without a
+returned ID remain unproven, as do other managers' reinitialization semantics.
+No native UI/asset changes or compilation, owner engine control, remote Git
+push or Workshop/live publication. The full audit and runtime gates stay active.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-economy-initialization.log`. The invocation
+inventory confirms151 Node test files; all83 focused and46 legacy cases pass,
+alongside existing source/native-data/KV/localization/map/hero/Boon/setup/
+publication/lifecycle checks, wave pressure and12 native Boss kit/toggle mocks.
+All seven contributor sentinels match with A019 normalization; owned diffs pass
+whitespace review. Native callbacks, fresh-match/reload/reconnect, currency/item
+behavior, presentation, VConsole and performance still require owner evidence.

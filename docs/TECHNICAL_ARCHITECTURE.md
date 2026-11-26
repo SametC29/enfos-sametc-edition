@@ -129,6 +129,19 @@ connection listener, currency ledger, timer or transaction manager. Warn once
 per row/outage. Snapshot economyPublicationVersion; native transport/reconnect
 timing and actual item/Gold behavior remain owner Dota acceptance gates.
 
+Economy same-match initialization (2026-11-26, A055): Economy:Init fills missing
+slot ledgers without resetting earned/bonus Lumber, paid Tome counts or pending
+publication. A freshly loaded server module still starts with zero funds; no
+account/profile storage or public currency-reset API is introduced. Economy and
+Ascended record each accepted custom listener ID once, at most five plus two.
+Repeated registration skips accepted events, and a retry after a pre-registration
+failure resumes the missing events. A missing manager/method remains retryable.
+Preserve Ascended's existing original-item recovery records and their matching
+funding together. Snapshot economyInitializationVersion. This is same-object
+service rebinding, not certification of whole-addon Activate/script_reload or
+engine map-restart semantics; fresh-match and native listener lifetime need
+owner Dota proof. Independent offline test scenarios clear their own ledgers.
+
 `BoonService`
 - card candidates,
 - recent-choice weighting,

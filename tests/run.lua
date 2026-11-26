@@ -978,6 +978,12 @@ end)
 -- Economy Manager Tests (Phase 7)
 -- =========================================================================
 local EconomyManager = require("economy/economy_manager")
+-- Independent tests start fresh match ledgers; service Init itself preserves them.
+local function freshEconomyFixture()
+    EconomyManager.playerLumber,EconomyManager.playerBonusLumber = {},{}
+    EconomyManager.tomePurchases,EconomyManager.pendingPublications = {},{}
+    EconomyManager:Init()
+end
 DOTA_ModifyGold_SellItem=6;DOTA_ModifyGold_PurchaseConsumable=3
 -- Earlier Life tests ended their match; economy scenarios start a fresh one.
 require("boons/boon_manager"):Init(nil, EconomyManager, nil)
@@ -992,7 +998,7 @@ end
 PlayerResource.GetConnectionState = function(self, id) return 2 end
 
 test("economy manager tracks lumber and enforces non-negative clamping", function()
-    EconomyManager:Init()
+    freshEconomyFixture()
     assert(EconomyManager:GetLumber(0) == 0, "Initial lumber must be 0")
     EconomyManager:ModifyLumber(0, 50, "test_gain")
     assert(EconomyManager:GetLumber(0) == 50, "Lumber should be 50")
@@ -1001,7 +1007,7 @@ test("economy manager tracks lumber and enforces non-negative clamping", functio
 end)
 
 test("gold to lumber conversion requires minimum 100 gold and enforces 100:1 rate", function()
-    EconomyManager:Init()
+    freshEconomyFixture()
     PlayerResource.gold = { [0] = 1250 }
     PlayerResource.IsValidPlayerID = function(_, id) return id == 0 or id == 1 end
     
@@ -1023,7 +1029,7 @@ test("gold to lumber conversion requires minimum 100 gold and enforces 100:1 rat
 end)
 
 test("lumber to gold conversion applies 10% loss (10 Lumber -> 900 Gold)", function()
-    EconomyManager:Init()
+    freshEconomyFixture()
     PlayerResource.gold = { [0] = 100 }
     EconomyManager:ModifyLumber(0, 25, "seed")
 
@@ -1040,7 +1046,7 @@ test("lumber to gold conversion applies 10% loss (10 Lumber -> 900 Gold)", funct
 end)
 
 test("teammate transfers reject cross-team, overdrafts, and self-transfers", function()
-    EconomyManager:Init()
+    freshEconomyFixture()
     PlayerResource.gold = { [0] = 500, [1] = 200 }
     PlayerResource.GetTeam = function(_, id)
         if id == 0 or id == 1 then return 2 end -- Team 2 (teammates)
@@ -1073,7 +1079,7 @@ test("teammate transfers reject cross-team, overdrafts, and self-transfers", fun
 end)
 
 test("boss lumber award scales by wave and distributes to active teammates", function()
-    EconomyManager:Init()
+    freshEconomyFixture()
     PlayerResource.GetTeam = function(_, id) return (id == 0 or id == 1) and 2 or 3 end
     PlayerResource.GetConnectionState = function(_, id) return 2 end
     PlayerResource.IsValidPlayerID = function(_, id) return id >= 0 and id <= 3 end
@@ -1108,7 +1114,7 @@ test("every boss wave is configured to offer its Boon vote", function()
 end)
 
 test("tome purchase escalates cost by 10% and increases hero attributes permanently", function()
-    EconomyManager:Init()
+    freshEconomyFixture()
     PlayerResource.gold = { [0] = 5000 }
     PlayerResource.IsValidPlayerID = function(_, id) return id == 0 end
 
@@ -1166,7 +1172,7 @@ end)
 
 test("ascended upgrade requires base item and sufficient lumber", function()
     AscendedShop:Init(EconomyManager)
-    EconomyManager:Init()
+    freshEconomyFixture()
 
     local hero = {
         IsNull = function() return false end,
@@ -1227,7 +1233,7 @@ end)
 
 test("ascended sellback refunds 90% underlying gold and 90% lumber", function()
     AscendedShop:Init(EconomyManager)
-    EconomyManager:Init()
+    freshEconomyFixture()
     PlayerResource.gold = { [0] = 500 }
 
     local worldheart = {
@@ -1481,7 +1487,7 @@ end)
 
 test("ascended shop converts scepter to aghanims blessing and frees slot", function()
     AscendedShop:Init(EconomyManager)
-    EconomyManager:Init()
+    freshEconomyFixture()
 
     local hero = {
         IsNull = function() return false end,

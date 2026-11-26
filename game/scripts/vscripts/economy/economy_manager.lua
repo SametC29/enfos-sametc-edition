@@ -14,6 +14,7 @@ local Boons = require("boons/boon_manager")
 local EconomyManager = {}
 EconomyManager.__index = EconomyManager
 EconomyManager.PUBLICATION_VERSION = "economy-publication-2026-11-26-1"
+EconomyManager.INITIALIZATION_VERSION = "economy-initialization-2026-11-26-1"
 
 -- Conversion seeds (docs/GAME_DESIGN_MASTER.md § 21)
 EconomyManager.GOLD_TO_LUMBER_RATE = 100 -- 100 Gold = 1 Lumber (1000 Gold -> 10 Lumber)
@@ -30,14 +31,16 @@ EconomyManager.TOME_STAT_BONUS = 2        -- +2 permanent attribute per tome
 --------------------------------------------------------------------------------
 function EconomyManager:Init(waveManager)
 	self.waveManager = waveManager
-	self.playerLumber = {}
-	self.playerBonusLumber = {}
-	self.tomePurchases = {}
-	self.pendingPublications = {}
+	-- Rebinding services in this match must preserve paid/earned state. A fresh
+	-- server Lua module starts empty; Init is not a financial reset operation.
+	self.playerLumber = self.playerLumber or {}
+	self.playerBonusLumber = self.playerBonusLumber or {}
+	self.tomePurchases = self.tomePurchases or {}
+	self.pendingPublications = self.pendingPublications or {}
 
 	for id = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
-		self.playerLumber[id] = 0
-		self.tomePurchases[id] = { str = 0, agi = 0, int = 0 }
+		self.playerLumber[id] = self.playerLumber[id] or 0
+		self.tomePurchases[id] = self.tomePurchases[id] or { str = 0, agi = 0, int = 0 }
 	end
 
 	self:RegisterEventHandlers()
@@ -379,39 +382,47 @@ end
 -- Register Panorama Custom Game Event Listeners
 --------------------------------------------------------------------------------
 function EconomyManager:RegisterEventHandlers()
-	if not CustomGameEventManager then return end
+	if not CustomGameEventManager or not CustomGameEventManager.RegisterListener then return false end
+	self.registeredEvents = self.registeredEvents or {}
+	local function register(name, callback)
+		if self.registeredEvents[name] ~= nil then return end
+		local listener = CustomGameEventManager:RegisterListener(name, callback)
+		if listener == false then error("Economy listener registration rejected: " .. name) end
+		self.registeredEvents[name] = listener or true -- Legacy nil-returning local adapters.
+	end
 
-	CustomGameEventManager:RegisterListener("enfos_convert_gold_to_lumber", function(_, event)
+	register("enfos_convert_gold_to_lumber", function(_, event)
 		local playerId = event.PlayerID
 		local amount = event.amount or 1000
 		EconomyManager:ConvertGoldToLumber(playerId, amount)
 	end)
 
-	CustomGameEventManager:RegisterListener("enfos_convert_lumber_to_gold", function(_, event)
+	register("enfos_convert_lumber_to_gold", function(_, event)
 		local playerId = event.PlayerID
 		local amount = event.amount or 10
 		EconomyManager:ConvertLumberToGold(playerId, amount)
 	end)
 
-	CustomGameEventManager:RegisterListener("enfos_transfer_gold", function(_, event)
+	register("enfos_transfer_gold", function(_, event)
 		local senderId = event.PlayerID
 		local recipientId = event.recipient_id
 		local amount = event.amount
 		EconomyManager:TransferGold(senderId, recipientId, amount)
 	end)
 
-	CustomGameEventManager:RegisterListener("enfos_transfer_lumber", function(_, event)
+	register("enfos_transfer_lumber", function(_, event)
 		local senderId = event.PlayerID
 		local recipientId = event.recipient_id
 		local amount = event.amount
 		EconomyManager:TransferLumber(senderId, recipientId, amount)
 	end)
 
-	CustomGameEventManager:RegisterListener("enfos_buy_tome", function(_, event)
+	register("enfos_buy_tome", function(_, event)
 		local playerId = event.PlayerID
 		local tomeType = event.tome_type
 		EconomyManager:PurchaseTome(playerId, tomeType)
 	end)
+	return true
 end
 
 return EconomyManager

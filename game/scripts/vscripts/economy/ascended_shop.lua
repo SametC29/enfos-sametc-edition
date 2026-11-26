@@ -381,15 +381,22 @@ end
 -- Register Panorama Custom Game Events
 --------------------------------------------------------------------------------
 function AscendedShop:RegisterEventHandlers()
-	if not CustomGameEventManager then return end
+	if not CustomGameEventManager or not CustomGameEventManager.RegisterListener then return false end
+	self.registeredEvents = self.registeredEvents or {}
+	local function register(name, callback)
+		if self.registeredEvents[name] ~= nil then return end
+		local listener = CustomGameEventManager:RegisterListener(name, callback)
+		if listener == false then error("Ascended listener registration rejected: " .. name) end
+		self.registeredEvents[name] = listener or true -- Legacy nil-returning local adapters.
+	end
 
-	CustomGameEventManager:RegisterListener("enfos_buy_ascended_item", function(_, event)
+	register("enfos_buy_ascended_item", function(_, event)
 		local playerId = event.PlayerID
 		local ascendedId = event.ascended_id
 		AscendedShop:PurchaseUpgrade(playerId, ascendedId)
 	end)
 
-	CustomGameEventManager:RegisterListener("enfos_sell_ascended_item", function(_, event)
+	register("enfos_sell_ascended_item", function(_, event)
 		local playerId = event.PlayerID
 		if not Validation.PlayerID(playerId) then return end
 		local slot = tonumber(event.slot)
@@ -402,6 +409,7 @@ function AscendedShop:RegisterEventHandlers()
 			end
 		end
 	end)
+	return true
 end
 
 return AscendedShop

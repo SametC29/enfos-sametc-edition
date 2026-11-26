@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All150 current files are registered;
+Node test processes by `tools/checks.mjs`. All151 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -214,6 +214,19 @@ Verify actual6997 Gold/Lumber/bonus/Tome/Ascended state, native API return meani
 reconnect/latest HUD, final delivery and outage cost in owner Dota/VConsole.
 The fault injection is not an observed live network failure or exploit, and
 does not prove rollback of arbitrary native currency/item exceptions.
+
+Economy same-match initialization regressions (A055,
+`tools/tests/economy_initialization.test.mjs`) use a native-style append-only
+listener fixture and dispatch all five economy requests after repeated Init.
+Check preserved funds/protected subset/paid Tome escalation, pending publication,
+Ascended callback uniqueness and real purchase/sale provenance, original-item
+recovery with retained funding, missing manager/method, partial registration
+failure/retry and fresh-module zero state. All83 combined economy/item/startup
+cases and46 legacy behavior cases pass after explicitly isolating independent
+fresh-match test ledgers. Preserve every prior numeric/assertion criterion.
+Verify actual6997 one-event/one-handler, same-match rebinding, native listener
+lifetime, recovery, reconnect and fresh-server restart in owner Dota/VConsole;
+these mocks do not certify whole-addon reinitialization or hot reload.
 
 Gold API fixtures must use documented native reason members and reject nil
 instead of inventing constants used by production. Test actual conversion/sale

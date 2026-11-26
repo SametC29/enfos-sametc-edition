@@ -38,6 +38,12 @@ UTIL_Remove=function(handle) handle.removed=true end
 local B=require('boons/boon_manager')
 local E=require('economy/economy_manager');E:Init();B:Init(nil,E,nil)
 local S=require('economy/ascended_shop');S:Init(E)
+-- Independent scenarios model fresh match ledgers explicitly. Production Init
+-- preserves the current match and must not be used as a currency reset.
+local function freshEconomyFixture()
+ E.playerLumber,E.playerBonusLumber,E.tomePurchases,E.pendingPublications={},{},{},{}
+ E:Init()
+end
 `;
   const r = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', '-'],
     {input: setup + body, encoding: 'utf8'});
@@ -47,7 +53,7 @@ local S=require('economy/ascended_shop');S:Init(E)
 
 test('Efficient Exchange grants restricted bonus at each rank and repeated reverse exchanges never create Gold', () => lua(`
 for rank=0,3 do
-    E:Init();B:Init(nil,E,nil);gold[0]=10000
+    freshEconomyFixture();B:Init(nil,E,nil);gold[0]=10000
     for i=1,rank do assert(B:ApplyBoon(2,'efficient_exchange',i*5)) end
     for cycle=1,10 do
         local ok,gained,spent,bonus=E:ConvertGoldToLumber(0,1000)
@@ -97,7 +103,7 @@ assert(E:GetLumber(0)==27 and E:GetBonusLumber(0)==27)
 
 test('all-bonus purchases and changed-owner refunds cannot launder restricted Lumber, including Merchant Favor', () => lua(`
 for _,favor in ipairs({false,true}) do
-    E:Init();B:Init(nil,E,nil)
+    freshEconomyFixture();B:Init(nil,E,nil)
     if favor then assert(B:ApplyBoon(3,'merchants_favor',5)) end
     heroes[0].items={};heroes[2].items={}
     heroes[0].items[0]=item('item_blade_mail');E:GrantBonusLumber(0,55,'fixture_bonus')
@@ -182,7 +188,7 @@ assert(not S:Sellback(0,sold) and E:GetLumber(0)==49)
 test('every funding split at all three Ascended tiers preserves the currency restriction under both refund rates', () => lua(`
 local ids={'item_ascended_thornplate','item_ascended_bastion_guard','item_ascended_worldheart'}
 for _,favor in ipairs({false,true}) do
-    E:Init();B:Init(nil,E,nil)
+    freshEconomyFixture();B:Init(nil,E,nil)
     if favor then assert(B:ApplyBoon(2,'merchants_favor',5)) end
     for _,id in ipairs(ids) do
         local entry=S.LOOKUP[id]
