@@ -13,6 +13,7 @@ local Boons = require("boons/boon_manager")
 
 local EconomyManager = {}
 EconomyManager.__index = EconomyManager
+EconomyManager.PUBLICATION_VERSION = "economy-publication-2026-11-26-1"
 
 -- Conversion seeds (docs/GAME_DESIGN_MASTER.md § 21)
 EconomyManager.GOLD_TO_LUMBER_RATE = 100 -- 100 Gold = 1 Lumber (1000 Gold -> 10 Lumber)
@@ -32,6 +33,7 @@ function EconomyManager:Init(waveManager)
 	self.playerLumber = {}
 	self.playerBonusLumber = {}
 	self.tomePurchases = {}
+	self.pendingPublications = {}
 
 	for id = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
 		self.playerLumber[id] = 0
@@ -48,13 +50,17 @@ end
 -- NetTable Synchronization
 --------------------------------------------------------------------------------
 function EconomyManager:SyncNetTable(playerId)
-	if not CustomNetTables or not playerId then return end
+	-- Include empty native match slots in the initial snapshot, but never create
+	-- pending channels outside the bounded integer player-slot range.
+	if type(playerId) ~= "number" or playerId < 0 or playerId >= (DOTA_MAX_TEAM_PLAYERS or 24)
+		or playerId ~= math.floor(playerId) then return false end
+	self.pendingPublications = self.pendingPublications or {}
 
 	local lumber = self:GetLumber(playerId)
 	local exchangeBase, exchangeBonus = self:GetExchangeLumberAmounts(playerId, 1000)
 	local tomes = self.tomePurchases[playerId] or { str = 0, agi = 0, int = 0 }
 
-	CustomNetTables:SetTableValue("economy_state", tostring(playerId), {
+	local value = {
 		lumber = lumber,
 		lumber_bonus = self:GetBonusLumber(playerId),
 		lumber_convertible = self:GetConvertibleLumber(playerId),
@@ -69,14 +75,37 @@ function EconomyManager:SyncNetTable(playerId)
 		tome_str_cost = self:GetTomeCost(playerId, "str"),
 		tome_agi_cost = self:GetTomeCost(playerId, "agi"),
 		tome_int_cost = self:GetTomeCost(playerId, "int"),
-	})
+	}
+	-- Delivery is optional; a committed debit must not throw before the matching
+	-- credit, protected-bonus grant or Ascended provenance assignment can finish.
+	local ok, result = false, "net-table API unavailable"
+	if CustomNetTables and CustomNetTables.SetTableValue then
+		ok, result = pcall(CustomNetTables.SetTableValue, CustomNetTables, "economy_state", tostring(playerId), value)
+	end
+	if ok and result ~= false then
+		self.pendingPublications[playerId] = nil
+		return true
+	end
+	if not self.pendingPublications[playerId] then
+		Log:Warn("economy", "Economy publication pending: player=%d error=%s", playerId, tostring(result))
+	end
+	self.pendingPublications[playerId] = true
+	return false
 end
 
 function EconomyManager:SyncAllNetTables()
-	if not CustomNetTables then return end
+	local synced = true
 	for id = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
-		self:SyncNetTable(id)
+		if not self:SyncNetTable(id) then synced = false end
 	end
+	return synced
+end
+
+-- The existing main thinker retries at most one latest row per native slot.
+-- Rebuild from current ledgers/prices; never replay the original transaction.
+function EconomyManager:RetryPublications()
+	for id in pairs(self.pendingPublications or {}) do self:SyncNetTable(id) end
+	return not self.pendingPublications or next(self.pendingPublications) == nil
 end
 
 --------------------------------------------------------------------------------

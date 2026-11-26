@@ -116,6 +116,19 @@ setup/removal exceptions; real removal/callback timing remains an engine gate.
 - stacking policy,
 - Aghanim Blessing.
 
+Economy publication (2026-11-26, A054): optional economy_state transport cannot
+interrupt a committed debit before its matching transfer credit, restricted
+bonus grant, remaining Boss recipients or Ascended provenance/commit. Catch
+delivery exceptions and explicit false returns; retain one pending marker per
+native match slot, at most24. The existing main quarter-second update rebuilds
+only pending rows from authoritative balances, restricted funds, Tome counts
+and current prices. It never replays the financial request. Retry data during
+pause/disconnect and, after POST_GAME, retain only this delivery work until the
+pending set empties; normal vision/hero/shop updates remain stopped. No new
+connection listener, currency ledger, timer or transaction manager. Warn once
+per row/outage. Snapshot economyPublicationVersion; native transport/reconnect
+timing and actual item/Gold behavior remain owner Dota acceptance gates.
+
 `BoonService`
 - card candidates,
 - recent-choice weighting,

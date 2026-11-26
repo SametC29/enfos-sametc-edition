@@ -180,7 +180,11 @@ end
 -- OnThink
 --------------------------------------------------------------------------------
 function EnfosSametC:OnThink()
-	if GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME then return nil end
+	local economySynced = require("economy/economy_manager"):RetryPublications()
+	if GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME then
+		if not economySynced then return 0.25 end
+		return nil
+	end
 
 	-- Permanent 100% full map vision
 	AddFOWViewer(DOTA_TEAM_GOODGUYS, Vector(0, 0, 0), 20000, 1.5, false)

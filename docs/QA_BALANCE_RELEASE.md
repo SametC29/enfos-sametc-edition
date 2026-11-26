@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All149 current files are registered;
+Node test processes by `tools/checks.mjs`. All150 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -199,6 +199,22 @@ pause with no balances/stats/inventory/table writes; resume; pregame availabilit
 POST_GAME/DISCONNECT; Life elimination before native phase advancement; native
 Ascended sell-order interception. Source test: `tools/tests/economy_lifecycle.test.mjs`.
 Owner Dota timing/VConsole checks remain a separate gate.
+
+Economy publication regressions (`tools/tests/economy_publication.test.mjs`,
+A054) inject thrown/false/missing transport and accepted-then-thrown delivery
+through real economy/Ascended functions, initialization, a registered transfer
+listener and the main update. Preserve both transfer sides, approved protected
+bonus, every eligible Boss recipient, Tome counts/stats and Ascended purchase/
+sellback provenance. Retry latest rows through pause/disconnect and after native
+POST_GAME without replaying mutations or normal main-loop work. Bound pending
+state to24 slots, reject malformed keys and deduplicate warnings per outage;
+successful delivery creates no retry traffic. All75 combined economy/reconnect/
+item-recovery/inventory/startup cases pass offline, including ten new cases.
+Verify actual6997 Gold/Lumber/bonus/Tome/Ascended state, native API return meaning,
+reconnect/latest HUD, final delivery and outage cost in owner Dota/VConsole.
+The fault injection is not an observed live network failure or exploit, and
+does not prove rollback of arbitrary native currency/item exceptions.
+
 Gold API fixtures must use documented native reason members and reject nil
 instead of inventing constants used by production. Test actual conversion/sale
 through the real scoreboard filter: exact balance/refund provenance, one payout,

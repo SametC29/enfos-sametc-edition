@@ -33,11 +33,11 @@ baseline, not proof that integration, engine behavior or all code paths work.
 
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
-| Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
+| Server bootstrap, spawn and update loops | Initial reading; A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update | Remaining lifetime, selected-hero tracking, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; tally/input review and owner runtime |
-| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary and A046 post-result reward/deferred-XP boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
+| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary and A054 optional publication interruption/recovery repaired | Broader native transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage | Remaining normal-shop restrictions, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement/listener lifetime, A049 actor/host authority and A050 native start acknowledgement, failure retry and seven-channel publication recovery repaired | Remaining engine clock/native partial-failure boundaries, latency/duplicate arbitration, event identity and owner reconnect tests |
@@ -3817,3 +3817,86 @@ graph; this is not a new assertion-quality or engine guarantee. All seven
 contributor preservation sentinels still match with A019 normalization; owned
 diffs pass whitespace review. Keep the complete project goal and its owner
 runtime/VConsole/gameplay/performance requirements open.
+
+## A054 — P2: optional economy publication interrupts committed transactions (2026-11-26)
+
+**Root cause / impact.** At `d44d4a8`, trace Activate→Economy:Init→SyncAll and
+the exact ModifyLumber callers: transfer sender/recipient, Gold exchange plus
+restricted bonus, Boss participant loop, Tome state and Ascended commit/refund.
+SyncNetTable calls native SetTableValue without catching exceptions or checking
+its boolean result. A throw after changing a balance exits the enclosing
+transaction: the sender can lose Lumber before recipient credit; a base
+conversion can lose its approved bonus; the first Boss recipient can stop the
+remaining awards. An Ascended upgrade can install its item and debit protected
+funds but exit before recording their provenance/clearing its reservation;
+sellback can lose the protected refund. Startup failure also exits Init before
+subsequent services in Activate can initialize. False/unavailable transport
+silently leaves stale/missing HUD state with no automatic retry.
+
+**Reproduction.** Add actual-Lua fault injection before changing production.
+Eight of nine cases fail and the ordinary successful-delivery control passes:
+`%TEMP%/enfos-economy-publication-before-2026-11-26.log`. Distinguish this injected
+delivery-failure evidence from an observed owner outage/exploit; no claim is
+made that normal6997 publication currently fails. Existing A003 provenance,
+A023 participant and A014 lifecycle rules remain the intended behavior.
+
+**Research.** Current MCP CCustomNetTableManager:SetTableValue and the
+[current generated API declaration](https://docs.moddota.com/lua_server/declaration)
+report a server boolean result. Valve's Custom Nettables page returns403.
+Installed build stays6997/11278692. Existing project setup A050 and scoreboard
+A051 establish focused delivery isolation and bounded retry boundaries; inspect
+them rather than add a second transport/transaction manager. Reference-only
+Aghanim's Pathfinders2208582400, scripts/vscripts/addon_game_mode.lua around336,
+uses SetTableValue for UI blessings alongside its existing half-second global
+thinker. That plain write is not evidence of failure recovery. Corpus search
+finds no matching pcall transport implementation; minified Watcher/common.lua
+hits place an unrelated pcall and direct publication on the same line and are
+rejected as recovery evidence. No external code/assets, new identifiers or
+hero/ability changes are imported.
+
+**Repair / authority.** Catch only the optional native delivery call; explicit
+false or missing API also queue the row. Legacy nil-returning local adapters
+remain accepted, consistent with A050/A051, without claiming native nil semantics.
+Limit keys to native integer slots0–23, retain one pending marker per slot and
+warn once until that row recovers. Continue Init across all24 authored rows and
+return aggregate delivery status. The existing main quarter-second thinker
+retries only pending rows, rebuilt from current ledgers/bonus/prices; it never
+replays an exchange, transfer, grant, purchase or refund. Retry remains valid
+during pause/disconnect and after native POST_GAME, where only final delivery
+keeps the callback alive. Once clear, it returns nil without vision/hero/shop
+work. No new timer/listener/manager, native item replacement or financial
+compensation. Version economy-publication-2026-11-26-1 is included in the match
+snapshot as economyPublicationVersion.
+
+**Focused verification.** Ten cases now cover the original eight failures,
+successful no-retry traffic and an accepted-then-thrown row through the actual
+registered transfer listener. Assert two-sided balances, one Gold payment,
+restricted bonus3 at rank3, exact latest Tome count/cost/stat, disconnected
+Boss recipient, all-bonus Ascended commit and49 protected sellback Lumber,
+no reverse exchange/transfer laundering, replayed-sale rejection, bounded24
+missing-API rows, malformed keys, once-per-outage warning, nil-adapter control,
+pause, native11/12, final-only callback lifetime and snapshot version. The
+combined nine-file run passes all75 cases, including existing lifecycle/ID/
+reconnect/restricted-resource/Ascended/Blessing/inventory/startup regressions:
+`%TEMP%/enfos-economy-publication-focused-2026-11-26.log`.
+The new suite is wired into the main economy group and invocation inventory.
+
+**Acceptance / remaining risk.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner
+current6997 Dota must verify real conversion/transfer/Tome/Ascended/bonus values,
+native SetTableValue result meaning and delivery timing, initial/reconnect HUD,
+final snapshot, actual item/provenance lifetime, VConsole and persistent-outage
+cost. Use a fresh match for new pending state/version; no compiled resource or
+map change is involved. This catches delivery failure, not arbitrary errors
+building a snapshot or native SpendGold/ModifyGold/item/attribute partial
+exceptions; broader transaction and service reinitialization work remains open.
+No owner engine control, remote push, Workshop upload or live promotion. The
+whole-project goal and its unresolved product/runtime gates stay active.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-economy-publication.log`. The invocation
+inventory confirms150 Node files; all75 focused cases pass and existing native
+source/KV/localization/map/hero/Boon/setup/lifecycle checks, wave pressure and12
+native Boss kit/toggle mocks remain passing. All seven protected contributor
+sentinels match with A019's documented normalization; owned diffs pass whitespace
+review. Actual native transport/currency/item/connection timing, presentation,
+VConsole and performance acceptance remain PENDING, not inferred from mocks.
