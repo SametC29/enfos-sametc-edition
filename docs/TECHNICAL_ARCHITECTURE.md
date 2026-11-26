@@ -18,6 +18,21 @@ Adapt concrete paths/API calls to the actual repository and current Workshop Too
 `GameStateService`
 - mode, difficulty, phase, teams, wave, Endless, build/config version.
 
+Selected-hero delivery tracking (A063): the existing main quarter-second update
+reconciles its playerHeroes cache from native selected entities before periodic
+restoration, pending XP, health diagnostics, personal shop coverage and inventory
+delivery. Visit only the24 non-spectator slots. Accept a valid real primary with
+matching native player ID/team2or3; exclude null/missing, illusion, clone, double,
+Boss, spectator/team mismatch and malformed handles. Clear obsolete cache entries;
+keep current dead heroes for later respawn, with delivery still gated by alive.
+A delayed selection or replacement no longer needs another spawn event to make
+delivery eligible. Spawn notifications can cache only the same current primary.
+No new listener/timer or world scan; native POST_GAME returns before discovery.
+Do not rerun hero ability/progression/spawn setup during reconciliation. This
+repairs delivery ownership, not every other spawn-handler eligibility or whole-addon
+reinitialization path. Snapshot selectedHeroTrackingVersion from data-only config;
+actual selection/reconnect/native item ordering and query cost remain owner gates.
+
 `WaveDirector`
 - authored wave definitions,
 - threat budget,

@@ -476,7 +476,7 @@ check('match summary, mandatory wave resolution and terminal-event regressions',
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('native Boss controller, pressure, resource and spawn-boundary regressions', () => {
-  const result = nodeTests.run(['tools/tests/boss_combat_navigation.test.mjs', 'tools/tests/boss_target_priority.test.mjs', 'tools/tests/boss_pressure.test.mjs', 'tools/tests/boss_resource_gate.test.mjs', 'tools/tests/native_boss_pipeline.test.mjs'], {encoding: 'utf8'});
+    const result = nodeTests.run(['tools/tests/boss_combat_navigation.test.mjs', 'tools/tests/boss_target_priority.test.mjs', 'tools/tests/boss_pressure.test.mjs', 'tools/tests/boss_resource_gate.test.mjs', 'tools/tests/native_boss_pipeline.test.mjs', 'tools/tests/selected_hero_tracking.test.mjs'], {encoding: 'utf8'});
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('native hero selection acknowledgement, setup authority and lifetime', () => {

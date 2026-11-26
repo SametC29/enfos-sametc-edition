@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All158 current files are registered;
+Node test processes by `tools/checks.mjs`. All159 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -353,6 +353,25 @@ damage/mitigation/flags and existing four-language card30/20 presentation. No ne
 asset or UI resource compilation; runtime/VConsole acceptance remains PENDING.
 
 ## 6. Combat benchmarks
+
+Selected-hero periodic delivery (A063,
+`tools/tests/selected_hero_tracking.test.mjs`) uses the real main update,
+inventory swaps, native-shop adapter and pending-XP delivery. Check selected hero
+replacement with untouched former inventory, late selection without a new spawn,
+exact item identity/opaque charge/cooldown/provenance preservation, once-only
+pending XP, and no repeated spawn/ability/point setup. Duplicate clone/double or
+obsolete spawn notifications cannot poison the delivery cache. Clear null/missing
+or invalid-slot handles, restore later selection, retain selected dead heroes and
+exclude wrong owner/team/spectator/non-primary entities. Cover missing native
+selection API, malformed IDs before native queries,24-slot discovery bounds and
+terminal early return. Old delivery/recovery fixtures now expose native selected
+hero/team/primary methods without weakening their item or numeric assertions.
+All92 focused tracking/inventory/recovery/Boss-spawn/Boon/stats/health cases pass
+offline. Owner6997 Dota must verify actual native selected-entity timing, replacement,
+temporary disconnect/reconnect, clone/double eligibility, pending restoration,
+XP/current items/personal shop and bounded-query cost/VConsole. A lookup snapshot
+does not prove atomic identity across every later native callback. Other spawn
+setup eligibility, missing-event initialization and full reload remain open.
 
 Optional match-report delivery regressions (A062,
 `tools/tests/match_report_publication.test.mjs`) exercise thrown/false/missing and

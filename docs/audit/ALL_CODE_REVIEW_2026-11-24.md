@@ -33,7 +33,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
-| Server bootstrap, spawn and update loops | Initial reading; A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration | Remaining other-service lifetime, selected-hero tracking, reconnect, pause/post-game, authority and whole-addon repeated initialization |
+| Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime | Remaining other-service lifetime, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority and whole-addon repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
@@ -4569,3 +4569,97 @@ and12 native Boss kit/toggle mocks pass. All seven protected contributor sentine
 match with A019 normalization; owned diffs pass whitespace review. Installed Dota
 remains6997/11278692. Native delivery/end/replication/reconnect/UI/VConsole and
 performance acceptance remains PENDING.
+
+
+## A063 — P2: spawn-only hero cache can deliver inventory to a stale unit or miss later authoritative selection (2026-11-26)
+
+**Root cause / scope.** Atb05ecde, OnNPCSpawned records the last real hero claiming
+an allied player ID. OnThink trusts playerHeroes without comparing the native
+selected entity. A valid old hero retained after replacement still receives
+stash/backpack swaps and personal shop follow; a new selected hero missing from
+the cache never reaches periodic pending-XP/diagnostic/item delivery. A clone,
+double or obsolete same-owner spawn can overwrite that delivery pointer.
+Inspect all cache reads/writes (only this game mode), native-shop follow,
+Ascended pending recovery's stricter original-hero/selected-hero gate, pending XP,
+health diagnostics, shared spawn hooks and existing inventory transfer. This is
+cache/delivery ownership, not permission to replace heroes or rewrite abilities.
+
+**Before evidence.** Eight source/mock cases give seven failures and the terminal
+control passes in %TEMP%/enfos-selected-hero-tracking-before-2026-11-26.log.
+Actual stash swaps mutate the old hero and leave the selected hero's item in
+stash; actual pending XP remains undelivered when no cached spawn exists.
+Additional cases expose non-primary cache overwrite, stale/null retention,
+invalid cached slot queries and absent-native-selection fallback. No actual
+owner Dota reproduction or roster clone-kit runtime acceptance is claimed.
+
+**Research.** Installed Dota remains6997/SourceRevision11278692. Current MCP
+GetSelectedHeroEntity returns CDOTA_BaseNPC_Hero or nil; IsClone and IsTempestDouble
+are separate server booleans. The
+[generated server API](https://docs.moddota.com/lua_server/declaration) and Valve's
+[Hero Demo spawn handler mirrored in GameTracking](https://github.com/SteamTracking/GameTracking-Dota2/blob/master/game/dota_addons/hero_demo/scripts/vscripts/events.lua)
+corroborate primary/clone/double distinctions. The reference does not certify
+this addon's selection acknowledgement, reconnect or replacement timing.
+Reference-only Aghanim's Pathfinders2208582400 addon_game_mode.lua resolves a
+player's selected entity before a player operation. Its points/profile systems
+are outside scope and are not adopted. Reuse existing Validation.PlayerID and
+native selection rather than adding a player manager. No foreign code/assets.
+
+**Repair.** GetSelectedPlayerHero validates the request before native integer
+queries, then accepts only a valid real primary, not an illusion/clone/double/Boss,
+whose native owner ID and playing team match the requested slot. Missing selection
+APIs or objects lacking primary-hero capabilities fail closed. The existing
+quarter-second main update rebuilds its delivery cache across24 bounded
+non-spectator slots before its existing pipeline. Drop obsolete references and
+invalid cached keys; retain a current selected dead hero, with delivery still
+requiring alive. Native selection can become ready later or replace a handle
+without another cache-writing spawn event. Spawn can cache only the same current
+primary; it cannot overwrite that cache with a same-owner nonselected unit.
+
+Keep original item handles/provenance, pending XP and existing recovery rules.
+Do not transfer a pending Ascended restoration to a different hero: its existing
+original-hero gate is preserved. Reconciliation never reruns spawn/ability/free-
+rank/point setup, heals, issues new rewards or adds another timer/listener/world
+scan. Native POST_GAME returns before any discovery or gameplay work. Version
+selected-hero-tracking-2026-11-26-1 lives in data-only balance config and is
+snapshotted as selectedHeroTrackingVersion, without importing the mode class.
+
+**Verification / fixture clarification.** Ten new cases use the real main update,
+inventory swaps, native-shop follow and pending-XP delivery, with unrelated hero
+spawn/ability setup stubbed explicitly. Cover replacement with untouched former
+items, delayed selection without spawn, original opaque item state, once-only
+XP/fractional carry, non-primary spawn poisoning, absent/null/dead and later-ready
+selection, both playing teams, owner/team/spectator exclusions, IDs0/23 and invalid
+cached IDs24/63, native discovery bounds, missing API, malformed IDs before native
+queries, terminal early return and version snapshot. The query case expects24
+validity probes for reconciliation plus the existing shop's one live-owner probe,
+not an inaccurate claim of24 total native calls.
+
+The first compatibility pass86/90 exposes four incomplete old fixtures lacking
+native selection/team/primary methods. Supply those native capabilities in three
+existing recovery/inventory/Boss-spawn fixture files; retain all item/counter/
+charge/timing assertions and actual production operations. All92 focused tracking,
+native inventory, Ascended recovery, Boss-spawn, Boon, stats and health cases pass:
+%TEMP%/enfos-selected-hero-tracking-focused-2026-11-26.log. Register the suite in
+the existing spawn/native-controller group. The source test changing GetTeam
+semantics is a fixture repair, not a relaxation of production ownership.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner6997
+Dota must verify actual selection acknowledgement, replacement and temporary
+reconnect, primary/clone/double classification, unchanged item state/shop access,
+pending original-item recovery, once-only XP and bounded24-slot query cost/VConsole.
+A lookup snapshot does not certify atomic identity across later native callbacks.
+Other spawn-handler setup eligibility remains unchanged; this is not full missing-
+event hero initialization, clone-kit/ability acceptance or whole-addon reload
+repair. Damage/kill attribution, disconnected membership and broader bootstrap/
+progression gates remain separately open. No reward/balance/progression/hero
+ability change, asset/layout compilation, engine control, remote push or publication.
+
+
+**Final verification.** Full npm run check exits0 with zero failed checks:
+%TEMP%/enfos-all-code-audit-2026-11-26-selected-hero-tracking.log. The invocation
+gate reports159 Node test files. All92 focused cases and existing source/native-
+data/KV/localization/map/hero/Boon/setup/transaction/lifecycle checks, wave pressure
+and12 native Boss kit/toggle mocks pass. All seven protected contributor sentinels
+match with A019 normalization; owned diffs pass whitespace review. Installed Dota
+remains6997/11278692. Actual selected-entity/item/reconnect/VConsole/performance
+acceptance remains PENDING.

@@ -16,8 +16,15 @@ CustomNetTables={SetTableValue=function() end}
 CustomGameEventManager={RegisterListener=function() end}
 local created,addCalls,charged=0,0,0
 local hero={items={},rejectNew=true,rejectBase=true}
+DOTA_TEAM_GOODGUYS=2;DOTA_TEAM_BADGUYS=3
 function hero:IsNull() return false end
 function hero:IsAlive() return not self.dead end
+function hero:IsRealHero() return true end
+function hero:IsIllusion() return false end
+function hero:IsClone() return false end
+function hero:IsTempestDouble() return false end
+function hero:GetPlayerID() return 0 end
+function hero:GetTeamNumber() return 2 end
 function hero:GetItemInSlot(slot) return self.items[slot] end
 function hero:TakeItem(item)
  if self.rejectTake then return end

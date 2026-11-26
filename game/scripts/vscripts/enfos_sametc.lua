@@ -5,6 +5,7 @@
 
 require("lib/log")
 local InventoryTransfer = require("lib/inventory_transfer")
+local Validation = require("lib/validation")
 
 local function ReadBuildVersion()
 	return "1.0.2"
@@ -179,6 +180,31 @@ end
 --------------------------------------------------------------------------------
 -- OnThink
 --------------------------------------------------------------------------------
+-- The native selected entity owns periodic player delivery, not the last NPC
+-- reporting that player's ID. Selection can become ready after npc_spawned.
+function EnfosSametC:GetSelectedPlayerHero(playerId)
+	if not PlayerResource or not PlayerResource.IsValidPlayerID or not PlayerResource.GetSelectedHeroEntity
+		or not PlayerResource.GetTeam or not Validation.PlayerID(playerId) then return nil end
+	local hero = PlayerResource:GetSelectedHeroEntity(playerId)
+	if not hero or hero:IsNull() or not hero.IsRealHero or not hero.IsIllusion or not hero.IsClone
+		or not hero.IsTempestDouble or not hero.GetPlayerID or not hero.GetTeamNumber then return nil end
+	if not hero:IsRealHero() or hero:IsIllusion() or hero:IsClone() or hero:IsTempestDouble()
+		or hero.isBoss or hero:GetPlayerID() ~= playerId then return nil end
+	local team = hero:GetTeamNumber()
+	if (team ~= DOTA_TEAM_GOODGUYS and team ~= DOTA_TEAM_BADGUYS)
+		or PlayerResource:GetTeam(playerId) ~= team then return nil end
+	return hero
+end
+
+function EnfosSametC:RefreshPlayerHeroes()
+	local current = {}
+	for playerId = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
+		local hero = self:GetSelectedPlayerHero(playerId)
+		if hero then current[playerId] = hero end
+	end
+	self.playerHeroes = current
+end
+
 function EnfosSametC:OnThink()
 	local economySynced = require("economy/economy_manager"):RetryPublications()
 	local boonsSynced = require("boons/boon_manager"):RetryPublications()
@@ -193,6 +219,7 @@ function EnfosSametC:OnThink()
 	AddFOWViewer(DOTA_TEAM_BADGUYS, Vector(0, 0, 0), 20000, 1.5, false)
 
 	-- Direct-to-inventory purchasing: auto-transfer stash items into inventory/backpack
+	self:RefreshPlayerHeroes()
 	for playerId, hero in pairs(self.playerHeroes) do
 		if hero and not hero:IsNull() and hero:IsAlive() then
 			require("economy/ascended_shop"):RecoverPendingItem(playerId,hero)
@@ -243,7 +270,7 @@ function EnfosSametC:OnNPCSpawned(event)
 			spawnedUnit, self.initializedHeroAbilityPoints)
 		require("heroes/health").OnSpawn(spawnedUnit)
 		require('tools/hero_test_room'):OnSpawn(spawnedUnit)
-		if playerId and playerId >= 0 then
+		if self:GetSelectedPlayerHero(playerId) == spawnedUnit then
 			self.playerHeroes[playerId] = spawnedUnit
 		end
 	end

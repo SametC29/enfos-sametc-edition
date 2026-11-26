@@ -58,6 +58,7 @@ test('player spawn lifecycle ignores neutral Boss heroes',()=>{
  function hero:GetTeamNumber() return self.team end
  function hero:GetPlayerID() return self.id end
  PlayerResource={IsValidPlayerID=function(_,id) return id==0 or id==1 end,
+  GetTeam=function(_,id) return id==0 and 2 or 3 end,
   GetSelectedHeroEntity=function() return hero end}
  function EntIndexToHScript() return hero end
  local mode=setmetatable({playerHeroes={},initializedHeroAbilityPoints={}},{__index=EnfosSametC})

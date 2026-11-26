@@ -16,7 +16,9 @@ function AddFOWViewer() visits=visits+1 end
 package.loaded['economy/ascended_shop']={RecoverPendingItem=function() recoveries=recoveries+1 end}
 package.loaded['waves/rewards']={FlushXP=function() xp=xp+1 end}
 package.loaded['heroes/health']={OnSpawn=function() health=health+1 end}
-PlayerResource={IsValidPlayerID=function(_,id) return id==0 end}
+local selectedHero
+PlayerResource={IsValidPlayerID=function(_,id) return id==0 end,
+ GetTeam=function() return 2 end,GetSelectedHeroEntity=function() return selectedHero end}
 local spawnMode='normal';local spawns=0
 local function spawn(position,radius)
  spawns=spawns+1
@@ -42,6 +44,9 @@ local function hero()
  function h:IsAlive() return self.alive end
  function h:IsRealHero() return true end
  function h:IsIllusion() return false end
+ function h:IsClone() return false end
+ function h:IsTempestDouble() return false end
+ function h:GetTeamNumber() return 2 end
  function h:GetPlayerID() return 0 end
  function h:GetAbsOrigin() return self.position end
  function h:GetItemInSlot(slot) assert(slot>=0 and slot<=18);return self.slots[slot] end
@@ -56,7 +61,7 @@ local function hero()
  return h
 end
 function CreateItem() error('delivery must not mint replacement items') end
-local function mode(h) return setmetatable({playerHeroes={[0]=h}},{__index=EnfosSametC}) end
+local function mode(h) selectedHero=h;return setmetatable({playerHeroes={[0]=h}},{__index=EnfosSametC}) end
 `;
   const r = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', '-'], {
     input: setup + body + "\nprint('NATIVE_DELIVERY_PASS')\n", encoding: 'utf8', timeout: 30000,
