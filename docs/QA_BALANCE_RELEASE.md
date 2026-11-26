@@ -14,6 +14,26 @@ Maintain a top-level command/script that runs applicable:
 - economy simulation,
 - deterministic logic tests.
 
+The Node suite invocation gate (A053) compares every current
+`tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
+Node test processes by `tools/checks.mjs`. All149 current files are registered;
+new or omitted files must be wired into a group or the command fails. Groups
+retain default process isolation and run at most three test files concurrently.
+An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
+exit still fails its original check. This is invocation coverage, not line,
+branch, scenario, standalone Lua-file or engine coverage. Skips/filters and the
+quality of assertions still require semantic review.
+
+Twelve previously omitted suites now join the command: Elite retirement,
+respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/
+future profiles, talent removal and four wave content/curve/rework/audit suites.
+Some overlap preexisting checks; do not infer those entire systems lacked tests.
+Fountain-map checks previously imported by content contracts are now a direct
+entry without duplicate execution. Preserve the documented wave37 Rally
+quarantine: the special-wave test expects43 kits, not its obsolete44 expectation.
+All23 cases in this added group, including six runner regressions, pass offline.
+See the A053 evidence ledger for logs and the broader pending engine gates.
+
 ## 2. Wave validator
 Assert:
 - Wave 1 starts on the first live wave-manager tick without an opening preparation countdown.

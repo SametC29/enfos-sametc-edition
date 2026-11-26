@@ -5,8 +5,10 @@ import luaparse from 'luaparse';
 import { parseKV } from './lib/kv.mjs';
 import { getAbilityValues } from './lib/ability_values.mjs';
 import { generateLocalization, root, languages } from './localization.mjs';
+import {createTestSuiteRunner} from './lib/test_suite_runner.mjs';
 
 process.chdir(root);
+const nodeTests = createTestSuiteRunner({root});
 let failures = 0;
 function check(name, fn) {
   try { fn(); console.log(`PASS ${name}`); }
@@ -20,7 +22,7 @@ function walk(dir) {
 }
 function kv(file) { return parseKV(fs.readFileSync(file, 'utf8'), file); }
 check('native item input isolation and staged generation', () => {
-  const result=spawnSync(process.execPath,['--test','tools/tests/native_kv.test.mjs','tools/tests/native_item_tools.test.mjs'],{encoding:'utf8'});
+  const result=nodeTests.run(['tools/tests/native_kv.test.mjs','tools/tests/native_item_tools.test.mjs'],{encoding:'utf8'});
   if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 for (const file of [...walk('game/scripts/npc'), 'game/addoninfo.txt', ...walk('game/resource'), ...walk('game/panorama/localization')].filter(f => f.endsWith('.txt'))) {
@@ -332,7 +334,7 @@ check('production and local Tools map allowlist', () => {
   if (fs.existsSync('content/maps/enfos.vmap')) throw new Error('Unsafe placeholder source in canonical Enfos build tree');
 });
 check('isolated hero test room', () => {
-  const result=spawnSync(process.execPath,['--test','tools/tests/hero_test_room.test.mjs','tools/tests/tidehunter_shard_guard.test.mjs'],{encoding:'utf8'});
+  const result=nodeTests.run(['tools/tests/hero_test_room.test.mjs','tools/tests/tidehunter_shard_guard.test.mjs'],{encoding:'utf8'});
   if(result.status!==0)throw new Error(result.stderr||result.stdout);
 });
 check('approved map/theme configuration and complete compiled dependencies', () => {
@@ -341,7 +343,7 @@ check('approved map/theme configuration and complete compiled dependencies', () 
   console.log(result.stdout.trim());
 });
 check('Expansion hero upgrade ownership and lifecycle', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs', 'tools/tests/gyrocopter_native.test.mjs', 'tools/tests/lifestealer_native.test.mjs', 'tools/tests/mars_native.test.mjs', 'tools/tests/kunkka_native.test.mjs', 'tools/tests/death_prophet_native.test.mjs', 'tools/tests/abaddon_native.test.mjs', 'tools/tests/magnus_native.test.mjs', 'tools/tests/bloodseeker_native.test.mjs', 'tools/tests/queenofpain_native.test.mjs', 'tools/tests/disruptor_native.test.mjs', 'tools/tests/spectre_native.test.mjs', 'tools/tests/winter_wyvern.test.mjs'], { encoding: 'utf8' });
+  const result = nodeTests.run(['tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs', 'tools/tests/gyrocopter_native.test.mjs', 'tools/tests/lifestealer_native.test.mjs', 'tools/tests/mars_native.test.mjs', 'tools/tests/kunkka_native.test.mjs', 'tools/tests/death_prophet_native.test.mjs', 'tools/tests/abaddon_native.test.mjs', 'tools/tests/magnus_native.test.mjs', 'tools/tests/bloodseeker_native.test.mjs', 'tools/tests/queenofpain_native.test.mjs', 'tools/tests/disruptor_native.test.mjs', 'tools/tests/spectre_native.test.mjs', 'tools/tests/winter_wyvern.test.mjs'], { encoding: 'utf8' });
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('installed map/theme matches recorded playable version', () => {
@@ -349,7 +351,7 @@ check('installed map/theme matches recorded playable version', () => {
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('validator regression tests', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/scepter_type_contract.test.mjs', 'tools/tests/luna_native.test.mjs', 'tools/tests/luna_native_integration.test.mjs', 'tools/tests/hero_trace_startup.test.mjs', 'tools/tests/hero_isolation.test.mjs', 'tools/tests/vengefulspirit_isolation.test.mjs', 'tools/tests/lion_spike.test.mjs', 'tools/tests/lion_spike_motion.test.mjs', 'tools/tests/lion_hex.test.mjs', 'tools/tests/lion_drain_visual.test.mjs', 'tools/tests/lion_drain_cast.test.mjs', 'tools/tests/lion_drain_economy.test.mjs', 'tools/tests/lion_drain_slow.test.mjs', 'tools/tests/lion_shard_detection.test.mjs', 'tools/tests/lion_shard_channel.test.mjs', 'tools/tests/lion_shard_targets.test.mjs', 'tools/tests/lion_shard_role.test.mjs', 'tools/tests/lion_scepter.test.mjs', 'tools/tests/lion_punch.test.mjs', 'tools/tests/lion_punch_credit.test.mjs', 'tools/tests/lion_finger_targets.test.mjs', 'tools/tests/lion_finger_grace.test.mjs', 'tools/tests/lion_counter.test.mjs', 'tools/tests/lion_passive.test.mjs', 'tools/tests/lion_isolation.test.mjs', 'tools/tests/jakiro_isolation.test.mjs', 'tools/tests/jakiro_macropyre.test.mjs', 'tools/tests/jakiro_macropyre_lifecycle.test.mjs', 'tools/tests/jakiro_macropyre_burn.test.mjs', 'tools/tests/jakiro_ice_path.test.mjs', 'tools/tests/jakiro_path_lifecycle.test.mjs', 'tools/tests/jakiro_passive.test.mjs', 'tools/tests/jakiro_breath_slow.test.mjs', 'tools/tests/jakiro_dual_breath.test.mjs', 'tools/tests/jakiro_liquid_fire_safety.test.mjs', 'tools/tests/jakiro_liquid_fire_burn.test.mjs', 'tools/tests/jakiro_liquid_fire_impact.test.mjs', 'tools/tests/jakiro_shard_mana.test.mjs', 'tools/tests/jakiro_frost_pair.test.mjs', 'tools/tests/jakiro_scepter_core.test.mjs', 'tools/tests/jakiro_scepter_edges.test.mjs', 'tools/tests/jakiro_ready_visuals.test.mjs', 'tools/tests/jakiro_orb_projectile.test.mjs', 'tools/tests/jakiro_orb_records.test.mjs', 'tools/tests/jakiro_manual_attack.test.mjs', 'tools/tests/vengefulspirit_aura.test.mjs', 'tools/tests/vengefulspirit_targets.test.mjs', 'tools/tests/vengefulspirit_wave.test.mjs', 'tools/tests/vengefulspirit_passive.test.mjs', 'tools/tests/vengefulspirit_presentation.test.mjs', 'tools/tests/vengefulspirit_shard.test.mjs', 'tools/tests/vengefulspirit_scepter.test.mjs', 'tools/tests/vengefulspirit_projectile.test.mjs', 'tools/tests/vengefulspirit_swap.test.mjs', 'tools/tests/lich_ordinary_targets.test.mjs', 'tools/tests/lich_scepter.test.mjs', 'tools/tests/lich_spire.test.mjs', 'tools/tests/kv.test.mjs', 'tools/tests/hero_selection.test.mjs', 'tools/tests/ascended_shop.test.mjs', 'tools/tests/spellbringer.test.mjs', 'tools/tests/content_contracts.test.mjs', 'tools/tests/hud_release.test.mjs'], { stdio: 'inherit' });
+  const result = nodeTests.run(['tools/tests/scepter_type_contract.test.mjs', 'tools/tests/luna_native.test.mjs', 'tools/tests/luna_native_integration.test.mjs', 'tools/tests/hero_trace_startup.test.mjs', 'tools/tests/hero_isolation.test.mjs', 'tools/tests/vengefulspirit_isolation.test.mjs', 'tools/tests/lion_spike.test.mjs', 'tools/tests/lion_spike_motion.test.mjs', 'tools/tests/lion_hex.test.mjs', 'tools/tests/lion_drain_visual.test.mjs', 'tools/tests/lion_drain_cast.test.mjs', 'tools/tests/lion_drain_economy.test.mjs', 'tools/tests/lion_drain_slow.test.mjs', 'tools/tests/lion_shard_detection.test.mjs', 'tools/tests/lion_shard_channel.test.mjs', 'tools/tests/lion_shard_targets.test.mjs', 'tools/tests/lion_shard_role.test.mjs', 'tools/tests/lion_scepter.test.mjs', 'tools/tests/lion_punch.test.mjs', 'tools/tests/lion_punch_credit.test.mjs', 'tools/tests/lion_finger_targets.test.mjs', 'tools/tests/lion_finger_grace.test.mjs', 'tools/tests/lion_counter.test.mjs', 'tools/tests/lion_passive.test.mjs', 'tools/tests/lion_isolation.test.mjs', 'tools/tests/jakiro_isolation.test.mjs', 'tools/tests/jakiro_macropyre.test.mjs', 'tools/tests/jakiro_macropyre_lifecycle.test.mjs', 'tools/tests/jakiro_macropyre_burn.test.mjs', 'tools/tests/jakiro_ice_path.test.mjs', 'tools/tests/jakiro_path_lifecycle.test.mjs', 'tools/tests/jakiro_passive.test.mjs', 'tools/tests/jakiro_breath_slow.test.mjs', 'tools/tests/jakiro_dual_breath.test.mjs', 'tools/tests/jakiro_liquid_fire_safety.test.mjs', 'tools/tests/jakiro_liquid_fire_burn.test.mjs', 'tools/tests/jakiro_liquid_fire_impact.test.mjs', 'tools/tests/jakiro_shard_mana.test.mjs', 'tools/tests/jakiro_frost_pair.test.mjs', 'tools/tests/jakiro_scepter_core.test.mjs', 'tools/tests/jakiro_scepter_edges.test.mjs', 'tools/tests/jakiro_ready_visuals.test.mjs', 'tools/tests/jakiro_orb_projectile.test.mjs', 'tools/tests/jakiro_orb_records.test.mjs', 'tools/tests/jakiro_manual_attack.test.mjs', 'tools/tests/vengefulspirit_aura.test.mjs', 'tools/tests/vengefulspirit_targets.test.mjs', 'tools/tests/vengefulspirit_wave.test.mjs', 'tools/tests/vengefulspirit_passive.test.mjs', 'tools/tests/vengefulspirit_presentation.test.mjs', 'tools/tests/vengefulspirit_shard.test.mjs', 'tools/tests/vengefulspirit_scepter.test.mjs', 'tools/tests/vengefulspirit_projectile.test.mjs', 'tools/tests/vengefulspirit_swap.test.mjs', 'tools/tests/lich_ordinary_targets.test.mjs', 'tools/tests/lich_scepter.test.mjs', 'tools/tests/lich_spire.test.mjs', 'tools/tests/kv.test.mjs', 'tools/tests/hero_selection.test.mjs', 'tools/tests/ascended_shop.test.mjs', 'tools/tests/spellbringer.test.mjs', 'tools/tests/content_contracts.test.mjs', 'tools/tests/hud_release.test.mjs'], { stdio: 'inherit' });
   if (result.status !== 0) throw new Error('Validator tests failed');
 });
 if (fs.existsSync('tests/run.lua')) check('Lua behavior tests', () => {
@@ -361,7 +363,7 @@ check('player feedback regressions', () => {
   const result=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','tests/player_feedback_regressions.lua'],{encoding:'utf8'});
   console.log(result.stdout);
   if(result.status!==0 || result.stderr || !result.stdout.includes('Player feedback regression tests passed')) throw new Error(result.stderr || result.stdout);
-  const delivery=spawnSync(process.execPath,['--test','tools/tests/native_inventory_delivery.test.mjs'],{encoding:'utf8'});
+  const delivery=nodeTests.run(['tools/tests/native_inventory_delivery.test.mjs'],{encoding:'utf8'});
   if(delivery.status!==0)throw Error(delivery.stderr||delivery.stdout);
 });
 check('wave and portal runtime regressions', () => {
@@ -370,7 +372,7 @@ check('wave and portal runtime regressions', () => {
   if (result.status !== 0 || result.stderr || !result.stdout.includes('runtime regression tests passed')) throw new Error('Runtime regression tests failed: ' + result.stderr);
 });
 check('native no-Gold-loss death policy at complete game-mode startup', () => {
-  const result=spawnSync(process.execPath,['--test','tools/tests/death_gold_policy.test.mjs'],{encoding:'utf8'});
+  const result=nodeTests.run(['tools/tests/death_gold_policy.test.mjs'],{encoding:'utf8'});
   if(result.status!==0 || result.stderr)throw Error(result.stderr||result.stdout);
   console.log(result.stdout);
 });
@@ -444,49 +446,49 @@ check('audit behavior regressions', () => {
   if (result.status !== 0 || result.stderr || !result.stdout.includes('audit regression tests passed')) throw new Error(result.stderr || 'Audit regressions did not finish');
 });
 check('opening balance regressions',()=>{
- const r=spawnSync(process.execPath,['--test','tools/tests/opening_balance.test.mjs'],{stdio:'inherit'});
+ const r=nodeTests.run(['tools/tests/opening_balance.test.mjs'],{stdio:'inherit'});
  if(r.status!==0) throw new Error('Opening balance regressions failed');
 });
 check('authoritative passive and economy HUD lifecycle regressions',()=>{
- const r=spawnSync(process.execPath,['--test','tools/tests/passive_hud.test.mjs','tools/tests/economy_hud_lifecycle.test.mjs'],{encoding:'utf8'});
+ const r=nodeTests.run(['tools/tests/passive_hud.test.mjs','tools/tests/economy_hud_lifecycle.test.mjs'],{encoding:'utf8'});
  if(r.status!==0)throw Error(r.stderr||r.stdout);
 });
 check('scoreboard stats regressions',()=>{
  const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','tests/scoreboard_regressions.lua'],{encoding:'utf8'});
  if(r.status!==0||r.stderr||!r.stdout.includes('Scoreboard regression tests passed'))throw Error(r.stderr||r.stdout);
- const lifecycle=spawnSync(process.execPath,['--test','tools/tests/scoreboard_lifecycle.test.mjs'],{encoding:'utf8'});
+ const lifecycle=nodeTests.run(['tools/tests/scoreboard_lifecycle.test.mjs'],{encoding:'utf8'});
  if(lifecycle.status!==0)throw Error(lifecycle.stderr||lifecycle.stdout);
 });
 check('Boon HUD deadline, identity and authoritative card metadata', () => {
- const result=spawnSync(process.execPath,['--test','tools/tests/boon_hud.test.mjs'],{encoding:'utf8'});
+ const result=nodeTests.run(['tools/tests/boon_hud.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('Boon native stats/PvE damage, selected-hero ownership and spawn restoration', () => {
- const result=spawnSync(process.execPath,['--test','tools/tests/boon_quickening.test.mjs'],{encoding:'utf8'});
+ const result=nodeTests.run(['tools/tests/boon_quickening.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('overlapping Boss Boon vote and UI session regressions', () => {
- const result=spawnSync(process.execPath,['--test','tools/tests/boon_vote.test.mjs','tools/tests/boon_economy.test.mjs','tools/tests/bonus_lumber.test.mjs','tools/tests/boon_spellbringer.test.mjs','tools/tests/boon_lifecycle.test.mjs','tools/tests/spellbringer_lifecycle.test.mjs','tools/tests/spellbringer_boss_auras.test.mjs','tools/tests/spellbringer_summon_cleanup.test.mjs','tools/tests/spellbringer_spawn_failure.test.mjs'],{encoding:'utf8'});
+ const result=nodeTests.run(['tools/tests/boon_vote.test.mjs','tools/tests/boon_economy.test.mjs','tools/tests/bonus_lumber.test.mjs','tools/tests/boon_spellbringer.test.mjs','tools/tests/boon_lifecycle.test.mjs','tools/tests/spellbringer_lifecycle.test.mjs','tools/tests/spellbringer_boss_auras.test.mjs','tools/tests/spellbringer_summon_cleanup.test.mjs','tools/tests/spellbringer_spawn_failure.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('match summary, mandatory wave resolution and terminal-event regressions', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/match_report.test.mjs', 'tools/tests/match_balance_report.test.mjs', 'tools/tests/wave_control.test.mjs', 'tools/tests/wave_death_rewards.test.mjs', 'tools/tests/wave_spawn_recovery.test.mjs', 'tools/tests/hostile_ai_lifecycle.test.mjs'], {encoding: 'utf8'});
+  const result = nodeTests.run(['tools/tests/match_report.test.mjs', 'tools/tests/match_balance_report.test.mjs', 'tools/tests/wave_control.test.mjs', 'tools/tests/wave_death_rewards.test.mjs', 'tools/tests/wave_spawn_recovery.test.mjs', 'tools/tests/hostile_ai_lifecycle.test.mjs'], {encoding: 'utf8'});
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('native Boss controller, pressure, resource and spawn-boundary regressions', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/boss_combat_navigation.test.mjs', 'tools/tests/boss_target_priority.test.mjs', 'tools/tests/boss_pressure.test.mjs', 'tools/tests/boss_resource_gate.test.mjs', 'tools/tests/native_boss_pipeline.test.mjs'], {encoding: 'utf8'});
+  const result = nodeTests.run(['tools/tests/boss_combat_navigation.test.mjs', 'tools/tests/boss_target_priority.test.mjs', 'tools/tests/boss_pressure.test.mjs', 'tools/tests/boss_resource_gate.test.mjs', 'tools/tests/native_boss_pipeline.test.mjs'], {encoding: 'utf8'});
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('native hero selection acknowledgement, setup authority and lifetime', () => {
- const result=spawnSync(process.execPath,['--test','tools/tests/hero_selection_ack.test.mjs','tools/tests/setup_authority.test.mjs'],{encoding:'utf8'});
+ const result=nodeTests.run(['tools/tests/hero_selection_ack.test.mjs','tools/tests/setup_authority.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('Ascended interrupted replacement and exact-item recovery', () => {
- const result=spawnSync(process.execPath,['--test','tools/tests/ascended_recovery.test.mjs','tools/tests/blessing_consumption.test.mjs'],{encoding:'utf8'});
+ const result=nodeTests.run(['tools/tests/ascended_recovery.test.mjs','tools/tests/blessing_consumption.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('economy lifecycle, player IDs, native Gold reason and reconnect Boss rewards', () => {
- const result=spawnSync(process.execPath,['--test','tools/tests/economy_lifecycle.test.mjs','tools/tests/economy_player_ids.test.mjs','tools/tests/gold_reason_contract.test.mjs','tools/tests/boss_reward_reconnect.test.mjs'],{encoding:'utf8'});
+ const result=nodeTests.run(['tools/tests/economy_lifecycle.test.mjs','tools/tests/economy_player_ids.test.mjs','tools/tests/gold_reason_contract.test.mjs','tools/tests/boss_reward_reconnect.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('match hero level progression',()=>{
@@ -526,12 +528,27 @@ check('hero instructions, current references and skill evidence ledgers', () => 
   if (result.status !== 0 || result.stderr) throw new Error(result.stderr || result.stdout);
 });
 check('compiled-map compatibility and particle dependency pipeline', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/retired_map_triggers.test.mjs','tools/tests/map_units.test.mjs','tools/tests/map_particle_build.test.mjs'], { stdio: 'inherit' });
+  const result = nodeTests.run(['tools/tests/retired_map_triggers.test.mjs','tools/tests/map_units.test.mjs','tools/tests/map_particle_build.test.mjs'], { stdio: 'inherit' });
   if (result.status !== 0) throw new Error('Retired map trigger regressions failed');
 });
 check('Shadow Fiend reviewed native ability contracts', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/shadow_fiend_native.test.mjs', 'tools/tests/bristleback_native.test.mjs', 'tools/tests/bristleback_integration.test.mjs', 'tools/tests/slark_native.test.mjs', 'tools/tests/tidehunter_native.test.mjs', 'tools/tests/ursa_native.test.mjs', 'tools/tests/ursa_overpower_native.test.mjs', 'tools/tests/ursa_maul_native.test.mjs', 'tools/tests/antimage_native.test.mjs', 'tools/tests/storm_native.test.mjs', 'tools/tests/dragon_knight_native.test.mjs', 'tools/tests/shadow_fiend_sustain.test.mjs', 'tools/tests/shadow_fiend_integration.test.mjs', 'tools/tests/hero_health.test.mjs', 'tools/tests/hero_runtime_log_report.test.mjs'], { stdio: 'inherit' });
+  const result = nodeTests.run(['tools/tests/shadow_fiend_native.test.mjs', 'tools/tests/bristleback_native.test.mjs', 'tools/tests/bristleback_integration.test.mjs', 'tools/tests/slark_native.test.mjs', 'tools/tests/tidehunter_native.test.mjs', 'tools/tests/ursa_native.test.mjs', 'tools/tests/ursa_overpower_native.test.mjs', 'tools/tests/ursa_maul_native.test.mjs', 'tools/tests/antimage_native.test.mjs', 'tools/tests/storm_native.test.mjs', 'tools/tests/dragon_knight_native.test.mjs', 'tools/tests/shadow_fiend_sustain.test.mjs', 'tools/tests/shadow_fiend_integration.test.mjs', 'tools/tests/hero_health.test.mjs', 'tools/tests/hero_runtime_log_report.test.mjs'], { stdio: 'inherit' });
   if (result.status !== 0) throw new Error('Shadow Fiend native contracts failed');
+});
+check('previously omitted wave, Spellbringer, HUD and match-policy regressions', () => {
+  const result = nodeTests.run([
+    'tools/tests/elite_retirement.test.mjs', 'tools/tests/fountain_map.test.mjs',
+    'tools/tests/hero_respawn.test.mjs', 'tools/tests/native_hud_controls.test.mjs',
+    'tools/tests/reveal_defensive_team.test.mjs', 'tools/tests/spellbringer_diagnostics.test.mjs',
+    'tools/tests/spellbringer_effects.test.mjs', 'tools/tests/spellbringer_future.test.mjs',
+    'tools/tests/talent_removal.test.mjs', 'tools/tests/wave_content.test.mjs',
+    'tools/tests/wave_curve_roster.test.mjs', 'tools/tests/wave_rework.test.mjs',
+    'tools/tests/wave_special_audit.test.mjs', 'tools/tests/test_suite_runner.test.mjs',
+  ], {stdio: 'inherit'});
+  if (result.status !== 0) throw Error('Additional regression tests failed');
+});
+check('every Node test file is invoked by the checks command', () => {
+  console.log(`Node test invocation inventory: ${nodeTests.assertAllInvoked()} files; not engine or line coverage.`);
 });
 console.log(`${failures} failed check(s). Engine playtests remain separate.`);
 process.exitCode = failures ? 1 : 0;

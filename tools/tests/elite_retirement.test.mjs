@@ -11,5 +11,6 @@ test('Elite scheduling, NPCs, runtime framework and Boon are retired',()=>{
   assert.doesNotMatch(fs.readFileSync('game/scripts/vscripts/'+path,'utf8'),/enfos_elite_|EliteFramework|IsEliteWave|is_elite|elite_hunters/);
  const result=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','tests/elite_retirement.lua'],{encoding:'utf8'});
  assert.equal(result.status,0,result.stdout+result.stderr);
+ assert.equal(result.stderr,'');
  assert.match(result.stdout,/PASS all 60 waves/);
 });

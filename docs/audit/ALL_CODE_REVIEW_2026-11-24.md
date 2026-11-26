@@ -47,7 +47,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
 | Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery and A051 scoreboard post-result counters/final publication repaired | Remaining report/scoreboard participant and statistical interpretation boundaries; actual native ordering/lifetime and memory/performance |
-| Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired | Remaining tools, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
+| Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired; A053 connects twelve omitted Node suites and adds a runtime invocation inventory gate | Remaining tools, standalone Lua-file reachability, assertion/scenario coverage, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
 
 ## A001 — P2: overlapping Boss kills lose or prematurely resolve Boon votes
@@ -3742,3 +3742,78 @@ Boss kit/toggle mocks. All seven contributor sentinels match with A019's
 documented normalization; owned diffs pass whitespace review. Installed Dota
 remains6997/11278692. No native engine/geometry/combination or full-project
 acceptance is inferred from these models; those owner gates remain PENDING.
+
+## A053 — P2: the single checks command silently omits existing suites (2026-11-26)
+
+**Diagnosis / reproduced evidence.** At `e6b0788`, discover148 Node test files and
+trace the actual package command, all19 Node-test launches, local imports and
+referenced Lua/generator entrypoints. There are135 distinct direct suite entries;
+fountain_map is also executed through content_contracts. Twelve other suites are
+not invoked, although several have partially overlapping existing coverage:
+elite_retirement, hero_respawn, native_hud_controls, reveal_defensive_team,
+spellbringer_diagnostics, spellbringer_effects, spellbringer_future, talent_removal,
+wave_content, wave_curve_roster, wave_rework and wave_special_audit. The manual
+test lists drifted from the folder inventory without a guard. A green main
+command therefore did not run these16 additional cases. Running all twelve
+directly gives15 passes and one failure:
+`%TEMP%/enfos-unwired-suites-before-2026-11-26.log`.
+
+The failing case is stale test metadata, not a demonstrated game defect: it
+expects44 special-wave kits, whereas the generator and checked-in contracts
+correctly report43 with wave37 Rally quarantined. Read the October4 owner crash
+evidence and locked decision before changing the assertion. Do not restore the
+crashing native passive to satisfy the old test. Existing curve/stats/rewards,
+wave identities and native ability definitions remain unchanged.
+
+**Research / repair.** Use the installed Node26.7.0 and its
+[primary test-runner documentation](https://nodejs.org/download/release/v26.7.0/docs/api/test.html)
+for explicit file execution, default process isolation and the concurrency flag.
+This is an offline tool defect; no Dota API/assets or external custom-game code
+is needed or imported. Add a small shared runner around the existing19 launches;
+preserve each caller's exit-status check, output policy and separate Lua/data
+checks. The wrapper accepts explicit known suite paths, fixes cwd to the repo,
+bounds execution to three files at once and records only invocations whose
+process returned an integer status without a launch error. Nonzero statuses are
+returned unchanged so their owning checks still fail. A final gate recursively
+discovers current `.test.mjs` files and rejects missing invocations, including
+new nested files; it does not infer execution from string mentions or imports.
+
+Connect the twelve omitted suites. Move fountain_map from its content-contract
+import to an explicit direct entry, so it runs once and is represented honestly.
+Correct the stale43/quarantine assertion. Newly wired Lua wrappers also require
+empty stderr alongside exit status and their final success marker; a Fengari
+zero status alone is insufficient. All149 current suites, including the new
+runner suite, now have direct entries. No dependency, UI/locale, native script,
+hero skill or asset changes.
+
+**Focused verification.** Six runner cases exercise missing/new nested files,
+explicit argument boundaries and cwd/options, failed-test status preservation,
+failed/interrupted launch, invalid/non-test arguments and real passing/failing
+isolated child assertions. The real-child fixture clears the outer node:test
+private reporting context for that nested launch; its first version had an
+empty human-readable report, corrected in the fixture without changing the
+production runner. All23 cases in the14-file added group pass:
+`%TEMP%/enfos-suite-coverage-after-2026-11-26.log`. The previous16-case run provides
+the stale assertion's before evidence; source/control cases already passed.
+
+**Acceptance boundary / next scope.** This gate proves file invocation by
+completed check processes, not line/branch coverage, every declared case's
+execution, skipped/filtered tests, semantic correctness or all standalone Lua
+entrypoints. It does not turn previous mock checks into Dota evidence. Continue
+reviewing Lua reachability, tooling/data provenance, native compatibility,
+gameplay/lifetime and owner runtime/VConsole/performance gates. No owner engine
+control, resource compilation, remote Git push or Workshop/live publication.
+The full audit goal remains active; broad acceptance stays PENDING.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-suite-coverage.log`. The final invocation
+gate reports149 files and the added group reports23 passes, zero failures/skips.
+Existing Lua/source/localization/native-item/map/Boon/economy/setup/hero checks,
+wave pressure and12 native Boss kit/toggle mocks remain passing. A follow-up
+root Lua reachability pass locates23 literal test references in the main/Node
+suites and the24th, test_all_200_abilities.lua, via the injected dofile in
+tools/test_real_abilities.mjs. No current root Lua script is orphaned in that
+graph; this is not a new assertion-quality or engine guarantee. All seven
+contributor preservation sentinels still match with A019 normalization; owned
+diffs pass whitespace review. Keep the complete project goal and its owner
+runtime/VConsole/gameplay/performance requirements open.
