@@ -25,6 +25,9 @@ Assert:
 - all referenced active creep/Boss IDs valid; no retired Elite IDs or scheduler hooks remain,
 - threat budget sane,
 - no impossible spawn.
+- creation/setup failure retains undelivered batch work, pauses its combat
+  deadline, resumes without duplicate units and never reports a false delivery;
+  cover both teams, partial batches, pause/post-game and match reinitialization.
 
 Mandatory resolution regressions in `tools/tests/wave_spawn_recovery.test.mjs`
 use the actual scheduler/registration/removal paths across batch gaps, child
@@ -35,9 +38,14 @@ reporting, duplicate/stale removals, callback failure, reset, pause and terminal
 guards. This does not implement Recovery or certify C++ death/expiry ordering.
 Owner Dota must verify the new `team_wave_resolved` logs, actual child expiry,
 queued death callbacks and dense-wave cost in a fresh match; see A042.
-- creation/setup failure retains undelivered batch work, pauses its combat
-  deadline, resumes without duplicate units and never reports a false delivery;
-  cover both teams, partial batches, pause/post-game and match reinitialization.
+
+Optional report lifetime regressions cover null-index pruning, frozen attribution,
+reused indices across teams/waves/sessions, replayed removal, bounded live snapshot
+state and cleanup/final-transport failures. Its own-team report resolution must
+not wait for opposing blocked creation. Keep schema2/analyzer compatibility and
+terminal leak timing; see A044. Verify actual6997 HScript deletion, native handle
+equality, final report data, reconnect view and dense-wave memory/cost in Dota.
+No callback-component or snapshot test proves those engine gates.
 
 ## 3. Hero validator
 

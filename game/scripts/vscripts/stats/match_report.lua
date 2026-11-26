@@ -1,4 +1,4 @@
--- Match-local combat evidence. Aggregate scheduled waves without retaining units.
+-- Match-local combat evidence. Live index snapshots contain no unit handles.
 require("lib/log")
 
 local Report = {SCHEMA_VERSION = 2}
@@ -28,6 +28,7 @@ end
 function Report:Init()
     if self.initialized then return end
     self.initialized = true
+    self.session, self.liveUnits = {}, {}
     self.teams = {}
     for _, team in ipairs({2, 3}) do
         self.teams[team] = {team = team, players = 0, waves = {}, life_lost = 0,
@@ -72,28 +73,55 @@ function Report:WaveStarted(wave, config, players, plans)
 end
 
 function Report:Spawned(unit)
-    if not self.startedAt or self.finished or unit.enfosReportTracked then return end
+    if not self.startedAt or self.finished or not unit or unit:IsNull() then return end
+    local prior = unit.enfosReportRecord
+    if prior and prior.session == self.session then return end
     local data = self.teams[unit.defendingTeam]
     local row = data and data.waves[unit.waveNumber]
     if not row then return end
+    local index = unit:entindex()
+    local previous = self.liveUnits[index]
+    if previous then self:ResolveUnit(previous, "removed") end
+    local record = {index = index, row = row, session = self.session,
+        spawnedAt = GameRules:GetGameTime(), boss = unit.isBoss == true, resolved = false}
+    self.liveUnits[index] = record
+    unit.enfosReportRecord = record
     unit.enfosReportTracked = true
-    unit.enfosReportSpawnedAt = GameRules:GetGameTime()
+    unit.enfosReportRemoved = nil
+    unit.enfosReportSpawnedAt = record.spawnedAt
     row.spawned = row.spawned + 1
     row.alive = row.alive + 1
+    if row.planned > 0 and row.spawned >= row.planned then row.spawning_finished = 1 end
     if unit.isBoss then row.boss_name = unit:GetUnitName() end
 end
 
 function Report:UnitRemoved(unit, outcome)
-    if not self.startedAt or self.finished or not unit.enfosReportTracked or unit.enfosReportRemoved then return end
-    local data = self.teams[unit.defendingTeam]
-    local row = data and data.waves[unit.waveNumber]
-    if not row then return end
+    if not self.startedAt or self.finished or not unit or unit:IsNull() then return end
+    local record = unit.enfosReportRecord
+    if not record or record.session ~= self.session then return end
     unit.enfosReportRemoved = true
+    self:ResolveUnit(record, outcome)
+end
+
+-- Called with captured registry metadata, including when the entity is already
+-- null. Team/wave matching prevents a stale arena entry consuming a reused slot.
+function Report:EntityRemoved(team, index, wave, outcome)
+    if not self.startedAt or self.finished then return end
+    local record = self.liveUnits[index]
+    if not record or record.row.team ~= team or (wave and record.row.wave ~= wave) then return end
+    self:ResolveUnit(record, outcome)
+end
+
+function Report:ResolveUnit(record, outcome)
+    if self.finished or self.failed or record.session ~= self.session or record.resolved then return end
+    record.resolved = true
+    if self.liveUnits[record.index] == record then self.liveUnits[record.index] = nil end
+    local row = record.row
     row.alive = math.max(0, row.alive - 1)
     local result = outcome == "killed" and "killed" or outcome == "leaked" and "leaked" or "removed"
     row[result] = row[result] + 1
-    if unit.isBoss and result == "killed" then
-        row.boss_kill_s = seconds(GameRules:GetGameTime() - unit.enfosReportSpawnedAt)
+    if record.boss and result == "killed" then
+        row.boss_kill_s = seconds(GameRules:GetGameTime() - record.spawnedAt)
     end
     self:UpdateResolution(row)
 end
@@ -104,7 +132,8 @@ function Report:UpdateResolution(row)
     end
 end
 
--- Called after the last batch. Early zero-alive gaps between batches are not clears.
+-- Whole-batch fallback for manual/empty-plan captures. Positive frozen plans
+-- finish per team in Spawned; an early zero-alive gap alone is never a clear.
 function Report:SpawningFinished(wave)
     if not self.startedAt or self.finished then return end
     for _, team in ipairs({2, 3}) do
@@ -148,6 +177,7 @@ end
 function Report:Finish(result, winner)
     if not self.startedAt or self.finished then return end
     self.finished = true
+    self.liveUnits = {}
     local duration = self:Elapsed()
     for _, team in ipairs({2, 3}) do
         local data = self.teams[team]
@@ -176,7 +206,7 @@ function Report:Finish(result, winner)
 end
 
 -- Optional reporting must never interrupt spawning, purchases or match resolution.
-for _, name in ipairs({"Init", "WaveStarted", "Spawned", "UnitRemoved", "SpawningFinished",
+for _, name in ipairs({"Init", "WaveStarted", "Spawned", "UnitRemoved", "EntityRemoved", "SpawningFinished",
     "LifeDamage", "AscendedPurchased", "Finish"}) do
     local implementation = Report[name]
     Report[name] = function(self, ...)
@@ -184,6 +214,7 @@ for _, name in ipairs({"Init", "WaveStarted", "Spawned", "UnitRemoved", "Spawnin
         local ok, err = pcall(implementation, self, ...)
         if not ok then
             self.failed = true
+            self.liveUnits = {}
             Log:Error("match_report", "Reporting stopped after %s failed: %s", name, tostring(err))
         end
     end

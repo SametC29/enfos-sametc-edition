@@ -8,6 +8,7 @@ test('match reporting handles delayed waves, final leaks, retries and transport 
   const result = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', 'tests/match_report.lua'], {encoding: 'utf8'});
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /PASS bounded wave history/);
+  assert.match(result.stdout, /PASS report snapshot lifetime and invalid-handle cleanup/);
   assert.doesNotMatch(result.stderr, /stack traceback|assertion failed/);
 });
 

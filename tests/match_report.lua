@@ -22,9 +22,13 @@ local function reset()
     Report:Init()
     assert(not Report.failed)
 end
-local function unit(wave, lane, boss)
+local nextUnitIndex=0
+local function unit(wave, lane, boss, index)
+    nextUnitIndex=nextUnitIndex+1
+    local unitIndex=index or nextUnitIndex
     return {defendingTeam = 2, waveNumber = wave, laneName = lane, isBoss = boss,
-        IsNull = function() return false end, IsAlive = function(self) return not self.dead end,
+        entindex = function() return unitIndex end,
+        IsNull = function(self) return self.invalid or false end, IsAlive = function(self) return not self.dead end,
         GetUnitName = function() return boss and "npc_dota_hero_sven" or "enfos_creep_soldier" end,
         ForceKill = function(self) self.dead = true end}
 end
@@ -114,3 +118,54 @@ Life:ApplyDamage(2, 100, "fixture", "fixture")
 assert(Report.failed and GameRules.winner == 3 and Life.isGameOver,
     "optional report failure must preserve match resolution")
 print("PASS bounded wave history and telemetry failure isolation")
+
+CustomNetTables.SetTableValue=original
+reset()
+Report:WaveStarted(1,config,{[2]=1,[3]=1})
+Report:WaveStarted(2,config,{[2]=1,[3]=1})
+Report:SpawningFinished(1);Report:SpawningFinished(2)
+local first=unit(1,'left',false,901)
+Report:Spawned(first)
+local originalIndex=first:entindex()
+first.invalid=true;first.entindex=function() error('null handle must not be queried') end
+assert(type(Report.EntityRemoved)=='function','reporter needs handle-free removal by captured index')
+Report:EntityRemoved(2,originalIndex,1);Report:EntityRemoved(2,originalIndex,1)
+assert(Report.teams[2].waves[1].alive==0 and Report.teams[2].waves[1].removed==1)
+assert(Report.teams[2].waves[1].resolved_s>=0 and not Report.failed)
+
+local replacement=unit(2,'right',false,901)
+Report:Spawned(replacement);Report:Spawned(replacement)
+Report:EntityRemoved(2,901,1) -- Old-wave pruning must not consume the new wave's slot.
+assert(Report.teams[2].waves[2].alive==1 and Report.teams[2].waves[2].spawned==1)
+first.invalid=false;Report:UnitRemoved(first,'killed')
+assert(Report.teams[2].waves[2].alive==1 and Report.teams[2].waves[1].killed==0)
+replacement.defendingTeam=3;replacement.waveNumber=1
+Report:UnitRemoved(replacement,'killed')
+assert(Report.teams[2].waves[2].alive==0 and Report.teams[2].waves[2].killed==1,'spawn attribution must stay frozen')
+
+local displaced=unit(1,'left',false,902);Report:Spawned(displaced)
+local otherTeam=unit(2,'right',false,902);otherTeam.defendingTeam=3;Report:Spawned(otherTeam)
+assert(Report.teams[2].waves[1].removed==2,'reusing a live report slot resolves its old snapshot once')
+Report:EntityRemoved(2,902,1);Report:UnitRemoved(displaced,'killed')
+assert(Report.teams[3].waves[2].alive==1)
+Report:UnitRemoved(otherTeam,'killed');Report:UnitRemoved(otherTeam,'killed')
+assert(Report.teams[3].waves[2].alive==0 and Report.teams[3].waves[2].killed==1)
+
+local retained=unit(1,'left',false,903);Report:Spawned(retained)
+Report:Finish('ended',0)
+assert(next(Report.liveUnits)==nil,'finish must release live snapshot metadata')
+reset();Report:WaveStarted(1,config,{[2]=1,[3]=0})
+local newSession=unit(1,'left',false,903);Report:Spawned(newSession)
+Report:UnitRemoved(retained,'killed')
+assert(Report.teams[2].waves[1].alive==1,'old match handles cannot change a fresh reporter session')
+Report:UnitRemoved(newSession,'killed')
+for n=1,100 do
+    local temporary=unit(1,'left',false,904)
+    Report:Spawned(temporary)
+    local count=0;for _ in pairs(Report.liveUnits) do count=count+1 end
+    assert(count==1,'snapshot memory must follow live indices, not historical spawns')
+    Report:UnitRemoved(temporary,'removed')
+    assert(next(Report.liveUnits)==nil)
+end
+assert(not Report.failed)
+print('PASS report snapshot lifetime and invalid-handle cleanup (mock engine)')

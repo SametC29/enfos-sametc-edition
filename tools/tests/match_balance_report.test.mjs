@@ -71,6 +71,7 @@ for wave=1,60 do
     now=wave*10
     report:WaveStarted(wave,config,{[2]=1,[3]=0},{[2]={{count=1}}})
     local unit={defendingTeam=2,waveNumber=wave,isBoss=wave%5==0,
+        IsNull=function() return false end,entindex=function() return wave end,
         GetUnitName=function() return 'npc_dota_hero_sven' end}
     report:Spawned(unit)
     report:SpawningFinished(wave)

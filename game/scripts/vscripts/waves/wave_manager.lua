@@ -372,11 +372,13 @@ function WaveManager:UnregisterCreepIndex(team, index, outcome)
 	if not active or (not active[index] and not row) then return false end
 	active[index] = nil
 	if rows then rows[index] = nil end
+	local result = outcome == "killed" and "killed" or outcome == "leaked" and "leaked" or "removed"
 	if row then
 		row.active = row.active - 1
-		local result = outcome == "killed" and "killed" or outcome == "leaked" and "leaked" or "removed"
 		row[result] = row[result] + 1
 	end
+	-- Reporting is optional and failure-isolated; it never owns this registry.
+	require("stats/match_report"):EntityRemoved(team, index, row and row.wave, result)
 	return true
 end
 

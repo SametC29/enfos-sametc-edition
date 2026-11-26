@@ -243,6 +243,9 @@ assert(row.delivered==1 and row.finished,'one team delivery must not depend on t
 W:OnCreepRemoved(first,2,'killed');failCreate=true;W:OnThink()
 assert(#events==1 and events[1]==row and W.spawnBlocked)
 assert(not W.waveProgress[3][5].finished and not W.waveProgress[3][5].resolved)
+assert(Report.teams[2].waves[5].spawning_finished==1 and Report.teams[2].waves[5].resolved_s>=0,
+ 'completed team reporting must not wait for opposing native creation')
+assert(Report.teams[3].waves[5].spawning_finished==0)
 failCreate=false;W:OnThink();W:OnCreepRemoved(created[2],3,'killed');W:OnThink()
 assert(#events==2 and events[2].team==3 and events[2].wave==5)
 `));
@@ -382,4 +385,46 @@ for _,unit in ipairs(created) do W:OnCreepRemoved(unit,2,'killed') end
 assert(W:OnThink()==W.THINK_INTERVAL and attempts==1 and W.waveProgress[2][1].resolved)
 assert(W.waveProgress[2][1].notificationFailed)
 W:OnThink();assert(attempts==1)
+`));
+
+test('null-handle pruning reconciles optional scheduled-wave reporting without native handle reads', () => run(`
+W:StartWave(1);while #W.pendingBatches>0 do W:SpawnNextBatch() end
+local last=created[1]
+for n=2,#created do W:OnCreepRemoved(created[n],2,'killed') end
+assert(Report.teams[2].waves[1].alive==1 and W.waveProgress[2][1].active==1)
+last.null=true
+last.entindex=function() error('deleted entity cannot supply an index') end
+last.GetUnitName=function() error('deleted entity cannot supply its name') end
+W:GetActiveCreepCount(2)
+local row=Report.teams[2].waves[1]
+assert(row.alive==0 and row.removed==1 and row.killed==19,'pruned hostile remains incorrectly alive in reporting')
+assert(row.resolved_s>=0 and not Report.failed and W.waveProgress[2][1].active==0)
+assert(W:EnsureMatchConfig().reportTrackingVersion==require('waves/balance_config').REPORT_TRACKING_VERSION)
+W:GetActiveCreepCount(2);assert(row.removed==1,'repeated publication cannot double-count removal')
+`));
+
+test('a reused index in the other arena cannot be released by stale pruning in the first arena', () => run(`
+W.GetActivePlayerCount=function() return 1 end
+W:StartWave(1);W:SpawnNextBatch()
+local old=created[1];local index=old:entindex();old.null=true
+local fresh=CreateUnitByName('enfos_creep_soldier',Vector(0,0,0))
+fresh.defendingTeam=3;fresh.waveNumber=1;fresh.entindex=function() return index end
+W:RegisterActiveCreep(fresh,3,true);Report:Spawned(fresh)
+local count=Report.teams[3].waves[1].alive
+W:GetActiveCreepCount(2)
+assert(Report.teams[3].waves[1].alive==count,'stale other-team entry consumed the replacement report slot')
+assert(Report.teams[2].waves[1].removed==1 and not Report.failed)
+assert(Report.liveUnits[index] and Report.liveUnits[index].row.team==3)
+`));
+
+test('a reporter cleanup failure cannot retain mandatory hostiles or stop wave completion', () => run(`
+W:StartWave(1);while #W.pendingBatches>0 do W:SpawnNextBatch() end
+local last=created[1]
+for n=2,#created do W:OnCreepRemoved(created[n],2,'killed') end
+Report.UpdateResolution=function() error('optional cleanup failure') end
+last.null=true;W:GetActiveCreepCount(2)
+assert(Report.failed and next(Report.liveUnits)==nil,'failed optional reporting must release its index snapshots')
+local resolved=0;W.OnTeamWaveResolved=function() resolved=resolved+1 end
+W:ResolveCompletedWaves()
+assert(resolved==1 and W.waveProgress[2][1].active==0 and W:GetActiveCreepCount(2)==0)
 `));

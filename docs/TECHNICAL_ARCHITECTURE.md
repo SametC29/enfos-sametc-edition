@@ -575,6 +575,19 @@ Examples:
 
 No unnecessary PII.
 
+Scheduled-unit report lifetime (2026-11-26): optional reporting captures a
+per-live-index record of the original team-wave row, Boss flag and spawn time,
+without retaining a unit handle. A per-session token and resolved latch isolate
+replayed handles and reused indices. Mandatory registry removal first releases
+its own state, then notifies the failure-isolated report through numeric captured
+metadata; null pruning never reads a deleted entity. Valid-unit removal remains
+available for pre-terminal leak accounting and uses the same snapshot/latch.
+Replaced slots, finish and reporting failure release live snapshot entries.
+Positive frozen plans mark each team's delivery finished independently; the
+whole-batch/manual-capture fallback is retained. No gameplay completion or reward
+depends on report success. Wire schema stays2; snapshot `reportTrackingVersion`
+identifies the correction. Native deletion/order/performance acceptance is pending.
+
 ## 14. Dota patch compatibility
 
 Because normal shop is intentionally vanilla:

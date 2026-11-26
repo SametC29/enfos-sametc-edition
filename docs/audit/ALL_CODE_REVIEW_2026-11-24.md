@@ -46,7 +46,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
-| Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; report call-flow read | Remaining partial/end-state, scoreboard and statistical interpretation boundaries |
+| Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; A044 reconciles deleted/reused unit slots and per-team delivery in optional reporting | Remaining partial/end-state, scoreboard and statistical interpretation boundaries; actual native lifetime and memory/performance |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired | Remaining tools, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
 
@@ -2935,3 +2935,95 @@ not certify all56 native hero mechanics, rendering, audio, C++ behavior or engin
 balance after the patch. Earlier source results remain evidence of their stated
 scope; actual owner6997 Dota/VConsole/patch compatibility acceptance is PENDING.
 No remote push, Workshop upload or live promotion.
+
+## A044 — P2: report retains deleted units and delays a completed team (2026-11-26)
+
+**Baseline/reproduction.** At `28a89ad`, the last scheduled hostile can be
+physically deleted and pruned from the mandatory registry while optional
+`row.alive` remains1/`resolved_s` stays negative. The reporter depends on Lua
+fields on the old unit; null pruning has no usable valid-unit callback. Three
+new production-path regressions and an expanded snapshot-lifetime check initially
+fail: `%TEMP%/enfos-report-snapshot-before-2026-11-26.log` (4 cases/4 failures).
+The direct last-null-hostile reproduction explicitly demonstrates the mismatch
+between mandatory active0 and report alive1; missing new API assertions alone
+are not used as defect evidence. All three source writers/removal routes and
+the existing reporter/analyzer fixtures were traced before repair.
+
+**Native evidence.** Installed6997/11278692 and binary provenance are recorded
+in A043. MCP/primary generated [entity declarations](https://docs.moddota.com/lua_server/declaration)
+document `entindex` and `IsNull`; the latter means the underlying C++ entity was
+deleted. Reuse A042's reference-only native event/handle-identity evidence. This
+fix introduces no guessed Dota ability/asset or index-generation API. Capture
+the numeric index and original row while the entity is valid; do not infer that
+Lua/custom fields or native getters remain safe after C++ deletion. Symbol/API
+discovery remains distinct from actual owner6997 ordering/identity acceptance.
+No external code, translations or assets are imported.
+
+**Implementation.** The existing optional reporter owns one small live-index
+snapshot containing the original row, session, Boss flag and spawn time, not a
+unit handle. Unit-local snapshot tokens and a per-session identity allow replay
+guards even when a numeric slot has been reused by another wave/team or a fresh
+report session. One resolver latches/removes the record before updating counters.
+Mandatory unregistration releases its own state first, then passes numeric
+captured team/index/wave/outcome through the existing failure-isolated reporting
+boundary. Null pruning/replacement therefore reconciles report state without
+dereferencing the deleted unit. Team/wave matching prevents an older arena entry
+from consuming a newer slot. Valid-unit removal still supports LifeCore's
+pre-terminal leak accounting and shares the same resolved token; subsequent
+registry removal/publication cannot double count. Boss timing uses captured
+spawn time/identity, and later unit-tag mutations cannot move a removal to a
+different row. Preserve wire schema2 and snapshot
+`report-unit-lifetime-2026-11-26-1` as `reportTrackingVersion`.
+
+Positive frozen report plans now finish per team when their actual scheduled
+spawn count arrives, retaining the whole-batch/manual/empty-plan fallback. An
+additional actual opposing-Boss-block regression first fails with the old
+reporting coupling:
+`%TEMP%/enfos-report-team-delivery-before-2026-11-26.log`. Its completed team can
+now resolve before the opposing native creation recovers. This changes report
+accuracy, not the unanswered Recovery gameplay trigger. Finish/failure clears
+live-index metadata; no historical handle/index registry grows as units die.
+Optional reporting continues to have no authority over scheduling, Life,
+Gold/XP, Boons or healing. No new timer, actor scan, UI payload shape or asset.
+
+**Source verification.** The first post-repair run has42/43 passing cases; the
+expanded standalone Lua sequence encounters the previous last test's deliberately
+failing transport handler because that fixture had originally ended there.
+Restore that handler before the new cases rather than bypassing production
+failure isolation: `%TEMP%/enfos-report-snapshot-after-2026-11-26.log`.
+The existing unit-only reporter/analyzer fixtures now supply the real native
+`IsNull`/`entindex` interface. After the fixture correction, all43 report/parser/
+wave/death/Boon-lifecycle cases pass. After strengthening own-team delivery,
+the same43 pass again:
+`%TEMP%/enfos-report-snapshot-final-focused-2026-11-26.log`.
+
+Expanded Lua lifecycle assertions cover captured-index cleanup with poisoned
+native getters, replay, same-index other-wave/team records, frozen attribution,
+fresh sessions, finish cleanup and100 sequential reused-slot lifetimes with
+metadata bounded by live records. Actual WaveManager regressions cover the
+last-null hostile, cross-arena reuse and a report cleanup exception that cannot
+retain a mandatory hostile or block its completion. Existing terminal leak,
+Boss timing, death rewards, schema2/analyzer output,60-wave history and transport
+failure isolation remain covered. These model source contracts; they do not
+simulate C++ object destruction/garbage collection or certify native performance.
+
+**Owner runtime / remaining scope.** Start a fresh match for the new report
+session/index state. On6997 verify actual native deletion without death callback,
+queued deaths and leaks, index reuse/equality, optional failure behavior, own-team
+delivery during opposing resource recovery, Boss timing, final/partially ended
+reports and reconnect display. Profile live metadata/memory and dense-wave cost;
+no additional live unit handle should be retained by the reporter. No Panorama,
+locale, model, particle, sound or precache changes require resource compilation.
+Toparlanma/Recovery still grants no HP/Mana while its owner trigger choice is
+pending; its four-effect/missing-feature ledger is unchanged. No Dota control,
+remote push or Workshop/live promotion; full project acceptance remains open.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-report-snapshot.log`. It includes the43
+focused cases, expanded standalone Lua lifetime sequence, existing source/asset/
+hero/Boon/terminal regressions, scheduled-wave sanity and12 native Boss kit/
+toggle mocks. All seven contributor sentinels match with A019's documented
+normalization, and diff whitespace checks pass. Installed `steam.inf` still
+reports6997 after the run. No extra resource compilation is warranted for these
+Lua/state changes. Actual owner Dota/VConsole, native lifetime/identity and
+performance gates above remain PENDING; the broad audit goal remains active.
