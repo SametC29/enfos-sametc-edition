@@ -10,6 +10,7 @@
 require("lib/log")
 local WaveDefinitions = require("waves/wave_definitions")
 local Boons = require("boons/boon_manager")
+local Validation = require("lib/validation")
 local RandomFloat = _G.RandomFloat or function(a, b) return a + math.random() * (b - a) end
 
 local SpellbringerService = {}
@@ -374,7 +375,7 @@ end
 -- Target & Cast Validation
 --------------------------------------------------------------------------------
 function SpellbringerService:CanCast(playerID, abilityName, targetPos)
-	if type(playerID)~="number" or not PlayerResource:IsValidPlayerID(playerID) then return false,"INVALID_PLAYER" end
+	if not Validation.PlayerID(playerID) then return false,"INVALID_PLAYER" end
 	local team=PlayerResource:GetTeam(playerID)
 	if team~=2 and team~=3 then return false,"INVALID_PLAYER" end
 	if Boons:StopIfFinished() or GameRules:State_Get()~=DOTA_GAMERULES_STATE_GAME_IN_PROGRESS
@@ -417,9 +418,9 @@ end
 -- Client Cast Request Handler
 --------------------------------------------------------------------------------
 function SpellbringerService:OnCastRequest(userIdx, args)
-	if not args then return end
+	if type(args) ~= "table" then return end
 	local playerID = args.PlayerID
-	if type(playerID) ~= "number" then return end
+	if not Validation.PlayerID(playerID) then return end
 
 	local abilityName = args.ability_name
 	local targetPos = nil

@@ -1,4 +1,5 @@
 local Validation = {}
+Validation.PLAYER_ID_VERSION = "match-player-ids-2026-11-26-1"
 -- Match ledgers use non-spectator slots, not all 64 connected-client IDs.
 -- Validate shape/range before invoking native APIs with an int parameter.
 function Validation.PlayerID(value)

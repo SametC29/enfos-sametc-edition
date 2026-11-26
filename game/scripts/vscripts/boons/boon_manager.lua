@@ -406,8 +406,7 @@ end
 --------------------------------------------------------------------------------
 function BoonManager:CastVote(playerId, cardIndex, waveNumber)
 	if self:StopIfFinished() then return false end
-	if type(playerId) ~= "number" or playerId ~= math.floor(playerId)
-		or not PlayerResource:IsValidPlayerID(playerId) then return false end
+	if not Validation.PlayerID(playerId) then return false end
 	if cardIndex ~= 1 and cardIndex ~= 2 then return false end
 
 	local team = PlayerResource:GetTeam(playerId)
@@ -605,6 +604,7 @@ function BoonManager:RegisterEventHandlers()
 	if not CustomGameEventManager then return end
 
 	CustomGameEventManager:RegisterListener("enfos_cast_boon_vote", function(_, event)
+		if type(event) ~= "table" then return end
 		local playerId = event.PlayerID
 		local cardIndex = event.card_index
 		BoonManager:CastVote(playerId, cardIndex, event.vote_wave)

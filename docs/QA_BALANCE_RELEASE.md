@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All152 current files are registered;
+Node test processes by `tools/checks.mjs`. All153 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -243,6 +243,20 @@ Cover native-valid non-team slots, native-invalid occupied-range slots, first/
 last initialized slots and Ascended's early sell-slot lookup. These are strict
 API-boundary fixtures, not proof of native coercion, transport spoofability or
 an observed in-game exploit. Owner Dota acceptance remains pending; see A033.
+
+Boon/Spellbringer identity regressions (`tools/tests/request_player_ids.test.mjs`,
+A057) exercise malformed/nonfinite/fractional/out-of-slot and native-invalid
+actors through direct vote/cast gates and both registered callbacks. Malformed
+or out-of-range values never reach native int lookups; native-invalid match
+slots stop at the validity check. Reject before ground/feedback queries,
+publication, votes, mana/cooldowns or effect dispatch. Cover non-table envelopes,
+native-valid24/63 adversarial fixtures, first/last match slots, both teams and
+all eight successful paid spell dispatches, plus stale vote/card, team and phase
+controls. All77 combined request/economy/setup/selection/vote/Spellbringer cases
+pass offline. These typed fixtures do not prove real packet spoofability or
+native ID coercion; owner6997 Dota must verify sender identity, feedback, normal
+casts/votes, reconnect and VConsole. Spell-effect stubs are dispatch evidence,
+not gameplay/VFX/SFX acceptance.
 
 Boss reconnect awards: run `tools/tests/boss_reward_reconnect.test.mjs` through
 actual wave-death/reward/economy callbacks. Verify temporary disconnect/loading

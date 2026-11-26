@@ -345,6 +345,16 @@ validity predicate, not a replacement for team, owner, connection, phase, funds
 or item checks. Other request systems still require their own boundary review;
 see whole-code audit A033 and the pending owner native-input verification.
 
+Boon/Spellbringer actor boundary (2026-11-26, A057): reuse that same predicate
+for direct Boon choices and Spellbringer CanCast/CastSpell. The registered cast
+handler checks before ground-target work or the early missing-target GetPlayer
+lookup. Both custom request boundaries ignore non-table envelopes. Native-valid
+client IDs outside the24 match slots cannot add votes or create Spellbringer
+ledgers. First/last match slots retain existing team, phase, target, mana,
+cooldown and vote-wave rules. Snapshot requestPlayerVersion from the shared
+helper. This is shape/range/native-validity protection, not proof of transport
+sender authentication or a replacement for team/connection/ownership policy.
+
 Setup authority (A049): difficulty, personal team assignment, manual start and
 hero lock use the same bounded `Validation.PlayerID` before native integer
 player lookups, including the hero-request diagnostic. Unassigned players within

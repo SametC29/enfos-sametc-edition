@@ -36,10 +36,10 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading; A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration | Remaining other-service lifetime, selected-hero tracking, reconnect, pause/post-game, authority and whole-addon repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
-| Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD and A056 delivery isolation/latest-row recovery repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; tally/input bounds, same-match reinitialization/listeners and owner runtime |
+| Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery and A057 actor-ID bounds repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, same-match reinitialization/listeners and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage | Remaining normal-shop restrictions, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
-| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
+| Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling and A057 early actor-ID/native feedback boundary repaired | True-unequal aggregate balance, same-match Init/listeners, UI delivery, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement/listener lifetime, A049 actor/host authority and A050 native start acknowledgement, failure retry and seven-channel publication recovery repaired | Remaining engine clock/native partial-failure boundaries, latency/duplicate arbitration, event identity and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
@@ -4061,3 +4061,80 @@ and12 native Boss kit/toggle mocks pass. Keep native callbacks, presentation,
 VConsole, performance and full-project acceptance PENDING.
 All seven protected contributor sentinels match with A019 normalization and
 owned diffs pass whitespace review; installed Dota remains6997/11278692.
+
+## A057 — P2: Boon/Spellbringer actor IDs bypass shared native-int and match-slot bounds (2026-11-26)
+
+**Diagnosis.** At `c995ece`, trace both registered request callbacks, direct
+Boon CastVote and Spellbringer CanCast/CastSpell, target construction, early
+GetPlayer feedback and state creation. Boon rejects fractions but passes
+infinity/huge IDs into native IsValidPlayerID and has no match-slot bound.
+Spellbringer CanCast checks only number type before that native int API, while
+OnCastRequest checks only type before ground queries and its missing-target
+GetPlayer call. Native validity alone is broader than the initialized match
+slot space. Both callbacks can index a non-table envelope. Existing economy
+A033 and setup A049 already use the correct shared predicate; do not add a
+competing ID service or coerce numeric strings into ledger keys.
+
+**Before evidence.** A strict native-int fixture exercises14 invalid identities
+through direct/registered vote requests and all eight spell names. Five cases
+fail, while valid first/last slots and team/phase/feedback controls pass:
+`%TEMP%/enfos-request-player-ids-before-2026-11-26.log`. The initial fixture
+mistakenly assumed the authored starting mana was200; correct it to explicitly
+seed full test mana before this authoritative before run, without changing the
+production100 start. Preserve its initial log separately.
+
+An additional read-only historical preload uses the exact two `c995ece` source
+modules in an isolated Fengari process, leaving the current worktree untouched.
+With native-valid24/63 fixtures, both services accept the actor and Spellbringer
+creates those extra ledger rows:
+`%TEMP%/enfos-request-player-ids-historical-boundary-2026-11-26.log`. This proves
+the missing project boundary in those source paths, not real spectator team
+assignment, native coercion or an exploitable network identity override.
+
+**Research.** Current MCP verifies IsValidPlayerID(int), GetPlayer(PlayerID)
+returning the current controller or nil, and DOTALimits_t:24 non-spectator slots
+versus64 connected clients. The [primary generated enum reference](https://docs.moddota.com/lua_server_enums/)
+and [server declarations](https://docs.moddota.com/lua_server/declaration)
+corroborate those contracts. The scalar constant is inside DOTALimits_t, not a
+standalone API entry; do not mistake the first lookup miss for its removal.
+Reference-only Aghanim's Pathfinders2208582400 addon_game_mode.lua around656
+iterates a bounded authored player range before native validity/team checks.
+That is not evidence for malformed external inputs. Reuse the already-authored
+Enfos helper; no external code/assets, hero skill or new dependency is imported.
+
+**Repair.** Boon CastVote and Spellbringer CanCast use Validation.PlayerID.
+OnCastRequest also uses it before target construction or feedback lookup. Both
+registered boundaries reject non-table envelopes. Existing valid-team, phase,
+target, cost/cooldown, card/wave/expiry and tally policy remain unchanged.
+The predicate's existing implementation is unchanged; record its version as
+match-player-ids-2026-11-26-1 in requestPlayerVersion at match snapshot creation.
+Rejecting invalid requests neither publishes nor creates a new player state,
+spends mana, sets a cooldown, dispatches an effect or records a choice.
+
+**Verification / scope.** Seven cases pass across nil/string/bool/table,
+fraction/NaN/±infinity/negative/huge,24/63/64 and native-invalid22; complete and
+missing-target requests; non-table envelopes; first/last match slots and both
+teams; all eight successful paid spell dispatches; wrong team, stale card/wave,
+pause/pregame and preserved localized feedback. Effect adapters are stubbed to
+isolate request dispatch; they do not certify spell gameplay or VFX/SFX.
+All77 combined request/economy/setup/selection/vote/Spellbringer cases pass:
+`%TEMP%/enfos-request-player-ids-focused-2026-11-26.log`. The suite is wired into
+the main vote/Spellbringer group and invocation inventory.
+
+IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner6997 Dota must verify actual native
+sender identity, unavailable/reconnected controllers, ordinary input/feedback,
+casts/votes and VConsole in a fresh match. No new identity authentication is
+inferred from the callback's first entity-index argument; it is not a PlayerID.
+Transport sender binding, broader tally policy, internal server-only accessors,
+same-match service reset/registration and Spellbringer publication remain
+separate review items. No resource compilation, engine control, remote Git push
+or Workshop/live publication; the full goal and native acceptance remain open.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-request-player-ids.log`. The invocation
+inventory reports153 Node test files; all77 focused and existing source/native-
+data/KV/localization/map/hero/Boon/setup/transaction/lifecycle checks, wave
+pressure and12 native Boss kit/toggle mocks pass. All seven protected contributor
+sentinels match with A019 normalization; owned diffs pass whitespace review.
+Installed Dota remains6997/11278692; actual native/gameplay/presentation/
+VConsole/performance acceptance stays PENDING.
