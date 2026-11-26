@@ -71,7 +71,7 @@ W:Init();Report:Init()
 }
 
 test('accepted wave starts publish the authoritative Boon window once; duplicate or rejected starts cannot renew it', () => run(`
-local B=require('boons/boon_manager');B:Init(W)
+local B=require('boons/boon_manager');require('tests/lib/boon_fixture')(B,W)
 W:StartWave(1)
 assert(B.rhythmWave==1 and B.rhythmStartedAt==100,'wave start must reach the Boon manager even before the Boon is owned')
 GameRules.GetGameTime=function() return 102 end

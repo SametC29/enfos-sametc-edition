@@ -7,6 +7,7 @@ import {spawnSync} from 'node:child_process';
 function lua(body) {
   const setup = `
 package.path='game/scripts/vscripts/?.lua;'..package.path
+local freshBoonFixture=require('tests/lib/boon_fixture')
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
 function Time() return 0 end
 DOTA_GAMERULES_STATE_POST_GAME=8
@@ -53,7 +54,7 @@ end
 
 test('Efficient Exchange grants restricted bonus at each rank and repeated reverse exchanges never create Gold', () => lua(`
 for rank=0,3 do
-    freshEconomyFixture();B:Init(nil,E,nil);gold[0]=10000
+    freshEconomyFixture();freshBoonFixture(B,nil,E,nil);gold[0]=10000
     for i=1,rank do assert(B:ApplyBoon(2,'efficient_exchange',i*5)) end
     for cycle=1,10 do
         local ok,gained,spent,bonus=E:ConvertGoldToLumber(0,1000)
@@ -103,7 +104,7 @@ assert(E:GetLumber(0)==27 and E:GetBonusLumber(0)==27)
 
 test('all-bonus purchases and changed-owner refunds cannot launder restricted Lumber, including Merchant Favor', () => lua(`
 for _,favor in ipairs({false,true}) do
-    freshEconomyFixture();B:Init(nil,E,nil)
+    freshEconomyFixture();freshBoonFixture(B,nil,E,nil)
     if favor then assert(B:ApplyBoon(3,'merchants_favor',5)) end
     heroes[0].items={};heroes[2].items={}
     heroes[0].items[0]=item('item_blade_mail');E:GrantBonusLumber(0,55,'fixture_bonus')
@@ -188,7 +189,7 @@ assert(not S:Sellback(0,sold) and E:GetLumber(0)==49)
 test('every funding split at all three Ascended tiers preserves the currency restriction under both refund rates', () => lua(`
 local ids={'item_ascended_thornplate','item_ascended_bastion_guard','item_ascended_worldheart'}
 for _,favor in ipairs({false,true}) do
-    freshEconomyFixture();B:Init(nil,E,nil)
+    freshEconomyFixture();freshBoonFixture(B,nil,E,nil)
     if favor then assert(B:ApplyBoon(2,'merchants_favor',5)) end
     for _,id in ipairs(ids) do
         local entry=S.LOOKUP[id]

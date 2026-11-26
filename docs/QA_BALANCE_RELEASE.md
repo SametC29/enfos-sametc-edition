@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All155 current files are registered;
+Node test processes by `tools/checks.mjs`. All156 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -398,6 +398,26 @@ must verify native callback timing/retirement, listener lifetime, repeated suppo
 service rebinding, actual resources/summon expiry/counters, reconnect, VConsole
 and cost. No mock proves whole-addon reload, map-restart VM lifetime or void
 setter acknowledgement; no new layout/assets require compilation.
+
+Boon same-match initialization regressions (A060,
+`tools/tests/boon_initialization.test.mjs`) use append-only native registrations
+and captured real vote callbacks. Preserve stack/Unique caps, history/recent
+weights, both teams, exact active vote/deadline, earned queue order and wave
+deduplication. Check original timer resolution, stale callback isolation, terminal
+closure, pending latest publication/warnings, wave-rhythm time, dependency rebinding,
+missing state/API, pre-acceptance throw/retry, false rejection, native ID0, legacy
+nil adapters and fresh-server emptiness. Record the initialization version.
+The four-pilot case in boon_quickening also retains actual modifier objects,
+unchanged HP/mana/points, no add/refresh/remove calls and ten seconds remaining
+in the original fifteen-second window. Independent match scenarios explicitly use
+test-only fresh fixtures; production Init does not reset a match. All112 combined
+cases and46 legacy cases pass offline. A further24 spawn-recovery cases pass after
+making the inherited runtime-regression fixture's fresh-match boundary explicit;
+the initial full check exposed that remaining fixture dependency. Owner6997 Dota
+must verify actual event/
+timer lifetime, supported rebinding, modifier/stat/window retention, vote/HUD/
+reconnect/end behavior, VConsole and cost. No mock certifies whole-addon reload
+or native timer installation/recovery. No new layout or assets need compilation.
 
 Spellbringer reconnect regression in `tools/tests/boon_spellbringer.test.mjs`
 must distinguish temporary disconnect/loading with selected hero from confirmed

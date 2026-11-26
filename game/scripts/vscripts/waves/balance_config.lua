@@ -20,6 +20,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         boonSpellbringerVersion=require("boons/boon_manager").SPELLBRINGER_EFFECTS_VERSION,
         boonHeroVersion=require("boons/boon_manager").HERO_EFFECTS_VERSION,
         boonPublicationVersion=require("boons/boon_manager").PUBLICATION_VERSION,
+        boonInitializationVersion=require("boons/boon_manager").INITIALIZATION_VERSION,
         spellbringerPublicationVersion=Config.SPELLBRINGER_PUBLICATION_VERSION,
         spellbringerInitializationVersion=Config.SPELLBRINGER_INITIALIZATION_VERSION,
         waveSpawnVersion=Config.SPAWN_DELIVERY_VERSION,

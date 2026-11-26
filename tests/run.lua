@@ -1,4 +1,5 @@
 package.path = "game/scripts/vscripts/?.lua;" .. package.path
+local freshBoonFixture = require("tests/lib/boon_fixture")
 local Transfer = require("lib/inventory_transfer")
 local passed = 0
 local function test(name, fn)
@@ -300,7 +301,7 @@ LoadKeyValues = LoadKeyValues or function() return {} end
 local Rewards = require("waves/rewards")
 -- This group models a fresh live match after the preceding Life defeat tests.
 -- Production Activate initializes Boons before any reward credit/restore.
-require("boons/boon_manager"):Init()
+freshBoonFixture(require("boons/boon_manager"))
 test("wave XP earned without a selected hero is delivered once after selection returns", function()
     local previousHero = PlayerResource.heroes[0]
     PlayerResource.heroes[0] = nil
@@ -437,7 +438,7 @@ DOTA_GAMERULES_STATE_GAME_IN_PROGRESS=7
 DOTA_GAMERULES_STATE_POST_GAME=8
 -- This group represents a fresh live match after the earlier Life defeat
 -- fixtures. Production Activate initializes Boons separately from Spellbringer.
-require("boons/boon_manager"):Init(nil, nil, SpellbringerService)
+freshBoonFixture(require("boons/boon_manager"),nil, nil, SpellbringerService)
 test("spellbringer initializes with 100 mana and regenerates over time", function()
     freshSpellbringerFixture()
     assert(SpellbringerService:GetMana(0) == 100, "Starting mana should be 100")
@@ -993,7 +994,7 @@ local function freshEconomyFixture()
 end
 DOTA_ModifyGold_SellItem=6;DOTA_ModifyGold_PurchaseConsumable=3
 -- Earlier Life tests ended their match; economy scenarios start a fresh one.
-require("boons/boon_manager"):Init(nil, EconomyManager, nil)
+freshBoonFixture(require("boons/boon_manager"),nil, EconomyManager, nil)
 local BalanceConfig = require("waves/balance_config")
 local WaveDefinitions = require("waves/wave_definitions")
 PlayerResource.SpendGold=function(self,id,amount,reason) self:ModifyGold(id,-amount,true,reason) end
@@ -1280,7 +1281,7 @@ local BoonManager = require("boons/boon_manager")
 PlayerResource.heroes = {}
 
 test("boon candidate generation offers 2 cards with category diversity and respects wave limits and stack caps", function()
-    BoonManager:Init(nil, EconomyManager, nil)
+    freshBoonFixture(BoonManager,nil, EconomyManager, nil)
 
     -- Wave 5 candidates for Team 2:
     local card1, card2 = BoonManager:GenerateTwoCandidates(2, 5)
@@ -1304,7 +1305,7 @@ test("boon candidate generation offers 2 cards with category diversity and respe
 end)
 
 test("boon vote session tallies votes and resolves winner to team", function()
-    BoonManager:Init(nil, EconomyManager, nil)
+    freshBoonFixture(BoonManager,nil, EconomyManager, nil)
 
     PlayerResource.teams = { [0] = 2, [1] = 2 }
     PlayerResource.connectionState = { [0] = DOTA_CONNECTION_STATE_CONNECTED, [1] = DOTA_CONNECTION_STATE_CONNECTED }
@@ -1329,7 +1330,7 @@ test("boon vote session tallies votes and resolves winner to team", function()
 end)
 
 test("boon stack caps enforce 3 max for ordinary and 1 max for unique, and emergency seal restores 15 Life", function()
-    BoonManager:Init(nil, EconomyManager, nil)
+    freshBoonFixture(BoonManager,nil, EconomyManager, nil)
     LifeCore:Init(nil)
 
     -- Ordinary boon: war_training (maxStacks = 3)

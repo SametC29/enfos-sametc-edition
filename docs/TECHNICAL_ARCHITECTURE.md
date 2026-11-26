@@ -436,7 +436,21 @@ native state-change event cannot leave the final row advertising an open vote.
 After native POST_GAME, only pending economy/Boon publication keeps this update
 alive; no vision/hero/shop work resumes. Snapshot boonPublicationVersion. This
 does not repair native timer-registration failure, arbitrary snapshot/effect
-exceptions or all Boon/Spellbringer reinitialization; owner runtime remains open.
+exceptions or whole-addon reinitialization; A059/A060 cover only the respective
+same-object service lifetimes. Owner runtime remains open.
+
+Boon same-match initialization (2026-11-26, A060): Init fills missing fields but
+preserves earned stacks, history, recent-candidate weights, wave deduplication,
+the exact active vote objects and pending reward order. Preserve terminal closure
+and the original Battle Rhythm wave/time. Supplied non-nil dependencies rebind;
+omitted dependencies remain attached. Republish current state without refreshing,
+removing or adding hero modifiers, healing, scheduling timers or extending either
+window. Store one accepted vote listener, including native ID0; unavailable or
+rejected registration remains retryable. Snapshot boonInitializationVersion.
+A genuinely new server module starts empty; no production reset API is added.
+Explicit fresh-match test setup lives only in tests/lib/boon_fixture.lua.
+Native context loss, whole-addon Activate/reload, map-restart VM lifetime and an
+event accepted before a thrown registration with no returned ID are unproven.
 
 Native team stat effects (2026-11-25): the existing Boon manager owns one hidden,
 nonpurgable/persistent `modifier_enfos_team_boons` on selected real player heroes.

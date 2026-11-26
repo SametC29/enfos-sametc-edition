@@ -18,6 +18,7 @@ if LinkLuaModifier then LinkLuaModifier(RHYTHM_MODIFIER, "boons/battle_rhythm_mo
 local BoonManager = {}
 BoonManager.__index = BoonManager
 BoonManager.PUBLICATION_VERSION = "boon-publication-2026-11-26-1"
+BoonManager.INITIALIZATION_VERSION = "boon-initialization-2026-11-26-1"
 
 BoonManager.VOTE_DURATION = 10.0 -- 10 seconds voting window
 BoonManager.DEFAULT_MAX_STACKS = 3
@@ -75,37 +76,35 @@ end
 -- Initialize Boon Manager
 --------------------------------------------------------------------------------
 function BoonManager:Init(waveManager, economyManager, spellbringerService)
-	local resetTeams = {}
-	for _, team in ipairs({2, 3}) do
-		local _, active = self:GetHeroBonuses(team)
-		if active then resetTeams[#resetTeams + 1] = team end
-	end
-	self.waveManager = waveManager
-	self.economyManager = economyManager
-	self.spellbringerService = spellbringerService
-
-	self.teamStacks = { [2] = {}, [3] = {} }
-	self.teamHistory = { [2] = {}, [3] = {} }
-	self.recentCandidates = { [2] = {}, [3] = {} }
-	self.activeVotes = { [2] = nil, [3] = nil }
-	self.pendingVotes = { [2] = {}, [3] = {} }
-	self.voteWaves = { [2] = {}, [3] = {} }
-	self.finished = false
-	self.rhythmWave, self.rhythmStartedAt = nil, nil
+	-- This module owns one match. Rebinding services must not discard rewards,
+	-- reopen a finished match or replace the vote objects captured by native timers.
+	if waveManager ~= nil then self.waveManager = waveManager end
+	if economyManager ~= nil then self.economyManager = economyManager end
+	if spellbringerService ~= nil then self.spellbringerService = spellbringerService end
+	self.teamStacks = self.teamStacks or {}
+	self.teamHistory = self.teamHistory or {}
+	self.recentCandidates = self.recentCandidates or {}
+	self.activeVotes = self.activeVotes or {}
+	self.pendingVotes = self.pendingVotes or {}
+	self.voteWaves = self.voteWaves or {}
+	if self.finished == nil then self.finished = false end
 	self.pendingPublications = self.pendingPublications or {}
 
 	for _, team in ipairs({ 2, 3 }) do
+		self.teamStacks[team] = self.teamStacks[team] or {}
+		self.teamHistory[team] = self.teamHistory[team] or {}
+		self.recentCandidates[team] = self.recentCandidates[team] or {}
+		self.pendingVotes[team] = self.pendingVotes[team] or {}
+		self.voteWaves[team] = self.voteWaves[team] or {}
 		for _, b in ipairs(self.DEFINITIONS) do
-			self.teamStacks[team][b.id] = 0
+			self.teamStacks[team][b.id] = self.teamStacks[team][b.id] or 0
 		end
 	end
 
 	self:RegisterEventHandlers()
 	self:SyncNetTable(2)
 	self:SyncNetTable(3)
-	-- A fresh zero-stack manager has no owned hero effect to remove. On a reset,
-	-- refresh only teams whose previously accepted native stat effects could remain.
-	for _, team in ipairs(resetTeams) do self:RefreshTeamHeroes(team) end
+	-- Republish only: leave existing native modifiers and their remaining time alone.
 
 	Log:Info("boon_manager", "BoonManager initialized with %d Boons and Pacts; hero_effects_version=%s.", #self.DEFINITIONS, self.HERO_EFFECTS_VERSION)
 end
@@ -601,14 +600,18 @@ end
 -- Panorama Event Handlers
 --------------------------------------------------------------------------------
 function BoonManager:RegisterEventHandlers()
-	if not CustomGameEventManager then return end
+	if self.voteListener ~= nil then return end
+	if not CustomGameEventManager or not CustomGameEventManager.RegisterListener then return end
 
-	CustomGameEventManager:RegisterListener("enfos_cast_boon_vote", function(_, event)
+	local listener = CustomGameEventManager:RegisterListener("enfos_cast_boon_vote", function(_, event)
 		if type(event) ~= "table" then return end
 		local playerId = event.PlayerID
 		local cardIndex = event.card_index
-		BoonManager:CastVote(playerId, cardIndex, event.vote_wave)
+		self:CastVote(playerId, cardIndex, event.vote_wave)
 	end)
+	if listener == false then error("Boon vote listener registration rejected") end
+	-- Native IDs include zero; older test adapters return nil after accepting.
+	self.voteListener = listener == nil and true or listener
 end
 
 return BoonManager

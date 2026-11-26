@@ -4,6 +4,7 @@ import {spawnSync} from 'node:child_process';
 
 function lua(body) {
   const setup = `
+local freshBoonFixture=require('tests/lib/boon_fixture')
 package.path='game/scripts/vscripts/?.lua;'..package.path
 function class(t) t.__index=t;return t end
 function Vector(x,y,z) return {x=x,y=y,z=z} end
@@ -85,7 +86,7 @@ timers.BoonVote_2_10();assert(#B.teamHistory[2]==1 and not B.activeVotes[2])
 `));
 
 test('the final scheduled Boss reward is not discarded merely because the scheduler marks its authored waves complete', () => lua(`
-B:Init({state='VICTORY'})
+freshBoonFixture(B,{state='VICTORY'})
 assert(B:StartVote(2,60))
 now=110;timers.BoonVote_2_60()
 assert(not B.finished and #B.teamHistory[2]==1 and B.teamHistory[2][1].wave==60)

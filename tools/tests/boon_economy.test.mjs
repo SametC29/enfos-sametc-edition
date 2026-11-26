@@ -5,6 +5,7 @@ import {spawnSync} from 'node:child_process';
 function lua(body) {
   const setup = `
 package.path='game/scripts/vscripts/?.lua;'..package.path
+local freshBoonFixture=require('tests/lib/boon_fixture')
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
 DOTA_CONNECTION_STATE_CONNECTED=2
 DOTA_GAMERULES_STATE_POST_GAME=11
@@ -42,7 +43,7 @@ B:Init(nil,E,nil)
 
 test('Prosperity changes only authored kill Gold, preserving team isolation, killer share, carry, XP and replay guards', () => lua(`
 for rank=0,3 do
-    B:Init(nil,E,nil);R:Init();gold[0]=0;gold[1]=0;gold[2]=0
+    freshBoonFixture(B,nil,E,nil);R:Init();gold[0]=0;gold[1]=0;gold[2]=0
     for i=1,rank do assert(B:ApplyBoon(2,'prosperity',i*5)) end
     local unit={defendingTeam=2,enfosGold=200,enfosXP=100}
     local killer={IsNull=function() return false end,GetPlayerOwnerID=function() return 0 end}
@@ -75,7 +76,7 @@ assert(E:GetLumber(0)==lumber and E:GetLumber(1)==0,'direct Boss award bypassed 
 
 test('native terminal states block reward service entry points without an earlier explicit end', () => lua(`
 for _,phase in ipairs({11,12}) do
- GameRules.State_Get=function() return 10 end;B:Init(nil,E,nil);R:Init()
+ GameRules.State_Get=function() return 10 end;freshBoonFixture(B,nil,E,nil);R:Init()
  R.xpCarry[0]=17;GameRules.State_Get=function() return phase end
  assert(not R:OnKill({defendingTeam=2,enfosGold=200,enfosXP=100},nil))
  R:Credit(0,50,10);R:FlushXP(0);E:AwardBossLumber(2,5)

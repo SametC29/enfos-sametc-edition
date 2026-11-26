@@ -5,6 +5,7 @@ import {spawnSync} from 'node:child_process';
 function lua(body) {
   const setup = `
 package.path='game/scripts/vscripts/?.lua;'..package.path
+local freshBoonFixture=require('tests/lib/boon_fixture')
 function Vector(x,y,z)
  return setmetatable({x=x,y=y,z=z or 0},{__sub=function(a,b) return Vector(a.x-b.x,a.y-b.y,a.z-b.z) end,
  __index={Length2D=function(v) return math.sqrt(v.x*v.x+v.y*v.y) end}})
@@ -108,7 +109,7 @@ assert(Boss.activeBosses[boss:entindex()]==boss,'stopping AI must not pretend th
 test('native POST_GAME and disconnect stop all controller paths even while paused', () => lua(`
 for _,terminal in ipairs({11,12}) do
  for _,pause in ipairs({false,true}) do
-  phase=10;paused=false;B:Init();Boss:Init()
+  phase=10;paused=false;freshBoonFixture(B);Boss:Init()
   local unit=enemy('boss');local route=attach(unit);local think=register(unit)
   orders={};queries=0;phase=terminal;paused=pause
   assert(Native:Think(unit,unit.bossState)==nil,'direct native controller ignores terminal phase')

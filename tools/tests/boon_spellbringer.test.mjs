@@ -7,6 +7,7 @@ import {spawnSync} from 'node:child_process';
 function lua(body) {
   const setup = `
 package.path='game/scripts/vscripts/?.lua;'..package.path
+local freshBoonFixture=require('tests/lib/boon_fixture')
 function class(t) t.__index=t;return t end
 function LinkLuaModifier() end
 function IsServer() return true end
@@ -46,7 +47,7 @@ end
 
 test('selected mana Boons apply each rank to existing and late players without refilling or compounding state', () => lua(`
 for rank=0,3 do
-    freshSpellbringerFixture();B:Init(nil,nil,S);S:EnsurePlayer(0);S:EnsurePlayer(1)
+    freshSpellbringerFixture();freshBoonFixture(B,nil,nil,S);S:EnsurePlayer(0);S:EnsurePlayer(1)
     for n=1,rank do
         assert(B:ApplyBoon(2,'mana_spring',n*5));assert(B:ApplyBoon(2,'deep_reservoir',n*5))
     end
@@ -67,7 +68,7 @@ assert(snapshot.boonSpellbringerVersion==B.SPELLBRINGER_EFFECTS_VERSION)
 
 test('flat cost reduction reaches every spell, permits free Reveal and leaves base metadata immutable', () => lua(`
 for rank=1,3 do
-    freshSpellbringerFixture();B:Init(nil,nil,S);S:EnsurePlayer(0)
+    freshSpellbringerFixture();freshBoonFixture(B,nil,nil,S);S:EnsurePlayer(0)
     for n=1,rank do assert(B:ApplyBoon(2,'efficient_invocation',n*5)) end
     for _,name in ipairs(S.ORDERED_ABILITIES) do
         local def=S.ABILITY_DEFS[name];local paid=math.max(0,def.cost-10*rank)
@@ -127,7 +128,7 @@ paused=false;phase=8;assert(S:OnThink(10)==nil and S:GetMana(0)==50)
 test('temporary disconnect in a live2v2 keeps wave, reward and Spellbringer participation consistent',()=>lua(`
 for id=0,3 do teams[id]=id<2 and 2 or 3;connections[id]=2;heroes[id]={IsNull=function()return false end}end
 local W=require('waves/wave_manager');local R=require('waves/rewards')
-freshSpellbringerFixture(W);B:Init(W,nil,S);S:EnsurePlayer(0);S:EnsurePlayer(2)
+freshSpellbringerFixture(W);freshBoonFixture(B,W,nil,S);S:EnsurePlayer(0);S:EnsurePlayer(2)
 assert(S.playerState[0].regen==2.5 and S.playerState[2].regen==2.5)
 S:SetMana(0,50);S.playerState[0].cooldowns.spellbringer_reveal=8
 connections[1]=3
@@ -140,7 +141,7 @@ assert(not S.isCoop and tables['spellbringer_state/0'].regen==2.5)
 
 test('reload retains earned mana Boons and abandonment alone updates existing unequal-team formula',()=>lua(`
 for id=0,3 do teams[id]=id<2 and 2 or 3;connections[id]=2;heroes[id]={IsNull=function()return false end}end
-freshSpellbringerFixture();B:Init(nil,nil,S);S:EnsurePlayer(0);S:EnsurePlayer(2)
+freshSpellbringerFixture();freshBoonFixture(B,nil,nil,S);S:EnsurePlayer(0);S:EnsurePlayer(2)
 assert(B:ApplyBoon(2,'mana_spring',5))
 S:SetMana(0,50);S.playerState[0].cooldowns.spellbringer_reveal=8
 connections[1]=5
@@ -157,7 +158,7 @@ test('offline slot without selected hero and spectator slots do not join normali
 for id=0,3 do teams[id]=id<2 and 2 or 3;connections[id]=2;heroes[id]={IsNull=function()return false end}end
 teams[4]=1;connections[4]=2;heroes[4]={IsNull=function()return false end}
 connections[1]=3;heroes[1]=nil
-freshSpellbringerFixture();B:Init(nil,nil,S);S:EnsurePlayer(0);S:EnsurePlayer(2);S:UpdateNormalization()
+freshSpellbringerFixture();freshBoonFixture(B,nil,nil,S);S:EnsurePlayer(0);S:EnsurePlayer(2);S:UpdateNormalization()
 assert(S.playerState[0].regen==5 and S.playerState[2].regen==1.25)
 connections[1]=2;S:UpdateNormalization()
 assert(S.playerState[0].regen==2.5 and S.playerState[2].regen==2.5,'Connected-without-hero eligibility stays as before')

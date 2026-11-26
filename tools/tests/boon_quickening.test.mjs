@@ -5,6 +5,7 @@ import {spawnSync} from 'node:child_process';
 function lua(body) {
   const setup = `
 package.path='game/scripts/vscripts/?.lua;'..package.path
+local freshBoonFixture=require('tests/lib/boon_fixture')
 function class(t) t.__index=t;return t end
 local server=true
 function IsServer() return server end
@@ -123,6 +124,28 @@ assert(not B:ApplyBoon(2,'quickening',20) and B:GetStackCount(2,'quickening')==3
 assert(additions==4 and refreshes==8,'one modifier per selected hero; later ranks refresh it')
 `));
 
+test('same-match initialization leaves four pilot modifiers, resources and the original timed window untouched', () => lua(`
+for _,id in ipairs({'quickening','vitality','blood_pact','battle_rhythm'}) do assert(B:ApplyBoon(2,id,20)) end
+assert(B:OnWaveStarted(21))
+local stat,window={},{}
+for id=0,3 do
+ stat[id]=selected[id]:FindModifierByName(NAME);window[id]=selected[id]:FindModifierByName(RHYTHM)
+ selected[id].modifiers.other_item_modifier={}
+end
+local a,r,d=additions,refreshes,removals;now=105
+for i=1,10 do B:Init() end
+assert(additions==a and refreshes==r and removals==d,'Init must not touch native modifiers')
+assert(B.rhythmStartedAt==100 and B.rhythmWave==21 and #B.teamHistory[2]==4)
+for id=0,3 do
+ local h=selected[id]
+ assert(h:FindModifierByName(NAME)==stat[id] and h:FindModifierByName(RHYTHM)==window[id])
+ assert(bonus(h)==25 and stat[id]:GetModifierHealthBonus()==250 and stat[id]:GetModifierExtraHealthPercentage()==-20)
+ assert(window[id]:GetRemainingTime()==10 and h.health==77 and h.mana==44 and h.points==4)
+ assert(h.modifiers.other_item_modifier)
+end
+assert(not selected[4]:FindModifierByName(NAME) and not selected[4]:FindModifierByName(RHYTHM))
+`));
+
 test('late hero spawn restores the existing Boon through the real spawn handler without a second grant', () => lua(`
 local delayed=selected[0];selected[0]=nil
 assert(B:ApplyBoon(2,'quickening',5));assert(bonus(delayed)==0)
@@ -139,7 +162,7 @@ assert(#B.teamHistory[2]==1 and EnfosSametC.playerHeroes[0]==delayed)
 assert(not delayed:FindModifierByName(NAME):RemoveOnDeath())
 `));
 
-test('only selected real player heroes receive the Boon; reset removes only the Boon modifier', () => lua(`
+test('only selected real player heroes receive the Boon; a fresh fixture removes only the Boon modifier', () => lua(`
 assert(type(B.RefreshHero)=='function','Boon manager needs an authoritative hero refresh path')
 assert(B:ApplyBoon(2,'quickening',5))
 for _,flag in ipairs({'null','creep','illusion','clone','double','isBoss'}) do
@@ -149,7 +172,7 @@ end
 local unselected=hero(0,'npc_dota_hero_sven');assert(not B:RefreshHero(unselected))
 assert(not B:RefreshHero(hero(-1,'npc_dota_hero_sven')))
 local h=selected[0];h.modifiers.other_item_modifier={}
-B:Init();assert(bonus(h)==0 and h.modifiers.other_item_modifier~=nil)
+freshBoonFixture(B);assert(bonus(h)==0 and h.modifiers.other_item_modifier~=nil)
 assert(removals==4 and next(B.teamHistory[2])==nil)
 `));
 
@@ -209,7 +232,7 @@ for rank=1,3 do
 end
 assert(not B:ApplyBoon(2,'${id}',20))
 assert(additions==4 and refreshes==8)
-B:Init()
+freshBoonFixture(B)
 for player=0,3 do assert(not selected[player]:FindModifierByName(NAME),'reset without Quickening must remove the stat modifier') end
 assert(removals==4)
 `));
@@ -235,7 +258,7 @@ client:HandleCustomTransmitterData(m:AddCustomTransmitterData())
 assert(client:GetModifierAttackSpeedBonus_Constant()==50 and client:GetModifierPhysicalArmorBonus()==10)
 assert(client:GetModifierMagicalResistanceBonus()==30 and client:GetModifierStatusResistanceStacking()==50)
 assert(client:GetModifierMoveSpeedBonus_Constant()==60)
-server=true;B:Init()
+server=true;freshBoonFixture(B)
 assert(not restored:FindModifierByName(NAME) and removals==4)
 `));
 
@@ -254,7 +277,7 @@ for n=1,16 do assert(not B:RefreshHero(selected[0])) end
 assert(refreshes==previous and m:GetModifierHealthBonus()==750)
 assert(B:ApplyBoon(2,'quickening',25))
 assert(m:GetModifierHealthBonus()==750 and m:GetModifierAttackSpeedBonus_Constant()==25)
-B:Init();assert(not selected[0]:FindModifierByName(NAME))
+freshBoonFixture(B);assert(not selected[0]:FindModifierByName(NAME))
 `));
 
 test('Field Medicine supplies one native incoming-heal coefficient and one regeneration coefficient at each rank', () => lua(`
@@ -272,7 +295,7 @@ for rank=1,3 do
 end
 assert(additions==4 and refreshes==8 and not B:ApplyBoon(2,'field_medicine',20))
 assert(not selected[4]:FindModifierByName(NAME))
-B:Init();assert(removals==4)
+freshBoonFixture(B);assert(removals==4)
 `));
 
 test('health and restoration fields coexist, restore late selected heroes and reach client properties', () => lua(`
@@ -301,7 +324,7 @@ for rank=1,3 do
  assert(damageBonus(selected[4],target)==0)
 end
 assert(not B:ApplyBoon(2,'${id}',20) and additions==4 and refreshes==8)
-B:Init();assert(removals==4 and damageBonus(selected[0],target)==0)
+freshBoonFixture(B);assert(removals==4 and damageBonus(selected[0],target)==0)
 `));
 
 test('War Training covers PvE creeps and native hero Bosses; Boss Slayers excludes normal and Boss-summoned creeps', () => lua(`
@@ -373,7 +396,7 @@ for rank=1,3 do
  assert(damageBonus(selected[4],target,{damage_type=DAMAGE_TYPE_MAGICAL,inflictor=damageAbility(selected[4])})==0)
 end
 assert(not B:ApplyBoon(2,'arcane_knowledge',20) and additions==4 and refreshes==8)
-B:Init();assert(removals==4)
+freshBoonFixture(B);assert(removals==4)
 `));
 
 test('Arcane Knowledge distinguishes magical ability damage from attacks, items, foreign or stale abilities and nonmagical spells', () => lua(`
@@ -406,7 +429,7 @@ for rank=1,3 do
  assert(damageBonus(selected[4],target)==0)
 end
 assert(not B:ApplyBoon(2,'execution_training',20) and additions==4 and refreshes==8)
-B:Init();assert(removals==4)
+freshBoonFixture(B);assert(removals==4)
 `));
 
 test('Execution Training reads current health precisely without rounding or retaining a former low-health state', () => lua(`
@@ -567,17 +590,17 @@ assert(h:FindModifierByName(RHYTHM):GetModifierMoveSpeedBonus_Constant()==40)
 assert(not modifier_enfos_battle_rhythm.GetModifierTotalDamageOutgoing_Percentage,'no second native damage multiplier')
 `));
 
-test('match end and initialization remove owned Battle Rhythm windows without touching unrelated modifiers', () => lua(`
+test('match end and fresh fixtures remove owned Battle Rhythm windows without touching unrelated modifiers', () => lua(`
 assert(type(B.OnWaveStarted)=='function');assert(B:ApplyBoon(2,'battle_rhythm',5));assert(B:OnWaveStarted(6))
 selected[0].modifiers.other_item_modifier={}
 B:EndMatch()
 assert(not selected[0]:FindModifierByName(RHYTHM) and selected[0].modifiers.other_item_modifier)
 assert(damageBonus(selected[0],damageTarget({}))==0 and not B:OnWaveStarted(7))
 local previous=removals;B:EndMatch();assert(removals==previous)
-B:Init();assert(not selected[0]:FindModifierByName(NAME) and not B.rhythmWave and not B.rhythmStartedAt)
+freshBoonFixture(B);assert(not selected[0]:FindModifierByName(NAME) and not B.rhythmWave and not B.rhythmStartedAt)
 assert(B:ApplyBoon(2,'battle_rhythm',5));assert(not selected[0]:FindModifierByName(RHYTHM))
 assert(B:OnWaveStarted(1));assert(selected[0]:FindModifierByName(RHYTHM))
-B:Init();assert(not selected[0]:FindModifierByName(RHYTHM) and selected[0].modifiers.other_item_modifier)
+freshBoonFixture(B);assert(not selected[0]:FindModifierByName(RHYTHM) and selected[0].modifiers.other_item_modifier)
 `));
 
 test('Battle Rhythm native attachment failure retries only the remaining window and its movement data is server authoritative', () => lua(`
@@ -608,7 +631,7 @@ for id=0,3 do
 end
 assert(not selected[4]:FindModifierByName(NAME) and not B:ApplyBoon(2,'blood_pact',25))
 assert(additions==4 and refreshes==0 and #B.teamHistory[2]==1)
-B:Init();assert(removals==4 and not selected[0]:FindModifierByName(NAME))
+freshBoonFixture(B);assert(removals==4 and not selected[0]:FindModifierByName(NAME))
 `));
 
 test('Blood Pact keeps its health cost on beneficiaries while restricting damage to the existing PvE targets', () => lua(`
@@ -631,10 +654,10 @@ B.LOOKUP.blood_pact.damageBonus=17;B.LOOKUP.blood_pact.hpPenalty=9
 assert(B:ApplyBoon(2,'blood_pact',20));local m=selected[0]:FindModifierByName(NAME)
 assert(m and m.GetModifierExtraHealthPercentage and m:GetModifierExtraHealthPercentage()==-9)
 assert(damageBonus(selected[0],damageTarget({}))==17,'damageBonus field must not fall back to absent bonus')
-B:Init();B.LOOKUP.blood_pact.damageBonus=0;B.LOOKUP.blood_pact.hpPenalty=27
+freshBoonFixture(B);B.LOOKUP.blood_pact.damageBonus=0;B.LOOKUP.blood_pact.hpPenalty=27
 assert(B:ApplyBoon(2,'blood_pact',20));m=selected[0]:FindModifierByName(NAME)
 assert(m and m:GetModifierExtraHealthPercentage()==-27 and damageBonus(selected[0],damageTarget({}))==0)
-B:Init();assert(not selected[0]:FindModifierByName(NAME),'negative-only properties must remain active/resettable')
+freshBoonFixture(B);assert(not selected[0]:FindModifierByName(NAME),'negative-only properties must remain active/resettable')
 `));
 
 test('Blood Pact shares one damage component and coexists with flat health, other Boons and a timed wave window', () => lua(`

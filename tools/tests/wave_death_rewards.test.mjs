@@ -4,6 +4,7 @@ import {spawnSync} from 'node:child_process';
 
 function run(body) {
   const setup = `
+local freshBoonFixture=require('tests/lib/boon_fixture')
 local output=print
 print=function() end
 dofile('tests/runtime_regressions.lua')
@@ -128,7 +129,7 @@ assert(gold[0]==240 and xp[0]==40 and lumber[2]==1 and votes[2]==1)
 `));
 
 test('actual Life elimination closes queued normal and Boss rewards before native phase changes, while death cleanup still runs', () => run(`
-B:Init(W,E)
+freshBoonFixture(B,W,E)
 wave(4);local earned=enemy(900,2,4,false);earned.alive=false;kill(earned)
 assert(gold[0]==120 and xp[0]==20)
 local normal=enemy(901,3,4,false)
@@ -147,7 +148,7 @@ assert(R.teams[3].waves[4].killed==0 and R.teams[3].waves[5].killed==0,'finalize
 
 test('native POST_GAME and later close Boss rewards but retain registry and Boss cleanup', () => run(`
 for _,phase in ipairs({DOTA_GAMERULES_STATE_POST_GAME,DOTA_GAMERULES_STATE_POST_GAME+1}) do
- GameRules.state=DOTA_GAMERULES_STATE_GAME_IN_PROGRESS;W:Init();B:Init(W,E);R:Init()
+ GameRules.state=DOTA_GAMERULES_STATE_GAME_IN_PROGRESS;W:Init();freshBoonFixture(B,W,E);R:Init()
  wave(5);local boss=enemy(901,2,5,true)
  local bosses=require('bosses/boss_framework');bosses.activeBosses[901]=boss;boss.alive=false
  GameRules.state=phase;kill(boss);kill(boss)
@@ -157,7 +158,7 @@ end
 `));
 
 test('a queued death in a live paused match still settles its already-earned reward once', () => run(`
-B:Init(W,E);wave(5)
+freshBoonFixture(B,W,E);wave(5)
 local boss=enemy(901,2,5,true);boss.alive=false
 GameRules.paused=true;kill(boss);kill(boss)
 assert(gold[0]==120 and xp[0]==20 and lumber[2]==1 and votes[2]==1)

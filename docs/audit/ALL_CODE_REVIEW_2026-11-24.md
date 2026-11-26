@@ -36,7 +36,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Server bootstrap, spawn and update loops | Initial reading; A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration | Remaining other-service lifetime, selected-hero tracking, reconnect, pause/post-game, authority and whole-addon repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
-| Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery and A057 actor-ID bounds repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, same-match reinitialization/listeners and owner runtime |
+| Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage | Remaining normal-shop restrictions, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
@@ -4306,3 +4306,91 @@ lifecycle checks, wave pressure and12 native Boss kit/toggle mocks pass. All
 seven protected contributor sentinels match with A019 normalization and owned
 diffs pass whitespace review. Installed Dota remains6997/11278692; native/
 gameplay/presentation/VConsole/performance acceptance stays PENDING.
+
+
+## A060 — P2: Boon Init discards earned rewards and closes live vote objects while reopening finished matches (2026-11-26)
+
+**Root cause / before evidence.** At80ce48f, trace Activate at
+addon_game_mode.lua:377 to BoonManager:Init and its stack/history/recent-candidate,
+active vote, pending reward, wave-dedup and rhythm fields. Every call resets them,
+sets finished=false, removes previously owned stat/window effects and appends
+another native vote callback. The old native timer still captures the discarded
+vote object, so its identity guard no longer resolves that earned reward. Direct
+same-object rebinding reproduces the issue; ordinary reconnect does not itself
+call Init. Seven of eight initial regressions fail; the fresh-server empty-state
+control passes in %TEMP%/enfos-boon-initialization-before-2026-11-26.log.
+This is a source/mock reproduction, not an observed player match.
+
+**Research.** Installed Dota6997/SourceRevision11278692 remains current locally.
+MCP CCustomGameEventManager:RegisterListener and the
+[generated server API](https://docs.moddota.com/lua_server/declaration)
+identify a callback registration returning an unregisterable listener ID. Keep
+native zero as a valid accepted ID, distinct from explicit false rejection.
+Reference-only Workshop2208582400 Aghanim's Pathfinders addon_game_mode.lua
+around302 binds selection/ping and reward-choice callbacks during setup; it is
+not repeated-init or failure-recovery proof. Review existing economy A055 and
+Spellbringer A059 listener ownership rather than adding another input manager.
+No external code/assets, timer library, hero ability/KV change or balance tuning.
+
+**Repair / impact.** Preserve existing match tables and fill only missing teams/
+authored keys. Retain the exact open vote object, votes, original deadline,
+queued Boss reward order, wave ledger, history, Unique/ordinary caps, candidate
+weights, finished flag and original rhythm wave/time. Supplied non-nil dependencies
+rebind; omitted references stay attached. Init republishes state only: it neither
+schedules a timer nor adds/refreshes/removes a hero modifier, changes resources,
+extends a timed window or issues a reward. Fresh modules still initialize empty.
+One accepted listener survives repeated calls; missing API/method and rejected or
+pre-acceptance-thrown registration can retry. Legacy nil-returning test adapters
+remain compatible without asserting native nil acknowledgement. Snapshot
+boon-initialization-2026-11-26-1 as boonInitializationVersion.
+
+**Verification / fixture distinction.** Eleven initialization cases check retained
+stack caps/Unique history and weights, actual timer callbacks/deadlines, queue
+order and stale-callback isolation, terminal closure, one event/one CastVote with
+append-only registrations/native ID0, dependency rebinding, missing state/API,
+false/throw registration retry, legacy adapters, pending UI/warn retention,
+rhythm clock, empty fresh module and version snapshot. A four-pilot native-modifier
+mock additionally verifies exact modifier handles, no add/refresh/remove call,
+HP77/mana44/points4 unchanged and ten seconds remaining after five seconds of the
+original fifteen-second window. Actual native health/clamp/FX remains unverified.
+
+Several older scenarios intentionally used Init to create independent fresh
+matches. Give those scenarios tests/lib/boon_fixture.lua, which clears only the
+test match fields and removes former owned modifiers through the existing refresh
+path. Keep the callback ledger for the same fake native manager. This helper is
+not runtime code or a production reset feature. Preserve existing numeric/cap/
+cleanup assertions and actual production effect calls. Leave publication rebind
+cases as real Init calls. Eight combined suites pass112 cases, plus all46 legacy
+Lua cases: %TEMP%/enfos-boon-initialization-focused-2026-11-26.log and
+%TEMP%/enfos-boon-initialization-legacy-after-2026-11-26.log. Register the new suite
+in the existing main Boon group. The first full check exposes one additional
+wave_spawn_recovery fixture inheriting the prior runtime-regression wave clock.
+Give its independent-match scenario the same explicit test-only boundary; all24
+spawn-recovery cases pass in
+%TEMP%/enfos-boon-initialization-wave-fixture-2026-11-26.log. Keep the original
+wave-start/duplicate/deadline assertions; do not reset production state to satisfy
+that fixture. Preserve the first check log as
+%TEMP%/enfos-all-code-audit-2026-11-26-boon-initialization-first-check.log.
+This supersedes the Boon same-object Init open
+item in A056/A059; the broader bootstrap audit is still open.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner6997
+Dota must verify actual listener/timer identity, supported same-object rebinding,
+retained native modifiers/stats and timed windows, vote/HUD/reconnect/end behavior,
+VConsole and cost. Start a fresh match for the listener ledger; no old untracked
+IDs are silently unregistered. Native timer-installation failure, disappearing
+native contexts, whole-addon Activate/reload, map-restart VM lifetime and
+registration accepted before an exception with no returned ID remain unproven.
+No new timer, reset API, backend, progression, asset compilation, owner engine
+control, remote Git push or Workshop/live publication. Full-project/runtime and
+pending product-decision gates remain active.
+
+
+**Final verification.** Full npm run check exits0 with zero failed checks:
+%TEMP%/enfos-all-code-audit-2026-11-26-boon-initialization.log. The invocation gate
+reports156 Node test files. Focused112, spawn-recovery24 and legacy46 cases pass,
+as do existing source/native-data/KV/localization/map/hero/Boon/setup/transaction/
+lifecycle checks, wave pressure and12 native Boss kit/toggle mocks. All seven
+protected contributor sentinels match with A019 normalization; owned diffs pass
+whitespace review. Installed Dota remains6997/11278692. Actual gameplay/native
+presentation/VConsole/performance acceptance remains PENDING.
