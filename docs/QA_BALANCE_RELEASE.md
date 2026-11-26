@@ -57,6 +57,20 @@ The existing final-wave VICTORY case must still pay pending deaths. See A046,
 Dota must verify native winner/phase/event ordering, real Gold/XP/Lumber/HUD,
 late hero spawn and cleanup; fixture timing is not native race evidence.
 
+Hostile AI lifecycle regressions in `tools/tests/hostile_ai_lifecycle.test.mjs`
+drive real Life defeat followed by captured ordinary/runner/Boss callbacks, native
+POST_GAME/disconnect with and without pause, direct native spell/item/autocast/
+arena attack, late attach/repath/register, live pause/resume, wave60 VICTORY and
+dead/null cleanup. Callbacks must returnnil without issuing new AI work after
+the result; no test claims to cancel committed native effects. All seven new
+cases pass and the45 combined controller/resource/pressure/spawn/wave/death
+cases pass after stale fixture corrections. The previously unregistered Boss
+controller/pressure/resource/spawn tests now run under the one checks command.
+See A047. Owner6997 Dota must verify native callback termination, actual AI
+orders in the Life-result transition, live pause and existing cast/channel/toggle
+behavior, queued death cleanup and dense-wave cost in a fresh match. No hero kit,
+native ability data, VFX/SFX or route rebalance; runtime acceptance stays PENDING.
+
 ## 3. Hero validator
 
 Shared Scepter type dispatch must use documented Lua `ABILITY_TYPES` constants,

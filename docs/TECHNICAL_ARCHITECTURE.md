@@ -460,6 +460,19 @@ telemetry define mandatory gameplay completion.
 
 ## 9. Boss transition
 
+Hostile controller lifecycle (A047): ordinary/runner route callbacks and native
+Boss ability/item/arena-attack callbacks reuse the authoritative match-end flag
+plus native POST_GAME/later through `StopIfFinished`. Terminal evaluation comes
+before pause so a paused ended match also returnsnil to retire the callback.
+Direct repath, late route attachment and Boss registration reject new post-result
+orders/modifiers/timers; existing dead-Boss cleanup still runs. Living units and
+tracking remain for existing death/removal paths; stopping the script does not
+mean the engine's committed attacks/channels/projectiles/toggles are cancelled.
+Live pause/resume and nonterminal wave60 VICTORY retain existing behavior.
+Snapshot `hostileAIVersion` as `hostile-ai-lifecycle-2026-11-26-1`. No kit, target
+priority, timing, movement route, balance, native item or asset changes; actual
+owner Dota callback termination and end-transition behavior remain pending.
+
 Before Boss, stop scheduling the prior wave and show the transition timer.
 Existing scheduled hostiles remain tracked and alive while the Boss spawns.
 Neither the transition nor a wave deadline removes hostiles or charges Life;

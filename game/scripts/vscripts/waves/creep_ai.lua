@@ -5,6 +5,7 @@
 --------------------------------------------------------------------------------
 
 require("lib/log")
+local Boons = require("boons/boon_manager")
 
 local CreepAI = {}
 CreepAI.__index = CreepAI
@@ -134,6 +135,7 @@ function CreepAI:RouteFromPosition(defendingTeam, laneName, startPos)
 end
 
 function CreepAI:Attach(unit, defendingTeam, laneName, onLeakCallback, customRoute)
+	if Boons:StopIfFinished() then return nil end
 	if not unit or unit:IsNull() then return nil end
 
 	local teamRoutes = CreepAI.ROUTES[defendingTeam]
@@ -188,6 +190,7 @@ function CreepAI:IsPlayerControlled(unit, defendingTeam)
 end
 
 function CreepAI:OrderMoveToWaypoint(state)
+	if Boons:StopIfFinished() then return end
 	local unit = state.unit
 	if not unit or unit:IsNull() or not unit:IsAlive() then return end
 	if self:IsPlayerControlled(unit, state.defendingTeam) then return end
@@ -209,8 +212,8 @@ end
 -- AI Think Loop
 --------------------------------------------------------------------------------
 function CreepAI:OnThink(state)
+	if Boons:StopIfFinished() then return nil end
 	if GameRules:IsGamePaused() then return THINK_INTERVAL end
-	if GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME then return nil end
 	local unit = state.unit
 	if not unit or unit:IsNull() or not unit:IsAlive() then
 		return nil -- Stop thinking

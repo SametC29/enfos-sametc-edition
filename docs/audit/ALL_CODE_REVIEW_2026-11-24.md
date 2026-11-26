@@ -35,7 +35,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and defender-count edges; actual fault/recovery performance |
-| Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
+| Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work and adds existing Boss controller/pressure/resource/spawn cases to the main check | Remaining native/API/ability/target lifetime review, invalid-handle cleanup and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; tally/input review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary and A046 post-result reward/deferred-XP boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained; A043 rechecks installed6997 without catalog/stat drift | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
@@ -3190,3 +3190,98 @@ documented normalization. Owned diffs pass whitespace review and the updated
 effect ledger parses. No required extra resource compilation for these Lua/
 state changes. Actual6997 Dota/VConsole, native phase/callback/cleanup and
 performance gates remain PENDING; the broad goal remains active.
+
+## A047 — P2: hostile controllers issue new work after the match result (2026-11-26)
+
+**Baseline / diagnosis.** At `e7c89b9`, A046 closes late payouts, but existing
+unit callbacks remain independent of the stopped wave thinker. CreepAI checks
+only native POST_GAME, after its pause return; BossFramework and NativeBosses
+have no terminal check. Actual LifeCore defeat followed by captured ordinary,
+runner and Boss callbacks therefore keeps scheduling script decisions. Direct
+native spell/item/autocast/arena-attack entry and late attachment/repath/Boss
+registration also ignore the result. Trace every order, attachment, native Boss
+delegate and cleanup caller before changing the controllers.
+
+The first seven-case source reproduction has five failures because its wave60
+live control expects an attack target while its chosen fixture position is
+outside the route corridor. Correct only that expectation to the existing
+attack-move behavior, before production edits. Confirmed baseline then has
+four defect cases failing and three controls passing:
+`%TEMP%/enfos-hostile-ai-before-confirmed-2026-11-26.log` (initial fixture log:
+`%TEMP%/enfos-hostile-ai-before-2026-11-26.log`). These drive actual Lua order
+paths and callback returns, not measured native execution after SetGameWinner.
+
+**Research / classification.** KEEP the12 native Boss kits, item behaviors,
+cast/channel handoff, target priority, counters, routes, timers and authored
+values. This is an external controller-lifetime correction, not a hero skill,
+modifier or KV rewrite; no individual ability behavior is replaced. Reuse the
+shared guideline/native-first and A014/A025/A046 Life-result contract. Current
+MCP exposes SetContextThink callback float/nil and ExecuteOrderFromTable; current
+SDK live/post/disconnect10/11/12, no-target behavior4 and order8 are used in the
+new isolated fixture. Production continues to use symbolic native constants.
+Installed6997/11278692 server.dll contains both APIs and POST_GAME (A043
+provenance), not proof of callback timing. Valve's ThinkerFunctions page returns
+403. Reference-only AGHANIM'S PATHFINDERS2208582400,
+`scripts/vscripts/addon_game_mode.lua` around1526, returnsnil on POST_GAME; its
+native-state guard alone cannot resolve the earlier Enfos Life-result interval.
+No external code, assets, translations or numerical tuning imported.
+
+**Repair.** Reuse BoonManager:StopIfFinished at the route tick, direct movement,
+route attachment, native Boss tick, Boss callback and registration boundaries.
+Its authoritative result plus native terminal state evaluates before pause,
+so ended/paused callbacks returnnil rather than stay scheduled. The existing
+Boss dead/null branch still precedes the new framework gate, preserving its
+cleanup. Late rejected attachments/registrations cannot add a phase modifier,
+route state, order or timer. Existing living hostile/Boss registrations are not
+falsely marked dead or swept; existing death/removal paths retain ownership.
+No new manager/flag, actor scan, force-kill, manual native Stop, particle or
+thinker. Already committed native attacks/channels/projectiles/toggles are not
+claimed cancelled. Preserve live pause/resume, native resource/cast/target gates
+and the nonterminal wave60 VICTORY marker. Snapshot
+`hostile-ai-lifecycle-2026-11-26-1` as `hostileAIVersion`.
+
+**Expanded checks / stale fixtures.** Initial focused run passes43/45, including
+all seven new lifecycle cases:
+`%TEMP%/enfos-hostile-ai-after-2026-11-26.log`. Two previously unregistered old
+Boss helpers fail outside the original main check: boss_pressure.lua still
+expects pre-October normal HP without the now-authored1.50 regularHP snapshot;
+the player-spawn fixture lacks the native illusion/clone/double/selected-hero/
+modifier interface required by A035. Correct the HP expectation using the
+existing normal-wave seed and supply native-boundary fixture methods; change
+neither production balance nor Boon ownership guards. Add the five existing
+Boss controller/priority/pressure/resource/pipeline JS suites and the new
+lifecycle suite to the one checks command. Existing green checks did not cover
+these dormant cases; this is additional scope, not whole-Boss certification.
+
+Final focused run passes all45:
+`%TEMP%/enfos-hostile-ai-final-focused-2026-11-26.log`. Seven additions cover
+actual Life defeat while native phase stays10, captured ordinary/runner/Boss
+callbacks, native11/12 with/without pause, direct native spell/item/autocast/
+arena attacks, late attachment/repath/registration, live pause/resume, wave60
+and dead/null cleanup. Snapshot version is asserted. Existing checks cover
+resource recovery, target priority, cast/channel route handoff, Boss pressure,
+all12 native setup/reward identities, neutral/player spawn separation, temporary
+control, wave delivery and death rewards. They mock native effects/performance.
+
+**Owner runtime / limits.** In a fresh6997 owner Dota match, verify actual Life
+result/native phase transition, no newly issued script orders, callback returnnil
+retirement, end while paused, runner navigation, Boss casts/items/autocast/arena
+attacks, live pause/resume, final-wave nonterminal behavior and queued death
+cleanup. Observe existing committed native channels/toggles/projectiles and
+their own engine cleanup separately; stopping this decision loop does not
+simulate or cancel them. Profile dense-wave callback cost and native entity
+lifetime. Invalid/reused Boss tracker entries and broader AI/skill acceptance
+remain open. No KV, hero ability, VFX/SFX, localization or UI-resource change
+requires compilation; actual presentation/runtime is still PENDING. No owner
+Dota control, remote push, Workshop upload or live promotion. Goal remains active.
+
+**Final verification.** Full expanded `npm run check` exits0 with zero failed
+checks: `%TEMP%/enfos-all-code-audit-2026-11-26-hostile-ai.log`. The new linked
+lifecycle suite and previously dormant five Boss suites run under the main
+command, alongside existing hero/Boon/terminal/wave/source/resource checks,
+wave pressure sanity and12 installed-data native Boss kit/toggle mocks. The45
+focused cases pass, owned diffs pass whitespace review and all seven contributor
+sentinels match with A019's documented normalization. Installed Dota remains
+6997/11278692. No engine control or resource compilation was performed; native
+lifetime/ordering, VConsole/presentation/performance and the broad audit remain
+open. Passing static/mock checks is not an individual56-hero or engine certificate.

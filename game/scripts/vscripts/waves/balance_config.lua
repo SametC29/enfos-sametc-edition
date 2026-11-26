@@ -2,7 +2,8 @@
 local Power = require("heroes/power_config")
 local Curve = require("waves/difficulty_curve")
 local Config = {VERSION="2026-10-04-opening-balance-6",SPAWN_DELIVERY_VERSION="wave-spawn-delivery-2026-11-24-1",
-    WAVE_RESOLUTION_VERSION="wave-resolution-2026-11-26-1",REPORT_TRACKING_VERSION="report-unit-lifetime-2026-11-26-1"}
+    WAVE_RESOLUTION_VERSION="wave-resolution-2026-11-26-1",REPORT_TRACKING_VERSION="report-unit-lifetime-2026-11-26-1",
+    HOSTILE_AI_VERSION="hostile-ai-lifecycle-2026-11-26-1"}
 local DIFFICULTY = {
     casual={hp=0.75,damage=0.80}, normal={hp=1,damage=1},
     hard={hp=1.25,damage=1.10}, nightmare={hp=1.5,damage=1.20}, hell={hp=2,damage=1.35},
@@ -20,6 +21,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         waveResolutionVersion=Config.WAVE_RESOLUTION_VERSION,
         reportTrackingVersion=Config.REPORT_TRACKING_VERSION,
         waveRewardVersion=require("waves/rewards").VERSION,
+        hostileAIVersion=Config.HOSTILE_AI_VERSION,
         fullSupportThrough=10,boonEvery=5,hostileCapEnabled=false,heroEvolutionVersion="hero-evolution-1",
         soloPreparation=20,normalPreparation=15,soloBatchInterval=5,bossHP=1.20,bossDamage=1.15}
 end

@@ -466,7 +466,11 @@ check('overlapping Boss Boon vote and UI session regressions', () => {
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('match summary, mandatory wave resolution and terminal-event regressions', () => {
-  const result = spawnSync(process.execPath, ['--test', 'tools/tests/match_report.test.mjs', 'tools/tests/match_balance_report.test.mjs', 'tools/tests/wave_control.test.mjs', 'tools/tests/wave_death_rewards.test.mjs', 'tools/tests/wave_spawn_recovery.test.mjs'], {encoding: 'utf8'});
+  const result = spawnSync(process.execPath, ['--test', 'tools/tests/match_report.test.mjs', 'tools/tests/match_balance_report.test.mjs', 'tools/tests/wave_control.test.mjs', 'tools/tests/wave_death_rewards.test.mjs', 'tools/tests/wave_spawn_recovery.test.mjs', 'tools/tests/hostile_ai_lifecycle.test.mjs'], {encoding: 'utf8'});
+  if (result.status !== 0) throw new Error(result.stderr || result.stdout);
+});
+check('native Boss controller, pressure, resource and spawn-boundary regressions', () => {
+  const result = spawnSync(process.execPath, ['--test', 'tools/tests/boss_combat_navigation.test.mjs', 'tools/tests/boss_target_priority.test.mjs', 'tools/tests/boss_pressure.test.mjs', 'tools/tests/boss_resource_gate.test.mjs', 'tools/tests/native_boss_pipeline.test.mjs'], {encoding: 'utf8'});
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('native hero selection acknowledgement and setup lifetime', () => {

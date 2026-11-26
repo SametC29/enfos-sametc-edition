@@ -2,6 +2,7 @@
 -- Data sources are the currently mounted Valve hero KV and bot loadouts.
 
 require("lib/log")
+local Boons = require("boons/boon_manager")
 
 local NativeBosses = {}
 NativeBosses.__index = NativeBosses
@@ -416,6 +417,7 @@ local function tryItem(unit, state, slot)
 end
 
 function NativeBosses:Think(unit, state)
+	if Boons:StopIfFinished() then return nil end
 	if not unit or unit:IsNull() or not unit:IsAlive() then return nil end
 	if GameRules and GameRules.IsGamePaused and GameRules:IsGamePaused() then return THINK_INTERVAL end
 	if unit:IsStunned() or unit:IsChanneling()

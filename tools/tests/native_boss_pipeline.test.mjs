@@ -51,8 +51,14 @@ test('player spawn lifecycle ignores neutral Boss heroes',()=>{
  function hero:IsNull() return false end
  function hero:IsCourier() return false end
  function hero:IsRealHero() return true end
+ function hero:IsIllusion() return false end
+ function hero:IsClone() return false end
+ function hero:IsTempestDouble() return false end
+ function hero:FindModifierByName() return nil end
  function hero:GetTeamNumber() return self.team end
  function hero:GetPlayerID() return self.id end
+ PlayerResource={IsValidPlayerID=function(_,id) return id==0 or id==1 end,
+  GetSelectedHeroEntity=function() return hero end}
  function EntIndexToHScript() return hero end
  local mode=setmetatable({playerHeroes={},initializedHeroAbilityPoints={}},{__index=EnfosSametC})
  mode:OnNPCSpawned({entindex=1});assert(calls==0)

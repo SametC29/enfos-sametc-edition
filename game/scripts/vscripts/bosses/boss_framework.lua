@@ -11,6 +11,7 @@ require("lib/log")
 local WaveDefinitions = require("waves/wave_definitions")
 local NativeHeroBosses = require("bosses/native_hero_bosses")
 local BossModifier = require("bosses/boss_modifier")
+local Boons = require("boons/boon_manager")
 local BossFramework = {}
 BossFramework.__index = BossFramework
 
@@ -45,6 +46,7 @@ end
 -- Register Boss Entity
 --------------------------------------------------------------------------------
 function BossFramework:RegisterBoss(unit, bossName, waveNumber, playerCount, defendingTeam)
+	if Boons:StopIfFinished() then return false end
 	if not unit or unit:IsNull() then return end
 	if not unit.nativeBossHero or type(unit.bossAbilityNames) ~= "table" then
 		Log:Error("boss_framework", "Refusing to register legacy custom Boss %s without a prepared native hero kit", tostring(bossName))
@@ -84,6 +86,7 @@ function BossFramework:OnBossThink(unit)
 		return nil
 	end
 
+	if Boons:StopIfFinished() then return nil end
 	if GameRules and GameRules.IsGamePaused and GameRules:IsGamePaused() then
 		return 0.5
 	end

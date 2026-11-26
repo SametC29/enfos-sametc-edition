@@ -19,7 +19,7 @@ for _,difficulty in ipairs({'casual','normal','hard','nightmare','hell'}) do
    assert(math.abs(boss.hp-10000*hp*bh*1.20)<1.01 and boss.current==boss.hp)
    assert(math.abs(boss.lo-1000*damage*bd*1.15)<1.01 and boss.hi==boss.lo)
    local normal=unit(false);B.Apply(normal,cfg,wave)
-   assert(normal.hp==math.floor(10000*hp) and normal.lo==math.floor(1000*damage),'normal wave tuning must stay unchanged')
+   assert(normal.hp==math.floor(10000*(hp*(cfg.regularHP or 1))) and normal.lo==math.floor(1000*damage),'Boss-only tuning must preserve the authored normal-wave HP seed and damage')
    cfg.bossHP=nil;cfg.bossDamage=nil
    local legacy=unit(true);B.Apply(legacy,cfg,wave)
    assert(math.abs(legacy.hp-10000*hp*bh)<1.01 and math.abs(legacy.lo-1000*damage*bd)<1.01,'legacy snapshots must retain original tuning')
