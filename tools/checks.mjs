@@ -452,6 +452,8 @@ check('authoritative passive and economy HUD lifecycle regressions',()=>{
 check('scoreboard stats regressions',()=>{
  const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','tests/scoreboard_regressions.lua'],{encoding:'utf8'});
  if(r.status!==0||r.stderr||!r.stdout.includes('Scoreboard regression tests passed'))throw Error(r.stderr||r.stdout);
+ const lifecycle=spawnSync(process.execPath,['--test','tools/tests/scoreboard_lifecycle.test.mjs'],{encoding:'utf8'});
+ if(lifecycle.status!==0)throw Error(lifecycle.stderr||lifecycle.stdout);
 });
 check('Boon HUD deadline, identity and authoritative card metadata', () => {
  const result=spawnSync(process.execPath,['--test','tools/tests/boon_hud.test.mjs'],{encoding:'utf8'});

@@ -10,6 +10,7 @@
 --------------------------------------------------------------------------------
 
 require("lib/log")
+local Boons = require("boons/boon_manager")
 
 if ScoreboardManager == nil then
 	ScoreboardManager = {}
@@ -17,11 +18,13 @@ if ScoreboardManager == nil then
 end
 
 ScoreboardManager.SYNC_INTERVAL = 0.5
+ScoreboardManager.VERSION = "scoreboard-lifecycle-2026-11-26-1"
 
 function ScoreboardManager:Init()
 	if self.initialized then return end
 	self.initialized = true
 	self.stats = {}
+	self.publicationFailures = {}
 	self.lastHurtSync = 0
 
 	local maxPlayers = (DOTA_MAX_TEAM_PLAYERS or 24) - 1
@@ -75,6 +78,7 @@ function ScoreboardManager:ResolvePlayerID(entity, depth)
 end
 
 function ScoreboardManager:OnEntityHurt(event)
+	if Boons:StopIfFinished() then return end
 	if not event or not event.entindex_attacker or not event.entindex_killed then return end
 
 	local attacker = EntIndexToHScript(event.entindex_attacker)
@@ -96,6 +100,7 @@ function ScoreboardManager:OnEntityHurt(event)
 end
 
 function ScoreboardManager:OnEntityKilled(event)
+	if Boons:StopIfFinished() then return end
 	if not event or not event.entindex_attacker or not event.entindex_killed then return end
 
 	local killer = EntIndexToHScript(event.entindex_attacker)
@@ -117,6 +122,9 @@ function ScoreboardManager:OnEntityKilled(event)
 end
 
 function ScoreboardManager:GoldFilter(event)
+    -- This is an observer: an ended match freezes the counter, never the
+    -- native Gold event or its sale/refund/purchase values.
+    if Boons:StopIfFinished() then return true end
     local id=tonumber(event.player_id_const)
     local amount=tonumber(event.gold) or 0
     local reason=event.reason_const
@@ -127,12 +135,14 @@ function ScoreboardManager:GoldFilter(event)
 end
 
 function ScoreboardManager:OnThink()
-	self:SyncAll()
+	local ending = Boons:StopIfFinished()
+	local synced = self:SyncAll()
+	if ending and synced then return nil end
 	return self.SYNC_INTERVAL
 end
 
 function ScoreboardManager:SyncPlayer(playerId)
-	if not CustomNetTables or playerId < 0 or not self.stats[playerId] then return end
+	if not CustomNetTables or not CustomNetTables.SetTableValue or playerId < 0 or not self.stats[playerId] then return false end
 
 	local data = self.stats[playerId]
 	local hero = PlayerResource and PlayerResource:GetSelectedHeroEntity(playerId) or nil
@@ -141,24 +151,35 @@ function ScoreboardManager:SyncPlayer(playerId)
     local lumber= economy.playerLumber and economy:GetLumber(playerId) or 0
 	local goldEarned = data.goldEarned or 0
 
-	CustomNetTables:SetTableValue("player_stats", tostring(playerId), {
+	local ok, result = pcall(CustomNetTables.SetTableValue, CustomNetTables, "player_stats", tostring(playerId), {
 		damage_dealt = math.floor(data.damageDealt or 0),
 		kills = math.floor(data.kills or 0),
 		gold_earned = math.floor(goldEarned),
 		level = level,
 		lumber = math.floor(lumber)
 	})
+	if ok and result ~= false then
+		self.publicationFailures[playerId] = nil
+		return true
+	end
+	if not self.publicationFailures[playerId] then
+		Log:Warn("scoreboard", "Stats publication pending: player=%d error=%s", playerId, tostring(result))
+	end
+	self.publicationFailures[playerId] = true
+	return false
 end
 
 function ScoreboardManager:SyncAll()
-	if not CustomNetTables then return end
+	if not CustomNetTables then return false end
 
+	local synced = true
 	local maxPlayers = (DOTA_MAX_TEAM_PLAYERS or 24) - 1
 	for id = 0, maxPlayers do
 		if PlayerResource and PlayerResource:IsValidPlayerID(id) then
-			self:SyncPlayer(id)
+			if not self:SyncPlayer(id) then synced = false end
 		end
 	end
+	return synced
 end
 
 function ScoreboardManager:GetDamageDealt(playerId)

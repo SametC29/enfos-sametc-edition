@@ -46,7 +46,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
-| Match report, scoreboard and offline metrics | A006 pending-death finalization repaired; A044 reconciles deleted/reused unit slots and per-team delivery in optional reporting | Remaining partial/end-state, scoreboard and statistical interpretation boundaries; actual native lifetime and memory/performance |
+| Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery and A051 scoreboard post-result counters/final publication repaired | Remaining report/scoreboard participant and statistical interpretation boundaries; actual native ordering/lifetime and memory/performance |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired | Remaining tools, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
 
@@ -3565,3 +3565,92 @@ match with A019's documented normalization; owned diffs pass whitespace review.
 Installed Dota remains6997/11278692. No resource compilation, engine control,
 remote Git push or live publication. Native acknowledgement/partial-effects,
 delivery/clock/presentation/performance and broad project gates remain PENDING.
+
+## A051 — P2: scoreboard keeps awarding counters after the result and loses final delivery (2026-11-26)
+
+**Baseline / diagnosis.** At `f9433b9`, LifeCore/A046 close match rewards, but
+independent scoreboard hurt/death/Gold observers continue changing match counters.
+OnThink never retires. A thrown player_stats publication can interrupt Init or
+the death listener and stop periodic/final UI delivery; explicit false is ignored.
+Trace native listener/filter installation, all stat writers/readers, Life result,
+reward/report gates, SyncPlayer/SyncAll, scoreboard and quick-HUD consumers first.
+No production gameplay consumer uses GetDamageDealt/GetKills; this is an observer
+and UI consistency correction, not a new reward or hero-stat mechanic.
+
+**Before evidence.** Seven new cases initially all fail because the live control
+also asserts the not-yet-added version field. Remove that metadata assertion
+before production edits and rerun: six defect cases fail, one live pause/wave60
+control passes:
+`%TEMP%/enfos-scoreboard-lifecycle-before-confirmed-2026-11-26.log` (initial:
+`%TEMP%/enfos-scoreboard-lifecycle-before-2026-11-26.log`). Actual LifeCore defeat
+is followed by registered hurt/death events and the real Gold filter while native
+phase deliberately remains10; counters still grow. These are Lua source-boundary
+reproductions, not observed native event timing after SetGameWinner.
+
+**Native/reference evidence.** Current MCP and primary
+[generated server API](https://docs.moddota.com/lua_server/declaration) define
+SetModifyGoldFilter's true/false contract and boolean SetTableValue. Preserve
+true and leave the native Gold event untouched; a statistics freeze must not
+cancel native income, sale/refund or purchase. Installed6997/11278692 server.dll
+contains both symbols (A043 provenance); Valve's filter page is inaccessible.
+Reuse A047's reference-only AGHANIM'S PATHFINDERS2208582400,
+`scripts/vscripts/addon_game_mode.lua` around1526, for the native POST_GAME
+termination pattern, not proof of native ordering or Enfos final delivery.
+No external code/assets imported and no ordinary Dota item behavior forked.
+
+**Repair.** All three observers reuse BoonManager:StopIfFinished. Ended hurt/
+death events return before native entity lookup or victim tagging; ended Gold
+events still returntrue with all fields unchanged. Preserve previously credited
+counters, live pause and the nonterminal wave60 VICTORY marker. SyncPlayer catches
+thrown/explicit-false publication; warning flags are bounded by the existing24
+stat rows and reset per successful row. SyncAll reports aggregate delivery. The
+existing0.5second callback retries publication, then returnsnil after a successful
+post-result valid-player pass. No new timer, cached history, actor scan, payload
+shape or balance mutation. Counter values remain frozen during retry. Native
+level/Lumber remain reads from their existing sources; the client still has its
+existing native fallbacks, so this does not certify every field as frozen.
+Snapshot `scoreboard-lifecycle-2026-11-26-1` as `scoreboardVersion` and run the
+new suite in the main scoreboard group.
+
+**Focused verification.** First combined run passes26/28; two warning-count
+assertions also count the real Life leak warning. Narrow only the fixture counter
+to scoreboard's log scope, preserving production logging/failure detection:
+`%TEMP%/enfos-scoreboard-lifecycle-after-2026-11-26.log`. All28 then pass:
+`%TEMP%/enfos-scoreboard-lifecycle-final-focused-2026-11-26.log`. Seven new cases
+cover actual Life end before phase advance, native11/12 and pause, zero ended
+entity queries/tags, untouched native Gold payload/result/balance, live pause/
+wave60, initial thrown/false transport, kill progress despite outage, warning
+deduplication, missing/partial/final delivery, latest row recovery and callback
+retirement. Restore the snapshot assertion after implementing the version.
+Existing Gold reason/provenance, economy, death reward and reconnect controls
+pass. Mocks do not establish actual native Gold/damage ordering or performance.
+
+**Independent inventory/source coverage.** Read the universal/personal native
+shop, active stash/backpack SwapItems loops, main thinker, legacy inventory
+transfer helper and their callers. lib/inventory_transfer.lua is required at
+startup but its Move/Range methods are only exercised by legacy courier tests;
+they do not drive the current same-hero auto-transfer path. Existing native shop
+tests cover helper shape/elevation/trigger reuse, not real purchase/recipe/
+cooldown behavior. Do not claim active inventory acceptance from those legacy
+tests or delete the helper as a gratuitous rewrite. Current inventory/selected
+hero/transport source and engine review remain open; no proven item-loss fix is
+bundled into this scoreboard unit.
+
+**Owner runtime / remaining scope.** Verify owner6997 native hurt/death/Gold
+ordering at Life defeat and POST_GAME, preserved earned counters, normal native
+balance/refunds, scoreboard/quick-HUD replication, last sync, reconnect/participant
+changes and persistent-outage/dense-event cost. Native level/Lumber/client
+fallback presentation remains a separate acceptance gate. No UI/locale/KV/
+VFX/SFX/precache resources changed or require compilation. No owner Dota control,
+remote Git push, Workshop upload or live promotion; full goal remains active.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-scoreboard-lifecycle.log`. All28 focused
+cases pass; the main command includes the existing standalone scoreboard suite
+and new lifecycle suite, prior hero/Boon/terminal/economy/resource gates, wave
+pressure sanity and12 installed-data native Boss kit/toggle mocks. All seven
+contributor sentinels match with A019's documented normalization, and owned diffs
+pass whitespace review. Installed Dota remains6997/11278692. Use a fresh match
+for the initialized failure flags/callbacks; no engine control, resource build,
+remote push or live publication. Actual event/filter/delivery/lifetime, VConsole,
+presentation/performance and broad acceptance remain PENDING.

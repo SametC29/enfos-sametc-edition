@@ -665,6 +665,21 @@ whole-batch/manual-capture fallback is retained. No gameplay completion or rewar
 depends on report success. Wire schema stays2; snapshot `reportTrackingVersion`
 identifies the correction. Native deletion/order/performance acceptance is pending.
 
+Scoreboard lifecycle (A051): damage, kills and earned-Gold observers reuse the
+authoritative match-end/native POST_GAME gate. Ended events do not resolve/tag
+entities or alter counters. The Gold filter always returns true and leaves its
+native event unchanged; it observes rather than authorizes Gold/refund/purchase
+operations. Live pause and the wave60 scheduling marker do not freeze counters.
+The existing0.5second sync catches thrown/explicit-false row delivery and retries
+through the same callback, warning once per failed slot until recovery. After
+the match result, a successful final valid-player pass retires that callback.
+Counters remain frozen during retry; level/Lumber continue to be read from their
+existing authoritative sources, without a new client display override or a
+claim that every native/client field is frozen. No new timer, payload schema,
+historical snapshot queue or player scan beyond the existing24slot pass.
+Snapshot `scoreboardVersion` as `scoreboard-lifecycle-2026-11-26-1`; native event/
+filter/delivery ordering and performance remain owner Dota pending.
+
 ## 14. Dota patch compatibility
 
 Because normal shop is intentionally vanilla:

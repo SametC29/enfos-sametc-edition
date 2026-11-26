@@ -278,6 +278,17 @@ asset or UI resource compilation; runtime/VConsole acceptance remains PENDING.
 
 ## 6. Combat benchmarks
 
+Scoreboard lifecycle regressions in `tools/tests/scoreboard_lifecycle.test.mjs`
+drive actual Life defeat before native phase changes, native11/12, late hurt/
+death/Gold events, untouched native Gold filter payload/result, live pause and
+wave60 VICTORY, initial/partial/false/thrown/missing UI publication, deduplicated
+row warnings and final retry/retirement. All28 focused counter/economy/death/
+reconnect cases pass after A051. Verify real6997 native filter/event ordering,
+actual final scoreboard and quick HUD, participant/reconnect changes and outage
+cost in owner Dota. Counter freeze does not certify native level/Lumber/client
+fallback rendering or authorize blocking normal Dota Gold events. No UI or
+resource change; engine acceptance remains PENDING.
+
 Spellbringer terminal regression: `tools/tests/spellbringer_lifecycle.test.mjs`
 must cover all8 new-cast entry paths, the registered client callback and thinker
 after actual LifeCore elimination while native phase remains live. No new mana
