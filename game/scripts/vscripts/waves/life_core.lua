@@ -114,7 +114,7 @@ function LifeCore:ProcessLeak(unit, team)
 
 	-- Notify wave manager to unregister this hostile
 	if self.waveManager and self.waveManager.OnCreepRemoved then
-		self.waveManager:OnCreepRemoved(unit, team)
+		self.waveManager:OnCreepRemoved(unit, team, "leaked")
 	end
 
 	-- Immediately remove leaking unit from the world

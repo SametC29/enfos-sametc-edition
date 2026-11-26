@@ -84,7 +84,7 @@ function S.SpawnMinions(caster)
     local owner=caster:GetPlayerOwnerID()
     if owner and owner>=0 then child:SetControllableByPlayer(owner,true) end
    else
-    if manager.activeCreeps and manager.activeCreeps[team] then manager.activeCreeps[team][child:entindex()]=child end
+    if manager.activeCreeps and manager.activeCreeps[team] then manager:RegisterActiveCreep(child,team,false) end
     local AI=require("waves/creep_ai")
     AI:Attach(child,team,"center",function(u) u:ForceKill(false) end,AI:RouteFromPosition(team,"center",child:GetAbsOrigin()))
    end

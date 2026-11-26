@@ -39,6 +39,18 @@ and do not silently grant an exception or replace the Boon. Other missing Boon
 effects and Quickening work proceed independently. See
 [effect coverage](audit/BOON_EFFECT_COVERAGE_2026-11-25.json).
 
+### Pending owner choice — Recovery trigger (2026-11-26)
+
+Recovery still promises15% maximum HP/Mana per stack after clearing a wave, but
+has no restoration consumer. Scheduled waves can overlap, so the global
+`OnWaveCleared` transition does not represent every team-wave finishing. The
+owner has been asked whether restoration occurs when the owning team finishes
+its own wave or only when both teams finish that wave. No answer yet: do not
+choose the trigger or grant speculative healing. A042 adds mandatory per-team
+resolution bookkeeping independently of optional reporting, supporting either
+choice. It does not complete Recovery; its restoration and owner engine gates
+remain open. Continue unrelated approved audit/repair work while awaiting input.
+
 ## 2026-11-23 owner extends roster48 to56 and defers playtests
 
 Owner confirms the48-hero version has not been tested and explicitly requests

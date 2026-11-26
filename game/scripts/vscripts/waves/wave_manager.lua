@@ -56,6 +56,8 @@ function WaveManager:Init()
 		[DOTA_TEAM_BADGUYS or 3] = {},
 	}
 	self.pendingBatches = {}
+	self.waveProgress = { [2] = {}, [3] = {} }
+	self.creepWaveRows = { [2] = {}, [3] = {} }
 	self.spawnBlocked = false
 	self.spawnFailureWait = 0
 	self.spawnPlans = {}
@@ -140,6 +142,7 @@ function WaveManager:OnThink()
 	if GameRules:State_Get() < DOTA_GAMERULES_STATE_GAME_IN_PROGRESS then
 		return WaveManager.THINK_INTERVAL
 	end
+	self:ResolveCompletedWaves()
 
 	-- Auto-start once the match begins.
 	if self.state == WaveManager.STATE_IDLE then
@@ -296,6 +299,15 @@ function WaveManager:StartWave(waveNumber)
 		Log:Error("wave_manager", "Missing wave definition for Wave %d!", waveNumber)
 		return
 	end
+	for _, team in ipairs({2, 3}) do
+		if not self.waveProgress[team][waveNumber] then
+			local planned = 0
+			for _, entry in ipairs(self.spawnPlans[team]) do planned = planned + entry.count end
+			self.waveProgress[team][waveNumber] = {team = team, wave = waveNumber,
+				planned = planned, delivered = 0, spawned = 0, active = 0,
+				killed = 0, leaked = 0, removed = 0, finished = false, resolved = false}
+		end
+	end
 
 	self.state = WaveManager.STATE_SPAWNING
 	self.pendingBatches = {}
@@ -331,6 +343,76 @@ function WaveManager:StartWave(waveNumber)
 	self:SyncNetTable()
 end
 
+-- The existing hostile registry is authoritative. The parallel index stores
+-- only a row reference so null handles can be pruned without dereferencing them.
+function WaveManager:RegisterActiveCreep(unit, team, scheduled)
+	local active = self.activeCreeps[team]
+	if not active or not unit or unit:IsNull() then return false end
+	local index = unit:entindex()
+	if active[index] == unit then return false end
+	-- An entity index may be reused after an old handle is invalidated.
+	self:UnregisterCreepIndex(team, index, "removed")
+	active[index] = unit
+	local row = self.waveProgress[team][unit.waveNumber]
+	if row then
+		self.creepWaveRows[team][index] = row
+		row.active, row.spawned = row.active + 1, row.spawned + 1
+		if scheduled then
+			row.delivered = row.delivered + 1
+			row.finished = row.delivered >= row.planned
+		end
+	end
+	return true
+end
+
+function WaveManager:UnregisterCreepIndex(team, index, outcome)
+	local active = self.activeCreeps[team]
+	local rows = self.creepWaveRows[team]
+	local row = rows and rows[index]
+	if not active or (not active[index] and not row) then return false end
+	active[index] = nil
+	if rows then rows[index] = nil end
+	if row then
+		row.active = row.active - 1
+		local result = outcome == "killed" and "killed" or outcome == "leaked" and "leaked" or "removed"
+		row[result] = row[result] + 1
+	end
+	return true
+end
+
+function WaveManager:MarkWaveSpawningFinished(wave)
+	for _, team in ipairs({2, 3}) do
+		local row = self.waveProgress[team][wave]
+		if row then row.finished = row.delivered >= row.planned end
+	end
+end
+
+-- Poll only the authored team-wave rows in the existing half-second thinker.
+-- A valid dead registration still awaits its reward/death callback; it is not
+-- equivalent to a HUD count of zero. No actor scan or timer is added here.
+function WaveManager:ResolveCompletedWaves()
+	if LifeCore.isGameOver or GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME or GameRules:IsGamePaused() then return end
+	for _, team in ipairs({2, 3}) do
+		for wave = 1, math.min(self.currentWave, WaveDefinitions:GetTotalWaves()) do
+			local row = self.waveProgress[team][wave]
+			if row and row.planned > 0 and row.finished and row.active == 0 and not row.resolved then
+				row.resolved, row.resolvedAt = true, GameRules:GetGameTime()
+				local ok, err = pcall(self.OnTeamWaveResolved, self, row)
+				if not ok then
+					row.notificationFailed = true
+					Log:Error("wave_resolution", "Resolution observer failed: team=%d wave=%d error=%s", team, wave, tostring(err))
+				end
+			end
+		end
+	end
+end
+
+function WaveManager:OnTeamWaveResolved(row)
+	Log:Info("wave_resolution", "ENFOS_METRIC schema=1 event=team_wave_resolved team=%d wave=%d planned=%d delivered=%d spawned=%d killed=%d leaked=%d removed=%d version=%s",
+		row.team, row.wave, row.planned, row.delivered, row.spawned, row.killed, row.leaked, row.removed,
+		self:EnsureMatchConfig().waveResolutionVersion or "unsnapshotted")
+end
+
 --------------------------------------------------------------------------------
 -- Spawn Batch (all scheduled units spawn regardless of active population)
 -- Reference: docs/GAME_DESIGN_MASTER.md § 5
@@ -339,6 +421,7 @@ function WaveManager:SpawnNextBatch()
 	if self.bossResourcePlan and not self.bossResources:IsPlanReady(self.bossResourcePlan) then return end
 	if #self.pendingBatches == 0 then
 		self.state = WaveManager.STATE_ACTIVE
+		self:MarkWaveSpawningFinished(self.currentWave)
 		require("stats/match_report"):SpawningFinished(self.currentWave)
 		self:SyncNetTable()
 		return
@@ -416,6 +499,7 @@ function WaveManager:SpawnNextBatch()
 
 	if #self.pendingBatches == 0 then
 		self.state = WaveManager.STATE_ACTIVE
+		self:MarkWaveSpawningFinished(self.currentWave)
 		require("stats/match_report"):SpawningFinished(self.currentWave)
 	end
 
@@ -479,7 +563,7 @@ function WaveManager:SpawnCreepEntity(unitName, defendingTeam, lane, isBoss, act
 		return nil, "boss_register"
 	end
 	-- Register active creep
-	self.activeCreeps[defendingTeam][creep:entindex()] = creep
+	self:RegisterActiveCreep(creep, defendingTeam, true)
 	require("stats/match_report"):Spawned(creep)
 
 	-- Attach AI navigation and leak callback
@@ -494,14 +578,14 @@ end
 -- Creep Removed / Killed Handling
 --------------------------------------------------------------------------------
 function WaveManager:OnCreepRemoved(unit, team, outcome)
-	if not unit or unit:IsNull() then return end
-	require("stats/match_report"):UnitRemoved(unit, outcome)
+	if not unit or unit:IsNull() then return false end
 	local entIndex = unit:entindex()
-	if self.activeCreeps[team] then
-		self.activeCreeps[team][entIndex] = nil
-	end
+	if not self.activeCreeps[team] or self.activeCreeps[team][entIndex] ~= unit then return false end
+	self:UnregisterCreepIndex(team, entIndex, outcome)
+	require("stats/match_report"):UnitRemoved(unit, outcome)
 	self:SyncNetTable()
 	self:FinalizeClearedReport()
+	return true
 end
 
 function WaveManager:OnEntityKilled(event)
@@ -512,7 +596,7 @@ function WaveManager:OnEntityKilled(event)
 	local defendingTeam = killedUnit.defendingTeam
 
 	if defendingTeam and self.activeCreeps[defendingTeam] then
-		if self.activeCreeps[defendingTeam][killedUnit:entindex()] then
+		if self.activeCreeps[defendingTeam][killedUnit:entindex()] == killedUnit then
 			Rewards:OnKill(killedUnit, killerUnit)
 			if killedUnit.isBoss and not killedUnit.enfosLeaked then
 				if EconomyManager then
@@ -570,7 +654,7 @@ function WaveManager:GetActiveCreepCount(team)
 	if teamCreeps then
 		for entIndex, creep in pairs(teamCreeps) do
 			if not creep or creep:IsNull() then
-				teamCreeps[entIndex] = nil
+				self:UnregisterCreepIndex(team, entIndex, "removed")
 			elseif creep:IsAlive() then
 				count = count + 1
 			end

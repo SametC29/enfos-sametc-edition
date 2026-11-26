@@ -197,7 +197,9 @@ local audit=S.Audit({activeCreeps={[2]={audited(49,true,true),audited(49,false,f
 assert(audit[2].alive==4 and audit[2].special==3)
 assert(audit[2].invisibleExpected==2 and audit[2].invisibleActual==1 and audit[2].missing==2,'Audit must report actual missing engine state')
 local spawned={}
-package.loaded["waves/wave_manager"]={activeCreeps={[2]={}}}
+package.loaded["waves/wave_manager"]={activeCreeps={[2]={}},RegisterActiveCreep=function(self,u,team,scheduled)
+ assert(team==2 and scheduled==false);self.activeCreeps[team][u:entindex()]=u
+end}
 local routes=0
 package.loaded["waves/creep_ai"]={Attach=function(_,u,team,lane,leak)
  assert(team==2 and lane=="center");routes=routes+1;leak(u)

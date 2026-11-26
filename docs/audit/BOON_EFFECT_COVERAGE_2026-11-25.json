@@ -133,9 +133,16 @@
       "id": "recovery",
       "category": "defensive",
       "before": "DEFINED_ONLY",
-      "current": "DEFINED_ONLY",
+      "current": "DEFINED_ONLY_PENDING_CLEAR_TRIGGER_DECISION",
       "consumers": [],
-      "engine": "PENDING"
+      "engine": "PENDING",
+      "prerequisite": {
+        "audit": "A042",
+        "version": "wave-resolution-2026-11-26-1",
+        "status": "SOURCE_AND_MOCK_PASS",
+        "engine": "PENDING",
+        "note": "Mandatory team-wave resolution exists; restoration remains absent pending owner trigger choice."
+      }
     },
     {
       "id": "second_wind",

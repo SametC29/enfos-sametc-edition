@@ -25,6 +25,16 @@ Assert:
 - all referenced active creep/Boss IDs valid; no retired Elite IDs or scheduler hooks remain,
 - threat budget sane,
 - no impossible spawn.
+
+Mandatory resolution regressions in `tools/tests/wave_spawn_recovery.test.mjs`
+use the actual scheduler/registration/removal paths across batch gaps, child
+spawns, overlapping old/new waves, opposing blocked Boss creation, pending death
+rewards, leaks and invalid handles. An all60-wave thinker test checks delivery
+before each authored deadline without using an early clear. Test disabled
+reporting, duplicate/stale removals, callback failure, reset, pause and terminal
+guards. This does not implement Recovery or certify C++ death/expiry ordering.
+Owner Dota must verify the new `team_wave_resolved` logs, actual child expiry,
+queued death callbacks and dense-wave cost in a fresh match; see A042.
 - creation/setup failure retains undelivered batch work, pauses its combat
   deadline, resumes without duplicate units and never reports a false delivery;
   cover both teams, partial batches, pause/post-game and match reinitialization.

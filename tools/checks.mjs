@@ -465,7 +465,7 @@ check('overlapping Boss Boon vote and UI session regressions', () => {
  const result=spawnSync(process.execPath,['--test','tools/tests/boon_vote.test.mjs','tools/tests/boon_economy.test.mjs','tools/tests/bonus_lumber.test.mjs','tools/tests/boon_spellbringer.test.mjs','tools/tests/boon_lifecycle.test.mjs','tools/tests/spellbringer_lifecycle.test.mjs','tools/tests/spellbringer_boss_auras.test.mjs','tools/tests/spellbringer_summon_cleanup.test.mjs','tools/tests/spellbringer_spawn_failure.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
-check('match summary and terminal-event regressions', () => {
+check('match summary, mandatory wave resolution and terminal-event regressions', () => {
   const result = spawnSync(process.execPath, ['--test', 'tools/tests/match_report.test.mjs', 'tools/tests/match_balance_report.test.mjs', 'tools/tests/wave_control.test.mjs', 'tools/tests/wave_death_rewards.test.mjs', 'tools/tests/wave_spawn_recovery.test.mjs'], {encoding: 'utf8'});
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });

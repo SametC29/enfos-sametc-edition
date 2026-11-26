@@ -17,6 +17,9 @@ CustomNetTables.SetTableValue=function(_,tableName,key,value)
  if tableName=='wave_info' and key=='status' then status=value end
 end
 GameRules.GetGameTime=function() return 100 end
+local shakes,winner=0,nil
+function ScreenShake() shakes=shakes+1 end
+GameRules.SetGameWinner=function(_,team) winner=team end
 local vec=getmetatable(Vector(0,0,0))
 vec.__add=function(a,b) return Vector(a.x+b.x,a.y+b.y,a.z+b.z) end
 function RandomFloat() return 0 end
@@ -50,6 +53,7 @@ function CreateUnitByName(name,position)
  function unit:SetAcquisitionRange() end
  function unit:SetRespawnsDisabled(value) self.respawnsDisabled=value end
  function unit:SetContextThink() end
+ function unit:AddNewModifier(_,_,name,kv) assert(name=='modifier_kill');self.timedLife=kv.duration end
  function unit:GetTeamNumber() return 4 end
  function unit:ForceKill() self.dead=true end
  created[#created+1]=unit
@@ -226,4 +230,156 @@ for _,players in ipairs({1,5}) do
  end
 end
 assert(cases==120)
+`));
+
+test('a fully delivered team can resolve while an opposing Boss spawn remains blocked', () => run(`
+local events={};W.OnTeamWaveResolved=function(_,row) events[#events+1]=row end
+W.GetActivePlayerCount=function() return 1 end
+Boss.PrepareBoss=function() return true end;Boss.RegisterBoss=function() return true end
+W:StartWave(5);failedCalls[calls+2]=true;W:SpawnNextBatch()
+assert(W.spawnBlocked and #created==1)
+local first=created[1];local row=W.waveProgress[2][5]
+assert(row.delivered==1 and row.finished,'one team delivery must not depend on the other native creation')
+W:OnCreepRemoved(first,2,'killed');failCreate=true;W:OnThink()
+assert(#events==1 and events[1]==row and W.spawnBlocked)
+assert(not W.waveProgress[3][5].finished and not W.waveProgress[3][5].resolved)
+failCreate=false;W:OnThink();W:OnCreepRemoved(created[2],3,'killed');W:OnThink()
+assert(#events==2 and events[2].team==3 and events[2].wave==5)
+`));
+
+test('scheduled thinker delivers every authored wave before its deadline without requiring an early clear', () => run(`
+for number=1,60 do
+ W.GetActivePlayerCount=function() return 1 end
+ W:Init();W:StartWave(number)
+ local delivered=0;local expected=0
+ for _,team in ipairs({2,3}) do for _,entry in ipairs(W.spawnPlans[team]) do expected=expected+entry.count end end
+ W.SpawnCreepEntity=function() delivered=delivered+1;return {} end
+ local ticks=0
+ while #W.pendingBatches>0 and W.currentWave==number and ticks<100 do W:OnThink();ticks=ticks+1 end
+ assert(delivered==expected and #W.pendingBatches==0,'timer/batch quantization skipped authored wave '..number)
+end
+`));
+
+test('mandatory resolution waits for all delivered batches and emits each nonempty team-wave once', () => run(`
+assert(type(W.RegisterActiveCreep)=='function','wave completion needs an authoritative registration path')
+local events={};W.OnTeamWaveResolved=function(_,row) events[#events+1]=row end
+W:StartWave(1);W:SpawnNextBatch()
+local row=W.waveProgress[2][1]
+assert(row.planned==20 and row.delivered>0 and not row.finished)
+for _,unit in ipairs(created) do W:OnCreepRemoved(unit,2,'killed') end
+W:ResolveCompletedWaves();assert(#events==0,'an empty gap between batches is not wave completion')
+while #W.pendingBatches>0 do W:SpawnNextBatch() end
+assert(row.finished and row.delivered==20)
+for _,unit in ipairs(created) do W:OnCreepRemoved(unit,2,'killed') end
+assert(row.active==0 and not row.resolved)
+W:OnThink();assert(#events==1 and events[1]==row and row.resolved and row.killed==20)
+W:OnThink();W:ResolveCompletedWaves();assert(#events==1,'no duplicate resolution or empty-team event')
+assert(W:EnsureMatchConfig().waveResolutionVersion==require('waves/balance_config').WAVE_RESOLUTION_VERSION)
+`));
+
+test('normal-wave children extend completion without changing the scheduled delivery count', () => run(`
+assert(type(W.RegisterActiveCreep)=='function')
+local events={};W.OnTeamWaveResolved=function(_,row) events[#events+1]=row end
+W:StartWave(1);W:SpawnNextBatch()
+require('waves/special_creeps').SpawnMinions(created[1])
+while #W.pendingBatches>0 do W:SpawnNextBatch() end
+local row=W.waveProgress[2][1];local survivor
+assert(row.planned==20 and row.delivered==20 and row.spawned==22 and row.active==22)
+for _,unit in ipairs(created) do
+ if unit.is_wave_child and not survivor then survivor=unit else W:OnCreepRemoved(unit,2,'killed') end
+end
+W:ResolveCompletedWaves();assert(#events==0 and row.active==1 and survivor.timedLife==20)
+W:OnCreepRemoved(survivor,2,'killed');W:ResolveCompletedWaves()
+assert(#events==1 and row.killed==22)
+`));
+
+test('an older wave resolves independently after the next wave has started and still has living hostiles', () => run(`
+assert(type(W.RegisterActiveCreep)=='function')
+local events={};W.OnTeamWaveResolved=function(_,row) events[#events+1]=row end
+W:StartWave(1);while #W.pendingBatches>0 do W:SpawnNextBatch() end
+local old=created[1]
+for n=2,#created do W:OnCreepRemoved(created[n],2,'killed') end
+W:StartWave(2);while #W.pendingBatches>0 do W:SpawnNextBatch() end
+assert(W.currentWave==2 and W.waveProgress[2][2].active==22)
+W:OnCreepRemoved(old,2,'killed');W:OnThink()
+assert(#events==1 and events[1].wave==1 and W.currentWave==2 and W.state==W.STATE_ACTIVE)
+assert(not W.waveProgress[2][2].resolved and W.waveProgress[2][2].active==22)
+`));
+
+test('pending dead handles cannot resolve a wave before their reward callback unregisters them', () => run(`
+assert(type(W.RegisterActiveCreep)=='function')
+local events={};W.OnTeamWaveResolved=function(_,row) events[#events+1]=row end
+W:StartWave(1);while #W.pendingBatches>0 do W:SpawnNextBatch() end
+local last=created[1]
+for n=2,#created do W:OnCreepRemoved(created[n],2,'killed') end
+last.dead=true;W:SyncNetTable();W:ResolveCompletedWaves()
+assert(W:GetActiveCreepCount(2)==0 and #events==0 and W.waveProgress[2][1].active==1)
+local payments=0
+require('waves/rewards').OnKill=function(_,unit)
+ assert(unit==last and W.waveProgress[2][1].active==1);payments=payments+1
+end
+function EntIndexToHScript() return last end
+W:OnEntityKilled({entindex_killed=last:entindex()});W:OnEntityKilled({entindex_killed=last:entindex()})
+W:ResolveCompletedWaves();assert(payments==1 and #events==1 and events[1].killed==20)
+`));
+
+test('nonterminal leaks count once as leaks while a terminal Life loss suppresses resolution effects', () => run(`
+assert(type(W.RegisterActiveCreep)=='function')
+local L=require('waves/life_core');local events={}
+W.OnTeamWaveResolved=function(_,row) events[#events+1]=row end
+W:StartWave(1);while #W.pendingBatches>0 do W:SpawnNextBatch() end
+local last=created[1]
+for n=2,#created do W:OnCreepRemoved(created[n],2,'killed') end
+L:ProcessLeak(last,2);L:ProcessLeak(last,2);W:OnThink()
+assert(#events==1 and events[1].leaked==1 and events[1].killed==19 and L:GetLife(2)==99 and shakes==1)
+W:Init();W:StartWave(1);while #W.pendingBatches>0 do W:SpawnNextBatch() end
+local active={};for _,unit in pairs(W.activeCreeps[2]) do active[#active+1]=unit end
+for n=2,#active do W:OnCreepRemoved(active[n],2,'killed') end
+L:SetLife(2,1);L:ProcessLeak(active[1],2)
+assert(L.isGameOver and winner==3 and W:OnThink()==nil and #events==1,'no resolution callback after Life has ended the match')
+`));
+
+test('invalid-handle pruning and entity-index replacement release only the original counter registration', () => run(`
+assert(type(W.RegisterActiveCreep)=='function')
+W:StartWave(1);W:SpawnNextBatch()
+local old=created[1];local id=old:entindex();local oldrow=W.waveProgress[2][1]
+local original=oldrow.active
+old.null=true;old.entindex=function() error('invalid handle must not be dereferenced for pruning') end
+W:GetActiveCreepCount(2)
+assert(oldrow.active==original-1 and oldrow.removed==1 and not W.creepWaveRows[2][id])
+W:StartWave(2)
+local fresh={waveNumber=2,IsNull=function() return false end,entindex=function() return id end}
+assert(W:RegisterActiveCreep(fresh,2,true));assert(not W:RegisterActiveCreep(fresh,2,true))
+local row=W.waveProgress[2][2];assert(row.delivered==1 and row.active==1)
+old.null=false;old.entindex=function() return id end
+assert(not W:OnCreepRemoved(old,2,'killed') and W.activeCreeps[2][id]==fresh and row.active==1)
+assert(W:OnCreepRemoved(fresh,2,'removed') and row.active==0)
+W:Init();assert(next(W.waveProgress[2])==nil and next(W.creepWaveRows[2])==nil)
+`));
+
+test('mandatory resolution survives disabled reporting and waits through pause and post-game gates', () => run(`
+assert(type(W.RegisterActiveCreep)=='function')
+local events={};W.OnTeamWaveResolved=function(_,row) events[#events+1]=row end
+W:StartWave(1);Report.failed=true
+while #W.pendingBatches>0 do W:SpawnNextBatch() end
+for _,unit in ipairs(created) do W:OnCreepRemoved(unit,2,'killed') end
+GameRules.paused=true;W:OnThink();W:ResolveCompletedWaves();assert(#events==0)
+GameRules.paused=false;W:OnThink();assert(#events==1)
+W:Init();W:StartWave(2);while #W.pendingBatches>0 do W:SpawnNextBatch() end
+for _,unit in pairs(W.activeCreeps[2]) do W:OnCreepRemoved(unit,2,'killed') end
+GameRules.state=DOTA_GAMERULES_STATE_POST_GAME
+W:ResolveCompletedWaves()
+assert(W:OnThink()==nil and #events==1)
+`));
+
+test('a blocked spawn cannot resolve a zero-active wave and observer failure cannot stop the wave thinker', () => run(`
+assert(type(W.RegisterActiveCreep)=='function')
+local attempts=0;W.OnTeamWaveResolved=function() attempts=attempts+1;error('observer failure') end
+W:StartWave(1);failCreate=true;W:SpawnNextBatch();W:ResolveCompletedWaves()
+assert(attempts==0 and not W.waveProgress[2][1].finished and W.waveProgress[2][1].active==0)
+failCreate=false;while #W.pendingBatches>0 do W:SpawnNextBatch() end
+for _,unit in ipairs(created) do W:OnCreepRemoved(unit,2,'killed') end
+assert(W:OnThink()==W.THINK_INTERVAL and attempts==1 and W.waveProgress[2][1].resolved)
+assert(W.waveProgress[2][1].notificationFailed)
+W:OnThink();assert(attempts==1)
 `));

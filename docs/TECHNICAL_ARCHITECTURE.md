@@ -421,6 +421,26 @@ do not delay scheduled transitions. Persistent failure remains a logged blocked
 delivery, not a fake completed wave or Life penalty. Match snapshots record
 `waveSpawnVersion`. Native fault/recovery and performance acceptance remain open.
 
+Mandatory wave resolution (2026-11-26): WaveManager owns per-team/per-authored-wave
+delivery and active-registration counters independently of optional match reports.
+The existing hostile registry remains the only unit-handle owner; its parallel
+index stores row references for safe null-handle removal. Scheduled creation and
+normal-wave children use one registration path. Children extend outstanding work
+without inflating scheduled delivery. A team finishes delivery when its frozen
+plan has actually arrived, including when the opponent's native spawn is blocked.
+Only after all registered units resolve does the existing half-second thinker
+mark that team-wave resolved once. At most120 authored rows are checked; no new
+actor scan, population cap, timer, Life penalty, reward or heal is introduced.
+Valid dead handles remain outstanding until their reward/death callback, while
+null-index pruning releases its saved row without dereferencing an invalid unit.
+Exact handle checks prevent stale removals from consuming a replacement entry.
+Pause/terminal guards also protect direct resolution calls. Observer failure is
+recorded without replaying notifications or stopping scheduling. Snapshot
+`waveResolutionVersion`; engine ordering/dense-wave acceptance remains pending.
+This supplies required infrastructure for Recovery, not its undecided trigger
+or absent restoration effect. Neither global scheduling transitions nor optional
+telemetry define mandatory gameplay completion.
+
 ## 9. Boss transition
 
 Before Boss, stop scheduling the prior wave and show the transition timer.

@@ -34,7 +34,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; partial Life/leak reading | Required Endless implementation/tuning, remaining removal/transition and defender-count edges; actual fault/recovery performance |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and defender-count edges; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A040 inventory all27 and implement twelve missing stat/restoration/conditional wave effects | Four newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs actual overlap-aware clear handling; Second Wind conflict pending; tally/input review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards and A033 player-ID boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
@@ -2811,3 +2811,95 @@ runtime-boundary checks remain the unchanged gameplay baseline; do not rerun
 unrelated combat suites merely for these names. Native rendering, font fit,
 tooltip layout and language switching remain owner Dota pending. No Panorama
 script/layout/style changed and no compilation/publication is performed.
+
+## A042 — P1 prerequisite: mandatory team-wave resolution is absent (2026-11-26)
+
+**Baseline/reproduction.** At `e5a78ec`, Recovery remains definition-only. Its
+required clear signal cannot come solely from global `OnWaveCleared`, which
+observes the current scheduler/all-hostiles state and misses independently
+resolved old waves. The optional, failure-isolated match reporter has resolution
+rows but must not become mandatory gameplay authority. Nine existing delivery
+controls plus a new all60-wave actual-thinker delivery control pass at baseline;
+eight new registration/resolution cases fail:
+`%TEMP%/enfos-wave-resolution-before-2026-11-26.log` (18 cases,10 pass/8 fail).
+Actual authored timer/batch quantization delivers all units before deadlines in
+that model; no speculative deadline/count rebalance is justified.
+
+**Scope/research.** Inspect every active-hostile writer: scheduled spawn,
+SpecialCreeps children, death callbacks, physical leaks and HUD null pruning.
+Retain A006's valid-dead registrations until each reward callback and A007's
+cursor recovery/frozen delivery inputs. Current6996/11274611 is unchanged.
+MCP documents the existing `SetContextThink` interval/nil return contract;
+pause-aware time evidence from A040 is reused. Valve's thinker page returns403,
+not engine evidence. Reference-only Aghanim's Pathfinders2208582400
+`ai/ai_catapult.lua` resolves `entindex_killed` and checks native handle identity
+before acting. Its source/runtime version is not certified here; no external
+code/data/assets are imported. This interface research does not prove actual
+C++ callback ordering or index-reuse behavior in the owner's match.
+
+**Implementation.** Extend the existing WaveManager, without a duplicate manager,
+with at most120 scalar team-wave records plus per-live-index row references.
+Those references contain no extra unit handle. Capture frozen scheduled counts
+at wave start; one registration path counts scheduled delivery separately from
+normal-wave children and outstanding units. Actual delivery of a team's last
+scheduled unit finishes that team's delivery even while opposing creation is
+blocked. Duplicate registration cannot double count; replacement/pruning drops
+the original index's saved row without querying an invalid handle. Removal checks
+exact current-handle identity and releases each counter once after the existing
+reward path, before optional reporting/publication. Physical leaks explicitly
+carry the existing `leaked` outcome without changing their Life penalty.
+
+The existing half-second thinker resolves finished nonempty team-waves only
+when all their registrations are gone, independent of newer living waves and
+optional reporter failure. Valid dead handles still awaiting callbacks block
+resolution even when the HUD living count is zero. Direct and thinker entry
+paths respect pause, terminal phase and Life elimination. A resolved record is
+latched before its at-most-once observer; observer failure is recorded/logged
+and cannot stop scheduling or cause replay. The default observer emits structured
+`team_wave_resolved` counters only. No restoration, Gold/XP, Life adjustment,
+actor removal, new timer/scan or population cap. Snapshot the new
+`wave-resolution-2026-11-26-1` version. Normal child behavior, duration, routing
+and no-reward flags remain unchanged; its unit-only fixture now models the
+actual registration method rather than writing the map directly.
+
+**Source verification.** New cases exercise batch gaps, actual child registration,
+cross-wave overlap, pending dead/reward ordering, leak versus death outcomes,
+invalid/stale/replaced handles and idempotency, disabled reporting, reset,
+pause/post-game/Life-end gates and an observer exception. The first integrated
+run passes21/22 cases but the new actual leak route exposes missing native
+`ScreenShake` in its fixture:
+`%TEMP%/enfos-wave-resolution-after-2026-11-26.log`. Add that real boundary and
+winner capture to the fixture, not a production bypass. An additional opposing-
+Boss-block test first exposes overcoupled team delivery in the initial uncommitted
+implementation; its failing log is
+`%TEMP%/enfos-wave-resolution-team-before-2026-11-26.log`. Finish each team's
+delivery from its actual count, then retain the existing whole-batch completion
+hook. All68 focused wave/death/control/Boon lifecycle/hero-effect tests pass:
+`%TEMP%/enfos-wave-resolution-integration-2026-11-26.log`. After strengthening
+direct pause/terminal entry guards, both focused boundary cases pass again:
+`%TEMP%/enfos-wave-resolution-boundaries-2026-11-26.log`. These are source/mock
+results, not live corpse/expiry/handle-identity certification.
+
+**Remaining scope / owner decision.** A new owner question asks whether Recovery
+restores on its own team's wave finishing or only when both teams finish. Neither
+trigger nor any heal is silently adopted. The effect ledger still counts Recovery
+among four absent effects, with its prerequisite/decision explicitly recorded.
+The mandatory rows retain killed/leaked/removed outcomes for the eventual
+integration. Optional reporting can still retain stale alive counts for an
+externally deleted handle that bypasses its death callback; this separate report
+reconciliation gap is not hidden by the new mandatory counters. Further source
+review/repair remains required there. In a fresh owner Dota match, verify actual
+queued deaths, native child timed expiry, physical leaks, resource-blocked
+opponents, overlap, row/index lifetime, logs and dense-wave cost. No new VFX/SFX,
+asset, localization key or Panorama source. No Dota control, remote push or
+Workshop/live promotion; Recovery and whole-code acceptance remain open.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-wave-resolution.log`. It covers mandatory
+resolution/report/death/spawn interactions, normal child contracts, existing
+Boon/hero/lifecycle regressions, other source/asset gates, scheduled-wave sanity
+and12 native Boss kit/toggle mocks. All seven contributor sentinels match with
+A019's documented normalization and diff whitespace passes. There are no
+Panorama/asset/locale changes requiring compilation in this unit. Fresh-match
+owner Dota/VConsole, callback/expiry ordering and performance acceptance remain
+PENDING. The pending Recovery question is not treated as answered by elapsed time.
