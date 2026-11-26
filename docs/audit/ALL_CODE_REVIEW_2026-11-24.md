@@ -38,7 +38,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Native Boss preparation, resource gates and AI | Baseline checks only | Full code and native behavior/API comparison; actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A040 inventory all27 and implement twelve missing stat/restoration/conditional wave effects | Four newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs actual overlap-aware clear handling; Second Wind conflict pending; tally/input review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards and A033 player-ID boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
+| Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained; A043 rechecks installed6997 without catalog/stat drift | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
@@ -2903,3 +2903,35 @@ A019's documented normalization and diff whitespace passes. There are no
 Panorama/asset/locale changes requiring compilation in this unit. Fresh-match
 owner Dota/VConsole, callback/expiry ordering and performance acceptance remain
 PENDING. The pending Recovery question is not treated as answered by elapsed time.
+
+## A043 — P2 evidence maintenance: installed Dota updated to6997 (2026-11-26)
+
+**Observed change.** After A042's6996 investigation, `steam.inf` now reports
+Client/Server6997, SourceRevision11278692, Nov25 17:52:45. The current server DLL
+SHA256 is `3dc8eaaafc4caa554c7fafc14fe7068077c5649a2dde1a4a89b751dd6b5cdfed`.
+Current MCP/primary generated declarations still expose `CEntityInstance.entindex`
+and `IsNull`. The literal `entindex` is present in the current server DLL;
+`IsNull` is present in `vscript.dll`, not the server DLL. Absence from one binary
+is not evidence of API removal, and symbol presence is not a runtime-binding
+or native-behavior certificate. No Dota was launched or controlled.
+
+**Scoped compatibility check.** Canonical Ascended `--check` exits1 solely because
+`ASCENDED_NATIVE_SNAPSHOT.json` records the old build:
+`%TEMP%/enfos-native-6997-ascended-check-2026-11-26.log`. The installed items text
+hash is unchanged at `7ee050c97496e801c50d28b18b327c9d079fa910972c1e74e8d3dbcc6ca04499`.
+All30 generated derivatives, costs, special values and four-language catalogs
+already match the new installed data. Run the existing canonical generator and
+inspect the diff: only the snapshot's build provenance changes. No normal Dota
+item override, numerical retune, locale edit or generated gameplay difference.
+Subsequent `--check` exits0, items30/native entries566/changed[]:
+`%TEMP%/enfos-native-6997-ascended-after-2026-11-26.log`.
+
+Current model/resource checks exit0,303 ability icons and318 literal paths:
+`%TEMP%/enfos-native-6997-models-2026-11-26.log`. All12 installed-data native Boss
+kit/training/toggle mocks pass:
+`%TEMP%/enfos-native-6997-bosses-2026-11-26.log`. No new behavioral test or unrelated
+full rerun is needed for this metadata-only correction. These scoped checks do
+not certify all56 native hero mechanics, rendering, audio, C++ behavior or engine
+balance after the patch. Earlier source results remain evidence of their stated
+scope; actual owner6997 Dota/VConsole/patch compatibility acceptance is PENDING.
+No remote push, Workshop upload or live promotion.
