@@ -473,8 +473,8 @@ check('native Boss controller, pressure, resource and spawn-boundary regressions
   const result = spawnSync(process.execPath, ['--test', 'tools/tests/boss_combat_navigation.test.mjs', 'tools/tests/boss_target_priority.test.mjs', 'tools/tests/boss_pressure.test.mjs', 'tools/tests/boss_resource_gate.test.mjs', 'tools/tests/native_boss_pipeline.test.mjs'], {encoding: 'utf8'});
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
-check('native hero selection acknowledgement and setup lifetime', () => {
- const result=spawnSync(process.execPath,['--test','tools/tests/hero_selection_ack.test.mjs'],{encoding:'utf8'});
+check('native hero selection acknowledgement, setup authority and lifetime', () => {
+ const result=spawnSync(process.execPath,['--test','tools/tests/hero_selection_ack.test.mjs','tools/tests/setup_authority.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('Ascended interrupted replacement and exact-item recovery', () => {

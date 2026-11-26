@@ -85,6 +85,17 @@ captured before the change. Broader native/gameplay acceptance remains PENDING.
 
 ## 3. Hero validator
 
+Setup authority regressions in `tools/tests/setup_authority.test.mjs` exercise
+four direct/registered request paths with malformed/nonfinite/out-of-slot IDs,
+native integer boundaries, unavailable privilege/controller APIs, missing/deleted
+controllers, confirmed host actions, independent guest team choice, last valid
+slot, five-player capacity, selection acknowledgement/duplicates, native phases
+and listener lifetime. The eight cases join the selection group in `npm run check`;
+all35 focused setup/selection/arena/startup cases pass after A049. Verify actual
+native host assignment, controller disappearance/reconnect, server event identity,
+team/selection replication and countdown behavior in owner6997 Dota. These mocks
+do not establish an exploitable client identity override or certify engine clocks.
+
 Shared Scepter type dispatch must use documented Lua `ABILITY_TYPES` constants,
 without fabricating the similarly named KV text as a Lua global. Run
 `tools/tests/scepter_type_contract.test.mjs`: Lina/Juggernaut/Omniknight/Shadow

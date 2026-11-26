@@ -319,6 +319,19 @@ validity predicate, not a replacement for team, owner, connection, phase, funds
 or item checks. Other request systems still require their own boundary review;
 see whole-code audit A033 and the pending owner native-input verification.
 
+Setup authority (A049): difficulty, personal team assignment, manual start and
+hero lock use the same bounded `Validation.PlayerID` before native integer
+player lookups, including the hero-request diagnostic. Unassigned players within
+the24 team slots remain eligible for personal team choice; native-valid slots
+outside that range are not setup actors. Difficulty/manual start additionally
+require an available server privilege API and a valid current controller whose
+native host check succeeds. Missing APIs/controllers never imply permission;
+deleted controllers are not passed to native authority checks. Team choice does
+not require host privilege. Preserve setup phase/completion, five-player cap,
+automatic timeout, native pick acknowledgement and listener idempotency.
+Snapshot `setupAuthorityVersion` as `setup-authority-2026-11-26-1`. Native host/
+disconnect/event identity and countdown/selection timing remain owner pending.
+
 Boon HUD metadata/deadline (2026-11-25): a vote captures its server game-clock
 start and publishes it alongside the existing deadline, card IDs/votes and each
 card's actual category/max-stack/Unique metadata. The HUD reads `Game.GetGameTime`

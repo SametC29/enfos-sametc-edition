@@ -3,6 +3,7 @@
 -- Handles team assignment, difficulty selection, countdowns, and hero picking.
 
 require("lib/log")
+local Validation = require("lib/validation")
 
 local EnfosSetupManager = {}
 EnfosSetupManager.__index = EnfosSetupManager
@@ -18,6 +19,7 @@ EnfosSetupManager.DIFFICULTIES = {
 -- One authoritative roster shared with Aghanim and validation.
 EnfosSetupManager.HERO_ROSTER = require("heroes/roster")
 EnfosSetupManager.PICK_ACK_TIMEOUT = 2.0
+EnfosSetupManager.AUTHORITY_VERSION = "setup-authority-2026-11-26-1"
 local HERO_IDS = {}
 for _, hero in ipairs(EnfosSetupManager.HERO_ROSTER) do HERO_IDS[hero.id] = true end
 
@@ -70,7 +72,7 @@ function EnfosSetupManager:Init(waveManager)
 	end
 	self:BroadcastHeroSelectionState()
 
-	Log:Info("setup_manager", "EnfosSetupManager initialized successfully.")
+	Log:Info("setup_manager", "EnfosSetupManager initialized; authority_version=%s", self.AUTHORITY_VERSION)
 end
 
 function EnfosSetupManager:RegisterListeners()
@@ -133,7 +135,7 @@ function EnfosSetupManager:ReconcileHeroSelections()
 end
 
 function EnfosSetupManager:ValidPlayer(id)
-	return type(id)=="number" and id==math.floor(id) and PlayerResource:IsValidPlayerID(id)
+	return Validation.PlayerID(id)
 end
 
 function EnfosSetupManager:CanChooseTeam(id)
@@ -156,12 +158,14 @@ end
 -- Team choice is personal; only match configuration requires host privileges.
 function EnfosSetupManager:CanConfigure(id)
 	if not self:CanChooseTeam(id) then return false end
-	if GameRules and GameRules.PlayerHasCustomGameHostPrivileges and PlayerResource and PlayerResource.GetPlayer then
-		local player = PlayerResource:GetPlayer(id)
-		if not player or not GameRules:PlayerHasCustomGameHostPrivileges(player) then
-			Log:Warn("setup_manager", "Setup action rejected: player %d is not the lobby host", id)
-			return false
-		end
+	if not (GameRules and GameRules.PlayerHasCustomGameHostPrivileges and PlayerResource.GetPlayer) then
+		Log:Warn("setup_manager", "Setup action rejected: host authority unavailable (player %d)", id)
+		return false
+	end
+	local player = PlayerResource:GetPlayer(id)
+	if not player or (player.IsNull and player:IsNull()) or not GameRules:PlayerHasCustomGameHostPrivileges(player) then
+		Log:Warn("setup_manager", "Setup action rejected: player %d is not the lobby host", id)
+		return false
 	end
 	return true
 end

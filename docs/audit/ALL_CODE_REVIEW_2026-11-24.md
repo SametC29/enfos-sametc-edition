@@ -40,7 +40,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary and A046 post-result reward/deferred-XP boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained; A043 rechecks installed6997 without catalog/stat drift | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup and A029 partial/nil spawn handling repaired | True-unequal aggregate balance, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
-| Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired | Remaining team/difficulty/countdown boundaries; native latency/duplicate arbitration and owner reconnect tests |
+| Setup, teams, difficulty and hero selection | A008 native acknowledgement, automatic-setup continuation and listener lifetime repaired; A049 shares bounded actor validation and rejects unavailable/null native host authority | Remaining countdown/transport/finalization boundaries; native latency/duplicate arbitration, event identity and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
@@ -3382,3 +3382,86 @@ seven contributor sentinels match with A019's documented normalization, and
 owned diffs pass whitespace review. Installed Dota remains6997/11278692; no
 resource compilation or engine control was performed. Actual lifetime/identity,
 GC, VConsole/presentation/performance and full project acceptance remain PENDING.
+
+## A049 — P2: setup accepts invalid native IDs and unavailable host authority (2026-11-26)
+
+**Baseline / diagnosis.** At `d2cc461`, setup ValidPlayer checks numeric/integral
+shape but lacks the shared nonnegative24-slot bound. Negative/native-valid
+non-team slots reach native lookups; infinity passes floor equality and can
+cross the documented integer API. Hero-request logging calls this predicate
+before the handler's later rejection, so it also needs the shared boundary.
+CanConfigure conditionally checks privilege only if both APIs exist, otherwise
+returns true. It checks a missing controller but not a deleted one before native
+host privileges. These paths contradict the existing host-only configuration
+intent, not a request for a new host policy. Read the full setup/selection source,
+four registered callbacks, existing validation service, native team limits,
+client request payloads, startup and acknowledgement/legacy tests first.
+
+**Reproduction.** Eight new real-Lua setup cases initially pass four live
+controls and fail four defect cases:
+`%TEMP%/enfos-setup-authority-before-2026-11-26.log`. The native int boundary
+rejects nonfinite/out-of-int inputs; native-valid24/63 slots are represented
+separately from the match's0..23 slots. Missing privilege/GetPlayer APIs allow a
+guest to change difficulty/start, and a deleted host controller reaches the
+native privilege shim. These are service/event-handler source reproductions,
+not proof a remote client can forge engine-provided identity or that installed
+Dota is currently missing an API.
+
+**Research/reference.** Current MCP identifies server IsValidPlayerID(int),
+GetPlayer returning a current connection controller or nil when disconnected,
+and PlayerHasCustomGameHostPrivileges taking that controller and returning bool.
+Primary [generated declarations](https://docs.moddota.com/lua_server/declaration)
+corroborate these APIs. Installed6997/11278692 server.dll contains all three
+symbols (A043 provenance); presence alone is not live authority/timing acceptance.
+Valve's host method page is inaccessible. Reference-only Watcher of Samsara
+3164617180, `panorama/scripts/custom_game/team_select.js`, separates personal
+team choice from host presentation/controls. Its client host flag is not a
+replacement for server permission. No matching server privilege implementation
+was found in the reference library; use the verified native server API, not the
+client flag or a guessed host ID. No external code/assets imported.
+
+**Repair.** Setup ValidPlayer delegates to existing Validation.PlayerID, retaining
+native validity while rejecting bad shape/range before native int getters.
+Do not coerce string IDs or admit all64 connected slots. Manual configuration/
+start requires both available authority APIs, a present/non-null controller and
+native host approval. Missing authority rejects with a structured server log;
+it does not silently authorize a guest. Personal team choice still does not need
+host privileges; unassigned slot23 can join a playing team within capacity.
+Preserve five-player teams, five authored difficulties, phases, completion latch,
+automatic timeout, native hero request/acknowledgement, same-team duplicates and
+listener idempotency. No new service, timer, client payload, UI string or role/
+hero/progression change. Log and snapshot `setup-authority-2026-11-26-1` as
+`setupAuthorityVersion`; the snapshot references the manager's one version.
+
+**Focused evidence.** All35 setup/selection/Tools-arena/startup cases pass:
+`%TEMP%/enfos-setup-authority-after-2026-11-26.log`. The new eight include all four
+direct/registered actions, nil/string/boolean/table/negative/fractional/NaN/
+infinite/huge/24/63/64 IDs, zero unauthorized mutation/publication, the hero-log
+integer boundary, missing APIs/controllers, deleted controller short-circuit,
+confirmed host actions, five difficulty values, once-only start, guest team
+choice despite no host API, last valid slot/five-player cap, actual native pick
+acknowledgement/duplicate policy, setup/post-setup/live/post-game and repeated
+Init/listener counts. The new suite is part of the main selection check group.
+Existing source acknowledgement tests cover all56 roster names, not56 kits.
+
+**Owner runtime / remaining audit.** Verify actual6997 host/controller lifecycle,
+temporary disconnect/reconnect, native actor identity, unassigned/spectator slots,
+team change/capacity, manual/automatic start and native selected-name/UI state.
+No engine access was taken. GetStateTransitionTime was also researched: server
+API prose describes remaining time while the reference's separate Panorama API
+subtracts game time. This is not enough to equate the two clocks or prove a
+server countdown bug; no speculative clock edit is made. Countdown delay, actual
+selection timing, transport/finalization failures and engine arbitration remain
+open technical gates. No modified UI/KV/asset requires compilation. No owner
+Dota control, remote Git push, Workshop upload or live promotion; full audit
+and gameplay acceptance remain active/PENDING.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-setup-authority.log`. All35 focused cases
+pass; the main command includes the new authority suite, existing native pick/
+setup/Tools tests, legacy host/team regressions, hero/Boon/terminal/resource
+checks, wave pressure sanity and12 native Boss kit/toggle mocks. All seven
+contributor sentinels match with A019's documented normalization; owned diffs
+pass whitespace review. Installed Dota remains6997/11278692. No resource build,
+engine control, remote push or live publication; native authority/event/timing
+and broad project acceptance remain PENDING.
