@@ -428,3 +428,37 @@ local resolved=0;W.OnTeamWaveResolved=function() resolved=resolved+1 end
 W:ResolveCompletedWaves()
 assert(resolved==1 and W.waveProgress[2][1].active==0 and W:GetActiveCreepCount(2)==0)
 `));
+
+test('actual hostile null pruning releases a Boss record even when the deleted entity never runs its thinker', () => run(`
+W:StartWave(5)
+local unit=CreateUnitByName('fixture_native_boss',Vector(0,0,0))
+unit.waveNumber=5;unit.defendingTeam=2;unit.isBoss=true;unit.nativeBossHero=true;unit.bossAbilityNames={}
+unit.AddNewModifier=function() end
+local index=unit:entindex()
+assert(Boss:RegisterBoss(unit,'fixture_reward',5,1,2))
+assert(W:RegisterActiveCreep(unit,2,true));Report:Spawned(unit)
+unit.null=true;unit.entindex=function() error('deleted Boss index access') end
+assert(W:GetActiveCreepCount(2)==0 and W.activeCreeps[2][index]==nil)
+assert(Boss.activeBosses[index]==nil,'mandatory prune retained a dead Boss after its engine callback disappeared')
+assert(Report.teams[2].waves[5].removed==1 and W.waveProgress[2][5].active==0)
+W:GetActiveCreepCount(2);assert(Report.teams[2].waves[5].removed==1)
+`));
+
+test('pruning a stale Boss in one arena preserves a replacement Boss in the other arena', () => run(`
+W.GetActivePlayerCount=function() return 1 end;W:StartWave(5)
+local function boss(team,index)
+ local unit=CreateUnitByName('fixture_native_boss',Vector(0,0,0))
+ unit.waveNumber=5;unit.defendingTeam=team;unit.isBoss=true;unit.nativeBossHero=true;unit.bossAbilityNames={}
+ unit.AddNewModifier=function() end
+ if index then unit.entindex=function() return index end end
+ assert(Boss:RegisterBoss(unit,'fixture_reward',5,1,team))
+ assert(W:RegisterActiveCreep(unit,team,true));Report:Spawned(unit)
+ return unit
+end
+local old=boss(2);local index=old:entindex();old.null=true
+local fresh=boss(3,index)
+W:GetActiveCreepCount(2)
+assert(Boss.activeBosses[index]==fresh and W.activeCreeps[3][index]==fresh,'stale arena prune removed the new Boss')
+assert(Report.teams[3].waves[5].alive==1 and not Report.failed)
+assert(W:OnCreepRemoved(fresh,3,'removed') and Boss.activeBosses[index]==nil,'current Boss removal failed to release tracking')
+`));

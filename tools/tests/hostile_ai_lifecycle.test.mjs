@@ -162,6 +162,7 @@ assert(#orders==2 and orders[1].OrderType==DOTA_UNIT_ORDER_ATTACK_MOVE and order
 assert(not B.finished and not Life.isGameOver,'scheduling marker became an actual result')
 local config=require('waves/balance_config').Snapshot('normal',1,1)
 assert(config.hostileAIVersion=='hostile-ai-lifecycle-2026-11-26-1')
+assert(config.bossTrackingVersion=='boss-registration-lifetime-2026-11-26-1')
 `));
 
 test('terminal suppression retains dead/null handling and the existing Boss death cleanup path', () => lua(`
@@ -171,4 +172,71 @@ assert(think()==nil and Boss.activeBosses[unit:entindex()]==nil,'dead Boss track
 Boss:OnBossKilled(unit);assert(unit.bossState==nil)
 unit.null=true
 assert(think()==nil and unit.callbacks.CreepAI_Think()==nil and Native:Think(unit,{defendingTeam=2})==nil)
+`));
+
+test('a stale Boss kill cannot unregister a replacement using the same entity index', () => lua(`
+local old=enemy('boss');local index=old:entindex();register(old)
+local fresh=enemy('boss');fresh.entindex=function() return index end;local think=register(fresh)
+Boss:OnBossKilled(old)
+assert(Boss.activeBosses[index]==fresh,'old kill removed the new Boss record')
+assert(old.bossState==nil and fresh.bossState and think()>0)
+`));
+
+test('a stale dead Boss callback cannot unregister a replacement using its old index', () => lua(`
+local old=enemy('boss');local index=old:entindex();local oldThink=register(old)
+local fresh=enemy('boss');fresh.entindex=function() return index end;register(fresh)
+old.alive=false;assert(oldThink()==nil)
+assert(Boss.activeBosses[index]==fresh and fresh.bossState,'old death callback removed the replacement')
+`));
+
+test('a deleted Boss callback releases its captured slot without asking the invalid entity for its index', () => lua(`
+local unit=enemy('boss');local index=unit:entindex();local think=register(unit)
+unit.null=true;unit.entindex=function() error('deleted entity index access') end
+unit.IsAlive=function() error('deleted entity alive access') end
+assert(think()==nil)
+assert(Boss.activeBosses[index]==nil,'deleted Boss remains retained after its callback')
+`));
+
+test('replaced living Boss callbacks issue no orders and cannot use a newer registration state', () => lua(`
+local old=enemy('boss');local index=old:entindex();local oldThink=register(old)
+local fresh=enemy('boss');fresh.entindex=function() return index end;local freshThink=register(fresh)
+orders={};queries=0
+assert(oldThink()==nil and #orders==0 and queries==0,'old live callback still orders its superseded Boss')
+assert(Boss.activeBosses[index]==fresh and freshThink()>0 and #orders==1)
+local replaced=freshThink;freshThink=register(fresh);orders={};queries=0
+assert(replaced()==nil and #orders==0 and queries==0,'old same-unit registration borrowed its new state')
+assert(freshThink()>0 and #orders==1)
+`));
+
+test('a captured Boss callback from before initialization cannot attach itself to a fresh registry', () => lua(`
+local unit=enemy('boss');local oldThink=register(unit)
+Boss:Init();local freshThink=register(unit);orders={};queries=0
+assert(oldThink()==nil and #orders==0 and queries==0,'previous framework session still runs a Boss callback')
+assert(Boss.activeBosses[unit:entindex()]==unit and freshThink()>0 and #orders==1)
+`));
+
+test('Tools room clear releases its deleted Boss from captured ownership without reading deleted native fields', () => lua(`
+local Room=require('tools/hero_test_room');local units={}
+for i=1,10 do units[i]=enemy('normal') end
+local boss=enemy('boss');units[11]=boss;local index=boss:entindex();register(boss)
+local state={units=units,bossIndex=index}
+boss.null=true;boss.entindex=function() error('deleted arena Boss index access') end
+local removed=0;function UTIL_Remove() removed=removed+1 end
+Room:Clear(state)
+assert(Boss.activeBosses[index]==nil,'arena clear retained its deleted Boss')
+assert(#state.units==0 and state.bossIndex==nil and removed==10)
+`));
+
+test('existing Tools room tick retires an invalid Boss even while its selected hero is absent', () => lua(`
+local Room=require('tools/hero_test_room');local units={}
+for i=1,10 do units[i]=enemy('normal') end
+local boss=enemy('boss');units[11]=boss;local index=boss:entindex();register(boss)
+Room.rooms={[0]={units=units,bossIndex=index}}
+Room.IsEnabled=function() return true end;Room.Hero=function() return nil end
+Room.resources={IsPlanReady=function() return true end}
+DOTA_MAX_TEAM_PLAYERS=1;DOTA_GAMERULES_STATE_PRE_GAME=8
+boss.null=true;boss.entindex=function() error('deleted arena Boss index access') end
+Room:Tick()
+assert(Boss.activeBosses[index]==nil and Room.rooms[0].bossIndex==nil,'Tools tick retained the deleted Boss until owner interaction')
+assert(#orders==0 and queries==0)
 `));

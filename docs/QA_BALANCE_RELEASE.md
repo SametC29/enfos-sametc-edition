@@ -71,6 +71,18 @@ orders in the Life-result transition, live pause and existing cast/channel/toggl
 behavior, queued death cleanup and dense-wave cost in a fresh match. No hero kit,
 native ability data, VFX/SFX or route rebalance; runtime acceptance stays PENDING.
 
+Boss registration lifetime cases extend the same suite and wave-recovery/Tools
+room suites: stale kills/dead/living callbacks, reused slots, same-unit/new-session
+registration, invalid getters, actual mandatory null prune, cross-arena reuse,
+Tools clear/tick with no selected hero and actual arena-spawn index capture.
+All63 combined cases pass after A048; seven initial lifetime cases and three
+later Tools cases fail before their respective repairs. Verify actual native
+handle equality, deleted callbacks that never execute, repeated Tools reset/
+selection, normal/Boss death/leak rewards and registry/memory cost in owner6997
+Dota. Tests model source ownership rather than C++ deletion, GC or native timing.
+No hero kit or new asset requires compilation; use a fresh match for callbacks
+captured before the change. Broader native/gameplay acceptance remains PENDING.
+
 ## 3. Hero validator
 
 Shared Scepter type dispatch must use documented Lua `ABILITY_TYPES` constants,

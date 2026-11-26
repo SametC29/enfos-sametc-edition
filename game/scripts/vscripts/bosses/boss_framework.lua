@@ -65,12 +65,15 @@ function BossFramework:RegisterBoss(unit, bossName, waveNumber, playerCount, def
 		nativeHero = true,
 	}
 
-	-- Attach Boss Thinker
+	-- Capture the valid index and this exact registry/registration. A deleted
+	-- entity cannot supply its index, and an old callback must not use new state.
+	local registry, index, state = self.activeBosses, unit:entindex(), unit.bossState
+	registry[index] = unit
 	unit:SetContextThink("BossThinker", function()
-	return self:OnBossThink(unit)
+		if self.activeBosses ~= registry or registry[index] ~= unit then return nil end
+		return self:OnBossThink(unit, index, state)
 	end, 0.5)
 
-	self.activeBosses[unit:entindex()] = unit
 	Log:Info("boss_framework", "Registered Boss '%s' for Wave %d (Players: %d)", bossName, waveNumber, playerCount or 1)
 	return true
 end
@@ -78,11 +81,16 @@ end
 --------------------------------------------------------------------------------
 -- Boss Thinker Loop
 --------------------------------------------------------------------------------
-function BossFramework:OnBossThink(unit)
-	if not unit or unit:IsNull() or not unit:IsAlive() then
-		if unit and not unit:IsNull() and self.activeBosses then
-			self.activeBosses[unit:entindex()] = nil
-		end
+function BossFramework:OnBossThink(unit, index, expectedState)
+	if not unit or unit:IsNull() then
+		self:UnregisterBossIndex(index, unit)
+		return nil
+	end
+	if expectedState and unit.bossState ~= expectedState then return nil end
+	index = index or unit:entindex()
+	if self.activeBosses and self.activeBosses[index] and self.activeBosses[index] ~= unit then return nil end
+	if not unit:IsAlive() then
+		self:UnregisterBossIndex(index, unit)
 		return nil
 	end
 
@@ -92,13 +100,21 @@ function BossFramework:OnBossThink(unit)
 	end
 
 	local state = unit.bossState
-	if not state then return nil end
+	if not state then self:UnregisterBossIndex(index, unit);return nil end
 	if not state.nativeHero then
 		Log:Error("boss_framework", "Stopping unprepared legacy Boss AI for %s", tostring(state.name))
-		if self.activeBosses then self.activeBosses[unit:entindex()] = nil end
+		self:UnregisterBossIndex(index, unit)
 		return nil
 	end
 	return NativeHeroBosses:Think(unit, state)
+end
+
+-- The mandatory hostile registry can release a deleted Boss without querying
+-- its native handle. Numeric slot reuse alone never authorizes removal.
+function BossFramework:UnregisterBossIndex(index, unit)
+	if not index or not unit or not self.activeBosses or self.activeBosses[index] ~= unit then return false end
+	self.activeBosses[index] = nil
+	return true
 end
 
 -- Retire the dead entity immediately; a later Boss spawn only registers its
@@ -106,7 +122,7 @@ end
 function BossFramework:OnBossKilled(unit)
 	if not unit or unit:IsNull() then return end
 	unit.bossState = nil
-	if self.activeBosses then self.activeBosses[unit:entindex()] = nil end
+	self:UnregisterBossIndex(unit:entindex(), unit)
 end
 
 --------------------------------------------------------------------------------

@@ -35,7 +35,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | Initial reading | Full lifetime, reconnect, pause/post-game, authority and repeated initialization |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and defender-count edges; actual fault/recovery performance |
-| Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work and adds existing Boss controller/pressure/resource/spawn cases to the main check | Remaining native/API/ability/target lifetime review, invalid-handle cleanup and actual owner Dota |
+| Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup and A034 HUD repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; tally/input review and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary and A046 post-result reward/deferred-XP boundary repaired | Broader transaction/reentrancy/listener lifetime, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009 recovery, A010 Blessing, A012 native6993 data, A021 native6996 Skadi drift, A013 reserved-item sale and A014 pause/end gates repaired; A003 provenance retained; A043 rechecks installed6997 without catalog/stat drift | Broader normal shop, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
@@ -3285,3 +3285,100 @@ sentinels match with A019's documented normalization. Installed Dota remains
 6997/11278692. No engine control or resource compilation was performed; native
 lifetime/ordering, VConsole/presentation/performance and the broad audit remain
 open. Passing static/mock checks is not an individual56-hero or engine certificate.
+
+## A048 — P2: deleted/stale Boss registrations outlive or remove their owner (2026-11-26)
+
+**Baseline / scope.** At `dad902e`, activeBosses is keyed by numeric entity index.
+OnBossKilled and the dead callback remove that number without checking the
+current unit. A delayed old callback/kill can therefore remove a fresh Boss in
+the same slot. Living old callbacks can order a superseded Boss or borrow a
+later same-unit registration state. A framework Init replaces the map without
+invalidating captured callbacks. Conversely, null Boss callbacks cannot recover
+their old index, and mandatory hostile null pruning releases only wave/report
+state. If a deleted entity never runs its own callback, the Boss map retains it.
+Trace all registry writers/readers, native setup, event cleanup, mandatory prune,
+Tools room creation/clear and existing test adapters before repairing this.
+
+**Pre-change evidence.** Five new Boss callback/kill cases and two actual wave
+unregistration cases fail; all29 prior lifecycle/wave controls pass:
+`%TEMP%/enfos-boss-lifetime-before-2026-11-26.log` (36 cases/7 failures). The wave
+case physically marks the native boundary invalid, poisons its index getter,
+never invokes the entity callback and observes that core active0 still leaves a
+Boss reference. Cross-arena reuse checks the original and replacement handles,
+not index arithmetic alone. These are source reproductions, not C++ deletion or
+engine index-reuse observations.
+
+**Native/reference evidence / classification.** KEEP all native kits, AI order
+choices, safety modifier, routes and numerical values. This is registration
+ownership/cleanup, not an ability/asset rewrite. Current MCP and primary
+[entity declarations](https://docs.moddota.com/lua_server/declaration) define
+IsNull as underlying C++ deletion and entindex as EntityIndex. Installed6997/
+11278692 retains entindex in server.dll and IsNull in game/bin/win64/vscript.dll
+(A043 binary provenance); absence from a different binary is not API removal.
+Valve's entity method page is inaccessible. Reference-only AGHANIM'S
+PATHFINDERS2208582400,
+`scripts/vscripts/abilities/creatures/aghanim_staff_beams.lua` around113/142,
+guards native thinker access/removal with IsNull. No activeBosses registry
+reference was found; the reference does not establish slot/session ownership.
+Use Enfos's existing index/handle and authoritative registry state, not a guessed
+native generation API or a copied historical index map. No external code/assets
+imported. Actual native equality/callback destruction remains owner pending.
+
+**Repair.** Capture the already-valid Boss index, existing registry object and
+accepted bossState in its registered closure. A changed registry, different unit
+at the slot or newer same-unit state retires the old callback without new AI
+work. One UnregisterBossIndex helper removes only an exact current unit match,
+without native getters. Both valid death cleanup and captured invalid-callback
+cleanup use it. The mandatory hostile resolver passes its saved old handle and
+index before optional reporting, so deleted Boss cleanup does not depend on the
+deleted entity ever thinking again. Another arena's replacement cannot be
+removed by the older arena's release. Existing mandatory counters, report
+schema2 and death/Gold/XP/Lumber/vote authorization are preserved; no new timer,
+global actor scan, native force-kill or shared manager. Snapshot
+`boss-registration-lifetime-2026-11-26-1` via `bossTrackingVersion`.
+
+**Tools arena completion.** The first expanded run passes all60 targeted cases:
+`%TEMP%/enfos-boss-lifetime-after-2026-11-26.log`. Further caller review finds the
+Tools arena has its own eleven-target list, no mandatory wave registration, and
+skips null handles in Clear. Three additional real-framework/arena-spawn cases
+fail before its repair (19/22 controls pass):
+`%TEMP%/enfos-boss-lifetime-arena-before-2026-11-26.log`. Capture one numeric Boss
+index at its existing eleventh target creation. Clear releases using that index
+and the already-owned target handle before any native access. The existing
+bounded player Tick releases a dead/null Boss even when its selected hero is
+absent; it adds no separate timer or full target scan. Clear/reset removes the
+numeric field, and a later native getter is never used for deleted targets.
+Existing valid OnBossKilled/UTIL_Remove cleanup remains idempotent. The old
+arena fixture now supplies native entindex/IsAlive/IsNull and records the helper
+boundary; no hero preparation, points, upgrade or target count changes.
+
+**Focused verification.** All63 combined lifecycle, Tools room, wave delivery/
+unregistration, native Boss pipeline/resource/target/navigation, death reward
+and reconnect cases pass:
+`%TEMP%/enfos-boss-lifetime-final-focused-2026-11-26.log`. Ten additions cover
+stale kill/dead/living callbacks, same-index replacement, same-unit registration,
+new framework session, poisoned invalid getters, deleted-callback absence,
+cross-arena ownership, Tools Clear/Tick without selected hero and actual arena
+spawn index capture. The snapshot version is asserted. Tests model source
+ownership and do not certify native GC, index identity, memory or callback cost.
+
+**Owner runtime / remaining scope.** Use a fresh6997 owner Dota match/Tools arena
+for newly captured closures and metadata. Verify actual deletion without callback,
+native handle equality/reused indices, death/leak/removal order, old/new Boss AI,
+repeated arena reset/selection including missing/dead hero, preserved rewards/
+report state and dense-wave live-registry memory/cost. Capturing a registry/state
+reference is not proof that the engine has released a callback or collected its
+Lua cycle. No hero skill, KV, VFX/SFX, precache, locale or UI resource changed;
+no compilation is required by this Lua/state change. Broader native Boss and
+56-hero gameplay acceptance remain open. No owner Dota control, remote Git push,
+Workshop upload or live promotion; the broad audit remains active.
+
+**Final verification.** Full `npm run check` exits0 with zero failed checks:
+`%TEMP%/enfos-all-code-audit-2026-11-26-boss-lifetime.log`. All63 focused cases
+pass; the main command includes their existing lifecycle/wave/arena groups plus
+native Boss pipeline/controller checks, prior hero/Boon/terminal/resource gates,
+wave pressure sanity and12 installed-data native Boss kit/toggle mocks. All
+seven contributor sentinels match with A019's documented normalization, and
+owned diffs pass whitespace review. Installed Dota remains6997/11278692; no
+resource compilation or engine control was performed. Actual lifetime/identity,
+GC, VConsole/presentation/performance and full project acceptance remain PENDING.

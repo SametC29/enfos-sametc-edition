@@ -370,6 +370,7 @@ function WaveManager:UnregisterCreepIndex(team, index, outcome)
 	local rows = self.creepWaveRows[team]
 	local row = rows and rows[index]
 	if not active or (not active[index] and not row) then return false end
+	local unit = active[index]
 	active[index] = nil
 	if rows then rows[index] = nil end
 	local result = outcome == "killed" and "killed" or outcome == "leaked" and "leaked" or "removed"
@@ -377,6 +378,7 @@ function WaveManager:UnregisterCreepIndex(team, index, outcome)
 		row.active = row.active - 1
 		row[result] = row[result] + 1
 	end
+	BossFramework:UnregisterBossIndex(index, unit)
 	-- Reporting is optional and failure-isolated; it never owns this registry.
 	require("stats/match_report"):EntityRemoved(team, index, row and row.wave, result)
 	return true

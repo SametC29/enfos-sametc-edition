@@ -473,6 +473,22 @@ Snapshot `hostileAIVersion` as `hostile-ai-lifecycle-2026-11-26-1`. No kit, targ
 priority, timing, movement route, balance, native item or asset changes; actual
 owner Dota callback termination and end-transition behavior remain pending.
 
+Boss registration lifetime (A048): the existing Boss callback captures its valid
+index, current registry object and accepted state object. Superseded callbacks
+from another slot owner, framework initialization or same-unit registration
+cannot order through a newer state. A shared index-plus-exact-unit unregister
+helper is safe without native getters; valid death cleanup cannot delete a
+replacement merely because its number matches. Mandatory hostile unregistration
+also releases that Boss record before optional reporting, so null pruning works
+even when a deleted entity never invokes its own callback. The Tools-only arena
+captures its one Boss index alongside its existing eleven-target list; its
+existing bounded player tick and explicit clear release dead/null Boss tracking
+without querying a deleted index, including when the selected hero is absent.
+No historical index map, new timer, actor scan or extra stored unit handle.
+Snapshot `bossTrackingVersion` as `boss-registration-lifetime-2026-11-26-1`.
+Native identity/index reuse, callback destruction and GC/performance still need
+owner Dota verification; no skill, reward or Boss balance change is implied.
+
 Before Boss, stop scheduling the prior wave and show the transition timer.
 Existing scheduled hostiles remain tracked and alive while the Boss spawns.
 Neither the transition nor a wave deadline removes hostiles or charges Life;

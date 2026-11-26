@@ -67,6 +67,10 @@ function Room:Hero(id)
         and (h:GetTeamNumber()==2 or h:GetTeamNumber()==3) then return h end
 end
 function Room:Clear(state)
+    if state.bossIndex then
+        require('bosses/boss_framework'):UnregisterBossIndex(state.bossIndex,(state.units or {})[11])
+        state.bossIndex=nil
+    end
     for _,u in ipairs(state.units or {}) do
         if u and not u:IsNull() then
             if u.isBoss then require('bosses/boss_framework'):OnBossKilled(u) end
@@ -95,6 +99,7 @@ function Room:Spawn(hero,state)
         state.units[#state.units+1]=u
         u.enfosNoReward=true;u.enfosTestTarget=true;u.isBoss=boss
         if boss then
+            state.bossIndex=u:entindex()
             u.bossRewardName=rewardName
             u:SetRespawnsDisabled(true)
             local framework=require('bosses/boss_framework')
@@ -157,9 +162,14 @@ function Room:Tick()
     if not self:IsEnabled() or GameRules:State_Get()<DOTA_GAMERULES_STATE_PRE_GAME then return end
     if not self.resources or not self.resources:IsPlanReady(self.plan) then return end
     for id=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
+        local state=self.rooms[id]
+        local boss=state and state.bossIndex and state.units and state.units[11]
+        if boss and (boss:IsNull() or not boss:IsAlive()) then
+            require('bosses/boss_framework'):UnregisterBossIndex(state.bossIndex,boss)
+            state.bossIndex=nil
+        end
         local h=self:Hero(id)
         if h and h:IsAlive() and h:GetLevel()>=6 and not (self.selection[id] and self.selection[id].open) then
-            local state=self.rooms[id]
             if not state or state.hero~=h then
                 if state then self:Clear(state) end
                 state={hero=h,units={}};self.rooms[id]=state

@@ -14,7 +14,9 @@ package.loaded['waves/native_roster']={Get=function(n)assert(n==1);return {unit=
 package.loaded['waves/wave_definitions']={BOSS_HEROES={fixture_reward='fixture_boss'},GetWave=function(_,n)assert(n==5);return {boss_name='fixture_reward'}end}
 package.loaded['heroes/roster']={{id='fixture_hero'},{id='fixture_next'}}
 local bossPrepared,bossRegistered,bossRemoved=0,0,0
-package.loaded['bosses/boss_framework']={PrepareBoss=function(_,u,name,wave,team)assert(u.bossRewardName=='fixture_reward'and name=='fixture_boss'and wave==5 and team==2);bossPrepared=bossPrepared+1;return true end,RegisterBoss=function()bossRegistered=bossRegistered+1;return true end,OnBossKilled=function()bossRemoved=bossRemoved+1 end}
+local retiredBosses={}
+package.loaded['bosses/boss_framework']={PrepareBoss=function(_,u,name,wave,team)assert(u.bossRewardName=='fixture_reward'and name=='fixture_boss'and wave==5 and team==2);bossPrepared=bossPrepared+1;return true end,RegisterBoss=function()bossRegistered=bossRegistered+1;return true end,OnBossKilled=function()bossRemoved=bossRemoved+1 end,
+UnregisterBossIndex=function(_,index,unit) retiredBosses[#retiredBosses+1]={index=index,unit=unit};return true end}
 local V={};V.__index=V;function Vector(x,y,z)return setmetatable({x=x,y=y,z=z},V)end;function V.__add(a,b)return Vector(a.x+b.x,a.y+b.y,a.z+b.z)end
 function GetGroundPosition(p)return p end;GridNav={IsTraversable=function()return true end,IsBlocked=function()return false end,CanFindPath=function()return true end}
 package.loaded['waves/creep_ai']={ROUTES={[2]={center={Vector(0,0,0),Vector(1000,1000,0)}}}}
@@ -43,7 +45,8 @@ local net={};CustomNetTables={SetTableValue=function(_,table,key,v)net[key]=v en
 local created,removed={},{};local failAt
 function CreateUnitByName(name,pos,clear,a,b,team)
  if #created+1==failAt then return nil end;assert(team==4)
- local u={name=name,pos=pos,IsNull=function()return false end,SetRespawnsDisabled=function()end,
+ local index=100+#created+1
+ local u={name=name,pos=pos,IsNull=function(self)return self.null==true end,IsAlive=function(self)return not self.dead end,entindex=function() return index end,SetRespawnsDisabled=function()end,
 SetDeathXP=function(self,n)self.xp=n end,SetMinimumGoldBounty=function(self,n)self.minGold=n end,SetMaximumGoldBounty=function(self,n)self.maxGold=n end,SetIdleAcquire=function()end,SetAcquisitionRange=function()end};created[#created+1]=u;return u
 end
 function UTIL_Remove(u)removed[#removed+1]=u end
@@ -96,6 +99,16 @@ test('Forged/unknown actions and missing hero are rejected without changes',()=>
 assert(not room:Action({PlayerID=0,action='reset'}));room:Enable();ready=true;room:Tick()
 assert(not room:Action({PlayerID=1,action='reset'}));assert(not room:Action({PlayerID=0,action='spawn_10000'}));assert(#created==11)
 hero.IsIllusion=function()return true end;assert(not room:Action({PlayerID=0,action='refresh'}))
+`));
+
+test('actual arena spawn captures a Boss index for null cleanup without a later entity getter',()=>lua(`
+room:Enable();ready=true;room:Tick()
+local boss=created[11];local index=boss:entindex()
+boss.null=true;boss.entindex=function() error('deleted arena Boss index access') end
+room:Tick()
+assert(#retiredBosses==1 and retiredBosses[1].index==index and retiredBosses[1].unit==boss,'arena spawn did not supply captured Boss ownership to cleanup')
+assert(room.rooms[0].bossIndex==nil and bossRemoved==0)
+room:Clear(room.rooms[0]);assert(#retiredBosses==1 and #removed==10,'clear repeated an already retired null Boss')
 `));
 test('Test HUD is controlled by authoritative mode and sends only the selected fixed action',()=>{
  let enabled=false,state=10;const panel={visible:false},listeners={},sent=[];
