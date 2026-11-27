@@ -34,7 +34,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime | Remaining other-service lifetime, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority and whole-addon repeated initialization |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership and excludes deleted offline hero handles; A065 isolates native Gold/XP failure and preserves death cleanup | Required Endless implementation/tuning, Recovery trigger/restoration, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime | Required Endless implementation/tuning, Recovery trigger/restoration, full scheduler/data-initialization recovery, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
@@ -4860,3 +4860,92 @@ and12 native Boss kit/toggle mocks pass. All seven protected contributor sentine
 match with A019 normalization; owned diffs pass whitespace review. Installed Dota
 remains6997/11278692. Actual native credit/reentry/receipt/end/reconnect and
 VConsole/performance acceptance remains PENDING.
+
+
+## A066 — P2: Rewards Init erases earned carry, active credit latches and uncertainty diagnostics (2026-11-27)
+
+**Root cause / trace.** At8363c74, Rewards:Init reloads unit KV and replaces all
+Gold/XP carry, in-flight maps and failure summaries. Same-object rebinding loses
+known-unattempted/fractional earnings and uncertainty evidence. During a native
+Gold/XP callback it also releases the active resource latch, allowing new rewards
+to recurse and losing prior fractional/new carry. Trace the sole production
+entry WaveManager:Init→Rewards:Init, standalone/direct reward entry points,
+Configure/Estimate, native credit callbacks, pending main-loop flushes and snapshot
+versions. Source evidence is same-object invocation, not a claim that ordinary
+reconnect itself invokes Init or that whole WaveManager reload is safe.
+
+**Before evidence.** Ten original regressions give nine failures and one fresh-
+module empty-state control pass:
+%TEMP%/enfos-reward-initialization-before-2026-11-27.log. They exercise actual
+Credit/FlushGold/FlushXP, native callback hooks and configured/estimated bounty
+paths. Native calls and file reads are explicit mocks; owner engine evidence is
+still PENDING. A separate regression catches an initial empty-cache retry hole in
+the first repair:
+%TEMP%/enfos-reward-initialization-empty-before-2026-11-27.log.
+
+**Research.** Installed Dota remains6997/SourceRevision11278692. Current MCP
+LoadKeyValues and the
+[generated primary API](https://docs.moddota.com/lua_server/declaration)
+define a table created from the supplied KV path; they do not certify failure/
+readiness timing. The project already caches match configuration and uses
+same-object state-preserving economy/Boon/Spellbringer initialization. Reference-
+only Aghanim's Pathfinders2208582400
+scripts/vscripts/modifiers/modifier_minor_ability_upgrades.lua around251 loads
+an item table at module scope before its modifier getters. This illustrates
+retained authored data, not reward-reset/failure recovery or permission to copy
+its modifier/item code. No external code/assets or new state manager imported.
+
+**Repair.** Fill missing reward maps rather than replacing existing ones. Preserve
+Gold/XP carry, native Gold/XP in-flight maps and creditFailures by identity,
+including during callbacks. Initialization neither pays resources nor replays
+uncertain amounts, installs listeners or schedules a thinker. Keep a nonempty
+loaded unit reward table stable for the match so another initialization cannot
+silently switch future bounty data. Fill helper maps before a first read: a thrown
+read leaves earlier carry intact and remains visibly failed/retryable. Nil/empty
+initial data is not latched as permanently ready and can be read on a later
+explicit Init. Configure uses the previous default/zero fallback without nil
+indexing while data is missing; Estimate retains its existing fallback. This
+preserves fallback compatibility, not proof of mandatory-data readiness or a
+new wave-start barrier/automatic file-reload mechanism.
+
+A genuinely fresh server module still begins with empty ledgers. No production
+reset API or account/profile/cross-match storage. Snapshot
+waveRewardInitializationVersion=wave-reward-initialization-2026-11-27-1 separately
+from delivery, membership and lifecycle versions. This supersedes only the
+Rewards same-object reset concern in A065; the full scheduler/Activate/VM lifetime
+and missing-data initialization policy remain open.
+
+**Verification.** Twelve cases check whole unattempted and accepted fractional
+Gold/XP, stable table references, once-only deferred delivery, protected Gold/XP
+callbacks with new rewards, preserved uncertainty aggregates and once-per-channel
+logs, stable cached data/configuration/estimates/native bounty suppression,
+nil/empty/thrown first-read retry, missing-map fill, empty fresh modules and
+separate version metadata. No fixture migration or weaker numeric assertion is
+required: all76 focused initialization/delivery/Boon/wave/membership cases pass,
+plus46 existing legacy Lua behaviors:
+%TEMP%/enfos-reward-initialization-focused-2026-11-27.log and
+%TEMP%/enfos-reward-initialization-legacy-2026-11-27.log. Register the new suite in
+the existing reward/economy group. The initial legacy run passed before the extra
+empty-read case; the final full command checks that case and the complete runner.
+These tests do not establish native mutation acknowledgement or atomic receipts.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner6997
+Dota must verify supported same-object rebinding, real pending/fractional rewards,
+uncertainty logs, native callback ordering, KV load/cache behavior, reconnect/end,
+VConsole and cost. Native uncertain-outcome reconciliation stays open; preserved
+diagnostics are not automatically payable debt. WaveManager still has separate
+state/listener/scheduler reset behavior: do not infer a safe whole-addon reload
+from this Rewards fix. Map-restart VM lifetime, complete missing-data/start gates,
+per-hero runtime/level-point and broad project acceptance remain pending. No hero
+ability/KV balance change, asset/layout compilation, owner engine control, remote
+Git push or Workshop/live publication.
+
+
+**Final verification.** Full npm run check exits0 with zero failed checks:
+%TEMP%/enfos-all-code-audit-2026-11-27-reward-initialization.log. The invocation
+gate reports162 Node test files. All76 focused/46 legacy cases and existing
+source/native-data/KV/localization/map/hero/Boon/setup/transaction/lifecycle
+checks, wave pressure and12 native Boss kit/toggle mocks pass. All seven
+protected contributor sentinels match with A019 normalization; owned diffs pass
+whitespace review. Installed Dota remains6997/11278692. Actual native reward/
+KV/rebind/callback/VM/end/reconnect/VConsole/performance acceptance is PENDING.

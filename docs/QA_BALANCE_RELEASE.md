@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All161 current files are registered;
+Node test processes by `tools/checks.mjs`. All162 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -353,6 +353,20 @@ damage/mitigation/flags and existing four-language card30/20 presentation. No ne
 asset or UI resource compilation; runtime/VConsole acceptance remains PENDING.
 
 ## 6. Combat benchmarks
+
+Reward initialization regressions (A066,
+`tools/tests/reward_initialization.test.mjs`) preserve whole/fractional Gold/XP
+and table identity, accepted fractional carry, once-only deferred delivery,
+uncertain diagnostics/log deduplication, active native Gold/XP callback latches
+and newly booked rewards. Verify already loaded authored values remain stable,
+nil/empty/thrown initial data reads can retry without losing carry, missing maps
+are filled, the native bounty suppression/configuration/estimate paths stay
+compatible, and fresh modules start empty with version metadata. No listener
+or timer is installed by the fixture. All76 focused reward/initialization/Boon/
+wave/membership cases and46 legacy Lua cases pass offline. Owner6997 Dota must
+verify supported same-object rebinding, real carry/diagnostics/callback order,
+native KV availability, reconnect/end behavior and VConsole/cost. This is not
+WaveManager/whole-addon reload, fresh-map VM or missing-data gameplay acceptance.
 
 Native wave-reward delivery regressions (A065,
 `tools/tests/reward_delivery.test.mjs`) inject Gold/XP errors before and after

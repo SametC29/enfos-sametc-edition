@@ -146,7 +146,20 @@ Release latches on every handled failure. End gates stop delivery and retries.
 Keep existing native reasons/XP arguments, fractional math and ordinary return
 handling; an int/bool return is not claimed as an authoritative receipt. Snapshot
 waveRewardDeliveryVersion. Real native mutation/acknowledgement/reentry, uncertain
-outcome reconciliation and repeated service initialization remain owner/review gates.
+outcome reconciliation and broader service initialization remain owner/review gates.
+
+Reward same-match initialization (A066): preserve existing Gold/XP carry,
+in-flight maps and uncertain-attempt diagnostics by identity. Initializing during
+a native credit callback cannot release its latch or discard newly booked carry.
+Fill missing helper maps before reading authored unit rewards. Keep a nonempty
+loaded reward table stable for this match; initial nil/empty reads remain eligible
+for a later explicit Init retry, and a thrown read leaves existing ledgers intact.
+Configure retains the former zero/default fallback while data is unavailable;
+this is not runtime certification or a new mandatory-data/wave-start gate.
+No resource delivery, listener or thinker is triggered by Init. A fresh module
+starts empty; no production financial reset API is added. Snapshot
+waveRewardInitializationVersion separately. WaveManager/whole-addon reinitialization,
+map-restart VM lifetime and actual native data/callback ordering remain open.
 
 Spellbringer hostile support auras (2026-11-25): War Standard/Thorn Idol search
 HERO+BASIC because scheduled Bosses are actual neutral-team native heroes.

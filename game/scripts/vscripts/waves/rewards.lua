@@ -1,5 +1,6 @@
 local Rewards = {VERSION="wave-reward-lifecycle-2026-11-26-1",
     PARTICIPATION_VERSION="match-participation-2026-11-27-1",
+    INITIALIZATION_VERSION="wave-reward-initialization-2026-11-27-1",
     DELIVERY_VERSION="wave-reward-delivery-2026-11-27-1",goldCarry={}, xpCarry={}}
 local Boons = require("boons/boon_manager")
 local function playerSlot(id)
@@ -30,13 +31,23 @@ function Rewards:Players(team)
 end
 
 function Rewards:Init()
-    self.units = LoadKeyValues("scripts/npc/npc_units_custom.txt") or {}
-    self.goldCarry, self.xpCarry = {}, {}
-    self.goldInFlight, self.xpInFlight, self.creditFailures = {}, {}, {}
+    -- Same-object initialization belongs to this match, including callbacks
+    -- currently reserving a native credit. It is not a financial reset.
+    self.goldCarry = self.goldCarry or {}
+    self.xpCarry = self.xpCarry or {}
+    self.goldInFlight = self.goldInFlight or {}
+    self.xpInFlight = self.xpInFlight or {}
+    self.creditFailures = self.creditFailures or {}
+    -- Keep already loaded authored rewards stable. A missing first read remains
+    -- retryable; it must not latch an empty fallback as successfully loaded data.
+    if not self.units or next(self.units) == nil then
+        self.units = LoadKeyValues("scripts/npc/npc_units_custom.txt")
+    end
 end
 
 function Rewards:Configure(unit, name, rewardTemplateName)
-	local kv = self.units[name] or self.units[rewardTemplateName] or {}
+	local units = self.units or {}
+	local kv = units[name] or units[rewardTemplateName] or {}
     unit.enfosGold = RandomInt(tonumber(kv.BountyGoldMin) or 0, tonumber(kv.BountyGoldMax) or 0)
     unit.enfosXP = tonumber(kv.BountyXP) or 0
     -- Native last-hit/radius payouts would duplicate the shared award.
