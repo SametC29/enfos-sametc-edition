@@ -160,7 +160,11 @@ function Room:Prepare(hero,state)
 end
 function Room:Tick()
     if not self:IsEnabled() or GameRules:State_Get()<DOTA_GAMERULES_STATE_PRE_GAME then return end
-    if not self.resources or not self.resources:IsPlanReady(self.plan) then return end
+    if not self.resources then return end
+    if not self.resources:IsPlanReady(self.plan) then
+        self.resources:RequestPlan(self.plan)
+        if not self.resources:IsPlanReady(self.plan) then return end
+    end
     for id=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
         local state=self.rooms[id]
         local boss=state and state.bossIndex and state.units and state.units[11]

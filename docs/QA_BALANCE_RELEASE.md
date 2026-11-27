@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All165 current files are registered;
+Node test processes by `tools/checks.mjs`. All166 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -353,6 +353,24 @@ damage/mitigation/flags and existing four-language card30/20 presentation. No ne
 asset or UI resource compilation; runtime/VConsole acceptance remains PENDING.
 
 ## 6. Combat benchmarks
+
+Resource submission recovery (A070, tools/tests/resource_recovery.test.mjs):
+thirteen cases exercise actual gate, wave think/manual batch and Tools wait
+methods with explicit native adapters. Before repair the exact98ba305 sources
+give10 failures/3 controls. Verify5second backoff,3attempt per-gate/name ceiling,
+accepted slow requests without timeout replay, native reentry/duplicate plans,
+callback-before-error and accepted-then-raised errors, late completion after the
+budget, protected diagnostics and cached peers. Pending batch/table/deadline
+identity remains stable, and callback completion is required before actual
+normal/Boss delivery or Tools hero discovery resumes. Pause/native end stop new
+automatic retries; version metadata is independent. All49 combined resource/
+Tools/wave-spawn/native-Boss/Future-effect cases pass offline. No existing fixture
+migration. Native retries may acquire more than one resource handle after an
+unconfirmed raised call; bound submissions and verify actual6997 load/cache,
+late callback/error behavior, all relevant normals/12 Bosses/Future/Tools, pause/
+reconnect/end, VConsole, performance/memory and long-match network cost in owner
+Dota. A missing callback or exhausted budget remains blocked; no ERROR-model
+fallback or spawn deadline bypass. Full service reinitialization remains open.
 
 Wave/Life presentation (A068, tools/tests/wave_life_publication.test.mjs): thirteen
 cases exercise actual manager initialization, normal/Boss leak, Life setter/

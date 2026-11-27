@@ -36,6 +36,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         matchParticipationVersion=require("waves/rewards").PARTICIPATION_VERSION,
         hostileAIVersion=Config.HOSTILE_AI_VERSION,
         bossTrackingVersion=Config.BOSS_TRACKING_VERSION,
+        bossResourceVersion=require("bosses/resource_gate").VERSION,
         setupAuthorityVersion=require("setup/enfos_setup_manager").AUTHORITY_VERSION,
         setupFinalizationVersion=require("setup/enfos_setup_manager").FINALIZATION_VERSION,
         scoreboardVersion=require("stats/scoreboard_manager").VERSION,

@@ -168,14 +168,17 @@ function WaveManager:OnThink()
 
 	-- The deadline runs while spawning and fighting, including uncleared enemies.
 	-- Do not consume a Boss batch or its combat deadline before its actual
-	-- native hero resources finish loading. Normal waves never enter this gate.
+	-- native/normal and Future Reinforcement resources finish loading.
 	if self.state == self.STATE_SPAWNING and self.bossResourcePlan
 		and not self.bossResources:IsPlanReady(self.bossResourcePlan) then
-		self.bossResourceWait = self.bossResourceWait + self.THINK_INTERVAL
-		if self.bossResourceWait == 30 then
-			Log:Error("boss_resources", "Wave %d blocked: Boss precache callback still pending after 30 seconds", self.currentWave)
+		self.bossResources:RequestPlan(self.bossResourcePlan)
+		if not self.bossResources:IsPlanReady(self.bossResourcePlan) then
+			self.bossResourceWait = self.bossResourceWait + self.THINK_INTERVAL
+			if self.bossResourceWait == 30 then
+				Log:Error("boss_resources", "Wave %d blocked: Boss precache callback still pending after 30 seconds", self.currentWave)
+			end
+			return self.THINK_INTERVAL
 		end
-		return self.THINK_INTERVAL
 	end
 	-- A failed native create/setup is undelivered work, not a completed batch.
 	-- Retry through the same bounded thinker and hold its combat deadline just
@@ -410,7 +413,10 @@ end
 -- Reference: docs/GAME_DESIGN_MASTER.md § 5
 --------------------------------------------------------------------------------
 function WaveManager:SpawnNextBatch()
-	if self.bossResourcePlan and not self.bossResources:IsPlanReady(self.bossResourcePlan) then return end
+	if self.bossResourcePlan and not self.bossResources:IsPlanReady(self.bossResourcePlan) then
+		self.bossResources:RequestPlan(self.bossResourcePlan)
+		if not self.bossResources:IsPlanReady(self.bossResourcePlan) then return end
+	end
 	if #self.pendingBatches == 0 then
 		self.state = WaveManager.STATE_ACTIVE
 		self:MarkWaveSpawningFinished(self.currentWave)

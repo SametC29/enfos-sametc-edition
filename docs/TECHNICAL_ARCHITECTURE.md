@@ -75,6 +75,29 @@ actual selection/reconnect/native item ordering and query cost remain owner gate
 - custom unequal-team normalization,
 - cap-safe extra-unit behavior.
 
+Resource submission recovery (A070): the existing bosses/resource_gate retains
+one state per requested unit name. Readiness still requires its native completion
+callback. A synchronous submission exception can retry after5 game seconds,
+maximum3 attempts per gate/name. A merely accepted/pending call never retries on
+a timeout, and ready peers remain cached. Preserve the same state so any late
+completion can release the gate even after its submission budget is exhausted;
+repeated callbacks have no gameplay action. Record latest attempt/inFlight/failure/
+retry-time scalars only, with protected diagnostics on first/final failed attempt.
+A raised call may already have been accepted: do not infer exactly one native
+outstanding request/cache handle. The finite budget bounds that uncertainty;
+actual native cache/memory/reconnect behavior is an owner gate.
+
+The existing wave thinker and direct batch method poll only the active plan when
+not ready; the Tools arena polls its own pending plan. Recheck readiness after a
+possible synchronous callback. Preserve pending batch identity, combat deadline
+and resource gate while waiting. Future Reinforcements already requests/checks
+the same gate when cast; no new automatic cast/queue is added. IsPlanReady remains
+read-only. No new timer, actor, global unit scan or scheduled-population cap.
+Exhaustion leaves undelivered work blocked and visible; it never drops batches or
+authorizes missing resources. Snapshot bossResourceVersion separately from spawn
+version. Whole WaveManager/Life/Boss initialization and clock/VM lifetime remain
+separate open work; this is not a certified same-object/full-addon reload.
+
 Spellbringer lifetime (2026-11-25): new casts and the periodic mana/cooldown
 thinker consult the existing `Boons:StopIfFinished` boundary. LifeCore's final
 result stops them before native POST_GAME advances; the external game-state

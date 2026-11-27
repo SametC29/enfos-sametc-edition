@@ -34,8 +34,8 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime | Remaining other-service lifetime, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority and whole-addon repeated initialization |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects | Required Endless implementation/tuning, Recovery trigger/restoration, full scheduler/data-initialization recovery, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
-| Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget | Required Endless implementation/tuning, Recovery trigger/restoration, full scheduler/data-initialization recovery, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
+| Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry in waves/Tools; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage | Remaining normal-shop restrictions, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
@@ -5276,3 +5276,110 @@ The separate read-only model/resource validator exits0 as well: 303 ability
 icons and318 literal runtime paths resolve in installed/native or local data.
 Log:%TEMP%/enfos-model-check-2026-11-27-workshop-payload.log. File presence is not
 rendering, sound playback, transitive dependency or gameplay acceptance.
+
+
+## A070 — P2: one failed asynchronous resource submission permanently blocks its unit and waiting consumers (2026-11-27)
+
+**Root cause / trace.** At98ba305, Gate:RequestPlan inserts a not-ready unit state
+before PrecacheUnitByNameAsync. A raised call sets failed=true, but every later
+request skips an existing state. No callback is available after a failed-before-
+acceptance submission, so readiness can never recover. WaveManager warmup, Boss
+warning/start and active readiness wait, direct SpawnNextBatch, Future
+Reinforcements and the Tools arena share that helper. The automatic wave/Tools
+waits only read IsPlanReady; they never resubmit known-error work. This is distinct
+from a healthy long asynchronous load, which must remain pending without timeout
+replay. Whole WaveManager/Life/Boss Init also resets authoritative state and
+registrations on repeat; that separate existing open issue is not repaired here.
+
+**Before evidence.** Thirteen final cases preload exact git-show98ba305 Gate,
+WaveManager, Tools room and balance config sources into isolated Fengari VMs:
+10 failures/3 controls:
+%TEMP%/enfos-resource-recovery-before-final-2026-11-27.log. The original ten cases
+gave7 failures/3 controls. Reproduce actual normal/Boss gate waits and Tools
+resource-to-hero discovery, plus delayed callbacks and callback/error ordering.
+All native functions, clocks and entities are explicit adapters, not an observed
+owner Dota failure or proof of native cache semantics.
+
+**Research.** Installed steam.inf remains6997/SourceRevision11278692. Current MCP
+and [generated primary API](https://docs.moddota.com/lua_server/declaration)
+declare PrecacheUnitByNameAsync(string,callback,optional playerID):nil and document
+completion through the callback. Native SetContextThink also returns void; no
+new thinker is installed. Valve's
+[gameinit source mirror](https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/master/game/dota/scripts/vscripts/game/gameinit.lua)
+keeps an omitted player ID as default-1; existing two-argument submission remains.
+The mirror is supporting source, not byte verification of the installed VPK.
+Reference-only Workshop1236515820 scripts/vscripts/pregame.lua around760 sets its
+cached-hero flag and spawns only inside completion. The inspected returned excerpt
+is truncated from a167697-character file; no full-file/native-working claim.
+It illustrates callback gating, not retry/exhaustion policy. No source/assets copied.
+
+The reporter of [GameNetworkingSockets issue394](https://github.com/ValveSoftware/GameNetworkingSockets/issues/394)
+links long-match precache use to reconnect message-size failures. It was closed
+2026-04-29 as outside that repository's responsibility; closure is NOT evidence
+of a Dota fix or proof this build reproduces it. This supports bounding uncertain
+retry submissions and retaining actual long-match/reconnect/memory gates. Do not
+assume a raised native call had no side effects or duplicate resource handles are
+free/idempotent.
+
+**Repair.** Keep one state per gate/name and retry only a failed submission after
+5 game seconds, at most3 total attempts per state. Reserve attempt/inFlight before
+native invocation; pending accepted calls and ready names do not repeat. Protect
+request/completion/error diagnostics so logging cannot poison actual completion.
+Warn through existing error telemetry on first/final errored attempt, not every
+poll. Preserve state identity for old/new completion callbacks; any completion
+marks the same name ready, including after exhaustion. A callback that runs before
+a raised return remains authoritative. Ordinary void/nil and other nonthrowing
+returns are not interpreted as readiness receipts. IsPlanReady remains read-only.
+
+An error can still follow native acceptance: at most three uncertain submissions
+per gate/name may coexist. This is a finite resource-submission budget, not an
+exactly-once handle promise, population cap or financial mutation retry. No timeout
+turns an accepted pending request into another attempt. Permanent failure or a
+missing callback remains visibly blocked without creating missing-resource units,
+dropping batches, advancing completion or inventing cleanup/unload IDs.
+
+Poll failed active plans from the existing wave wait/direct batch path and Tools
+wait; recheck after submission for immediate callbacks. Preserve pending batch,
+plan/gate/table identity and combat deadline until readiness. Existing Future
+Reinforcements RequestPlan/check path inherits this policy when invoked; no queued
+or automatic cast/resource award is added. Snapshot
+bossResourceVersion=resource-submission-recovery-2026-11-27-1 independently from
+spawn delivery. Helper-only submission protocol: no unit/ability resource IDs,
+hero skills/KV/precache content lists, coefficients, map, UI or four locales change.
+
+**Verification.** Thirteen new cases plus existing resource gate, hero test room,
+wave spawn recovery, native Boss pipeline and Future-effect cases give49 passes:
+%TEMP%/enfos-resource-recovery-focused-final-2026-11-27.log. Cover backoff, finite
+per-name budget, delayed requests without replay, late callbacks after budget,
+completed/accepted-before-error paths, native reentry, duplicate plans, cached
+peers, protected diagnostics, actual wave/manual/Tools wait continuation, batch/
+deadline/gate identity, pause/native end and independent version metadata. The
+Future-effect suite remains existing coverage, not new end-to-end resource-fault/
+paid-cast certification. No fixture migration or weakened assertion. Wire the
+new suite into the existing native Boss/resource group.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner6997
+Dota must verify supported native error/callback/handle ordering, normal and12
+Boss resource preparation, exact native casts/models/FX/SFX, Future mana/refund/
+single five-unit group, Tools preparation, pause/reconnect/end, VConsole and
+long-match cache/memory/network cost. A delay alone is never failure proof; no
+callback/exhaustion remains pending. Same-object WaveManager/Life/Boss and full
+Activate/listener/thinker lifetime, map VM/clock reset and required-data gates stay
+open. No new timer/actor/global scan, authored skill/balance change, native game
+launch/control, compiled asset/map rebuild, remote Git push or Workshop/live
+publication.
+
+
+**Final verification.** Full npm run check exits0 with zero failed checks:
+%TEMP%/enfos-all-code-audit-2026-11-27-resource-recovery.log. The invocation gate
+reports166 Node test files. All49 focused cases and existing source/native-data/
+KV/localization/map/hero/Boon/setup/transaction/lifecycle, wave pressure and12 native
+Boss kit/toggle mocks pass. After that command, only the misleading normal-wave
+resource-wait comment is corrected; Lua5.1 AST equality with comments disabled
+proves executable source unchanged. Separate read-only model/resource validation
+also exits0:303 ability icons and318 literal paths resolve, rendering pending.
+Log:%TEMP%/enfos-model-check-2026-11-27-resource-recovery.log. Seven contributor
+sentinels match with A019 normalization and five existing real release artifacts
+retain exact bytes. Owned diffs pass whitespace review. No asset compilation is
+required here; native resource/error/callback/cache/reconnect/VConsole/performance
+acceptance remains PENDING.
