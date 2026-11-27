@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All162 current files are registered;
+Node test processes by `tools/checks.mjs`. All163 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -353,6 +353,21 @@ damage/mitigation/flags and existing four-language card30/20 presentation. No ne
 asset or UI resource compilation; runtime/VConsole acceptance remains PENDING.
 
 ## 6. Combat benchmarks
+
+Shared player attribution (A067, tools/tests/player_owner.test.mjs): thirteen
+cases exercise actual stats and wave reward/Boss death methods with mocked native
+adapters. Indirect/controller-only ownership receives the existing20% bonus;
+valid direct ownership retains priority. Malformed/native-invalid IDs cannot
+mask a valid fallback or reach int-taking validation with invalid shape. Nil,
+deleted, self/cyclic and over-depth chains yield unknown; changed owners are read
+fresh. Dead owners/slot23 remain attributable, opponents cannot take another
+team's bonus, and duplicate rewards stay blocked. Missing/throwing ownership
+getters cannot abort shared Boss Gold/XP/Lumber/votes or registry cleanup. Error
+count/logging is bounded and a failed logger cannot turn lookup into a gameplay
+failure. Versions remain independent. All59 focused stats/reward/Boon/wave cases
+pass offline. Owner6997 Dota must verify real ownership inheritance and native
+events/handles, bonus/XP/cohort outcomes, VConsole and dense-wave lookup cost.
+These mocks are not certification of native callback ordering or all entity APIs.
 
 Reward initialization regressions (A066,
 `tools/tests/reward_initialization.test.mjs`) preserve whole/fractional Gold/XP

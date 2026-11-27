@@ -161,6 +161,22 @@ starts empty; no production financial reset API is added. Snapshot
 waveRewardInitializationVersion separately. WaveManager/whole-addon reinitialization,
 map-restart VM lifetime and actual native data/callback ordering remain open.
 
+Player attribution (A067): wave last-hit bonuses and scoreboard attribution use
+one read-only lib/player_owner resolver, rather than depending on each other's
+service. Prefer a valid direct GetPlayerOwnerID, then GetPlayerID, then native
+GetOwner. Validate integer non-spectator slot shape before native player validity;
+visit at most eight current entities, rejecting nil/deleted/self/cyclic chains.
+No owner registry/cache or living-hero requirement. A resolved player still needs
+to belong to the defending reward cohort to receive its existing20% own-share
+bonus; equal Gold/XP shares and all other reward gates remain unchanged.
+A protected lookup returns unknown on an unexpected getter/validation exception,
+so unknown ownership cannot interrupt shared rewards, Boss Lumber/votes or death
+cleanup. Keep only a scalar failure count and one protected/truncated warning per
+module lifetime; do not guess a player or replay an unassigned bonus. This is not
+protection for every native entity call outside lookup. Snapshot playerOwnerVersion
+separately from scoreboard/reward lifecycle versions. Native owner inheritance,
+actual event order/handle deletion, VConsole and hot-path cost remain owner gates.
+
 Spellbringer hostile support auras (2026-11-25): War Standard/Thorn Idol search
 HERO+BASIC because scheduled Bosses are actual neutral-team native heroes.
 The existing FRIENDLY engine-team filter and matching `defendingTeam` predicate

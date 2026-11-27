@@ -3,6 +3,7 @@ local Rewards = {VERSION="wave-reward-lifecycle-2026-11-26-1",
     INITIALIZATION_VERSION="wave-reward-initialization-2026-11-27-1",
     DELIVERY_VERSION="wave-reward-delivery-2026-11-27-1",goldCarry={}, xpCarry={}}
 local Boons = require("boons/boon_manager")
+local PlayerOwner = require("lib/player_owner")
 local function playerSlot(id)
     return type(id) == "number" and id >= 0 and id < (DOTA_MAX_TEAM_PLAYERS or 24) and id == math.floor(id)
 end
@@ -159,7 +160,7 @@ function Rewards:OnKill(unit, killer)
     if unit.enfosLeaked or Boons:StopIfFinished() then return false end
     local ids = self:Players(unit.defendingTeam)
     if #ids==0 then return false end
-    local killerID = killer and not killer:IsNull() and killer:GetPlayerOwnerID() or -1
+    local killerID = PlayerOwner.Resolve(killer)
     local goldMultiplier = 1 + Boons:GetBonus(unit.defendingTeam, "prosperity") / 100
     for _, id in ipairs(ids) do
         local share=(unit.enfosGold or 0)/#ids

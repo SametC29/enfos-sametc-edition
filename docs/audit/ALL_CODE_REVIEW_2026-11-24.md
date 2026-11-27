@@ -34,7 +34,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime | Remaining other-service lifetime, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority and whole-addon repeated initialization |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime | Required Endless implementation/tuning, Recovery trigger/restoration, full scheduler/data-initialization recovery, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures | Required Endless implementation/tuning, Recovery trigger/restoration, full scheduler/data-initialization recovery, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
@@ -43,10 +43,10 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement/listener lifetime, A049 actor/host authority and A050 native start acknowledgement, failure retry and seven-channel publication recovery repaired | Remaining engine clock/native partial-failure boundaries, latency/duplicate arbitration, event identity and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
-| Shared helpers, modifiers, particles, sounds and temporary units | Baseline checks only | Global causes first, representative pilots, then each affected hero |
+| Shared helpers, modifiers, particles, sounds and temporary units | A067 shares bounded validated owner resolution between rewards/stats; other helpers have baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
-| Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery, A051 scoreboard post-result counters/final publication, A061 respawned-unit kill latch and A062 optional report publication recovery repaired | Remaining report/scoreboard participant and statistical interpretation boundaries, genuine reporting-logic failures; actual native ordinary/reincarnation/replication ordering/lifetime and memory/performance |
+| Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery, A051 scoreboard post-result counters/final publication, A061 respawned-unit kill latch, A062 optional report publication recovery and A067 validated shared owner attribution repaired | Remaining report/scoreboard participant and statistical interpretation boundaries, genuine reporting-logic failures; actual native ordinary/reincarnation/replication ordering/lifetime and memory/performance |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired; A053 connects twelve omitted Node suites and adds a runtime invocation inventory gate | Remaining tools, standalone Lua-file reachability, assertion/scenario coverage, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
 
@@ -4949,3 +4949,94 @@ checks, wave pressure and12 native Boss kit/toggle mocks pass. All seven
 protected contributor sentinels match with A019 normalization; owned diffs pass
 whitespace review. Installed Dota remains6997/11278692. Actual native reward/
 KV/rebind/callback/VM/end/reconnect/VConsole/performance acceptance is PENDING.
+
+
+## A067 — P2: inconsistent ownership drops authored last-hit bonuses and can interrupt Boss death cleanup (2026-11-27)
+
+**Root cause / trace.** At cf2afbb, ScoreboardManager walks up to eight owner
+entities, accepting direct owner/player IDs, while Rewards:OnKill unconditionally
+calls the attacker NPC-only GetPlayerOwnerID. An indirect owner can receive stats
+credit yet lose the authored20% bonus on its equal Gold share. An attacking
+base entity without that method throws before remaining awards, Boss Lumber,
+Boon vote and mandatory wave/Boss retirement. Both old lookups also accept bad
+owner-ID shapes or expose throwing getters. Trace real entity_hurt/entity_killed
+stats consumers, WaveManager:OnEntityKilled, Rewards:Players/Credit, native XP,
+Boss Lumber/votes and registry cleanup; retain all existing terminal/duplicate/
+cohort exclusions. The design's equal-share plus20% killer-own-share rule is the
+source requirement, not a newly chosen balance change.
+
+**Before evidence.** Nine original tests yield five failures and four controls
+against the pre-repair sources:
+%TEMP%/enfos-player-owner-before-2026-11-27.log. Tests invoke actual methods with
+explicit native adapters, not native event dispatch. A subsequent injected native
+getter error reproduces a remaining interruption after the first repair:
+%TEMP%/enfos-player-owner-throw-before-2026-11-27.log (11 pass,1 fail). Owner Tools/
+VConsole reproduction remains PENDING; no claim that all current native summoned
+units themselves omit the getter or that native methods actually throw in a
+specific live match. The base-entity class contract and inconsistent project
+attribution paths establish the source defect.
+
+**Research.** Installed Dota6997/SourceRevision11278692 remains the reference.
+Current MCP and [generated primary API](https://docs.moddota.com/lua_server/declaration)
+place GetPlayerOwnerID on CDOTA_BaseNPC, GetPlayerID on CDOTA_BaseNPC_Hero and
+GetOwner on CBaseEntity; a generic entity is not guaranteed the NPC-only method.
+The inherited IsNull check and existing Validation.PlayerID provide validity
+boundaries, not proof of callback/handle timing. Reference-only Aghanim's
+Pathfinders2208582400 scripts/vscripts/pathfinder/modifier_hero_select.lua around
+78 directly resolves the known hero parent's GetPlayerOwnerID for positioning
+and later uses GetPlayerID for hero preload. Its known-class assumption does not
+establish a safe universal attack-entity resolver. Full4792-character source read;
+no code/assets copied, no external dependency or license assumption introduced.
+
+**Repair.** Extract the project's bounded ownership traversal into one read-only
+lib/player_owner helper shared by stats and rewards. Preserve valid direct-owner
+priority, then valid player-ID, then parent fallback, eight entities maximum.
+Validate finite integer slot shape0..23 before existing native validity; invalid
+candidates can fall through to a valid owner. Read current ownership each time;
+no player/handle cache, new service/listener/thinker or IsAlive requirement. A
+private bound cannot be increased by changing exported metadata. The reward loop
+still grants the existing bonus only to a resolved ID actually in its defending
+cohort; unresolved attacks still earn shared rewards, without guessed bonus/stats.
+
+Protect only the owner lookup. Unexpected getter/native-validation exceptions
+return unknown and retain one scalar failure count, with one protected warning
+per module lifetime and512-character error detail. A diagnostic/logger failure
+cannot interrupt settlement. No payout replay, invented compensation or persistent
+profile state. Other native methods outside this helper retain their own existing
+boundaries; this is not blanket entity-exception safety. Snapshot
+playerOwnerVersion=player-owner-resolution-2026-11-27-1 separately; stats/reward
+lifecycle strings, bounty/XP formula, native credit reasons and hero abilities/KV
+are unchanged.
+
+**Verification.** Thirteen new cases plus existing scoreboard lifecycle/respawn,
+Boon economy, reward delivery and wave death regressions give59 passes:
+%TEMP%/enfos-player-owner-focused-final-2026-11-27.log. Standalone scoreboard Lua
+also passed before the exception extension and is included in the final full
+command. Cases cover real stats/reward methods and Boss settlement, indirect and
+controller-only actors, direct priority, malformed/native-invalid IDs, nil/deleted/
+self/cyclic/depth bounds, fresh owner changes, dead owners/slot23, opponent cohort
+exclusion, duplicate rewards, independent version metadata, throwing four owner
+methods and failing diagnostics. The first post-repair ID-query test needed its
+observation array cleared after Stats:Init native validity calls; numeric/range
+assertions were not weakened and no existing fixtures needed migration. Register
+the suite in the existing scoreboard group.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner6997
+Dota must verify actual summoned/controlled/base-entity inheritance, native
+selected ownership after reconnect/replacement, damage/kill/Gold/XP outcomes,
+normal/Boss duplicate/overlap order, handle invalidation, VConsole and hot-path
+cost of protected lookup/native validity. The helper does not infer ownership
+from damage inflictors or change class-specific native owner semantics. Native
+credit uncertainty, complete service initialization, all hero kits and broader
+audit coverage remain open. No asset compilation, engine control, remote Git push
+or Workshop/live publication.
+
+
+**Final verification.** Full npm run check exits0 with zero failed checks:
+%TEMP%/enfos-all-code-audit-2026-11-27-player-owner-final.log. The invocation gate
+reports163 Node test files. All59 focused cases, standalone scoreboard Lua and
+existing source/native-data/KV/localization/map/hero/Boon/setup/transaction/
+lifecycle checks, wave pressure and12 native Boss kit/toggle mocks pass. All
+seven protected contributor sentinels match with A019 normalization; owned diffs
+pass whitespace review. Actual native ownership/event/VConsole/performance
+acceptance remains PENDING.

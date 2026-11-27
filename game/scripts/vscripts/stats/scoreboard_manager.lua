@@ -11,6 +11,7 @@
 
 require("lib/log")
 local Boons = require("boons/boon_manager")
+local PlayerOwner = require("lib/player_owner")
 
 if ScoreboardManager == nil then
 	ScoreboardManager = {}
@@ -53,29 +54,8 @@ function ScoreboardManager:Init()
 	Log:Info("system", "ScoreboardManager initialized successfully.")
 end
 
-function ScoreboardManager:ResolvePlayerID(entity, depth)
-    depth=(depth or 0)+1
-    if depth>8 then return -1 end
-	if not entity or entity:IsNull() then return -1 end
-
-	if entity.GetPlayerOwnerID then
-		local pid = entity:GetPlayerOwnerID()
-		if pid and pid >= 0 then return pid end
-	end
-
-	if entity.GetPlayerID then
-		local pid = entity:GetPlayerID()
-		if pid and pid >= 0 then return pid end
-	end
-
-	if entity.GetOwner then
-		local owner = entity:GetOwner()
-		if owner and not owner:IsNull() and owner ~= entity then
-			return self:ResolvePlayerID(owner,depth)
-		end
-	end
-
-	return -1
+function ScoreboardManager:ResolvePlayerID(entity)
+    return PlayerOwner.Resolve(entity)
 end
 
 function ScoreboardManager:OnEntityHurt(event)
