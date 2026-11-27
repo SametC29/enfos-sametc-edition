@@ -277,8 +277,9 @@ function EnfosSametC:OnThink()
 	local reportSynced = require("stats/match_report"):RetryPublications()
 	local lifeSynced = require("waves/life_core"):RetryPublications()
 	local waveSynced = require("waves/wave_manager"):RetryPublications()
+	local toolsSynced = require("tools/hero_test_room"):RetryPublications()
 	if GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME then
-		if not economySynced or not boonsSynced or not reportSynced or not lifeSynced or not waveSynced then return 0.25 end
+		if not economySynced or not boonsSynced or not reportSynced or not lifeSynced or not waveSynced or not toolsSynced then return 0.25 end
 		return nil
 	end
 

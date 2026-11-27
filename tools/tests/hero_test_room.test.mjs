@@ -110,6 +110,12 @@ assert(#retiredBosses==1 and retiredBosses[1].index==index and retiredBosses[1].
 assert(room.rooms[0].bossIndex==nil and bossRemoved==0)
 room:Clear(room.rooms[0]);assert(#retiredBosses==1 and #removed==10,'clear repeated an already retired null Boss')
 `));
+test('actual prepared arena survives Init without losing targets or repeating XP/upgrades/Boss registration',()=>lua(`
+room:Enable();ready=true;room:Tick();local state,gate,plan=room.rooms[0],room.resources,room.plan
+room:Init();room:Tick()
+assert(room.rooms[0]==state and room.resources==gate and room.plan==plan and #state.units==11)
+assert(#created==11 and #removed==0 and bossPrepared==1 and bossRegistered==1 and adds==2 and consumes==1 and level==10 and points==9)
+`));
 test('Test HUD is controlled by authoritative mode and sends only the selected fixed action',()=>{
  let enabled=false,state=10;const panel={visible:false},listeners={},sent=[];
  const context={CustomNetTables:{GetTableValue:(table)=>table==='game_setup'?({enabled}):({open:false}),SubscribeNetTableListener:(table,fn)=>listeners[table]=fn},GameEvents:{Subscribe:(name,fn)=>listeners.state=fn,SendCustomGameEventToServer:(name,data)=>sent.push({name,data})},Game:{GetState:()=>state},Players:{GetLocalPlayer:()=>0},$:()=>panel};

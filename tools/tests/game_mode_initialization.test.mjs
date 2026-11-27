@@ -123,18 +123,18 @@ test('root synchronous reentry cannot reset ledgers or recursively install servi
 local reentries=0;serviceHook=function(id)if id=='heroes/respawn'then reentries=reentries+1;if reentries<3 then assert(game:InitGameMode()==false)end end end
 game:InitGameMode();assert(reentries==1 and calls.timer==1 and particles==1)
 `));
-test('Activate reuses the root, checkpoints other services and forwards verified setup rebinding',()=>lua(`
+test('Activate reuses the root, checkpoints other services and forwards verified Tools/setup rebinding',()=>lua(`
 GameRules.EnfosSametC=game;require('addon_game_mode');Activate();local heroes=game.playerHeroes;heroes[0]={}
 Activate();assert(GameRules.EnfosSametC==game and game.playerHeroes==heroes)
 for _,id in ipairs({'waves/wave_manager','stats/match_report','tools/hero_test_room','setup/enfos_setup_manager','map/portals',
- 'spellbringer/spellbringer_service','economy/economy_manager','economy/ascended_shop','boons/boon_manager','heroes/aghanim_manager'})do assert(calls[id]==(id=='setup/enfos_setup_manager'and 2 or 1),id..' repeated')end
+ 'spellbringer/spellbringer_service','economy/economy_manager','economy/ascended_shop','boons/boon_manager','heroes/aghanim_manager'})do assert(calls[id]==((id=='setup/enfos_setup_manager'or id=='tools/hero_test_room')and 2 or 1),id..' repeated')end
 `));
 test('Activate resumes at a failed dependent service and blocks reentry',()=>lua(`
 GameRules.EnfosSametC=game;require('addon_game_mode');local reentries=0
 serviceHook=function(id)if id=='waves/wave_manager'then reentries=reentries+1;if reentries<3 then assert(Activate()==false)end end end
 failService='map/portals';assert(not pcall(Activate));assert(calls['setup/enfos_setup_manager']==1 and not calls['economy/economy_manager'])
 failService=nil;assert(Activate()==true);assert(GameRules.EnfosSametC==game and reentries==1)
-assert(calls['map/portals']==2 and calls['tools/hero_test_room']==1 and calls['heroes/aghanim_manager']==1)
+assert(calls['map/portals']==2 and calls['tools/hero_test_room']==2 and calls['heroes/aghanim_manager']==1)
 `));
 test('Activate creates one root, preserves accepted service arguments and stops on explicit false',()=>lua(`
 local wave=package.loaded['waves/wave_manager'];local econ=package.loaded['economy/economy_manager']
@@ -189,5 +189,22 @@ S.setupRemainingTime=12;S.selectedDifficulty='hard';local picks=S.playerPicks
 S.OnThink=function()error('setup update failed')end;assert(not pcall(setupFrames[1]));S.OnThink=think
 assert(Activate()==true and #setupFrames==2 and S.playerPicks==picks and S.selectedDifficulty=='hard'and S.setupRemainingTime==12)
 assert(setupFrames[1]()==nil and setupFrames[2]()==1 and S.setupRemainingTime==11)
-assert(calls.timer==1 and calls.enfos_lock_in_hero==1 and calls['waves/wave_manager']==1 and calls['tools/hero_test_room']==1)
+assert(calls.timer==1 and calls.enfos_lock_in_hero==1 and calls['waves/wave_manager']==1 and calls['tools/hero_test_room']==2)
+`));
+test('actual Tools metadata outage cannot block setup/optional services and repeated Activate retains both services',()=>lua(`
+package.loaded['tools/hero_test_room']=nil;package.loaded['setup/enfos_setup_manager']=nil
+DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP=2;DOTA_GAMERULES_STATE_HERO_SELECTION=4;phase=2
+function Time()return 100 end;function IsInToolsMode()return true end;function GetMapName()return 'enfos_test'end
+PlayerResource={IsValidPlayerID=function()return false end};CustomGameEventManager={RegisterListener=function(_,name)count(name);return 0 end}
+local outage=true;CustomNetTables={SetTableValue=function(_,name,key)
+ if outage and name=='game_setup'and key=='hero_test_room'then error('Tools metadata failed')end;return true
+end}
+mode.SetContextThink=function(_,name)assert(name=='EnfosSetupState');count('setupTimer')end
+local gates=0;package.loaded['bosses/resource_gate']={New=function()gates=gates+1;return {RequestPlan=function()end}end}
+local R=require('tools/hero_test_room');R.Plan=function()return 'fixture_creep','fixture_boss'end
+GameRules.EnfosSametC=game;require('addon_game_mode');assert(Activate()==true and calls['economy/economy_manager']==1)
+local S=require('setup/enfos_setup_manager');R.rooms[0]={units={},ready=true};S.setupRemainingTime=17;S.selectedDifficulty='hard'
+local rooms,gate=R.rooms,R.resources;assert(Activate()==true and R.rooms==rooms and R.resources==gate and gates==1)
+assert(S.setupRemainingTime==17 and S.selectedDifficulty=='hard'and calls.setupTimer==1 and calls.enfos_test_room_action==1 and calls.enfos_lock_in_hero==1)
+assert(next(R.pendingPublications));outage=false;assert(R:RetryPublications())
 `));

@@ -1,20 +1,71 @@
 -- Explicit Tools-only match mode; uses existing progression/upgrade/Boss services.
-local Room={enabled=false,rooms={},lastAction={}}
+local Room={enabled=false,rooms={},lastAction={},selection={}}
 local Log=require('lib/log')
+local Validation=require('lib/validation')
+Room.INITIALIZATION_VERSION='tools-room-initialization-2026-11-27-1'
 function Room:IsEnabled() return self.enabled and IsInToolsMode() and GetMapName()=='enfos_test' end
+function Room:PublishValue(tableName,key,value)
+    self.pendingPublications=self.pendingPublications or {}
+    local channel=tableName..'/'..key
+    local previous=self.pendingPublications[channel]
+    local record={tableName=tableName,key=key,value=value,warned=previous and previous.warned}
+    self.pendingPublications[channel]=record
+    local ok,result=false,'net-table API unavailable'
+    if CustomNetTables and CustomNetTables.SetTableValue then
+        ok,result=pcall(CustomNetTables.SetTableValue,CustomNetTables,tableName,key,value)
+    end
+    if self.pendingPublications[channel]~=record then return self.pendingPublications[channel]==nil end
+    if ok and result~=false then self.pendingPublications[channel]=nil;return true end
+    if not record.warned then
+        record.warned=true
+        pcall(Log.Warn,Log,'hero_test','publication_pending channel=%s error=%s',channel,tostring(result))
+    end
+    return false
+end
+function Room:RetryPublications()
+    for _,record in pairs(self.pendingPublications or {}) do self:PublishValue(record.tableName,record.key,record.value) end
+    return next(self.pendingPublications or {})==nil
+end
 function Room:Publish()
-    CustomNetTables:SetTableValue('game_setup','hero_test_room',{enabled=self:IsEnabled(),available=IsInToolsMode()})
+    return self:PublishValue('game_setup','hero_test_room',{enabled=self:IsEnabled(),available=IsInToolsMode()})
+end
+function Room:RegisterListeners()
+    for _,input in ipairs({{'enfos_test_room_action','Action','actionListener'},{'enfos_test_room_pick','Pick','pickListener'}}) do
+        local name,method,field=input[1],input[2],input[3]
+        if self[field]==nil then
+            local token=field..'Session';local session={};self[token]=session
+            local ok,id=pcall(function()
+                return CustomGameEventManager:RegisterListener(name,function(_,event)
+                    if self[token]==session then self[method](self,event) end
+                end)
+            end)
+            if not ok or id==false then
+                if self[token]==session then self[token]=nil end
+                error(ok and ('Listener rejected: '..name) or id)
+            end
+            self[field]=id or true
+        end
+    end
+end
+local function initialize(self)
+    self.rooms=self.rooms or {};self.lastAction=self.lastAction or {};self.selection=self.selection or {}
+    self.pendingPublications=self.pendingPublications or {}
+    if self.enabled==nil then self.enabled=false end
+    self:RegisterListeners()
+    if IsInToolsMode() and GetMapName()=='enfos_test' then self:Enable() else self:Publish() end
 end
 function Room:Init()
-    self.enabled=false;self.rooms={};self.lastAction={};self.selection={}
-    CustomGameEventManager:RegisterListener('enfos_test_room_action',function(_,e)self:Action(e)end)
-    CustomGameEventManager:RegisterListener('enfos_test_room_pick',function(_,e)self:Pick(e)end)
-    self:Publish()
-    if IsInToolsMode() and GetMapName()=='enfos_test' then self:Enable() end
+    if self.initializing then return false end
+    self.initializing=true
+    local ok,err=pcall(initialize,self)
+    self.initializing=nil
+    if not ok then error(err) end
+    return true
 end
 function Room:PublishSelection(id)
+    if not Validation.PlayerID(id) then return false end
     local s=self.selection[id]
-    CustomNetTables:SetTableValue('hero_test_room','player_'..id,{open=s and s.open or false,pending=s and s.pending or false})
+    return self:PublishValue('hero_test_room','player_'..id,{open=s and s.open or false,pending=s and s.pending or false})
 end
 function Room:Pick(event)
     if not self:IsEnabled() or not event then return false end
@@ -54,14 +105,17 @@ function Room:Plan()
 end
 function Room:Enable()
     if not IsInToolsMode() or GetMapName()~='enfos_test' then return false end
-    local creep,boss=self:Plan()
-    self.plan={{unit_name=creep},{unit_name=boss}}
-    self.resources=require('bosses/resource_gate').New()
+    self:RegisterListeners()
+    if not self.plan then
+        local creep,boss=self:Plan()
+        self.plan={{unit_name=creep},{unit_name=boss}}
+    end
+    self.resources=self.resources or require('bosses/resource_gate').New()
     self.resources:RequestPlan(self.plan)
     self.enabled=true;self:Publish();return true
 end
 function Room:Hero(id)
-    if type(id)~='number' or id~=math.floor(id) or not PlayerResource:IsValidPlayerID(id) then return end
+    if not Validation.PlayerID(id) then return end
     local h=PlayerResource:GetSelectedHeroEntity(id)
     if h and not h:IsNull() and h:IsRealHero() and not h:IsIllusion() and h:GetPlayerID()==id
         and (h:GetTeamNumber()==2 or h:GetTeamNumber()==3) then return h end

@@ -362,7 +362,7 @@ local function activate(game)
 	local services = {
 		{"waves", function() return WaveManager:Init() end},
 		{"report", function() return require("stats/match_report"):Init() end},
-		{"tools", function() return require("tools/hero_test_room"):Init() end},
+		{"tools", function() return require("tools/hero_test_room"):Init() end, true},
 		{"setup", function() return require("setup/enfos_setup_manager"):Init(WaveManager) end, true},
 		{"portals", function() return require("map/portals"):Init() end},
 		{"spellbringer", function() return require("spellbringer/spellbringer_service"):Init(WaveManager) end},
@@ -372,7 +372,7 @@ local function activate(game)
 		{"aghanim", function() return require("heroes/aghanim_manager"):Init() end},
 	}
 	for _, service in ipairs(services) do
-		-- Verified same-match setup rebinding can repair its retired/error context.
+		-- Verified Tools/setup rebinding preserves live state and repairs missing work.
 		if service[3] or not game.activatedServices[service[1]] then
 			if service[2]() == false then return false end
 			game.activatedServices[service[1]] = true

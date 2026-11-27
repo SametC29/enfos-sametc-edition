@@ -16,8 +16,8 @@ Adapt concrete paths/API calls to the actual repository and current Workshop Too
 Root startup lifetime (A072): Activate reuses GameRules.EnfosSametC in the same
 VM. InitGameMode retains selected-hero and starting-point ledgers. Checkpoint
 completed settings, filter, respawn, retired-trigger and ambient calls;
-Activate checkpoints other dependent services in the original order; A074 forwards
-the verified state-preserving setup rebind so its context can recover as well.
+Activate checkpoints other dependent services in the original order; A074/A075
+forward verified state-preserving setup/Tools rebinds to recover missing work.
 An explicit false dependent Init stops later work without checkpointing that step;
 errors remain visible and retryable. Both entry points reject synchronous reentry
 and release their guards after success/error. Completed destructive services,
@@ -840,6 +840,34 @@ native names, retains confirmed picks through empty native queries and preserves
 eligible pending requests. It does not register duplicate input/native listeners. Automatic
 setup expiry retains the thinker through the final selection snapshot. Actual
 native acknowledgement latency and duplicate arbitration remain owner Dota gates.
+
+Tools arena binding/publication (A075): retain rooms/owned targets/Boss index,
+selection objects, action deadlines, resource gate and plan through Init/Enable.
+Fill absent defaults and keep normal matches disabled without resource warmup.
+Bind the two custom inputs independently with retained handles including0 and
+attempt sessions; missing/rejected/thrown registration is visible/retryable.
+Unknown accepted-then-raised callbacks cannot act after retry, without claiming
+physical unsubscription. Init rejects synchronous reentry and releases its guard
+on success/error. Reuse the existing resource gate, including active callbacks
+and A070 budgets; do not precache another plan or orphan live targets on rebind.
+Activate forwards this verified Tools rebind in its original position.
+
+Optional Tools UI delivery reserves only latest metadata plus24 valid player
+rows, keeping identity across reentrant transport and one protected warning per
+outage. Use the shared PlayerID shape/slot/native-validity check before native
+hero lookup or per-player publication. Retry only stored records from the
+existing root quarter-second update, including after POST_GAME; returnnil only
+after all existing channels and Tools rows finish. This does not replay native
+replacement/actions, rescan heroes, prepare targets or add a timer. Preserve wire
+schemas and Tools/map guards; snapshot toolsRoomInitializationVersion separately.
+
+Actual arena preparation still uses existing native leveling/upgrades/11 targets.
+No hero ability, XP curve, rank, item or resource identifier is changed. The
+retained-state checks do not certify native handle equality, resources, UI/layout,
+reconnect or performance. Native precache/replacement exception/pending-latch/
+point-marker handling, other action/cleanup/terminal boundaries and module/map VM
+lifetime remain separate source/runtime audit work. Full owner restart6997 is
+required for acceptance; no production reset/profile API is introduced.
 
 Setup same-match initialization (A074): retain difficulty, non-nil clocks/flags,
 pending publications and player/request maps. Nil dependency input retains the

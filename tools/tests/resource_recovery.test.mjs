@@ -127,6 +127,14 @@ now=4.9;Room:Tick();assert(queries==0 and count(boss)==1)
 now=5;modes[boss]='delay';Room:Tick();assert(queries==0 and count(boss)==2)
 callbacks[boss][1](0);Room:Tick();assert(queries==24 and count(boss)==2)
 `));
+test('Tools rebinding preserves a real pending resource callback instead of precaching a second arena plan',()=>lua(`
+function IsInToolsMode()return true end;function GetMapName()return 'enfos_test'end
+local Room=require('tools/hero_test_room');local creep,boss=Room:Plan();modes[boss]='delay';Room:Init()
+local gate,plan=Room.resources,Room.plan;Room:Init();Room:Enable()
+assert(Room.resources==gate and Room.plan==plan and count(creep)==1 and count(boss)==1)
+local queries=0;Room.Hero=function()queries=queries+1 end;Room:Tick();assert(queries==0)
+callbacks[boss][1](0);Room:Tick();assert(queries==24 and gate:IsPlanReady(plan))
+`));
 
 test('pause and native terminal gates do not generate new automatic resource retries',()=>lua(`
 local W=require('waves/wave_manager');W:Init();modes.npc_dota_hero_sven='throw';W:StartWave(5)

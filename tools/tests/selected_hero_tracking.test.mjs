@@ -33,6 +33,7 @@ for _,entry in ipairs({{'map/hero_spawns','ConfigureHero'},{'heroes/hero_power',
  {'heroes/innates','Apply'},{'heroes/match_levels','InitializeStartingAbilityPoints'},
  {'tools/hero_test_room','OnSpawn'}}) do
  package.loaded[entry[1]]={[entry[2]]=function() setupCalls=setupCalls+1 end,VERSION='fixture'}
+ if entry[1]=='tools/hero_test_room'then package.loaded[entry[1]].RetryPublications=function()return true end end
 end
 function SpawnDOTAShopTriggerRadiusApproximate(position,radius)
  assert(radius==256)

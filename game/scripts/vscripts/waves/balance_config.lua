@@ -32,6 +32,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         wavePublicationVersion=Config.WAVE_PUBLICATION_VERSION,
         waveInitializationVersion=Config.WAVE_INITIALIZATION_VERSION,
         gameInitializationVersion=Config.GAME_INITIALIZATION_VERSION,
+        toolsRoomInitializationVersion=require("tools/hero_test_room").INITIALIZATION_VERSION,
         waveResolutionVersion=Config.WAVE_RESOLUTION_VERSION,
         reportTrackingVersion=Config.REPORT_TRACKING_VERSION,
         waveRewardVersion=require("waves/rewards").VERSION,

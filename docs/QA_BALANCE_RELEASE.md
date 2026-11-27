@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All170 current files are registered;
+Node test processes by `tools/checks.mjs`. All171 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -65,6 +65,22 @@ APIs and explicit fresh setup scope; tests/lib/setup_fixture is not a production
 reset API. Verify actual6997 clocks, events, native finish/selection latency,
 pending/final replication, partial/repeated Activate, reconnect, VConsole and
 performance in owner Dota. The overall native acceptance gate remains pending.
+
+Tools arena initialization/publication regressions (A075) add19 cases for retained
+room/selection/action/resource identities, actual delayed switch through Init,
+both partial input failures, missing API, reentry, gate error/retry, optional
+metadata/selection delivery, bounded25 rows, invalid IDs before native int APIs,
+latest-row reentry and root final retry without actor work. Complement with the
+actual prepared11-target arena through Init, a real pending resource callback
+through rebind and real Tools/setup through Activate during metadata outage.
+Related lifecycle/selection/owner/publication cases give154 focused passes.
+Optional ENFOS_ROOM_TEST_REVISION preloads exact historical Room/root sources;
+working files are never swapped. No XP/rank/upgrades/Boss-count assertion is
+weakened. Existing selected-hero discovery mocks provide only the new Tools retry
+capability. Owner6997 must verify native Tools/map isolation, event identity,
+target/controller/resource continuity, UI recovery/reconnect, VConsole and cost.
+Precache/replacement exception/point-marker diagnostics still expose separate
+open source defects; passing this suite does not certify the entire switch path.
 
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/
