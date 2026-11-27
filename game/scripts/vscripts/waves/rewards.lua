@@ -1,14 +1,24 @@
-local Rewards = {VERSION="wave-reward-lifecycle-2026-11-26-1",goldCarry={}, xpCarry={}}
+local Rewards = {VERSION="wave-reward-lifecycle-2026-11-26-1",
+    PARTICIPATION_VERSION="match-participation-2026-11-27-1",goldCarry={}, xpCarry={}}
 local Boons = require("boons/boon_manager")
 
 function Rewards:Players(team)
     local result = {}
+    if team ~= nil and team ~= 2 and team ~= 3 then return result end
     for id=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
-        if PlayerResource:IsValidPlayerID(id) and PlayerResource:GetTeam(id)==team then
-            local connState = PlayerResource:GetConnectionState(id)
-            local hasHero = PlayerResource.GetSelectedHeroEntity and (PlayerResource:GetSelectedHeroEntity(id) ~= nil)
-            if connState ~= (DOTA_CONNECTION_STATE_ABANDONED or 4) and (connState == (DOTA_CONNECTION_STATE_CONNECTED or 2) or hasHero) then
-                result[#result+1] = id
+        if PlayerResource:IsValidPlayerID(id) then
+            local playerTeam = PlayerResource:GetTeam(id)
+            if (playerTeam == 2 or playerTeam == 3) and (team == nil or playerTeam == team) then
+                local connection = PlayerResource:GetConnectionState(id)
+                if connection ~= (DOTA_CONNECTION_STATE_ABANDONED or 4) then
+                    local eligible = connection == (DOTA_CONNECTION_STATE_CONNECTED or 2)
+                    if not eligible and PlayerResource.GetSelectedHeroEntity then
+                        local hero = PlayerResource:GetSelectedHeroEntity(id)
+                        -- A dead hero still participates; a deleted native handle does not.
+                        eligible = hero and hero.IsNull and not hero:IsNull()
+                    end
+                    if eligible then result[#result+1] = id end
+                end
             end
         end
     end

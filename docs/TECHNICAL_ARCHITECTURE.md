@@ -117,6 +117,20 @@ do not participate. The existing `opponent/own` regen multiplier and Boon values
 remain unchanged. Recompute participation through the existing half-second
 thinker; do not refill mana/reset cooldowns or add a new connection listener.
 
+Shared match membership (A064,2026-11-27): WaveManager:GetActivePlayerCount now
+counts the same waves/rewards:Players result already used for Gold/XP, Boss Lumber
+and Spellbringer normalization. Connected slots remain eligible before selection;
+non-abandoned offline/loading slots require a selected handle whose native IsNull
+is false. Dead/respawning heroes remain participants; deleted handles do not.
+Reject spectators/other teams, including the optional total-count query. Skip
+selected-entity queries when connected or abandoned already decides membership.
+This is one bounded24-slot query, not a cached offline profile or new manager.
+Current wave plans/counts and match config stay frozen; future queries observe
+current native membership. Reward values, pending XP policy and the existing
+unequal-team regen formula remain unchanged. Snapshot matchParticipationVersion
+separately from the reward lifecycle version. Native handle/connection ordering,
+start-mode snapshot and disconnect/reconnect outcomes remain owner Dota gates.
+
 Spellbringer hostile support auras (2026-11-25): War Standard/Thorn Idol search
 HERO+BASIC because scheduled Bosses are actual neutral-team native heroes.
 The existing FRIENDLY engine-team filter and matching `defendingTeam` predicate

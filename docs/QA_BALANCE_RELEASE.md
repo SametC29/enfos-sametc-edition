@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All159 current files are registered;
+Node test processes by `tools/checks.mjs`. All160 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -477,6 +477,22 @@ abandonment and absent offline slots. Check actual WaveManager/reward membership
 live2v2 regen, current Boons, reconnect without refill/cooldown reset, spectator
 exclusion and preserved true-unequal-team formula. Numerical fairness of that
 formula remains a separate balance decision, not proved by membership mocks.
+
+Shared match-participation regressions (A064,
+`tools/tests/match_participation.test.mjs`) drive actual wave count/plans,
+tracked Boss death handling, shared Gold/XP, Boss Lumber and Spellbringer normalization.
+Compare absent/deleted/present selected handles across all seven native connection
+states. Keep dead selected heroes and connected preselection slots eligible;
+exclude abandoned players, invalid teams/spectators and deleted offline handles.
+Check correct surviving recipient shares, no ghost reward/XP carry, genuine
+temporary-disconnect reward/reconnect idempotency, pending XP delivery once,
+unchanged regen formula/mana/cooldowns and the existing one-decimal HUD payload.
+Preserve the current frozen wave plan, bound queries to24 slots, retain ascending
+IDs0/23, and skip unnecessary selected queries for connected/abandoned slots.
+Snapshot the separate participation version. All66 focused participation/Boss/
+Boon/wave/Spellbringer cases pass offline. Native6997 handle deletion vs nil,
+connection timing, snapshot membership, reconnect and cost/VConsole remain owner
+gates. Tests mock resource readiness and do not certify native precache or balance.
 
 Spellbringer support aura regression: `tools/tests/spellbringer_boss_auras.test.mjs`
 uses current server HERO1/CREEP2/BASIC18 masks (not simplified BASIC2 fixtures).

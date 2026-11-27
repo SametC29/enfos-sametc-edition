@@ -114,20 +114,8 @@ end
 -- Active Player Count Calculation
 --------------------------------------------------------------------------------
 function WaveManager:GetActivePlayerCount(team)
-	local count = 0
-	for playerId = 0, (DOTA_MAX_TEAM_PLAYERS or 24)-1 do
-		if PlayerResource:IsValidPlayerID(playerId) then
-			local playerTeam = PlayerResource:GetTeam(playerId)
-			if (not team or playerTeam == team) then
-				local connState = PlayerResource:GetConnectionState(playerId)
-				local hasHero = PlayerResource.GetSelectedHeroEntity and (PlayerResource:GetSelectedHeroEntity(playerId) ~= nil)
-				if connState ~= (DOTA_CONNECTION_STATE_ABANDONED or 4) and (connState == (DOTA_CONNECTION_STATE_CONNECTED or 2) or hasHero) then
-					count = count + 1
-				end
-			end
-		end
-	end
-	return count
+	-- Wave budgets, shared rewards and Spellbringer use one membership policy.
+	return #Rewards:Players(team)
 end
 
 

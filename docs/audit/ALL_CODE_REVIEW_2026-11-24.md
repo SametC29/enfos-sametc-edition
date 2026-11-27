@@ -34,7 +34,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime | Remaining other-service lifetime, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority and whole-addon repeated initialization |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and defender-count edges; actual fault/recovery performance |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership and excludes deleted offline hero handles | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
@@ -4663,3 +4663,97 @@ and12 native Boss kit/toggle mocks pass. All seven protected contributor sentine
 match with A019 normalization; owned diffs pass whitespace review. Installed Dota
 remains6997/11278692. Actual selected-entity/item/reconnect/VConsole/performance
 acceptance remains PENDING.
+
+
+## A064 — P2: duplicated match-membership queries accept deleted offline hero handles (2026-11-27)
+
+**Root cause / trace.** At3087519, WaveManager:GetActivePlayerCount and
+waves/rewards:Players independently use selectedHero~=nil for non-abandoned
+offline/loading slots. A truthy native handle with IsNull()==true counts as a
+defender and reward participant. Its shared Gold/XP denominator is wrong and
+Boss Lumber can be paid to that absent hero slot; the same rewards query feeds
+Spellbringer's unequal-team normalization. The optional total-count API also
+counts spectator teams, while the reward query accepts an explicitly requested
+nonplaying team. Production wave callers currently pass2/3; the total/invalid-
+team issue is an API-boundary defect, not an observed spectator-spawn incident.
+Trace match-config snapshot and frozen wave plans, actual tracked Boss death
+through shared Gold/XP and Lumber, delayed XP delivery, Spellbringer state and
+reconnect snapshots. Do not confuse alive/dead with native entity validity.
+
+**Research.** Installed Dota remains6997/SourceRevision11278692. Current MCP
+CEntityInstance:IsNull explicitly describes deletion of the underlying C++ object.
+DOTAConnectionState_t confirms connected2/disconnected3/abandoned4/loading5 and
+unknown0/not-yet-connected1/failed6, corroborated by the
+[generated server enums](https://docs.moddota.com/lua_server_enums/).
+GetSelectedHeroEntity can return a hero or nil; these declarations do not prove
+when its pointer becomes nil vs a deleted handle in a real session. Reference-only
+Aghanim's Pathfinders2208582400 scripts/vscripts/libraries/utils.lua around104
+wraps connection state with a fake-client override. That project-specific policy
+is not adopted. No foreign code/assets or new participant/player manager.
+
+**Before evidence.** Eight initial regressions yield six failures and two healthy
+controls in %TEMP%/enfos-match-participation-before-2026-11-27.log. The authoritative
+before run preloads the exact Rewards/WaveManager sources from3087519 in isolated
+Fengari VMs, with the corrected test-only readiness/HUD fixtures. This rechecks
+the same failure after removing unrelated mock missing-precache noise; it is not
+native hot-reload evidence. Initial/wrong HUD expectation1.25 is corrected to the
+existing serialized one-decimal truncation1.2; the actual regen formula remains
+unchanged. Two controls retain genuine disconnect rewards and connected-without-
+hero XP carry. Failures include null-handle reward/normalization, the connection
+matrix, spectator boundaries, future membership queries and the new no-unnecessary-
+selected-query contract. Native owner reproduction remains PENDING.
+
+**Repair.** Make WaveManager count the existing Rewards:Players result. This
+removes the duplicate policy rather than adding a third helper/service. It accepts
+only playing teams2/3; optional nil returns their combined ordered participants.
+Connected slots remain eligible even before hero selection. Exclude abandonment
+without resolving a hero. Other existing non-abandoned connection states retain
+participation only with a selected non-null native handle. Do not require IsAlive:
+a dead/respawning hero still belongs to the match. Skip selected-entity queries
+when connection state already decides membership. Query the same bounded24slots
+in ascending order and retain IDs0/23; no persistent/cached offline ledger.
+
+Wave budgets/locked config remain frozen at their existing snapshot points;
+later membership queries observe current native state. Shared reward magnitudes,
+Gold/XP fractional carry and delayed XP, Boss formula/Dividend, eligible temporary
+disconnect behavior and the existing Spellbringer opponent/own multiplier are
+unchanged. Correcting the eligible set restores their existing denominator policy;
+no new reward coefficient, offline payout replay or balance retuning. Snapshot
+matchParticipationVersion=match-participation-2026-11-27-1 separately from the
+unchanged waveRewardVersion. No hero ability/KV/UI/asset change.
+
+**Automated verification.** Ten cases use actual wave count/plan, tracked Boss
+death→Gold/XP/Lumber, Spellbringer normalization and pending-XP paths. Cover all
+seven native connection states with absent/deleted/present selected handles,
+retained dead heroes, correct sole-survivor shares/no ghost carry, actual duplicate
+Boss-death/reconnect reward guards, connected preselection XP delivered once,
+unchanged mana/cooldowns and HUD rounding, spectator/invalid-team/total bounds,
+frozen current-wave count/plan identity, reduced native queries, ordered IDs0/23
+and the version snapshot. IsAlive deliberately throws on the hero fixtures so
+membership cannot silently become a living-only policy. Resource readiness and
+unrelated hero power setup are explicit mocks, not native precache/stat acceptance.
+All66 focused participation/reconnect/Boon/economy/wave/Spellbringer cases pass:
+%TEMP%/enfos-match-participation-focused-2026-11-27.log. Existing assertions need
+no relaxation or fixture migration. Register the new suite in the existing
+membership/economy/reconnect group.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner6997
+Dota must verify selected-handle deletion/nil and connection transitions, valid
+dead/reloading/reconnected heroes, first-wave solo/co-op snapshots, retained wave
+plans, correct Gold/XP/Lumber and Spellbringer membership, VConsole and query cost.
+This source/mock reproduction does not establish actual API pointer timing or
+fairness of the unchanged unequal-team formula. Boss level sampling/targeting and
+other distinct connection-state consumers are not blanket-rewritten. Broader
+bootstrap/progression, native delivery/reentrancy and owner runtime gates remain
+open. No permanent progression, new timer/world scan, engine control, remote Git
+push or Workshop/live publication.
+
+
+**Final verification.** Full npm run check exits0 with zero failed checks:
+%TEMP%/enfos-all-code-audit-2026-11-27-match-participation.log. The invocation gate
+reports160 Node test files. All66 focused cases and existing source/native-data/
+KV/localization/map/hero/Boon/setup/transaction/lifecycle checks, wave pressure
+and12 native Boss kit/toggle mocks pass. All seven protected contributor sentinels
+match with A019 normalization; owned diffs pass whitespace review. Installed Dota
+remains6997/11278692. Native membership/handle/connection/reconnect/snapshot,
+VConsole and performance acceptance remains PENDING.
