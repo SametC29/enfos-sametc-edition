@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All160 current files are registered;
+Node test processes by `tools/checks.mjs`. All161 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -353,6 +353,22 @@ damage/mitigation/flags and existing four-language card30/20 presentation. No ne
 asset or UI resource compilation; runtime/VConsole acceptance remains PENDING.
 
 ## 6. Combat benchmarks
+
+Native wave-reward delivery regressions (A065,
+`tools/tests/reward_delivery.test.mjs`) inject Gold/XP errors before and after
+mock native mutation through actual Boss death. Remaining teammates, XP despite
+Gold failure, Boss Lumber/vote and mandatory death/Boss cleanup continue. An
+attempted native call is not replayed merely because it throws; diagnostic totals
+are uncertain attempts, not confirmed unpaid debt. Missing APIs/hero or failed
+read preserve unattempted carry and recover through the existing main update.
+Cover native/lookup reentry, new earnings during lookup, fractional carry,
+ordinary return compatibility, bounded diagnostics/logging, malformed IDs and
+channels, terminal freeze and version metadata. Two legacy service mocks expose
+the new flush hook without relaxing item or timing assertions. All76 focused
+reward/wave/Boss/Boon/membership/inventory/recovery cases pass offline. Owner6997
+Dota must verify actual Gold/XP callbacks and return meaning, level50 cap and
+point behavior, reconnect/end timing, VConsole and cost. Native uncertain-outcome
+reconciliation remains open; mocks cannot certify exactly-once engine effects.
 
 Selected-hero periodic delivery (A063,
 `tools/tests/selected_hero_tracking.test.mjs`) uses the real main update,

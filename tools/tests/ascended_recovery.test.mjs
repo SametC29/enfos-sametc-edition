@@ -120,7 +120,7 @@ assert(upgraded.enfosAscendedBonusLumberSpent==30 and not S.pendingRestorations[
 test('the existing game-mode thinker restores the item once, with bounded retries, pause and terminal guards', () => lua(`
 assert(not purchase())
 assert(S.pendingRestorations and S.pendingRestorations[0])
-package.loaded['waves/rewards']={FlushXP=function() end}
+package.loaded['waves/rewards']={FlushXP=function() end,FlushGoldCredits=function() end}
 package.loaded['heroes/health']={OnSpawn=function() end}
 package.loaded['economy/native_shop']={FollowHero=function() end}
 function AddFOWViewer() end

@@ -34,7 +34,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime | Remaining other-service lifetime, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority and whole-addon repeated initialization |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership and excludes deleted offline hero handles | Required Endless implementation/tuning, Recovery trigger/restoration, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership and excludes deleted offline hero handles; A065 isolates native Gold/XP failure and preserves death cleanup | Required Endless implementation/tuning, Recovery trigger/restoration, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
@@ -4757,3 +4757,106 @@ and12 native Boss kit/toggle mocks pass. All seven protected contributor sentine
 match with A019 normalization; owned diffs pass whitespace review. Installed Dota
 remains6997/11278692. Native membership/handle/connection/reconnect/snapshot,
 VConsole and performance acceptance remains PENDING.
+
+
+## A065 — P2: one native reward failure aborts teammates and leaves Boss/death tracking unresolved (2026-11-27)
+
+**Root cause / trace.** Atf897f9e, Rewards:Credit reserves Gold/XP carry then
+calls native ModifyGold and FlushXP without isolation. FlushXP consumes its
+pending integer before AddExperience. A throw from the first recipient aborts
+OnKill, so the next teammate, Boss Lumber/vote and WaveManager's mandatory death/
+Boss cleanup never run. The unit is already marked reward-resolved but can remain
+in the hostile registry. A delayed-XP throw also interrupts the main update before
+remaining hero/shop/inventory work. Replay cannot safely repair an attempted native
+mutation because the call may have applied before throwing. Trace all Credit/
+FlushXP callers, Boss death ordering, native Gold observation, pending XP and the
+existing main update. Source/mock failure is reproduced; actual owner native
+failure/receipt timing remains PENDING.
+
+**Research.** Installed Dota remains6997/SourceRevision11278692. Current MCP
+ModifyGold returns int; AddExperience returns bool and documents cloneCount as
+an additional argument. The
+[primary generated declarations](https://github.com/TypeScriptToLua/Dota2Declarations/blob/master/dota-api.d.ts)
+corroborate return types without establishing durable acknowledgement semantics.
+Valve's current
+[compatibility wrapper mirrored in GameTracking](https://github.com/SteamTracking/GameTracking-Dota2/blob/master/game/dota/scripts/vscripts/game/gameinit.lua)
+defaults a missing cloneCount to0; preserve this addon's existing reason/flags and
+call shape. The installed VPK did not expose that Lua path, so the mirror is not
+claimed as a byte-verified local wrapper. Reference-only Aghanim's Pathfinders
+2208582400 scripts/vscripts/pathfinder/item_bag_of_gold.lua around23 directly
+splits/distributes Gold; it supplies no failure receipt or safe-retry proof.
+No foreign code/assets, new timer, backend or independent economy manager.
+
+**Before evidence.** Twelve initial cases produce eleven failures and one healthy
+integer/fractional-return control. The authoritative before log preloads the exact
+Rewards/game-mode sources fromf897f9e in fresh Fengari VMs, after completing the
+unrelated mock FOW adapter:
+%TEMP%/enfos-reward-delivery-before-2026-11-27.log. The four before/after-mutation
+Gold/XP cases execute actual tracked Boss death and demonstrate the early abort;
+other cases define missing-API recovery, reentry and bounded diagnostics contracts.
+This is not evidence of eleven separate native engine incidents.
+
+**Repair.** Book both currencies, then flush them independently in the existing
+Rewards service. Reserve only an integer actually about to be attempted, before
+calling native code. Protect Gold and XP mutation separately and release their
+per-player in-flight latches on handled failure, so remaining recipients and
+mandatory death/Boss cleanup proceed. Gold failure no longer prevents that
+recipient's independent XP. Calls which throw after an attempt are not restored
+to carry: they may already have applied. Aggregate their intended amounts/counts
+in match-local creditFailures diagnostics, never as payable debt. Bound IDs to
+24slots and diagnostic resources to Gold/XP/XP-lookup; cap error text and log the
+first failure per player/channel. Read failures have attempted0/deferred status.
+The aggregate amounts are uncertain attempts, not confirmed lost or unpaid funds.
+
+A missing native mutation API, absent selected hero or failed lookup has not
+attempted that currency. Preserve its whole/fractional carry. The existing main
+update flushes known-unattempted Gold before hero discovery, including slots with
+no selected hero; the existing selected-live-hero path flushes XP. No repeat of an
+uncertain native write, no new payout timer or persistent progression. Repeated
+service Init still resets carry/diagnostics as before and remains a separate
+lifetime review, not a certified same-object restore feature.
+
+**Reentry correction.** Gold/XP callbacks can book new earnings during delivery.
+Per-resource latches prevent recursive mutation of the currently reserved sum.
+An additional controlled selected-lookup callback exposes stale XP consumption:
+%TEMP%/enfos-reward-lookup-reentry-before-2026-11-27.log. Hold the XP latch across
+lookup, validate/read safely, then recompute latest carry before reserving. New
+XP during lookup is consumed once; XP booked during the actual XP mutation stays
+pending for the next flush. Source reentry injection is not a claim that the
+native getter routinely emits such callbacks.
+
+**Verification / compatibility.** Fifteen new cases cover actual Boss Gold/XP
+errors before/after mock mutation, remaining team shares, independent currencies,
+Lumber/vote/registry cleanup, duplicate death and no ambiguous replay, missing
+APIs/hero/read recovery, fractional carry, Gold/XP/lookup reentry, bounded
+aggregate diagnostics/logging, malformed slots/channels, terminal freeze and
+snapshot metadata. Compatibility mocks intentionally return0/false after their
+mock effects: this preserves existing bookkeeping and does not infer native
+return-value meaning. Two old partial reward-service mocks expose the new flush
+hook without changing item or timing assertions. All76 focused reward/wave/Boss/
+Boon/membership/inventory/recovery cases pass:
+%TEMP%/enfos-reward-delivery-focused-2026-11-27.log. Register the suite in the
+existing economy/reconnect group. Snapshot
+waveRewardDeliveryVersion=wave-reward-delivery-2026-11-27-1 separately from existing
+lifecycle/membership versions. Amounts, kill-share bonus/Prosperity, native Gold/XP
+reasons, level curve and ordinary API return handling remain unchanged.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner6997
+Dota must verify native mutation/filters/level-up callbacks and error timing,
+actual receipts, cap50/49-point behavior, pending delivery/reconnect, full Boss
+cleanup, pause/end ordering, VConsole and cost. This fixes failure propagation
+and safe unattempted recovery, not reconciliation of uncertain native outcomes.
+Never auto-repay diagnostic totals without evidence: doing so can duplicate
+already-applied resources. Other native accessors, full initialization/reload
+and generic transaction guarantees remain open. No hero ability/KV, balance,
+asset/layout compilation, owner engine control, remote push or live publication.
+
+
+**Final verification.** Full npm run check exits0 with zero failed checks:
+%TEMP%/enfos-all-code-audit-2026-11-27-reward-delivery.log. The invocation gate
+reports161 Node test files. All76 focused cases and existing source/native-data/
+KV/localization/map/hero/Boon/setup/transaction/lifecycle checks, wave pressure
+and12 native Boss kit/toggle mocks pass. All seven protected contributor sentinels
+match with A019 normalization; owned diffs pass whitespace review. Installed Dota
+remains6997/11278692. Actual native credit/reentry/receipt/end/reconnect and
+VConsole/performance acceptance remains PENDING.

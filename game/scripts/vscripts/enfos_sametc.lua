@@ -219,11 +219,13 @@ function EnfosSametC:OnThink()
 	AddFOWViewer(DOTA_TEAM_BADGUYS, Vector(0, 0, 0), 20000, 1.5, false)
 
 	-- Direct-to-inventory purchasing: auto-transfer stash items into inventory/backpack
+	local rewards = require("waves/rewards")
+	rewards:FlushGoldCredits()
 	self:RefreshPlayerHeroes()
 	for playerId, hero in pairs(self.playerHeroes) do
 		if hero and not hero:IsNull() and hero:IsAlive() then
 			require("economy/ascended_shop"):RecoverPendingItem(playerId,hero)
-			require("waves/rewards"):FlushXP(playerId)
+			rewards:FlushXP(playerId)
 			-- Selection can become authoritative after npc_spawned; report once when ready.
 			require("heroes/health").OnSpawn(hero)
 			require("economy/native_shop"):FollowHero(hero)

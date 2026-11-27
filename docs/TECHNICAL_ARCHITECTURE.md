@@ -131,6 +131,23 @@ unequal-team regen formula remain unchanged. Snapshot matchParticipationVersion
 separately from the reward lifecycle version. Native handle/connection ordering,
 start-mode snapshot and disconnect/reconnect outcomes remain owner Dota gates.
 
+Wave reward delivery (A065,2026-11-27): the existing Rewards service books both
+currencies before independently flushing them. Native Gold/XP exceptions cannot
+abort other recipients, Boss Lumber/votes or registered death cleanup. Reserve
+the integer amount before an attempted native mutation. A thrown call has an
+unconfirmed outcome and is not automatically replayed; aggregate attempted sums/
+failure counts in bounded match-local diagnostics, not a debt or payout queue.
+Only known-unattempted amounts remain in carry when the API/selected hero is
+absent or lookup fails. The existing main update retries pending whole Gold even
+without a hero; selected living heroes retain the existing XP flush path.
+Per-player/resource latches cover native calls and XP lookup; reread latest XP
+carry after lookup callbacks so newly earned XP is not consumed then replayed.
+Release latches on every handled failure. End gates stop delivery and retries.
+Keep existing native reasons/XP arguments, fractional math and ordinary return
+handling; an int/bool return is not claimed as an authoritative receipt. Snapshot
+waveRewardDeliveryVersion. Real native mutation/acknowledgement/reentry, uncertain
+outcome reconciliation and repeated service initialization remain owner/review gates.
+
 Spellbringer hostile support auras (2026-11-25): War Standard/Thorn Idol search
 HERO+BASIC because scheduled Bosses are actual neutral-team native heroes.
 The existing FRIENDLY engine-team filter and matching `defendingTeam` predicate

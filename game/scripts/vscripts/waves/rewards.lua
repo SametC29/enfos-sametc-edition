@@ -1,6 +1,10 @@
 local Rewards = {VERSION="wave-reward-lifecycle-2026-11-26-1",
-    PARTICIPATION_VERSION="match-participation-2026-11-27-1",goldCarry={}, xpCarry={}}
+    PARTICIPATION_VERSION="match-participation-2026-11-27-1",
+    DELIVERY_VERSION="wave-reward-delivery-2026-11-27-1",goldCarry={}, xpCarry={}}
 local Boons = require("boons/boon_manager")
+local function playerSlot(id)
+    return type(id) == "number" and id >= 0 and id < (DOTA_MAX_TEAM_PLAYERS or 24) and id == math.floor(id)
+end
 
 function Rewards:Players(team)
     local result = {}
@@ -28,6 +32,7 @@ end
 function Rewards:Init()
     self.units = LoadKeyValues("scripts/npc/npc_units_custom.txt") or {}
     self.goldCarry, self.xpCarry = {}, {}
+    self.goldInFlight, self.xpInFlight, self.creditFailures = {}, {}, {}
 end
 
 function Rewards:Configure(unit, name, rewardTemplateName)
@@ -52,24 +57,89 @@ function Rewards:Estimate(plan)
 end
 
 function Rewards:Credit(id, gold, xp)
-    if Boons:StopIfFinished() then return false end
-    local g = (self.goldCarry[id] or 0)+gold
-    local gi = math.floor(g+0.000001)
-    self.goldCarry[id] = g-gi
+    if not playerSlot(id) or Boons:StopIfFinished() then return false end
+    self.goldCarry[id] = (self.goldCarry[id] or 0)+gold
     self.xpCarry[id] = (self.xpCarry[id] or 0)+xp
-    if gi>0 then PlayerResource:ModifyGold(id,gi,true,DOTA_ModifyGold_CreepKill) end
-    self:FlushXP(id)
+    local goldDone = self:FlushGold(id)
+    local xpDone = self:FlushXP(id)
+    return goldDone and xpDone
+end
+
+-- Aggregate diagnostics only, never a payout queue. A thrown native mutation
+-- may already have applied; replaying it can mint duplicate Gold or XP.
+function Rewards:RecordCreditFailure(id, resource, amount, err)
+    if not playerSlot(id) then return end
+    if resource ~= "gold" and resource ~= "xp" and resource ~= "xpLookup" then return end
+    self.creditFailures = self.creditFailures or {}
+    local record = self.creditFailures[id] or {}
+    self.creditFailures[id] = record
+    record[resource] = (record[resource] or 0)+amount
+    local key = resource .. "Failures"
+    record[key] = (record[key] or 0)+1
+    if record[key] == 1 then
+        pcall(Log.Error, Log, "rewards",
+            "Reward delivery failed: player=%d resource=%s attempted=%d outcome=%s version=%s error=%s",
+            id, resource, amount, resource == "xpLookup" and "deferred" or "unconfirmed",
+            self.DELIVERY_VERSION, tostring(err):sub(1,512))
+    end
+end
+
+function Rewards:FlushGold(id)
+    if not playerSlot(id) or Boons:StopIfFinished() then return false end
+    self.goldInFlight = self.goldInFlight or {}
+    if self.goldInFlight[id] then return false end
+    local pending = self.goldCarry[id] or 0
+    local amount = math.floor(pending+0.000001)
+    if amount <= 0 then return true end
+    if not PlayerResource or not PlayerResource.ModifyGold then return false end
+    self.goldCarry[id] = pending-amount
+    self.goldInFlight[id] = true
+    local ok, err = pcall(PlayerResource.ModifyGold, PlayerResource, id, amount, true, DOTA_ModifyGold_CreepKill)
+    self.goldInFlight[id] = nil
+    if not ok then self:RecordCreditFailure(id,"gold",amount,err) end
+    return ok
+end
+
+-- The existing main update also reaches connected slots without a hero. Only
+-- known-unattempted whole Gold is retried; fractional and uncertain sums are not.
+function Rewards:FlushGoldCredits()
+    if Boons:StopIfFinished() then return false end
+    local complete = true
+    for id in pairs(self.goldCarry or {}) do
+        if not self:FlushGold(id) then complete = false end
+    end
+    return complete
 end
 
 function Rewards:FlushXP(id)
-    if Boons:StopIfFinished() then return end
+    if not playerSlot(id) or Boons:StopIfFinished() then return false end
+    self.xpInFlight = self.xpInFlight or {}
+    if self.xpInFlight[id] then return false end
     local pending = self.xpCarry[id] or 0
     local amount = math.floor(pending+0.000001)
-    if amount<=0 then return end
-    local hero = PlayerResource:GetSelectedHeroEntity(id)
-    if not hero or hero:IsNull() then return end
+    if amount<=0 then return true end
+    if not PlayerResource or not PlayerResource.GetSelectedHeroEntity then return false end
+    self.xpInFlight[id] = true
+    local found, hero = pcall(function()
+        local selected = PlayerResource:GetSelectedHeroEntity(id)
+        if selected and selected.IsNull and not selected:IsNull() and selected.AddExperience then return selected end
+    end)
+    if not found then
+        self.xpInFlight[id] = nil
+        self:RecordCreditFailure(id,"xpLookup",0,hero)
+        return false
+    end
+    if not hero then self.xpInFlight[id] = nil;return false end
+    -- Lookup/native callbacks can book new XP. Reserve the latest carry under
+    -- the same latch, not the amount read before those callbacks executed.
+    pending = self.xpCarry[id] or 0
+    amount = math.floor(pending+0.000001)
+    if amount <= 0 then self.xpInFlight[id] = nil;return true end
     self.xpCarry[id] = pending-amount
-    hero:AddExperience(amount,DOTA_ModifyXP_CreepKill,false,true)
+    local ok, err = pcall(hero.AddExperience, hero, amount, DOTA_ModifyXP_CreepKill, false, true)
+    self.xpInFlight[id] = nil
+    if not ok then self:RecordCreditFailure(id,"xp",amount,err) end
+    return ok
 end
 
 function Rewards:OnKill(unit, killer)

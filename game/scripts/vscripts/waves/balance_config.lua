@@ -29,6 +29,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         waveResolutionVersion=Config.WAVE_RESOLUTION_VERSION,
         reportTrackingVersion=Config.REPORT_TRACKING_VERSION,
         waveRewardVersion=require("waves/rewards").VERSION,
+        waveRewardDeliveryVersion=require("waves/rewards").DELIVERY_VERSION,
         matchParticipationVersion=require("waves/rewards").PARTICIPATION_VERSION,
         hostileAIVersion=Config.HOSTILE_AI_VERSION,
         bossTrackingVersion=Config.BOSS_TRACKING_VERSION,
