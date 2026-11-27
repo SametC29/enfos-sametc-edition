@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All166 current files are registered;
+Node test processes by `tools/checks.mjs`. All167 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -353,6 +353,26 @@ damage/mitigation/flags and existing four-language card30/20 presentation. No ne
 asset or UI resource compilation; runtime/VConsole acceptance remains PENDING.
 
 ## 6. Combat benchmarks
+
+Same-match initialization (A071, tools/tests/wave_initialization.test.mjs): fifteen
+cases cover retained scheduler/config/difficulty, pending/live/resolution/recovery
+state, Life/Boss/special/reward state and resource callbacks. Earned deaths still
+pay once after Init. Check terminal Life, missing rows, listener ID0, mandatory
+KV/API failure/retry, reentry fences and timer retirement/rearm. Exact f020bc9
+sources give14 failures/1 fresh-start control. A separate actual Boss callback
+continuity case complements the explicit fresh-registry fixture case.
+
+Tests that intended fresh Wave/Life/Boss state now use tests/lib/wave_fixture;
+numeric, payout, timing and report expectations remain intact. The helper keeps
+the same fake event bus and retires old timer/resource ownership. Callers own
+other services/clock; this is not a fresh-VM/native-lifetime proof. All94 focused
+and46 legacy Lua cases pass offline. One report scenario in the initial full run
+still retained terminal Life; it now uses the explicit fresh Life boundary.
+Owner6997 Dota must verify cold boot and same-object binding through normal/Boss/
+pending/death/terminal phases, native handlers/contexts, Life/reward/AI continuity,
+reconnect, VConsole and performance. Whole Activate/other-service lifetime,
+map VM reset, missing-data start gates and uncertain physical registrations stay
+open. A void setter or legacy nil adapter is not native acceptance proof.
 
 Resource submission recovery (A070, tools/tests/resource_recovery.test.mjs):
 thirteen cases exercise actual gate, wave think/manual batch and Tools wait

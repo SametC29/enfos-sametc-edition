@@ -45,50 +45,111 @@ end
 --------------------------------------------------------------------------------
 -- Initialize Wave Manager
 --------------------------------------------------------------------------------
+local function isFinished()
+    return LifeCore.isGameOver or (GameRules and GameRules.State_Get and DOTA_GAMERULES_STATE_POST_GAME
+        and GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME)
+end
+
+local function bindListener(self, field, subscribe)
+    if self[field] ~= nil then return end
+    local sessionField = field .. "Session"
+    local session = {}
+    self[sessionField] = session
+    local ok, id = pcall(subscribe, session)
+    if not ok or id == false then
+        if self[sessionField] == session then self[sessionField] = nil end
+        error(ok and (field .. " registration rejected") or id)
+    end
+    self[field] = id or true -- Keep compatibility with legacy nil-returning adapters.
+end
+
+local function initialize(self)
+    -- Fill absent match state; rebinding is never a fresh-match reset.
+    self.currentWave = self.currentWave or 0
+    self.state = self.state or WaveManager.STATE_IDLE
+    self.stateTimer = self.stateTimer or 0
+    self.activeCreeps = self.activeCreeps or {}
+    self.waveProgress = self.waveProgress or {}
+    self.creepWaveRows = self.creepWaveRows or {}
+    for _, team in ipairs({2, 3}) do
+        self.activeCreeps[team] = self.activeCreeps[team] or {}
+        self.waveProgress[team] = self.waveProgress[team] or {}
+        self.creepWaveRows[team] = self.creepWaveRows[team] or {}
+    end
+    self.pendingBatches = self.pendingBatches or {}
+    self.spawnBlocked = self.spawnBlocked or false
+    self.spawnFailureWait = self.spawnFailureWait or 0
+    self.spawnPlans = self.spawnPlans or {}
+    self.wavePlayers = self.wavePlayers or {}
+    self.batchSpawnTimer = self.batchSpawnTimer or 0
+    self.bossResources = self.bossResources or BossResources.New()
+    self.bossResourceWait = self.bossResourceWait or 0
+    self.difficulty = self.difficulty or "normal"
+    if not self.stateInitialized then
+        SpecialCreeps.Reset()
+        self.stateInitialized = true
+    end
+
+    LifeCore:Init(self)
+    Rewards:Init()
+    BossFramework:Init()
+
+    -- Both required input paths must be bound before gameplay is scheduled.
+    bindListener(self, "deathListener", function(session)
+        if not ListenToGameEvent then error("Wave death listener API unavailable") end
+        return ListenToGameEvent("entity_killed", function(event)
+            if self.deathListenerSession == session then self:OnEntityKilled(event) end
+        end, nil)
+    end)
+    bindListener(self, "nextWaveListener", function(session)
+        if not CustomGameEventManager or not CustomGameEventManager.RegisterListener then
+            error("Wave request listener API unavailable")
+        end
+        return CustomGameEventManager:RegisterListener("enfos_next_wave", function(_, event)
+            if self.nextWaveListenerSession == session then self:RequestNextWave(event.PlayerID) end
+        end)
+    end)
+
+    if not self.resourceWarmupInitialized and not isFinished() then
+        local roster = require("waves/native_roster")
+        for wave = 1, 60 do self.bossResources:RequestPlan(roster.ResourcePlan(wave)) end
+        self.resourceWarmupInitialized = true
+    end
+
+    if not self.thinkerRunning and not isFinished() then
+        local mode = GameRules and GameRules.GetGameModeEntity and GameRules:GetGameModeEntity()
+        if not mode or not mode.SetContextThink or (mode.IsNull and mode:IsNull()) then
+            error("Wave thinker API unavailable")
+        end
+        local session = {}
+        self.thinkerSession, self.thinkerRunning = session, true
+        local scheduled, scheduleError = pcall(mode.SetContextThink, mode, "WaveManager_Think", function()
+            if self.thinkerSession ~= session then return nil end
+            local tickOK, interval = pcall(self.OnThink, self)
+            if not tickOK then
+                if self.thinkerSession == session then self.thinkerSession, self.thinkerRunning = nil, false end
+                error(interval)
+            end
+            if self.thinkerSession ~= session then return nil end
+            if interval == nil then self.thinkerSession, self.thinkerRunning = nil, false end
+            return interval
+        end, WaveManager.THINK_INTERVAL)
+        if not scheduled then
+            if self.thinkerSession == session then self.thinkerSession, self.thinkerRunning = nil, false end
+            error(scheduleError)
+        end
+    end
+    self:SyncNetTable()
+    pcall(Log.Info, Log, "wave_manager", "Wave manager bound: wave=%d state=%s", self.currentWave, self.state)
+end
+
 function WaveManager:Init()
-	SpecialCreeps.Reset()
-	self.currentWave = 0
-	self.matchConfig = nil
-	self.state = WaveManager.STATE_IDLE
-	self.stateTimer = 0
-	self.activeCreeps = {
-		[DOTA_TEAM_GOODGUYS or 2] = {},
-		[DOTA_TEAM_BADGUYS or 3] = {},
-	}
-	self.pendingBatches = {}
-	self.waveProgress = { [2] = {}, [3] = {} }
-	self.creepWaveRows = { [2] = {}, [3] = {} }
-	self.spawnBlocked = false
-	self.spawnFailureWait = 0
-	self.spawnPlans = {}
-	self.wavePlayers = {}
-	self.batchSpawnTimer = 0
-	self.bossResources = BossResources.New()
-	-- A bounded, match-local warmup also covers dynamically attached native skills.
-	local roster=require("waves/native_roster")
-	for wave=1,60 do self.bossResources:RequestPlan(roster.ResourcePlan(wave)) end
-	self.bossResourcePlan = nil
-	self.bossResourceWait = 0
-
-	-- Initialize Life Core, Rewards and Boss framework
-	LifeCore:Init(self)
-	Rewards:Init()
-	BossFramework:Init()
-
-	-- Register Listeners
-	ListenToGameEvent("entity_killed", Dynamic_Wrap(WaveManager, "OnEntityKilled"), self)
-
-	-- Start Global Thinker
-	GameRules:GetGameModeEntity():SetContextThink("WaveManager_Think", function()
-		return self:OnThink()
-	end, WaveManager.THINK_INTERVAL)
-	CustomGameEventManager:RegisterListener("enfos_next_wave", function(_, event)
-		self:RequestNextWave(event.PlayerID)
-	end)
-
-	self.difficulty = "normal"
-	self:SyncNetTable()
-	Log:Info("wave_manager", "Wave Manager initialized successfully.")
+    if self.initializing then return false end
+    self.initializing = true
+    local ok, err = pcall(initialize, self)
+    self.initializing = nil
+    if not ok then error(err) end
+    return true
 end
 
 function WaveManager:SetDifficulty(difficulty)

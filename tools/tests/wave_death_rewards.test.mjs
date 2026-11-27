@@ -31,7 +31,7 @@ end
 function EntIndexToHScript(id) return entities[id] end
 E.AwardBossLumber=function(_,team) lumber[team]=(lumber[team] or 0)+1 end
 B.StartVote=function(_,team) votes[team]=(votes[team] or 0)+1 end
-W:Init()
+require('tests/lib/wave_fixture').Wave(W)
 R:Init()
 local function enemy(index,team,wave,boss)
  local unit={alive=true,defendingTeam=team,waveNumber=wave,isBoss=boss,
@@ -148,7 +148,7 @@ assert(R.teams[3].waves[4].killed==0 and R.teams[3].waves[5].killed==0,'finalize
 
 test('native POST_GAME and later close Boss rewards but retain registry and Boss cleanup', () => run(`
 for _,phase in ipairs({DOTA_GAMERULES_STATE_POST_GAME,DOTA_GAMERULES_STATE_POST_GAME+1}) do
- GameRules.state=DOTA_GAMERULES_STATE_GAME_IN_PROGRESS;W:Init();freshBoonFixture(B,W,E);R:Init()
+ GameRules.state=DOTA_GAMERULES_STATE_GAME_IN_PROGRESS;require('tests/lib/wave_fixture').Wave(W);freshBoonFixture(B,W,E);R:Init()
  wave(5);local boss=enemy(901,2,5,true)
  local bosses=require('bosses/boss_framework');bosses.activeBosses[901]=boss;boss.alive=false
  GameRules.state=phase;kill(boss);kill(boss)

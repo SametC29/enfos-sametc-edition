@@ -226,7 +226,7 @@ GameRules.SetGameWinner = function(self, winner) self.winner = winner end
 local LifeCore = require("waves/life_core")
 
 test("life core starts at 100 life for both teams and deducts on leaks", function()
-    LifeCore:Init(nil)
+    require('tests/lib/wave_fixture').Life(LifeCore,nil)
     assert(LifeCore:GetLife(2) == 100)
     assert(LifeCore:GetLife(3) == 100)
 
@@ -262,7 +262,7 @@ test("Dire reaching zero ends the match even when its player slot is above nine"
     local oldValid, oldTeam = PlayerResource.IsValidPlayerID, PlayerResource.GetTeam
     PlayerResource.IsValidPlayerID = function(_, id) return id == 12 end
     PlayerResource.GetTeam = function() return 3 end
-    LifeCore:Init(nil)
+    require('tests/lib/wave_fixture').Life(LifeCore,nil)
     GameRules.winner = nil
     LifeCore:ApplyDamage(3, 100, "test_defeat", "boss")
     PlayerResource.IsValidPlayerID, PlayerResource.GetTeam = oldValid, oldTeam
@@ -773,7 +773,7 @@ test("native Boss preparation builds Valve QWER, tracks team level, and fills wa
 end)
 
 test("boss base modifier resists control and caps reflect without health gates", function()
-    BossFramework:Init()
+    require('tests/lib/wave_fixture').Boss(BossFramework)
 
     local dummyBoss = {
         IsNull = function() return false end,
@@ -1331,7 +1331,7 @@ end)
 
 test("boon stack caps enforce 3 max for ordinary and 1 max for unique, and emergency seal restores 15 Life", function()
     freshBoonFixture(BoonManager,nil, EconomyManager, nil)
-    LifeCore:Init(nil)
+    require('tests/lib/wave_fixture').Life(LifeCore,nil)
 
     -- Ordinary boon: war_training (maxStacks = 3)
     assert(BoonManager:ApplyBoon(2, "war_training", 5) == true)

@@ -23,15 +23,14 @@ LifeCore.CORE_TRIGGER_RADIUS = 320
 -- Init
 --------------------------------------------------------------------------------
 function LifeCore:Init(waveManager)
-	self.waveManager = waveManager
-	self.life = {
-		[DOTA_TEAM_GOODGUYS or 2] = LifeCore.STARTING_LIFE,
-		[DOTA_TEAM_BADGUYS or 3] = LifeCore.STARTING_LIFE,
-	}
-	self.isGameOver = false
-
-	self:SyncNetTable()
-	Log:Info("life_core", "Life Core initialized with %d Life per team.", LifeCore.STARTING_LIFE)
+    if waveManager ~= nil then self.waveManager = waveManager end
+    self.life = self.life or {}
+    for _, team in ipairs({2, 3}) do
+        if self.life[team] == nil then self.life[team] = LifeCore.STARTING_LIFE end
+    end
+    if self.isGameOver == nil then self.isGameOver = false end
+    self:SyncNetTable()
+    pcall(Log.Info, Log, "life_core", "Life Core bound: goodguys=%d badguys=%d", self.life[2], self.life[3])
 end
 
 --------------------------------------------------------------------------------

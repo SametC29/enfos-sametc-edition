@@ -23,8 +23,8 @@ BossFramework.MAX_REFLECT_DAMAGE = BossModifier.MAX_REFLECT_DAMAGE -- Per damage
 -- Initialize Framework
 --------------------------------------------------------------------------------
 function BossFramework:Init()
-	self.activeBosses = {}
-	Log:Info("boss_framework", "BossFramework initialized successfully.")
+	self.activeBosses = self.activeBosses or {}
+	pcall(Log.Info, Log, "boss_framework", "BossFramework initialized successfully.")
 end
 
 -- Convert the selected roster hero into a hostile native-kit Boss before

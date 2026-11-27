@@ -45,7 +45,7 @@ AI.Attach=function(_,u,team,lane)
  sequence[#sequence+1]='route'
 end
 local selected={}
-W:Init();R.units=assert(ENFOS_TEST_UNITS)
+require('tests/lib/wave_fixture').Wave(W);R.units=assert(ENFOS_TEST_UNITS)
 for wave=5,60,5 do
  W.currentWave=wave;sequence={}
  local plan=D:GetSpawnPlan(wave,1)
@@ -78,7 +78,7 @@ local rewards,lumber=0,0
 R.OnKill=function() rewards=rewards+1 end
 E.AwardBossLumber=function() lumber=lumber+1 end
 Boons.StartVote=function() end
-W:Init();B:Init()
+require('tests/lib/wave_fixture').Wave(W);B:Init()
 local entities={}
 function EntIndexToHScript(id) return entities[id] end
 local function liveBoss(name,id,wave)

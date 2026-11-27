@@ -27,14 +27,14 @@ PlayerResource={IsValidPlayerID=function(_,id) return id==0 end,GetTeam=function
 local W=require('waves/wave_manager')
 local L=require('waves/life_core')
 test('registered wave thinker starts wave one immediately when match is live', function()
-	W:Init(); assert(thinker); thinker()
+	require('tests/lib/wave_fixture').Wave(W); assert(thinker); thinker()
 	assert(W.currentWave==1 and W.state=='SPAWNING' and #W.pendingBatches>0)
 	local timer=W.stateTimer; GameRules.paused=true; thinker(); assert(W.stateTimer==timer)
 	GameRules.paused=false
  GameRules.state=8; assert(thinker()==nil); GameRules.state=7
 end)
 test('next-wave rejects spectators, active enemies and repeat clicks', function()
- W:Init(); W.currentWave=1; W:StartPreparation()
+ require('tests/lib/wave_fixture').Wave(W); W.currentWave=1; W:StartPreparation()
  assert(not W:RequestNextWave(99))
  W.activeCreeps[2][1]={IsNull=function() return false end,IsAlive=function() return true end}
  assert(not W:RequestNextWave(0)); W.activeCreeps[2]={}
@@ -42,13 +42,13 @@ test('next-wave rejects spectators, active enemies and repeat clicks', function(
  assert(not W:RequestNextWave(0)); assert(W.currentWave==2)
 end)
 test('early boss retains warning and final wave cannot be skipped', function()
- W:Init(); W.currentWave=4; W:StartPreparation()
+ require('tests/lib/wave_fixture').Wave(W); W.currentWave=4; W:StartPreparation()
  assert(W:RequestNextWave(0)); assert(W.state=='BOSS_INCOMING' and W.currentWave==4)
  assert(not W:RequestNextWave(0))
  W.currentWave=60; W:StartPreparation(); assert(not W:RequestNextWave(0))
 end)
 test('batches conserve exact counts and never spawn for an empty team', function()
- W:Init(); W.currentWave=1
+ require('tests/lib/wave_fixture').Wave(W); W.currentWave=1
  local count=0; local original=W.SpawnCreepEntity
  W.SpawnCreepEntity=function(_,_,team) assert(team==2); count=count+1;return {} end
  local def={creeps={{unit_name='enfos_creep_soldier',count_per_player=2,lane='both'}}}
@@ -58,7 +58,7 @@ test('batches conserve exact counts and never spawn for an empty team', function
  W.SpawnCreepEntity=original; assert(count==2)
 end)
 test('multiplayer boss spawns once with player scaling input', function()
- W:Init(); W.currentWave=5
+ require('tests/lib/wave_fixture').Wave(W); W.currentWave=5
  local count=0;local original=W.SpawnCreepEntity;local players=W.GetActivePlayerCount
  W.GetActivePlayerCount=function(_,team) return team==2 and 5 or 0 end
  W.SpawnCreepEntity=function(_,_,team,lane,boss,active) assert(team==2 and lane=='center' and boss and active==5);count=count+1;return {} end
@@ -73,7 +73,7 @@ test('crowded lanes spawn every scheduled unit without population Life damage', 
  L.ApplyDamage=function() error('Population must never cost Life') end
  for _,players in ipairs({1,5}) do
   W.GetActivePlayerCount=function(_,team) return team==2 and players or 0 end
-  W:Init();W:StartWave(59)
+  require('tests/lib/wave_fixture').Wave(W);W:StartWave(59)
   for i=1,1000 do W.activeCreeps[2][i]={IsNull=function() return false end,IsAlive=function() return true end} end
   local count=0
   W.SpawnCreepEntity=function(_,_,team,lane,boss)
@@ -128,7 +128,7 @@ test('solo support is symmetric and never applies to two-player coop or PvPvE',f
  end
 end)
 test('solo match configuration is frozen across disconnects and difficulty requests',function()
-	W:Init();W:StartPreparation();local cfg=W.matchConfig;assert(cfg.solo and W.stateTimer==20)
+	require('tests/lib/wave_fixture').Wave(W);W:StartPreparation();local cfg=W.matchConfig;assert(cfg.solo and W.stateTimer==20)
  local original=W.GetActivePlayerCount;W.GetActivePlayerCount=function() return 5 end
  assert(not W:SetDifficulty('hell'));W.currentWave=1;W:StartPreparation()
  assert(W.matchConfig==cfg and W:GetDifficulty()=='normal' and W.stateTimer==20)
@@ -150,14 +150,14 @@ test('all 360 wave/player plans conserve requested counts and bounded batches fi
  end end
 end)
 test('deadline advances with living enemies but pauses freeze the clock',function()
- W:Init();W:StartWave(1);W.state=W.STATE_ACTIVE;W.pendingBatches={};W.stateTimer=0.5
+ require('tests/lib/wave_fixture').Wave(W);W:StartWave(1);W.state=W.STATE_ACTIVE;W.pendingBatches={};W.stateTimer=0.5
  local enemy={IsNull=function() return false end,IsAlive=function() return true end}
  W.activeCreeps[2][77]=enemy
  GameRules.paused=true;W:OnThink();assert(W.currentWave==1 and W.stateTimer==0.5)
  GameRules.paused=false;W:OnThink();assert(W.currentWave==2 and W.activeCreeps[2][77]==enemy)
 end)
 test('early clear preserves deadline and pays no duplicate completion gold',function()
- W:Init();W.currentWave=2;W.state=W.STATE_ACTIVE;W.pendingBatches={};W.stateTimer=9
+ require('tests/lib/wave_fixture').Wave(W);W.currentWave=2;W.state=W.STATE_ACTIVE;W.pendingBatches={};W.stateTimer=9
  local R=require('waves/rewards');local old=R.Credit;R.Credit=function() error('No clear payout') end
  W:OnWaveCleared();assert(W.state==W.STATE_PREPARATION and W.stateTimer==9)
  R.Credit=old

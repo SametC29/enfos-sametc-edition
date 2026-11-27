@@ -95,8 +95,8 @@ the same gate when cast; no new automatic cast/queue is added. IsPlanReady remai
 read-only. No new timer, actor, global unit scan or scheduled-population cap.
 Exhaustion leaves undelivered work blocked and visible; it never drops batches or
 authorizes missing resources. Snapshot bossResourceVersion separately from spawn
-version. Whole WaveManager/Life/Boss initialization and clock/VM lifetime remain
-separate open work; this is not a certified same-object/full-addon reload.
+version. Same-object Wave/Life/Boss rebinding follows A071; full Activate and
+clock/VM lifetime remain separate native acceptance work.
 
 Spellbringer lifetime (2026-11-25): new casts and the periodic mana/cooldown
 thinker consult the existing `Boons:StopIfFinished` boundary. LifeCore's final
@@ -181,8 +181,9 @@ Configure retains the former zero/default fallback while data is unavailable;
 this is not runtime certification or a new mandatory-data/wave-start gate.
 No resource delivery, listener or thinker is triggered by Init. A fresh module
 starts empty; no production financial reset API is added. Snapshot
-waveRewardInitializationVersion separately. WaveManager/whole-addon reinitialization,
-map-restart VM lifetime and actual native data/callback ordering remain open.
+waveRewardInitializationVersion separately. Same-object Wave/Life/Boss binding
+follows A071; whole Activate reinitialization, map-restart VM lifetime and actual
+native data/callback ordering remain open.
 
 Wave/Life presentation (A068): each existing manager retains at most one latest
 wire snapshot for its fixed wave_info key (status or team_life). Missing/thrown/
@@ -203,8 +204,35 @@ Life resolution or hostile cleanup. Two bounded diagnostic counters warn once
 per consecutive failing effect channel and clear on success. Do not retry timed
 effects when transport recovers. Snapshot wavePublicationVersion from data-only
 config; no new listener/thinker/schema or hero ability change. Actual native
-replication/effects/winner ordering and load remain owner Dota gates. LifeCore/
-WaveManager whole-service reset and mandatory native failure recovery stay open.
+replication/effects/winner ordering and load remain owner Dota gates. Same-object
+LifeCore/WaveManager rebinding follows A071; whole Activate and mandatory native
+failure recovery remain open.
+
+Wave/Life/Boss same-match initialization (A071): fill absent state without
+replacing scheduler/config/difficulty, pending batches, tracking/resolution maps,
+recovery cursors or resource gate/plan. Special counters and authored resource
+warmup initialize once per manager state. LifeCore fills only missing team rows,
+retains zero Life/terminal state and preserves an omitted dependency. BossFramework
+retains its active registry and unit registration state. Init diagnostics are
+optional; there is no production reset API or profile/cross-match store.
+
+Bind death and next-wave inputs before scheduling gameplay. Keep healthy native
+handles including0 and legacy nil adapters once. Missing/rejected/thrown mandatory
+setup remains visible and retryable. Session fences retire callbacks from unknown
+accepted-then-raised registration, without claiming physical unsubscription when
+no handle was returned. One context session owns the half-second callback;
+retirement/error releases its latch for explicit rearm. Stale callbacks cannot
+clear a replacement's Lua ownership. Reentrant Init returns false and its outer
+guard releases on both success/error. Ended binding republishes retained state
+without warmup or another gameplay context. The native setter is void, not an
+acceptance receipt.
+
+Snapshot waveInitializationVersion from data-only config. The test-only
+tests/lib/wave_fixture resets explicit Wave/Life/Boss fixture domains and keeps
+the same fake event bus; callers own other peers/clock. It is not a VM proof.
+Full server reload is required for owner acceptance of this bootstrap. Native
+slot/handler ordering, context disappearance, nil/empty required-data readiness,
+map/server restart and whole Activate/other-service lifetime remain open.
 
 Player attribution (A067): wave last-hit bonuses and scoreboard attribution use
 one read-only lib/player_owner resolver, rather than depending on each other's

@@ -209,9 +209,9 @@ assert(replaced()==nil and #orders==0 and queries==0,'old same-unit registration
 assert(freshThink()>0 and #orders==1)
 `));
 
-test('a captured Boss callback from before initialization cannot attach itself to a fresh registry', () => lua(`
+test('a captured Boss callback from a previous test match cannot attach itself to its fresh registry', () => lua(`
 local unit=enemy('boss');local oldThink=register(unit)
-Boss:Init();local freshThink=register(unit);orders={};queries=0
+require('tests/lib/wave_fixture').Boss(Boss);local freshThink=register(unit);orders={};queries=0
 assert(oldThink()==nil and #orders==0 and queries==0,'previous framework session still runs a Boss callback')
 assert(Boss.activeBosses[unit:entindex()]==unit and freshThink()>0 and #orders==1)
 `));
@@ -240,4 +240,12 @@ boss.null=true;boss.entindex=function() error('deleted arena Boss index access')
 Room:Tick()
 assert(Boss.activeBosses[index]==nil and Room.rooms[0].bossIndex==nil,'Tools tick retained the deleted Boss until owner interaction')
 assert(#orders==0 and queries==0)
+`));
+
+
+test('same-match Boss initialization retains the registration state and its working native callback',()=>lua(`
+local unit=enemy('boss');local think=register(unit);local registry=Boss.activeBosses;local state=unit.bossState
+Boss:Init();orders={};queries=0
+assert(Boss.activeBosses==registry and unit.bossState==state and Boss.activeBosses[unit:entindex()]==unit)
+assert(think()>0 and #orders==1,'same-match binding retired the living Boss controller')
 `));

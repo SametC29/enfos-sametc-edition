@@ -19,7 +19,7 @@ local report=require('stats/match_report')
 local wave=require('waves/wave_manager')
 local now=100
 GameRules.GetGameTime=function() return now end
-wave:Init()
+require('tests/lib/wave_fixture').Wave(wave)
 report:Init()
 wave:StartWave(1)
 local entry=report.teams[2].waves[1]

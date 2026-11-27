@@ -86,7 +86,7 @@ print("PASS report delayed-wave attribution, batch completion, Boss timing, repl
 
 reset()
 Report:WaveStarted(5, config, {[2] = 1, [3] = 0})
-Life:Init({OnCreepRemoved = function(_, target) Report:UnitRemoved(target, "leaked") end})
+require('tests/lib/wave_fixture').Life(Life,{OnCreepRemoved = function(_, target) Report:UnitRemoved(target, "leaked") end})
 Life.life[2] = 2
 local terminal = unit(5, "center", true)
 Report:Spawned(terminal)
@@ -108,7 +108,7 @@ Report:WaveStarted(1, config, {[2] = 1, [3] = 0})
 for wave = 2, 60 do Report:WaveStarted(wave, config, {[2] = 1, [3] = 0}) end
 Report:WaveStarted(61, config, {[2] = 1, [3] = 0})
 assert(Report.teams[2].reached_wave == 60 and not Report.teams[2].waves[61])
-Life:Init(nil)
+require('tests/lib/wave_fixture').Life(Life,nil)
 local original = CustomNetTables.SetTableValue
 CustomNetTables.SetTableValue = function(_, name, key, value)
     if name == "match_report" then error("mock transport failure") end

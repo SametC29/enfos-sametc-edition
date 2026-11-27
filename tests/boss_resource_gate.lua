@@ -8,7 +8,7 @@ function PrecacheUnitByNameAsync(name,callback)
 	if not name:match('^npc_dota_hero_') then callback();return end
  requests=requests+1;pending[name]=callback
 end
-W:Init()
+require('tests/lib/wave_fixture').Wave(W)
 W.currentWave=4
 W:StartBossIncoming()
 assert(requests==1,'warning must request only the selected Boss once')
@@ -28,10 +28,10 @@ assert(spawned==1 and #W.pendingBatches==0,'loaded Boss must spawn once for acti
 W.SpawnCreepEntity=original
 -- A late callback from a previous match must not mark the new match ready.
 pending={}
-W:Init();W:StartWave(10)
+require('tests/lib/wave_fixture').Wave(W);W:StartWave(10)
 local oldCallback
 for _,callback in pairs(pending) do oldCallback=callback end
-W:Init();W:StartWave(10)
+require('tests/lib/wave_fixture').Wave(W);W:StartWave(10)
 oldCallback()
 assert(not W.bossResources:IsPlanReady(W.bossResourcePlan))
 -- Normal waves use their already-prewarmed native resources, not Boss loads.

@@ -60,7 +60,7 @@ function CreateUnitByName(name,position)
  return unit
 end
 function ExecuteOrderFromTable() end
-W:Init();Report:Init()
+require('tests/lib/wave_fixture').Wave(W);Report:Init()
 `;
   const result = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', '-'], {
     input: setup + body + "\nprint('PASS spawn recovery')\n", encoding: 'utf8', timeout: 30000,
@@ -166,7 +166,7 @@ for _,unit in ipairs(created) do
  indices[unit:entindex()]=true
 end
 failCreate=true;W:StartWave(2);W:SpawnNextBatch();assert(W.spawnBlocked)
-W:Init()
+require('tests/lib/wave_fixture').Wave(W)
 assert(not W.spawnBlocked and W.spawnFailureWait==0 and #W.pendingBatches==0)
 assert(require('waves/balance_config').Snapshot('normal',1,0).waveSpawnVersion=='wave-spawn-delivery-2026-11-24-1')
 `));
@@ -206,7 +206,7 @@ local cases=0
 for _,players in ipairs({1,5}) do
  for number=1,60 do
   W.GetActivePlayerCount=function() return players end
-  W:Init();W:StartWave(number)
+  require('tests/lib/wave_fixture').Wave(W);W:StartWave(number)
   local expected={}
   local total=0
   for _,team in ipairs({2,3}) do
@@ -253,7 +253,7 @@ assert(#events==2 and events[2].team==3 and events[2].wave==5)
 test('scheduled thinker delivers every authored wave before its deadline without requiring an early clear', () => run(`
 for number=1,60 do
  W.GetActivePlayerCount=function() return 1 end
- W:Init();W:StartWave(number)
+ require('tests/lib/wave_fixture').Wave(W);W:StartWave(number)
  local delivered=0;local expected=0
  for _,team in ipairs({2,3}) do for _,entry in ipairs(W.spawnPlans[team]) do expected=expected+entry.count end end
  W.SpawnCreepEntity=function() delivered=delivered+1;return {} end
@@ -335,7 +335,7 @@ local last=created[1]
 for n=2,#created do W:OnCreepRemoved(created[n],2,'killed') end
 L:ProcessLeak(last,2);L:ProcessLeak(last,2);W:OnThink()
 assert(#events==1 and events[1].leaked==1 and events[1].killed==19 and L:GetLife(2)==99 and shakes==1)
-W:Init();W:StartWave(1);while #W.pendingBatches>0 do W:SpawnNextBatch() end
+require('tests/lib/wave_fixture').Wave(W);W:StartWave(1);while #W.pendingBatches>0 do W:SpawnNextBatch() end
 local active={};for _,unit in pairs(W.activeCreeps[2]) do active[#active+1]=unit end
 for n=2,#active do W:OnCreepRemoved(active[n],2,'killed') end
 L:SetLife(2,1);L:ProcessLeak(active[1],2)
@@ -357,7 +357,7 @@ local row=W.waveProgress[2][2];assert(row.delivered==1 and row.active==1)
 old.null=false;old.entindex=function() return id end
 assert(not W:OnCreepRemoved(old,2,'killed') and W.activeCreeps[2][id]==fresh and row.active==1)
 assert(W:OnCreepRemoved(fresh,2,'removed') and row.active==0)
-W:Init();assert(next(W.waveProgress[2])==nil and next(W.creepWaveRows[2])==nil)
+require('tests/lib/wave_fixture').Wave(W);assert(next(W.waveProgress[2])==nil and next(W.creepWaveRows[2])==nil)
 `));
 
 test('mandatory resolution survives disabled reporting and waits through pause and post-game gates', () => run(`
@@ -368,7 +368,7 @@ while #W.pendingBatches>0 do W:SpawnNextBatch() end
 for _,unit in ipairs(created) do W:OnCreepRemoved(unit,2,'killed') end
 GameRules.paused=true;W:OnThink();W:ResolveCompletedWaves();assert(#events==0)
 GameRules.paused=false;W:OnThink();assert(#events==1)
-W:Init();W:StartWave(2);while #W.pendingBatches>0 do W:SpawnNextBatch() end
+require('tests/lib/wave_fixture').Wave(W);W:StartWave(2);while #W.pendingBatches>0 do W:SpawnNextBatch() end
 for _,unit in pairs(W.activeCreeps[2]) do W:OnCreepRemoved(unit,2,'killed') end
 GameRules.state=DOTA_GAMERULES_STATE_POST_GAME
 W:ResolveCompletedWaves()

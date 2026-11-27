@@ -33,8 +33,8 @@ baseline, not proof that integration, engine behavior or all code paths work.
 
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
-| Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime | Remaining other-service lifetime, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority and whole-addon repeated initialization |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget | Required Endless implementation/tuning, Recovery trigger/restoration, full scheduler/data-initialization recovery, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
+| Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime; A071 retains same-object Wave/Life/Boss state and fences registration/context retry | Remaining other-service lifetime, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority and whole-addon repeated initialization |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry in waves/Tools; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
@@ -5383,3 +5383,98 @@ sentinels match with A019 normalization and five existing real release artifacts
 retain exact bytes. Owned diffs pass whitespace review. No asset compilation is
 required here; native resource/error/callback/cache/reconnect/VConsole/performance
 acceptance remains PENDING.
+
+## A071 — P1: repeated Wave/Life/Boss Init resets the match and duplicates or poisons callback ownership (2026-11-27)
+
+**Root cause / trace.** Atf020bc9 every WaveManager:Init clears wave/config/
+difficulty, pending batches, hostile/resolution maps, recovery state, resource
+gate/plan and special counters. LifeCore:Init restores100 Life and reopens ended
+state; BossFramework:Init discards live registrations. Native actors remain while
+their reward/cleanup/AI authorization disappears. Pending resource callbacks
+target the abandoned gate. Each Init also registers input handlers and a context
+again, without explicit retry/reentry/session ownership. Trace the production
+Activate→InitGameMode→WaveManager:Init entry, helper calls, resource completion,
+death payout/retirement, Boss controllers, publication and timer lifetime. This
+does not prove that ordinary reconnect itself invokes Init or full Activate is safe.
+
+**Before evidence.** Fifteen final cases preload exact git-showf020bc9 Wave/Life/
+Boss/config sources:14 failures/1 fresh-start control:
+%TEMP%/enfos-wave-initialization-before-final-2026-11-27.log. The first12 cases
+failed12/12; their unbounded reentry adapter reached the30-second child timeout.
+The final reproduction stops at its third recursive entry to fail promptly.
+Working sources are never swapped. Native APIs/clocks/actors are explicit mocks;
+owner Dota/VConsole reproduction remains pending.
+
+**Research.** Current MCP and [generated primary API](https://docs.moddota.com/lua_server/declaration)
+define native listener IDs, custom callback EntityIndex/event arguments and the
+void context setter. The [official thinker documentation mirror](https://www.dota2.com.cn/wiki/Dota_2_Workshop_Tools/Scripting/ThinkerFunctions.htm)
+supports named callbacks and interval/nil retirement, not proof of native slot
+replacement/acceptance or map VM lifetime. Installed Dota remains6997/11278692.
+Reference-only Workshop3591082091 scripts/vscripts/libraries/custom_indicator.lua
+(full1339 characters) guards Init to retain its listener table and avoid repeated
+subscription. It does not solve partial failure. Reuse the project's existing
+state-preserving economy/Boon/Spellbringer/reward and session/latch patterns.
+No external code/assets or new manager service imported.
+
+**Repair.** Fill only missing Wave state/team rows; retain existing scalar values,
+table identities, config/difficulty, batch/cursor/waits, registrations and resource
+gate/plan. Reset specials and request authored warmup once per new manager state.
+LifeCore retains zero/current Life and terminal state, filling only absent rows;
+nil dependency input retains its prior manager. BossFramework retains active
+registry and unit state. Protect Init diagnostics; log actual retained Life.
+Rewards keeps A066 behavior. There is no production reset/profile/VM epoch API.
+
+Bind both required inputs before scheduling gameplay. Keep healthy handles0 and
+legacy nil adapters once. Missing/false/thrown mandatory setup is visible and
+retryable. Per-attempt tokens retire unknown accepted-then-raised callbacks before
+retry. Physical native subscriptions without a returned handle cannot be certified
+or unregistered through that logical fence. One session owns the existing0.5s
+context; errors/nil retirement release its latch for explicit rearm. Stale sessions
+cannot act or clear replacement Lua ownership. Reentrant Init returns false and
+its outer guard releases on success/error. Ended rebinding republishes data without
+resource warmup or another gameplay context. A void setter is not an acceptance
+receipt or proof of recovery from a silently vanished native context. Snapshot
+waveInitializationVersion=wave-initialization-2026-11-27-1 independently.
+
+**Fixture/coverage repair.** Old scenarios used Init to create fresh matches. Add
+tests/lib/wave_fixture for explicit fresh Wave/Life/Boss domain state, retaining
+the same fake event bus and retiring timer/resource ownership. It does not reset
+unrelated services or prove native VM reset. Migrate runtime/resource/native-Boss/
+wave delivery/death/report and legacy Life/Boss fixtures with numeric/behavior
+assertions intact. A previous Boss fresh-registry test could pass merely because
+its subsequent registration replaced state: make the fresh scope explicit and
+add the complementary actual live-callback-through-Init regression.
+
+**Verification.** Fifteen new Init cases plus actual Boss callback continuity
+and existing wave/resource/Tools/report/lifecycle cases give94 passes:
+%TEMP%/enfos-wave-initialization-focused-verified-2026-11-27.log. All46 legacy Lua
+behaviors pass:%TEMP%/enfos-wave-initialization-legacy-2026-11-27.log. Cover retained
+identities/values, once-only earned death credit, late resource completion, ended/
+native-post behavior, KV/API retry, ID0, ambiguous callbacks, context setup/error/
+retirement/replacement, reentry, fresh defaults, missing rows/diagnostics and
+metadata. First full run finds one report fixture retaining terminal Life:
+%TEMP%/enfos-all-code-audit-2026-11-27-wave-initialization.log. Correct its fresh
+Life scope; next full run passes. The stronger Boss coverage prompts the final
+full run below. No payout/count/deadline/report expectation is weakened.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Supersedes
+the same-object Wave/Life/Boss source-reset concern in A066/A068/A070. Full
+InitGameMode/Activate/module hot reload and map VM lifetime remain open. Owner
+full-server reload6997 must verify cold start and same-object binding during
+normal/Boss/pending/live/dead/ended states, handlers/contexts, Life/reward/AI
+continuity, reconnect, VConsole and performance. Unknown physical subscriptions,
+native context disappearance/slot acknowledgement, cross-map clock/VM reset,
+nil/empty required-data start gates and other-service lifetime remain pending.
+No actor reset/destruction, skill/KV/balance/locale change, asset/map compilation,
+native game control, remote Git push or Workshop/live publication.
+
+**Final verification.** Full npm run check exits0 with zero failed checks:
+%TEMP%/enfos-all-code-audit-2026-11-27-wave-initialization-verified.log. All167 Node
+test files are invoked. All94 focused and46 legacy behaviors pass, alongside
+existing source/native-data/KV/localization/map/hero/Boon/setup/transaction/lifecycle
+checks, wave pressure and12 native Boss kit/toggle mocks. Separate read-only
+model validation exits0:303 icons/318 literal paths resolve; rendering pending.
+Log:%TEMP%/enfos-model-check-2026-11-27-wave-initialization.log. Seven contributor
+sentinels match with A019 normalization, five real release artifacts retain exact
+bytes, and owned diffs pass whitespace review. Native startup/rebind/handler/
+context/VM/reconnect/VConsole/performance acceptance remains PENDING.
