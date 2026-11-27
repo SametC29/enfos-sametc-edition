@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All164 current files are registered;
+Node test processes by `tools/checks.mjs`. All165 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -790,6 +790,34 @@ Never push known broken code to satisfy automation.
 
 Pushed regression:
 fix-forward or revert; never force history rewrite.
+
+Offline release completeness (A069): preparation and verification share
+workshop_payload.mjs, retain the current allowed roots/extensions and strip only
+the Tools arena production view. Schema2 snapshots the payload policy, raw release
+configuration hash and both game/content Panorama source inventories. Verify exact
+unique payload membership, sizes/bytes, current compiled siblings recursively,
+source mirrors modulo line endings, VDF/project/archive identity and local paths.
+Rerun the existing read-only map integrity gate at verification time. Old schema
+or changed config/source/asset requires explicit local re-preparation; verification
+never rebuilds or uploads. Existing saved identity/visibility remain unchanged;
+preparation refreshes local paths after relocation. Publication still needs a new
+owner instruction.
+
+Nineteen new tools/tests/workshop_release.test.mjs cases run actual CLI tools in
+separate temporary roots. The exact11c0851 tools give14 failures and5 controls;
+final release/map-focused cases give27 passes. Independently run all19 against the
+installed MCP VPK reader too; the default portable fixture reader is limited to
+embedded VPK v1. Cover additions/renames/deletions, duplicate inventory, corruption,
+nested/canonical-only sources, divergent mirrors, changed source with old mtimes,
+stale compilation, metadata/identity/path drift, relocation and map-gate rejection.
+The existing map fixture only adds the two new CLI module dependencies; asset
+assertions remain intact. Actual working-tree collection finds229 allowed files
+and76 source records/38 pairs; this includes contributor WIP and is not an approved
+release candidate. Native compiler confirms an input-dependency CRC mismatch for
+wave_hud.vjs_c, then rebuilds only that JS:1 compiled,0 failed. Preserve the map
+and existing release artifacts. See audit/WORKSHOP_PAYLOAD_REVIEW_2026-11-27.json.
+Native rendering/input, general asset compilation/provenance, auxiliary metadata,
+crash-atomic writes and concurrent edits remain separate gates.
 
 ## 15. DEV/BETA and LIVE
 Risky changes land in DEV/BETA first.

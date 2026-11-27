@@ -19,7 +19,7 @@ function fixture(t,options={}) {
   });
   const write=(file,data)=>{const p=path.join(root,file);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,data);};
   const read=file=>fs.readFileSync(path.join(root,file));
-  for(const file of ['tools/build_map_theme.mjs','tools/check_map.mjs','tools/prepare_workshop_release.mjs','tools/lib/material-tint.mjs']) {
+  for(const file of ['tools/build_map_theme.mjs','tools/check_map.mjs','tools/prepare_workshop_release.mjs','tools/lib/material-tint.mjs','tools/lib/workshop_payload.mjs','tools/lib/kv.mjs']) {
     write(file,fs.readFileSync(path.join(repo,file)));
   }
   write('package.json','{"type":"module"}');write('sdk/package.json','{"type":"module"}');

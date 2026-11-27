@@ -893,6 +893,26 @@ the existing death observer still guards duplicates and exclusions. Snapshot
 scoreboardKillLifetimeVersion separately; keep the stats wire schema and lifecycle
 version unchanged. Native ordinary/reincarnation ordering remains owner pending.
 
+Offline release payload boundary (A069): tools/lib/workshop_payload.mjs is a
+read-only filesystem policy shared by the existing preparation and verification
+CLIs. It owns allowed game roots/extensions, production addoninfo transformation,
+recursive game/content Panorama source discovery, optional mirror agreement and
+compiled-sibling freshness. Preserve VPK encoding and the existing independent
+reader; do not add a runtime game service. Release manifest schema2 records
+payloadPolicyVersion, releaseConfigSha256 and panoramaSources alongside exact
+payload sizes/hashes. Verify unique current membership before reading archived
+entries, and bind saved VDF app/item/title/local content/preview paths to the
+current project. The existing map integrity command runs in both CLIs. Preparation
+refreshes moved local paths while preserving item identity and visibility.
+
+A verification failure is read-only and requests a rebuild; it cannot prepare,
+compile, upload or change visibility. Actual publication remains separately
+owner-authorized. Raw source hashes catch post-preparation edits even with old
+mtimes, including canonical content-only UI sources. Compilation timestamps are
+still a conservative gate, not proof of every asset's semantic provenance. There
+is no filesystem lock or atomic multi-file commit; preview/auxiliary metadata,
+full transitive dependencies and native/Workshop delivery remain separate gates.
+
 ## 14. Dota patch compatibility
 
 Native shop/direct delivery (A052): universal HOME creation and per-player

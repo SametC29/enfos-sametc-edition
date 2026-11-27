@@ -47,7 +47,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A068 adds bounded final wave/Life delivery recovery; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
 | Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery, A051 scoreboard post-result counters/final publication, A061 respawned-unit kill latch, A062 optional report publication recovery and A067 validated shared owner attribution repaired | Remaining report/scoreboard participant and statistical interpretation boundaries, genuine reporting-logic failures; actual native ordinary/reincarnation/replication ordering/lifetime and memory/performance |
-| Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired; A053 connects twelve omitted Node suites and adds a runtime invocation inventory gate | Remaining tools, standalone Lua-file reachability, assertion/scenario coverage, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
+| Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired; A053 connects twelve omitted Node suites and adds a runtime invocation inventory gate; A069 binds complete current release membership, both UI source roots, project identity and local paths, and refreshes the actual stale wave HUD build | Remaining tools, standalone Lua-file reachability, assertion/scenario coverage, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
 
 ## A001 — P2: overlapping Boss kills lose or prematurely resolve Boon votes
@@ -5154,3 +5154,125 @@ Boon/setup/transaction/lifecycle checks, wave pressure and12 native Boss kit/tog
 mocks pass. All seven protected contributor sentinels still match with A019
 normalization; owned diffs pass whitespace review. Native acceptance remains
 PENDING. No contributor changes staged or remote publication performed.
+
+
+## A069 — P1: release verification can approve packages missing new code/assets or using stale UI sources and wrong local identity (2026-11-27)
+
+**Root cause / trace.** At11c0851 the verifier trusts the prepared manifest's own
+file list and compares only those named files. Adding a new required Lua module
+or compiled particle after preparation leaves all named files unchanged and can
+still return success. A duplicate manifest row can replace an omitted row while
+preserving its length. Panorama compilation checks run only during preparation,
+visit only direct game/custom_game children, and bind no raw source hash; source
+edits/new nested or canonical content-only files can pass the old archive gate.
+The verifier does not bind release.json, VDF or archive identity/local paths or
+rerun the existing map-configuration gate. Moved VDF paths remain unchanged by the
+builder, so SteamCMD could target an unverified folder. Trace preparation→VPK/
+manifest/publish_data/VDF→verification→workshop_upload.ps1 -Apply/SteamCMD docs.
+The upload script already requires verification; no upload API change is needed.
+
+**Before evidence.** Run final19 CLI cases using exact git-show11c0851 preparation
+and verification scripts copied to temporary fixture roots, without swapping the
+working sources:14 failures,5 controls:
+%TEMP%/enfos-workshop-release-before-final-2026-11-27.log. Original12-case run gave
+9 failures/3 controls. A later two-case source-origin audit also exposes a hole in
+the first repair: canonical content-only or divergent mirror edits were ignored
+when only game sources were scanned:
+%TEMP%/enfos-workshop-content-source-before-2026-11-27.log. The final collector
+covers both roots. Negative cases change one relevant input; unchanged packages,
+existing-byte corruption/rename rejection and intentionally excluded Tools maps/
+debugger files remain controls. This is real local CLI/VPK byte evidence, not
+native game rendering or actual Steam delivery.
+
+**Research.** Installed Dota remains6997/SourceRevision11278692. The
+[official ISteamUGC contract](https://partner.steamgames.com/doc/api/ISteamUGC#SetItemContent)
+sets the local content folder for a submitted item; semantic completeness against
+our authored source is a local responsibility (inference from that boundary).
+Valve's VPK-format page returned403; do not claim it was read. Current installed
+MCP build dry-run confirms resourcecompiler input under content/dota_addons and
+output under game/dota_addons with the Dota game root. Its wildcard recursive
+command is NOT executed: only one stale JS is compiled explicitly below.
+Reference-only Workshop3591082091 addoninfo.txt (362 characters) declares its own
+entrypoints/team configuration. It provides no source-vs-package freshness gate,
+and its3v3/6-player fields are not copied. The existing project's map inventory
+and strict quoted KV parser are reused. No external code/assets are copied.
+
+**Repair.** Extract the existing allowed-root/extension walk and addoninfo Tools-
+arena transformation into one read-only workshop_payload helper shared by both
+CLIs. Preserve package VPK v1 encoding, CRC logic and production filtering. Enforce
+complete unique current payload membership and byte hashes before archive reads.
+Recursively inspect .xml/.css/.js under both game and canonical content Panorama
+custom_game trees; require compiled game siblings and reject divergent copies
+modulo CRLF. Canonical content-only sources remain supported when compiled.
+Record raw source sizes/hashes, so restoring an old mtime cannot hide a later edit.
+Timestamp freshness remains conservative and is not compilation provenance proof.
+
+Release manifest schema2 records payloadPolicyVersion=workshop-payload-2026-11-27-1,
+releaseConfigSha256 and panoramaSources. Old schema or changed raw config requires
+explicit re-preparation. Bind config/VDF app/item/title and archive filename/item,
+plus exact current local content/preview paths. Strict parse rejects duplicate
+VDF fields. Builder preflights existing identity/required fields and refreshes
+local paths after relocation while retaining saved identity/visibility. Both
+CLIs run the existing read-only map-integrity subprocess. Verification never
+compiles, rebuilds, uploads or changes visibility. This is not publication
+permission or a new game-state/hero feature. The old archive reader remains
+independent and configurable with its existing ENFOS_VPK_READER setting.
+
+**Actual local compile gap.** Read-only collection of the real working tree finds
+wave_hud.js newer than its ignored .vjs_c (source2026-11-25 versus output2026-10-04).
+Verify both existing Steam addon junctions resolve exactly to this workspace and
+compare content/game source text, then run installed resourcecompiler for only
+that JS, no wildcard/-r/map command. It confirms input dependency CRC mismatch:
+disk E7F4D4AB versus previous384C63E1, then exits0:1 compiled,0 failed,0 skipped.
+Log:%TEMP%/enfos-wave-hud-refresh-2026-11-27.log. The existing shutdown diagnostic
+Leaked KeyValues blocks:164 remains a compiler diagnostic, not a Lua/runtime pass.
+Old compiled SHA2569d34f8be77e7fd32feb85dd129e2010ebe153e4aab2573f59f67d1e8deb2711f;
+new656beaca5ef64b356f178d26c10193e1323ee6a5d8a440fce13f8c4b86361cb9.
+No authored wave HUD source is changed here. Recollection now reads229 allowed
+files/25786249 bytes and76 source records/38 pairs. This includes protected WIP;
+it is discovery, not an approved committed release candidate or a rebuilt archive.
+Structured evidence:[WORKSHOP_PAYLOAD_REVIEW_2026-11-27.json](WORKSHOP_PAYLOAD_REVIEW_2026-11-27.json).
+
+**Verification.** Nineteen new CLI cases plus eight existing map/particle cases
+pass27/27:
+%TEMP%/enfos-workshop-release-focused-final-2026-11-27.log. Repeat all19 with the
+installed independent MCP Vpk reader instead of the portable test adapter:19/19
+pass:%TEMP%/enfos-workshop-release-mcp-reader-final-2026-11-27.log. The portable
+reader is self-authored test-only support for embedded VPK v1, not a production
+replacement or native general-format claim. Cases cover new Lua/particle, rename,
+changed bytes, corrupt archive, unexpected upload files, duplicate membership,
+nested/canonical source, mirror drift, old mtimes/stale compilation, config/VDF/
+archive identity/local path drift, relocation and rejected map gate. Healthy
+archive reads prove addoninfo Tools stripping. Existing map fixture gains only
+the two new CLI module dependencies; no map/particle assertion is weakened.
+Register the suite in the compiled-map/pipeline group. Actual map integrity also
+passes all17 configured outputs. Five existing release artifact fingerprints
+are preserved for the final read-only comparison; real preparation/upload is not
+run. No game Lua/KV/hero skill or release config change.
+
+**Acceptance / remaining scope.** IMPLEMENTED; LOCAL COMPILE AND ARCHIVE FIXTURES
+VERIFIED; NATIVE GAME/WORKSHOP ACCEPTANCE PENDING. All-source package comparison is
+point-in-time and bounded by the existing supported roots/extensions, not proof
+of every transitive asset. Material/sound/particle compilation provenance, full
+PNG validation, auxiliary metadata consistency/hashes, path-case portability,
+crash-atomic multi-file writes and concurrent edit/upload locking remain open.
+Keep the existing actual package untouched; a later explicit owner publication
+request requires a new prepared/verified candidate, gameplay gates and independent
+download validation. No native Dota launch/control, map rebuild, remote Git push,
+Steam account operation or Workshop/live publication.
+
+
+**Final verification.** Full npm run check exits0 with zero failed checks:
+%TEMP%/enfos-all-code-audit-2026-11-27-workshop-payload.log. All165 Node test files
+are invoked. The27 focused and19 installed-reader cases pass; existing source/
+native-data/KV/localization/map/hero/Boon/setup/transaction/lifecycle, wave pressure
+and12 native Boss kit/toggle mocks pass. Seven contributor sentinels match with
+A019 normalization. Five actual existing release artifacts (manifest, VDF, PNG,
+publish_data and VPK) retain exact bytes. The17-output approved map gate passes;
+owned diffs pass whitespace review. Actual UI rendering/input/cache/reconnect,
+engine gameplay/performance and Workshop publication/download remain PENDING.
+
+The separate read-only model/resource validator exits0 as well: 303 ability
+icons and318 literal runtime paths resolve in installed/native or local data.
+Log:%TEMP%/enfos-model-check-2026-11-27-workshop-payload.log. File presence is not
+rendering, sound playback, transitive dependency or gameplay acceptance.

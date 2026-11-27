@@ -3,61 +3,26 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import {parseKV} from './lib/kv.mjs';
+import {PAYLOAD_POLICY_VERSION,readReleaseConfig,checkWorkshopMap,collectWorkshopPayload,quoteWorkshopValue} from './lib/workshop_payload.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const release = path.join(root, 'release', 'workshop');
 const content = path.join(release, 'content');
 const vdf = path.join(release, 'workshop.vdf');
-const config = JSON.parse(fs.readFileSync(path.join(root, 'workshop/release.json'), 'utf8'));
-if (config.appid !== '570' || !/^[1-9][0-9]+$/.test(config.publishedfileid)) throw new Error('Invalid published Workshop configuration');
-if (!['0', '1', '2', '3'].includes(config.visibility)) throw new Error('Invalid visibility');
-const title = config.title;
-const oldVdf = fs.existsSync(vdf) ? fs.readFileSync(vdf, 'utf8') : '';
-const id = oldVdf.match(/"publishedfileid"\s+"(\d+)"/)?.[1] ?? config.publishedfileid;
-if (id !== config.publishedfileid) throw new Error('Local VDF does not match the saved project Workshop ID');
-if (id === '3591082091') throw new Error('Reference Workshop ID is not our publication ID');
-const integrity = spawnSync(process.execPath, ['tools/check_map.mjs'], { cwd: root, encoding: 'utf8' });
-if (integrity.status !== 0) throw new Error(integrity.stderr || integrity.stdout);
-fs.mkdirSync(content, { recursive: true });
-
-const files = [];
-const allowed = new Set(['.lua', '.txt', '.vpk', '.vxml_c', '.vcss_c', '.vjs_c', '.vmat_c', '.vtex_c', '.vmdl_c', '.vpcf_c', '.vsnd_c', '.vsndevts_c', '.vrman_c', '.vdata_c', '.vmap_c']);
-function walk(dir) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.isSymbolicLink()) throw new Error('Unexpected link in game payload: ' + entry.name);
-    const absolute = path.join(dir, entry.name);
-    if (entry.isDirectory()) { walk(absolute); continue; }
-    const relative = path.relative(path.join(root, 'game'), absolute).replaceAll('\\', '/');
-    if (/^maps\/enfos_test(?:[./_]|$)/.test(relative)) continue;
-    if (relative !== 'addoninfo.txt' && !/^(maps|materials|particles|panorama|resource|scripts)\//.test(relative)) continue;
-    if (!allowed.has(path.extname(relative))) continue;
-    if (!/^[a-z0-9_./-]+$/.test(relative)) throw new Error('Unexpected archive path: ' + relative);
-    let data = fs.readFileSync(absolute);
-    if (relative === 'addoninfo.txt') {
-      const text=data.toString('utf8').replace(/("maps"\s+")[^"]*"/,'$1enfos"').replace(/\s*"enfos_test"\s*\{[^}]*\}/,'');
-      data=Buffer.from(text);
-    }
-    files.push({ path: relative, data, sha256: createHash('sha256').update(data).digest('hex') });
-  }
+const {config,releaseConfigSha256}=readReleaseConfig(root);
+const title=config.title;
+const oldVdf=fs.existsSync(vdf)?fs.readFileSync(vdf,'utf8'):'';
+const id=config.publishedfileid;
+if(oldVdf){
+ const saved=parseKV(oldVdf,'workshop.vdf').workshopitem;
+ if(!saved||saved.publishedfileid!==id||saved.appid!=='570')throw Error('Local VDF does not match the saved project Workshop ID');
+ for(const key of ['title','changenote','contentfolder','previewfile'])if(typeof saved[key]!=='string')throw Error('Missing VDF field: '+key);
 }
-walk(path.join(root, 'game'));
-files.sort((a, b) => a.path.localeCompare(b.path, 'en'));
-if (!files.some(f => f.path === 'scripts/vscripts/addon_game_mode.lua')) throw new Error('Missing entrypoint');
-// Do not ship stale compiled Panorama or omit a source without a compiled counterpart.
-for (const folder of ['layout', 'styles', 'scripts']) {
-  const sourceRoot = path.join(root, 'game/panorama', folder, 'custom_game');
-  if (!fs.existsSync(sourceRoot)) continue;
-  for (const name of fs.readdirSync(sourceRoot)) {
-    const ext = path.extname(name);
-    const suffix = { '.xml': '.vxml_c', '.css': '.vcss_c', '.js': '.vjs_c' }[ext];
-    if (!suffix) continue;
-    const compiled = path.join(sourceRoot, path.basename(name, ext) + suffix);
-    if (!fs.existsSync(compiled)) throw new Error('Missing compiled Panorama: ' + compiled);
-    if (fs.statSync(compiled).mtimeMs < fs.statSync(path.join(sourceRoot, name)).mtimeMs) throw new Error('Stale compiled Panorama: ' + compiled);
-  }
-}
+checkWorkshopMap(root);
+const {files,panoramaSources}=collectWorkshopPayload(root);
+fs.mkdirSync(content,{recursive:true});
 
 const crcTable = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -113,12 +78,13 @@ const archive = Buffer.concat([header, treeBuffer, ...files.map(f => f.data)]);
 const previous = path.join(content, 'enfos_sametc.vpk');
 if (id !== '0' && fs.existsSync(previous)) fs.renameSync(previous, path.join(release, 'provisional.vpk'));
 fs.writeFileSync(path.join(content, archiveName), archive);
-const quote = s => '"' + s.replaceAll('\\', '/').replaceAll('"', "'") + '"';
+const quote = quoteWorkshopValue;
 const now = new Date();
 fs.writeFileSync(path.join(content, 'publish_data.txt'), '"publish_data"\n{\n' +
   `\t"title" ${quote(title)}\n\t"source_folder" "enfos_sametc"\n` +
   `\t"publish_time" "${Math.floor(now.getTime() / 1000)}"\n\t"publish_time_readable" "${now.toISOString()}"\n}\n`);
-fs.writeFileSync(path.join(release, 'manifest.json'), JSON.stringify({ title, preparedAt: now.toISOString(), publishedfileid: id,
+fs.writeFileSync(path.join(release, 'manifest.json'), JSON.stringify({ schemaVersion:2,payloadPolicyVersion:PAYLOAD_POLICY_VERSION,releaseConfigSha256,panoramaSources,
+  title, preparedAt: now.toISOString(), publishedfileid: id,
   archive: archiveName, archiveSha256: createHash('sha256').update(archive).digest('hex'),
   files: files.map(({ path, data, sha256 }) => ({ path, size: data.length, sha256 })) }, null, 2) + '\n');
 if (!oldVdf) {
@@ -128,9 +94,9 @@ if (!oldVdf) {
     title, description, changenote: config.changenote || ('V' + config.version)
   }).map(([key, value]) => `\t"${key}" ${quote(value)}`).join('\n') + '\n}\n');
 } else {
-  // Keep the saved identity and visibility; refresh only versioned publication text.
+  // Keep saved identity/visibility; refresh publication text and current local paths.
   let updated = oldVdf;
-  for (const [key, value] of Object.entries({ title, changenote: config.changenote || ('V' + config.version) })) {
+  for (const [key, value] of Object.entries({ title, changenote: config.changenote || ('V' + config.version), contentfolder:content,previewfile:path.join(release,'preview.png') })) {
     const field = new RegExp('"' + key + '"\\s+"[^"\\r\\n]*"');
     if (!field.test(updated)) throw new Error('Missing VDF field: ' + key);
     updated = updated.replace(field, () => '"' + key + '"\t\t' + quote(value));

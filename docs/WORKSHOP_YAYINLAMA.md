@@ -1,5 +1,17 @@
 # Steam Workshop — ilk yayın ve güncellemeler
 
+Yerel doğrulama güncellemesi (2026-11-27): paket hazırlama ve doğrulama artık aynı
+dosya politikasını kullanır. Yeni/eksik dosyalar, değişen kaynak veya sürüm ayarı,
+uyuşmayan yayın kimliği/yerel klasör ve eksik/eski arayüz derlemesi eski paketi
+reddettirir. Hem content hem game arayüz kaynakları izlenir; iç içe klasörler de
+kontrol edilir. Manifest şeması2 olduğundan eski hazırlıklar sonraki yetkili yayın
+öncesinde yeniden hazırlanmalıdır. Doğrulama kendi başına derleme veya yükleme
+yapmaz. Hazırlama, kaydedilmiş yayın kimliği ve görünürlüğünü koruyarak yerel
+klasör yollarını günceller. Dalga ekranının eski yerel derlemesi yenilendi; mevcut
+gerçek yayın paketi/kapak/VDF ve release.json değiştirilmedi. Bu çalışma yeni bir
+canlı yayın veya teslim kanıtı değildir. Ayrıntı: tüm-kod denetimi A069 ve
+[audit/WORKSHOP_PAYLOAD_REVIEW_2026-11-27.json](audit/WORKSHOP_PAYLOAD_REVIEW_2026-11-27.json).
+
 Güncel durum (2026-11-23): **V1.0.21 yüklemesi başarılı. Resmi Steam kaydı
 herkese açık V1.0.21 gösteriyor; temiz anonim indirme henüz V1.0.20 veriyor.**
 56 kahraman, maç sonu özeti ve yerel denge ölçümleri pakette. İzole kaynak,

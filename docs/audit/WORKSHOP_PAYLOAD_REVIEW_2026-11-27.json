@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-27",
+  "sourceHead": "11c0851",
+  "scope": "A069: offline release completeness, source freshness and local wave HUD compilation",
+  "status": {
+    "source": "IMPLEMENTED",
+    "portableFocusedCases": 27,
+    "installedMCPReaderCases": 19,
+    "engineRuntime": "PENDING",
+    "actualReleaseBuilt": false,
+    "workshopUploaded": false,
+    "fullCheck": {
+      "exit": 0,
+      "failedChecks": 0,
+      "nodeTestFilesInvoked": 165
+    },
+    "protectedContributorSentinelsMatch": 7,
+    "realReleaseArtifactSentinelsUnchanged": 5,
+    "readOnlyModelsAndResources": {
+      "exit": 0,
+      "abilityIcons": 303,
+      "literalPaths": 318,
+      "rendering": "PENDING"
+    }
+  },
+  "payloadPolicyVersion": "workshop-payload-2026-11-27-1",
+  "releaseManifestSchema": 2,
+  "workingTreeReadOnlyInventory": {
+    "files": 229,
+    "bytes": 25786249,
+    "panoramaSourceRecords": 76,
+    "panoramaSourcePairs": 38,
+    "includesProtectedContributorWIP": true,
+    "isApprovedReleaseCandidate": false
+  },
+  "installedDota": {
+    "build": "6997",
+    "sourceRevision": "11278692"
+  },
+  "waveHUD": {
+    "sourceSha256": "ecde53ca96516c21ed2cc26a51e8c7f3693525404d948e86aabd083bc6824772",
+    "previousCompiledSha256": "9d34f8be77e7fd32feb85dd129e2010ebe153e4aab2573f59f67d1e8deb2711f",
+    "compiledSha256": "656beaca5ef64b356f178d26c10193e1323ee6a5d8a440fce13f8c4b86361cb9",
+    "sourceMTime": "2026-11-25T15:13:42.905Z",
+    "compiledMTime": "2026-11-27T11:03:16.128Z",
+    "compilerExit": 0,
+    "compiled": 1,
+    "failed": 0,
+    "skipped": 0,
+    "inputDependencyMismatch": {
+      "disk": "E7F4D4AB",
+      "previous": "384C63E1"
+    },
+    "sourceModifiedInThisUnit": false,
+    "outputIgnoredByGit": true,
+    "runtime": "PENDING"
+  },
+  "realReleaseArtifactsBeforeCheck": [
+    {
+      "file": "manifest.json",
+      "sha256": "b681b4afa5c996a207357df09095b540db641498aa4a6f7cae8765371bfdfbeb"
+    },
+    {
+      "file": "workshop.vdf",
+      "sha256": "9a446f0745e12953b47867b7cafbead4e0dc03788d1c6918eed814bc2306198d"
+    },
+    {
+      "file": "preview.png",
+      "sha256": "a4063f6ce42d8b1724a8c837a7a30bc31cf8bac256dff7980104eef1eeb3820e"
+    },
+    {
+      "file": "content/publish_data.txt",
+      "sha256": "9298daf2b2ebc63a7331eb7b34d602ae3e3666fc43e63de563e773e78e6b6acd"
+    },
+    {
+      "file": "content/3809160125.vpk",
+      "sha256": "3489b223f4ff107a82520121e7c96c914190b39fb6fa9bf184ab576c02aadab0"
+    }
+  ],
+  "limits": [
+    "Current allowed payload roots/extensions only; not full transitive asset dependency proof",
+    "Source hashes bind preparation state; mtime alone is not compilation provenance",
+    "Portable fixture reader supports embedded VPK v1 only; installed MCP reader independently checked fixtures",
+    "Preview check is size/signature only; auxiliary metadata bytes are not fully snapshotted",
+    "No file-system lock or crash-atomic multi-file release transaction",
+    "No native UI/gameplay or Workshop delivery acceptance"
+  ],
+  "approvedMap": {
+    "sha256": "b1fa84fd3d14becfd0fc29e6fec16e0ca6115837090bc72bf6bca2f06ba4fa51",
+    "recordedOutputs": 17,
+    "integrityCheck": "PASS"
+  }
+}
