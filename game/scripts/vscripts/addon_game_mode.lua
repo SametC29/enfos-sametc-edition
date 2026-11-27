@@ -350,33 +350,45 @@ function Precache(context)
 	PrecacheUnitByNameSync("enfos_spellbringer_reinforcement", context)
 end
 
-function Activate()
+local function activate(game)
 	print("[ENFOS_BOOT] Activate begin")
-	GameRules.EnfosSametC = EnfosSametC()
-	GameRules.EnfosSametC:InitGameMode()
+	if game:InitGameMode() == false then return false end
 	print("[ENFOS_BOOT] game mode initialized")
-	WaveManager:Init()
-	require("stats/match_report"):Init()
-	require('tools/hero_test_room'):Init()
-	print("[ENFOS_BOOT] wave manager initialized")
-	-- Register setup input and publish the first setup snapshot before optional
-	-- game systems initialize. A failure in those systems must not leave the
-	-- player stranded with the Panorama fallback screen and no working controls.
-	local setupManager = require("setup/enfos_setup_manager")
-	setupManager:Init(WaveManager)
-	print("[ENFOS_BOOT] setup manager initialized")
-	require("map/portals"):Init()
-	print("[ENFOS_BOOT] portals initialized")
-	require("spellbringer/spellbringer_service"):Init(WaveManager)
-	print("[ENFOS_BOOT] spellbringer initialized")
 	local economyManager = require("economy/economy_manager")
-	economyManager:Init(WaveManager)
-	require("economy/ascended_shop"):Init(economyManager)
-	print("[ENFOS_BOOT] economy initialized")
-	local boonManager = require("boons/boon_manager")
-	boonManager:Init(WaveManager, economyManager, require("spellbringer/spellbringer_service"))
-	print("[ENFOS_BOOT] boon manager initialized")
-	local aghanimManager = require("heroes/aghanim_manager")
-	aghanimManager:Init()
+	game.activatedServices = game.activatedServices or {}
+	-- Preserve the existing order: setup controls precede optional services.
+	-- A failed child may have partial internal work; retrying it is not proof of
+	-- that child's own failure safety. Completed children must never be reset.
+	local services = {
+		{"waves", function() return WaveManager:Init() end},
+		{"report", function() return require("stats/match_report"):Init() end},
+		{"tools", function() return require("tools/hero_test_room"):Init() end},
+		{"setup", function() return require("setup/enfos_setup_manager"):Init(WaveManager) end},
+		{"portals", function() return require("map/portals"):Init() end},
+		{"spellbringer", function() return require("spellbringer/spellbringer_service"):Init(WaveManager) end},
+		{"economy", function() return economyManager:Init(WaveManager) end},
+		{"ascended", function() return require("economy/ascended_shop"):Init(economyManager) end},
+		{"boons", function() return require("boons/boon_manager"):Init(WaveManager, economyManager, require("spellbringer/spellbringer_service")) end},
+		{"aghanim", function() return require("heroes/aghanim_manager"):Init() end},
+	}
+	for _, service in ipairs(services) do
+		if not game.activatedServices[service[1]] then
+			if service[2]() == false then return false end
+			game.activatedServices[service[1]] = true
+			print("[ENFOS_BOOT] " .. service[1] .. " initialized")
+		end
+	end
 	print("[ENFOS_BOOT] Activate complete")
+	return true
+end
+
+function Activate()
+	GameRules.EnfosSametC = GameRules.EnfosSametC or EnfosSametC()
+	local game = GameRules.EnfosSametC
+	if game.activating then return false end
+	game.activating = true
+	local ok, result = pcall(activate, game)
+	game.activating = nil
+	if not ok then error(result) end
+	return result
 end

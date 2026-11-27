@@ -1,0 +1,156 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+
+let overrides='';
+if(process.env.ENFOS_BOOT_TEST_REVISION)for(const name of ['enfos_sametc','addon_game_mode']){
+  const r=spawnSync('git',['show',process.env.ENFOS_BOOT_TEST_REVISION+':game/scripts/vscripts/'+name+'.lua'],{encoding:'utf8'});
+  assert.equal(r.status,0,r.stderr);overrides+='package.preload['+JSON.stringify(name)+']=function(...)\n'+r.stdout+'\nend\n';
+}
+function lua(body){
+  const setup=`
+package.path='game/scripts/vscripts/?.lua;'..package.path
+function class(t)t.__index=t;return setmetatable(t,{__call=function(c)return setmetatable({},c)end})end
+function Dynamic_Wrap(t,k)return t[k]end
+function Vector(x,y,z)return {x=x,y=y,z=z}end
+DOTA_TEAM_GOODGUYS=2;DOTA_TEAM_BADGUYS=3;DOTA_GAMERULES_STATE_POST_GAME=11
+local phase=10;local calls,listeners,timers,events={},{},{},{}
+local failListener,listenerMode,failService,serviceHook,timerMode,particleMode=nil,'ok',nil,nil,'ok','ok'
+local allocationMode='ok'
+local particles,controls,setupClock=0,0,0
+local function count(name)calls[name]=(calls[name]or 0)+1 end
+local mode={}
+for _,name in ipairs({'SetLoseGoldOnDeath','SetFogOfWarDisabled','SetUnseenFogOfWarEnabled','SetFreeCourierModeEnabled',
+ 'SetUseTurboCouriers','SetCanSellAnywhere','SetStashPurchasingDisabled','SetSendToStashEnabled','SetExecuteOrderFilter','SetModifyGoldFilter'})do
+ mode[name]=function()count(name)end
+end
+function mode:SetThink(fn,context,name,delay)
+ assert(name=='GlobalThink' and delay==0.25);count('timer')
+ if timerMode=='throw' then error('timer rejected')end
+ timers[#timers+1]=function()if type(fn)=='string'then return context[fn](context)end;return fn()end
+ if timerMode=='accept_throw'then error('timer accepted then threw')end
+end
+GameRules={GetGameModeEntity=function()return mode end,State_Get=function()return phase end}
+for _,name in ipairs({'SetCustomGameTeamMaxPlayers','SetUseUniversalShopMode','EnableCustomGameSetupAutoLaunch',
+ 'SetCustomGameSetupTimeout','SetCustomGameSetupAutoLaunchDelay','SetCustomGameSetupRemainingTime','SetHeroSelectionTime',
+ 'SetStrategyTime','SetShowcaseTime','SetPreGameTime','SetPostGameTime','SetSameHeroSelectionEnabled'})do
+ GameRules[name]=function()if name=='SetCustomGameSetupRemainingTime'then setupClock=setupClock+1 end end
+end
+function ListenToGameEvent(name,fn,context)
+ count(name);if name==failListener and listenerMode=='throw'then error('listener rejected')end
+ if name==failListener and listenerMode=='false'then return false end
+ listeners[name]=listeners[name]or{};table.insert(listeners[name],function(event)if context then return fn(context,event)end;return fn(event)end)
+ if name==failListener and listenerMode=='accept_throw'then error('listener accepted then threw')end
+ return 0
+end
+ParticleManager={CreateParticle=function()particles=particles+1;if allocationMode=='nil'then return nil end;if allocationMode=='false'then return false end;return 0 end,SetParticleControl=function(_,index)
+ assert(index==0);controls=controls+1;if particleMode=='throw'then error('particle control rejected')end end}
+require('lib/log');Log.Info=function()end;Log.Warn=function()end
+local function service(id)
+ local s={Init=function()count(id);if serviceHook then serviceHook(id)end;if failService==id then error('service rejected '..id)end end}
+ package.loaded[id]=s;return s
+end
+for _,id in ipairs({'heroes/respawn','map/hero_spawns','map/retired_triggers','economy/native_shop','stats/scoreboard_manager',
+ 'waves/wave_manager','stats/match_report','tools/hero_test_room','setup/enfos_setup_manager','map/portals',
+ 'spellbringer/spellbringer_service','economy/economy_manager','economy/ascended_shop','boons/boon_manager','heroes/aghanim_manager'})do service(id)end
+package.loaded['heroes/match_levels']={Configure=function()count('levels')end}
+package.loaded['abilities/pve_kits']=true
+bulwark_shield_slam={OnSpellStart=function()end,OnProjectileHit=function()end};bulwark_challenge={OnSpellStart=function()end}
+bulwark_iron_guard={GetIntrinsicModifierName=function()end};modifier_bulwark_iron_guard={OnAttackLanded=function()end}
+require('enfos_sametc');local game=EnfosSametC()
+game.OnThink=function()count('tick');return 0.25 end
+EnfosSametC.OnNPCSpawned=function(_,e)events[#events+1]=e end
+EnfosSametC.OnGameRulesStateChange=function()count('state')end
+`;
+  const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','-'],{input:overrides+setup+body+"\nprint('GAME_MODE_INITIALIZATION_PASS')\n",encoding:'utf8',timeout:30000});
+  assert.equal(r.status,0,r.stdout+r.stderr);assert.equal(r.stderr,'',r.stdout+r.stderr);assert.match(r.stdout,/GAME_MODE_INITIALIZATION_PASS/);
+}
+
+test('cold startup retains policies, filters, native events and update',()=>lua(`
+game:InitGameMode();assert(calls.SetLoseGoldOnDeath==1 and calls.levels==1 and calls.SetExecuteOrderFilter==1 and calls.SetModifyGoldFilter==1)
+listeners.npc_spawned[1]({entindex=7});listeners.game_rules_state_change[1]({})
+assert(events[1].entindex==7 and calls.state==1 and timers[1]()==0.25 and calls.tick==1)
+`));
+test('repeat root Init retains hero and point ledgers, settings, ambient index, handlers and live update',()=>lua(`
+game:InitGameMode();local heroes,points=game.playerHeroes,game.initializedHeroAbilityPoints;heroes[0]={};points[0]=true
+game:InitGameMode();game:InitGameMode()
+assert(game.playerHeroes==heroes and game.initializedHeroAbilityPoints==points and points[0])
+assert(setupClock==1 and particles==1 and controls==1 and calls.timer==1 and calls.npc_spawned==1 and calls.game_rules_state_change==1)
+assert(timers[1]()==0.25 and calls.tick==1)
+`));
+for(const failure of ['false','throw','accept_throw'])test(`root event ${failure} remains retryable without starting update or retaining stale callbacks`,()=>lua(`
+failListener='npc_spawned';listenerMode='${failure}';assert(not pcall(function()game:InitGameMode()end))
+assert(not calls.timer,'Update started before mandatory event registration')
+local old=listeners.npc_spawned and listeners.npc_spawned[1];listenerMode='ok';game:InitGameMode()
+if old then old({entindex=1});assert(#events==0,'Unknown earlier subscription is still authorized')end
+listeners.npc_spawned[#listeners.npc_spawned]({entindex=2});assert(#events==1 and events[1].entindex==2)
+assert(calls.game_rules_state_change==1 and calls.npc_spawned==2 and setupClock==1 and particles==1)
+`));
+test('missing root event API fails visibly and a later Init can recover',()=>lua(`
+local subscribe=ListenToGameEvent;ListenToGameEvent=nil;assert(not pcall(function()game:InitGameMode()end));assert(not calls.timer)
+ListenToGameEvent=subscribe;game:InitGameMode();assert(calls.timer==1 and calls.npc_spawned==1)
+`));
+for(const failure of ['throw','accept_throw'])test(`root timer ${failure} releases only its failed ownership and retries explicitly`,()=>lua(`
+timerMode='${failure}';assert(not pcall(function()game:InitGameMode()end));local old=timers[1]
+timerMode='ok';game:InitGameMode();if old then assert(old()==nil and not calls.tick)end
+assert(timers[#timers]()==0.25 and calls.tick==1 and calls.timer==2 and calls.npc_spawned==1 and particles==1)
+`));
+test('retired and throwing updates rearm without old callbacks clearing newer ownership',()=>lua(`
+game:InitGameMode();local old=timers[1];game.OnThink=function()return nil end;assert(old()==nil)
+game.OnThink=function()count('tick');return 0.25 end;game:InitGameMode();assert(old()==nil and timers[2]()==0.25)
+game.OnThink=function()error('tick failure')end;assert(not pcall(timers[2]));game.OnThink=function()return 0.25 end
+game:InitGameMode();assert(timers[2]()==nil and timers[3]()==0.25 and calls.timer==3)
+`));
+test('root partial service failure keeps completed settings and retries failed/later work',()=>lua(`
+failService='map/hero_spawns';assert(not pcall(function()game:InitGameMode()end));assert(not calls.timer)
+local points=game.initializedHeroAbilityPoints;points[0]=true;failService=nil;game:InitGameMode()
+assert(points==game.initializedHeroAbilityPoints and points[0] and setupClock==1 and calls['heroes/respawn']==1)
+assert(calls['map/hero_spawns']==2 and calls['map/retired_triggers']==1 and calls.timer==1)
+`));
+test('an allocated ambient index survives control failure without another allocation',()=>lua(`
+particleMode='throw';assert(not pcall(function()game:InitGameMode()end));particleMode='ok';game:InitGameMode()
+assert(particles==1 and controls==2 and calls.timer==1)
+`));
+for(const failure of ['nil','false'])test(`ambient allocation ${failure} stays retryable without controlling an invalid index`,()=>lua(`
+allocationMode='${failure}';assert(not pcall(function()game:InitGameMode()end));assert(controls==0 and not calls.timer)
+allocationMode='ok';game:InitGameMode();assert(particles==2 and controls==1 and calls.timer==1)
+`));
+test('missing root timer API can recover while prior handlers and settings remain intact',()=>lua(`
+local set=mode.SetThink;mode.SetThink=nil;assert(not pcall(function()game:InitGameMode()end))
+mode.SetThink=set;game:InitGameMode();assert(calls.timer==1 and calls.npc_spawned==1 and setupClock==1)
+`));
+test('root synchronous reentry cannot reset ledgers or recursively install services',()=>lua(`
+local reentries=0;serviceHook=function(id)if id=='heroes/respawn'then reentries=reentries+1;if reentries<3 then assert(game:InitGameMode()==false)end end end
+game:InitGameMode();assert(reentries==1 and calls.timer==1 and particles==1)
+`));
+test('Activate reuses the root and never repeats completed dependent Init calls',()=>lua(`
+GameRules.EnfosSametC=game;require('addon_game_mode');Activate();local heroes=game.playerHeroes;heroes[0]={}
+Activate();assert(GameRules.EnfosSametC==game and game.playerHeroes==heroes)
+for _,id in ipairs({'waves/wave_manager','stats/match_report','tools/hero_test_room','setup/enfos_setup_manager','map/portals',
+ 'spellbringer/spellbringer_service','economy/economy_manager','economy/ascended_shop','boons/boon_manager','heroes/aghanim_manager'})do assert(calls[id]==1,id..' repeated')end
+`));
+test('Activate resumes at a failed dependent service and blocks reentry',()=>lua(`
+GameRules.EnfosSametC=game;require('addon_game_mode');local reentries=0
+serviceHook=function(id)if id=='waves/wave_manager'then reentries=reentries+1;if reentries<3 then assert(Activate()==false)end end end
+failService='map/portals';assert(not pcall(Activate));assert(calls['setup/enfos_setup_manager']==1 and not calls['economy/economy_manager'])
+failService=nil;assert(Activate()==true);assert(GameRules.EnfosSametC==game and reentries==1)
+assert(calls['map/portals']==2 and calls['tools/hero_test_room']==1 and calls['heroes/aghanim_manager']==1)
+`));
+test('Activate creates one root, preserves accepted service arguments and stops on explicit false',()=>lua(`
+local wave=package.loaded['waves/wave_manager'];local econ=package.loaded['economy/economy_manager']
+package.loaded['setup/enfos_setup_manager'].Init=function(_,w)assert(w==wave);count('setupArgs')end
+package.loaded['economy/ascended_shop'].Init=function(_,e)assert(e==econ);count('ascendedArgs')end
+local ready=false;package.loaded['map/portals'].Init=function()count('map/portals');return ready end
+require('addon_game_mode');assert(Activate()==false);local root=GameRules.EnfosSametC;assert(root and not calls['spellbringer/spellbringer_service'])
+ready=true;assert(Activate()==true and GameRules.EnfosSametC==root);assert(calls.setupArgs==1 and calls.ascendedArgs==1 and calls['map/portals']==2)
+`));
+test('native shop unavailability retries on explicit root Init without repeating completed rules',()=>lua(`
+local ready=false;package.loaded['economy/native_shop'].Init=function()count('economy/native_shop');return ready end
+game:InitGameMode();ready=true;game:InitGameMode();ready=false;game:InitGameMode()
+assert(calls['economy/native_shop']==3 and setupClock==1 and calls.timer==1)
+`));
+test('root rebinding still forwards bounded native marker and shop validity repair',()=>lua(`
+game:InitGameMode();game:InitGameMode();game:InitGameMode()
+assert(calls['map/hero_spawns']==3 and calls['economy/native_shop']==3)
+assert(calls['map/retired_triggers']==1 and calls['heroes/respawn']==1 and calls.SetModifyGoldFilter==1 and setupClock==1)
+`));

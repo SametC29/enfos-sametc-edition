@@ -16,13 +16,24 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All167 current files are registered;
+Node test processes by `tools/checks.mjs`. All168 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
 exit still fails its original check. This is invocation coverage, not line,
 branch, scenario, standalone Lua-file or engine coverage. Skips/filters and the
 quality of assertions still require semantic review.
+
+Root initialization regressions (A072) execute both production InitGameMode and
+Activate against explicit native/service adapters: retained root/hero/point state,
+once-only completed stages, missing/rejected/ambiguous listeners, ID0, context
+failure/error/retirement/rearm, stale ownership, reentry, partial child failure,
+explicit false stop, existing argument order, ambient allocation/control failure
+and bounded map-start/shop repair forwarding. Keep cold-start/no-Gold-loss checks
+for both maps. The optional test-only ENFOS_BOOT_TEST_REVISION preloads exact
+historical root/addon sources without changing working files. These20 new cases
+and related lifetime/publication tests give104 focused passes; actual owner
+startup, event/filter/particle/VM/reconnect acceptance remains pending.
 
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/

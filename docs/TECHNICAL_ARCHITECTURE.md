@@ -13,6 +13,34 @@ Adapt concrete paths/API calls to the actual repository and current Workshop Too
 - Reference-map analysis never becomes a source-code dependency.
 - Balance values live in config/data rather than scattered constants.
 
+Root startup lifetime (A072): Activate reuses GameRules.EnfosSametC in the same
+VM. InitGameMode retains selected-hero and starting-point ledgers. Checkpoint
+completed settings, filter, respawn, retired-trigger, ambient and stats calls;
+Activate similarly checkpoints its ten dependent services in the original order.
+An explicit false dependent Init stops later work without checkpointing that step;
+errors remain visible and retryable. Both entry points reject synchronous reentry
+and release their guards after success/error. Completed destructive services,
+including setup/Tools, are not reset by another Activate. Failed child partial
+initialization remains a separate responsibility; a nil result is not native proof.
+
+Keep bounded map-start and native-shop validity repair calls on explicit root
+Init, since their existing implementations reuse valid handles and retry missing
+objects. A void map-start result cannot certify all six markers were created.
+Root listener attempts have independent sessions/retained handles including0;
+install both before GlobalThink. One session owns that quarter-second function
+callback; setup failure, error or nil retirement releases only its own latch for
+explicit rearm. A stale callback cannot act or clear a replacement. Preserve an
+allocated ambient index immediately, including0, so control failure does not
+allocate again. Invalid nil/false allocation remains retryable. Snapshot data-only
+gameInitializationVersion; no new manager, timer, actor reset or world scan.
+
+This is not a generic hot-reload/reset interface. Native void acceptance, silent
+slot loss, physical unknown subscriptions, failed child internals, partial native
+rule setters, ambient end-of-map index cleanup, module replacement and cross-map
+VM/clock lifetime remain open. Owner full-server reload6997 must establish cold/
+partial/repeated startup, progression/picks, actual filters/events, final retries,
+ambient rendering, reconnect, VConsole and performance. Mocks do not certify them.
+
 ## 2. Suggested service boundaries
 
 `GameStateService`

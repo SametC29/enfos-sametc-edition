@@ -374,7 +374,7 @@ check('wave and portal runtime regressions', () => {
   if(publication.status!==0)throw Error(publication.stderr||publication.stdout);
 });
 check('native no-Gold-loss death policy at complete game-mode startup', () => {
-  const result=nodeTests.run(['tools/tests/death_gold_policy.test.mjs'],{encoding:'utf8'});
+  const result=nodeTests.run(['tools/tests/death_gold_policy.test.mjs','tools/tests/game_mode_initialization.test.mjs'],{encoding:'utf8'});
   if(result.status!==0 || result.stderr)throw Error(result.stderr||result.stdout);
   console.log(result.stdout);
 });

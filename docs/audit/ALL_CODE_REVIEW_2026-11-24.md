@@ -33,7 +33,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
-| Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime; A071 retains same-object Wave/Life/Boss state and fences registration/context retry | Remaining other-service lifetime, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority and whole-addon repeated initialization |
+| Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime; A071 retains same-object Wave/Life/Boss state and fences registration/context retry; A072 retains the root object/ledgers, checkpoints completed startup and fences root handlers/update | Failed child Init internals, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority, context/handler acceptance and module/map VM lifetime |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry in waves/Tools; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
@@ -5478,3 +5478,103 @@ Log:%TEMP%/enfos-model-check-2026-11-27-wave-initialization.log. Seven contribut
 sentinels match with A019 normalization, five real release artifacts retain exact
 bytes, and owned diffs pass whitespace review. Native startup/rebind/handler/
 context/VM/reconnect/VConsole/performance acceptance remains PENDING.
+
+## A072 — P1: root initialization replaces match ledgers and repeats completed startup work (2026-11-27)
+
+**Cause / scope.** At a88eeb0, Activate always constructs a new EnfosSametC.
+Its InitGameMode also replaces playerHeroes and initializedHeroAbilityPoints,
+resets native setup timing/policies, creates another ambient particle, subscribes
+both root events again and sets the named update without retry/session ownership.
+Activate then invokes every dependent Init again: Tools and setup reset their
+match/pick state even though Wave/Economy/Boon/Spellbringer now preserve theirs.
+A later startup exception leaves earlier work installed; another Activate repeats
+it. Trace root events, selected-hero reconciliation, match_levels point guard,
+Tools replacement, map starts/shop, filters, stats, publication retries, all ten
+dependent services and their order. Losing the point ledger erases its once-only
+guard; do not infer extra level50 points from that alone. No evidence establishes
+that ordinary reconnect calls Activate or that this occurs in every native match.
+
+**Reproduction.** Exact git-show a88eeb0 root/addon sources are preloaded by the
+test-only ENFOS_BOOT_TEST_REVISION option; working files are not swapped. Final
+pre-repair20 cases:17 failures,3 controls (cold start and invalid particle index
+recovery). Log:%TEMP%/enfos-game-mode-initialization-before-verified-2026-11-27.log.
+The first fixture incorrectly overrode instance handlers while its old
+Dynamic_Wrap adapter binds class methods; correct that adapter's handler setup
+before using the cold-start control as evidence. All native contexts, events,
+services and particles in this fixture are explicit mocks. Owner reproduction
+inside Dota remains pending.
+
+**Research.** Installed steam.inf remains Client/Server6997, Source11278692,
+Nov25 2026 17:52:45. MCP documents CBaseEntity:SetThink as void, accepting a
+function and named slot; ListenToGameEvent returns EventListenerID with one
+event-table callback and nil context. The [primary generated API](https://docs.moddota.com/lua_server/declaration)
+and [official thinker mirror](https://www.dota2.com.cn/wiki/Dota_2_Workshop_Tools/Scripting/ThinkerFunctions.htm)
+support function callbacks and number/nil retirement, not native scheduling
+acknowledgement or hot-reload/VM guarantees. The existing ambient path resolves
+to particles/rain_fx/coloseum_terrain_motes.vpcf_c in the current Valve VPK.
+Reference-only Workshop3591082091 scripts/vscripts/addon_game_mode.lua, full648
+characters, constructs a new GameMode on Activate as well. Reject that pattern
+for repeated same-match initialization; it supplies no partial-failure proof.
+No external code or assets imported. No ability/precache/content change.
+
+**Repair.** Retain the existing GameRules.EnfosSametC object, both root match
+tables and the native event handles including0. Checkpoint successfully completed
+root setup/filter/ambient/stats steps and dependent service calls in their existing
+order; setup controls still precede optional services. A thrown step is visible
+and remains retryable, and an explicit false dependent Init stops later work.
+Successful peers are not invoked again, preserving their actual state even when
+their own Init is destructive. Reentry returns false; success/error both release
+the outer guards. A failed child's internal partial state is still that child's
+responsibility; checkpointing does not certify its own failure recovery.
+
+Install both required root inputs before the quarter-second update. Fence each
+registration attempt so unknown accepted-then-thrown callbacks cannot act after
+retry. One session owns GlobalThink; setup failure, callback error or nil
+retirement releases only its own latch for explicit rearm. Stale callbacks cannot
+act or clear newer Lua ownership. Native physical orphan subscriptions cannot be
+unregistered without a returned handle. Preserve the ambient index immediately
+after successful allocation, including0; a later control failure retries that
+same index. Invalid nil/false allocation stays retryable. No extra timer, world
+scan, actor reset, profile or new manager. Snapshot data-only
+gameInitializationVersion=game-initialization-2026-11-27-1.
+
+**Verification status.** The first repaired19-case root/Activate suite and
+existing death policy, Wave, Spellbringer, Boon, Economy, selected-hero tracking,
+wave/Life and report-publication suites give103 passes:
+%TEMP%/enfos-game-mode-initialization-focused-final-2026-11-27.log. Full check and
+final review evidence follows below. Additional review preserves the bounded
+map-marker/native-shop repair calls rather than checkpointing an incomplete or
+subsequently deleted native object. Both services already retain valid handles
+and retry absent/deleted objects. Forward those repair requests on each explicit
+root Init; leave completed native timing/filter/other startup work alone. A
+complementary20th case verifies forwarding and once-only peers. Final focused
+run:104/104 pass:%TEMP%/enfos-game-mode-initialization-focused-verified-2026-11-27.log.
+The first full check exits0 with zero failed checks/168 invoked Node files:
+%TEMP%/enfos-all-code-audit-2026-11-27-game-initialization.log. That predates the
+repair-forwarding refinement; the final full run is pending at this entry.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Supersedes
+the root object/reset and completed-child-repeat source concerns in A055/A059/
+A060/A066/A068/A070/A071, not their native acceptance gates. Full server reload
+is required for owner testing of cold and repeated/partial Activate: live/dead/
+selected/replaced heroes, point guards, Tools picks, difficulty/setup deadlines,
+both filters, event payloads, report retries after POST_GAME, ambient appearance,
+VConsole, reconnect and performance. Failed child Init internals (including
+stats' early initialized guard), native void-setter uncertainty, silent context
+loss, physical orphan handlers, mid-rule-stage partial setters, ambient end-of-map
+index cleanup, module replacement and cross-map clock/VM lifetime remain open.
+This is not a generic reload/reset API or proof that all addon systems are safe.
+No Dota control, map/UI compilation, remote Git push or Workshop/live publication.
+
+**Final evidence.** The final npm run check exits0 with zero failed checks and
+all168 current Node test files invoked:
+%TEMP%/enfos-all-code-audit-2026-11-27-game-initialization-verified.log. All104
+focused cases pass, along with existing Lua/source/native-data/KV/localization/
+map/hero/setup/transaction/lifecycle checks, wave pressure and12 native Boss kit/
+toggle mocks. Read-only model/resource validation exits0:303 ability icons and
+318 literal paths resolve; native rendering remains pending:
+%TEMP%/enfos-model-check-2026-11-27-game-initialization.log. Seven contributor
+sentinels match with A019 normalization; five real release artifacts retain exact
+bytes. Owned source/test/docs diffs pass whitespace review. Owner native cold/
+partial/repeated startup, VConsole, VM/reconnect, ambient and performance gates
+remain PENDING; the whole-code goal is not complete.

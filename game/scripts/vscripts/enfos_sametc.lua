@@ -18,83 +18,147 @@ end
 --------------------------------------------------------------------------------
 -- InitGameMode
 --------------------------------------------------------------------------------
-function EnfosSametC:InitGameMode()
-	self.buildVersion = ReadBuildVersion()
-	self.playerHeroes = {}
+local function stage(self, name, initialize)
+	self.initializationStages = self.initializationStages or {}
+	if self.initializationStages[name] then return end
+	-- Only completed calls are checkpointed. Native void returns are not receipts;
+	-- an explicit false stays retryable.
+	if initialize() ~= false then self.initializationStages[name] = true end
+end
 
-	Log:Info("system", "========================================")
-	Log:Info("system", "Enfos Team Survival — SametC Edition")
-	Log:Info("system", "Build: %s", self.buildVersion)
-	Log:Info("system", "========================================")
+local function listen(self, field, eventName, method)
+	if self[field] ~= nil then return end
+	local session = {}
+	local token = field .. "Session"
+	self[token] = session
+	local ok, id = pcall(function()
+		return ListenToGameEvent(eventName, function(event)
+			if self[token] == session then self[method](self, event) end
+		end, nil)
+	end)
+	if not ok or id == false then
+		if self[token] == session then self[token] = nil end
+		error(ok and ("Listener rejected: " .. eventName) or id)
+	end
+	self[field] = id or true -- Keep native ID0, and tolerate legacy void adapters.
+end
+
+local function initialize(self)
+	self.buildVersion = ReadBuildVersion()
+	self.playerHeroes = self.playerHeroes or {}
+	self.initializedHeroAbilityPoints = self.initializedHeroAbilityPoints or {}
+
+	stage(self, "banner", function()
+		Log:Info("system", "========================================")
+		Log:Info("system", "Enfos Team Survival — SametC Edition")
+		Log:Info("system", "Build: %s", self.buildVersion)
+		Log:Info("system", "========================================")
+	end)
 
 	local gameMode = GameRules:GetGameModeEntity()
-	-- Hero death costs defensive uptime, never Gold (game design section25).
-	gameMode:SetLoseGoldOnDeath(false)
-	-- Hero levels and ability ranks belong to this match only.
-	require("heroes/match_levels"):Configure(gameMode)
-	require("heroes/respawn"):Init()
-	self.initializedHeroAbilityPoints = {}
-	-- Install native team markers before the engine creates selected heroes.
+	stage(self, "rules", function()
+		-- Hero death costs defensive uptime, never Gold (game design section25).
+		gameMode:SetLoseGoldOnDeath(false)
+		-- Hero levels and ability ranks belong to this match only.
+		require("heroes/match_levels"):Configure(gameMode)
+
+		-- Basic game settings
+		GameRules:SetCustomGameTeamMaxPlayers(DOTA_TEAM_GOODGUYS, 5)
+		GameRules:SetCustomGameTeamMaxPlayers(DOTA_TEAM_BADGUYS, 5)
+		GameRules:SetUseUniversalShopMode(true)
+
+		-- Custom Game Setup & Hero Selection Settings
+		GameRules:EnableCustomGameSetupAutoLaunch(false)
+		GameRules:SetCustomGameSetupTimeout(45.0)
+		GameRules:SetCustomGameSetupAutoLaunchDelay(0.0)
+		GameRules:SetCustomGameSetupRemainingTime(45.0)
+		GameRules:SetHeroSelectionTime(90.0)
+		GameRules:SetStrategyTime(0.0)
+		GameRules:SetShowcaseTime(0.0)
+		GameRules:SetPreGameTime(10.0)
+		GameRules:SetPostGameTime(60.0)
+		GameRules:SetSameHeroSelectionEnabled(true)
+
+		-- Full Map Vision & Disable Fog of War
+		gameMode:SetFogOfWarDisabled(true)
+		gameMode:SetUnseenFogOfWarEnabled(false)
+
+		-- Direct Inventory Purchasing Rules (No Couriers)
+		gameMode:SetFreeCourierModeEnabled(false)
+		gameMode:SetUseTurboCouriers(false)
+		gameMode:SetCanSellAnywhere(true)
+		GameRules:SetUseUniversalShopMode(true)
+		gameMode:SetStashPurchasingDisabled(false)
+		if gameMode.SetSendToStashEnabled then
+			gameMode:SetSendToStashEnabled(false)
+		end
+	end)
+	stage(self, "respawn", function() require("heroes/respawn"):Init() end)
+	-- This bounded repair checks native marker validity and retries missing starts.
+	-- Its void result does not certify that every marker exists.
 	require("map/hero_spawns"):Init()
-	-- Remove obsolete compiled-map areas before selected heroes can touch them.
-	require("map/retired_triggers"):Init()
-
-	-- Basic game settings
-	GameRules:SetCustomGameTeamMaxPlayers(DOTA_TEAM_GOODGUYS, 5)
-	GameRules:SetCustomGameTeamMaxPlayers(DOTA_TEAM_BADGUYS, 5)
-	GameRules:SetUseUniversalShopMode(true)
-
-	-- Custom Game Setup & Hero Selection Settings
-	GameRules:EnableCustomGameSetupAutoLaunch(false)
-	GameRules:SetCustomGameSetupTimeout(45.0)
-	GameRules:SetCustomGameSetupAutoLaunchDelay(0.0)
-	GameRules:SetCustomGameSetupRemainingTime(45.0)
-	GameRules:SetHeroSelectionTime(90.0)
-	GameRules:SetStrategyTime(0.0)
-	GameRules:SetShowcaseTime(0.0)
-	GameRules:SetPreGameTime(10.0)
-	GameRules:SetPostGameTime(60.0)
-	GameRules:SetSameHeroSelectionEnabled(true)
-
-	-- Full Map Vision & Disable Fog of War
-	gameMode:SetFogOfWarDisabled(true)
-	gameMode:SetUnseenFogOfWarEnabled(false)
-
-	-- Direct Inventory Purchasing Rules (No Couriers)
-	gameMode:SetFreeCourierModeEnabled(false)
-	gameMode:SetUseTurboCouriers(false)
-	gameMode:SetCanSellAnywhere(true)
-	GameRules:SetUseUniversalShopMode(true)
-	gameMode:SetStashPurchasingDisabled(false)
-	if gameMode.SetSendToStashEnabled then
-		gameMode:SetSendToStashEnabled(false)
-	end
+	stage(self, "retiredTriggers", function() require("map/retired_triggers"):Init() end)
 
 	-- Native recipes and secret-shop components use one universal home shop.
+	-- Its own handle check also repairs a subsequently removed global trigger.
 	if not require("economy/native_shop"):Init() then
 		Log:Warn("native_shop", "Native shop coverage is not ready; verify trigger creation in Dota.")
 	end
 
 	-- Order Filter to intercept item sellback
-	gameMode:SetExecuteOrderFilter(Dynamic_Wrap(EnfosSametC, "OrderFilter"), self)
+	stage(self, "orderFilter", function()
+		gameMode:SetExecuteOrderFilter(Dynamic_Wrap(EnfosSametC, "OrderFilter"), self)
+	end)
 
 	-- Atmospheric Theme: Colosseum / Motes Ambient Particles
-	local weatherFx = ParticleManager:CreateParticle("particles/rain_fx/coloseum_terrain_motes.vpcf", PATTACH_WORLDORIGIN, nil)
-	ParticleManager:SetParticleControl(weatherFx, 0, Vector(0, 0, 256))
+	stage(self, "ambient", function()
+		if self.weatherFx == nil then
+			local index = ParticleManager:CreateParticle("particles/rain_fx/coloseum_terrain_motes.vpcf", PATTACH_WORLDORIGIN, nil)
+			if index == nil or index == false then error("Ambient particle allocation failed") end
+			self.weatherFx = index
+		end
+		ParticleManager:SetParticleControl(self.weatherFx, 0, Vector(0, 0, 256))
+	end)
 
 	-- Authoritative Stats & Scoreboard Manager
 	local stats=require("stats/scoreboard_manager")
-	stats:Init()
-	gameMode:SetModifyGoldFilter(Dynamic_Wrap(stats, "GoldFilter"), stats)
+	stage(self, "stats", function() stats:Init() end)
+	stage(self, "goldFilter", function() gameMode:SetModifyGoldFilter(Dynamic_Wrap(stats, "GoldFilter"), stats) end)
 
-	-- Thinking
-	gameMode:SetThink("OnThink", self, "GlobalThink", 0.25)
+	-- Required input is installed before starting periodic gameplay work.
+	listen(self, "stateListener", "game_rules_state_change", "OnGameRulesStateChange")
+	listen(self, "spawnListener", "npc_spawned", "OnNPCSpawned")
 
-	-- Register event listeners
-	ListenToGameEvent("game_rules_state_change", Dynamic_Wrap(EnfosSametC, "OnGameRulesStateChange"), self)
-	ListenToGameEvent("npc_spawned", Dynamic_Wrap(EnfosSametC, "OnNPCSpawned"), self)
+	if not self.thinkerRunning then
+		local session = {}
+		self.thinkerSession, self.thinkerRunning = session, true
+		local ok, err = pcall(function()
+			gameMode:SetThink(function()
+				if self.thinkerSession ~= session then return nil end
+				local ran, interval = pcall(self.OnThink, self)
+				if not ran or interval == nil then
+					if self.thinkerSession == session then self.thinkerSession, self.thinkerRunning = nil, nil end
+				end
+				if not ran then error(interval) end
+				return interval
+			end, nil, "GlobalThink", 0.25)
+		end)
+		if not ok then
+			if self.thinkerSession == session then self.thinkerSession, self.thinkerRunning = nil, nil end
+			error(err)
+		end
+	end
 
-	Log:Info("system", "Game mode initialized successfully.")
+	pcall(Log.Info, Log, "system", "Game mode initialized successfully.")
+end
+
+function EnfosSametC:InitGameMode()
+	if self.initializing then return false end
+	self.initializing = true
+	local ok, err = pcall(initialize, self)
+	self.initializing = nil
+	if not ok then error(err) end
+	return true
 end
 
 --------------------------------------------------------------------------------
