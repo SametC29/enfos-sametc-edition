@@ -123,11 +123,11 @@ test('root synchronous reentry cannot reset ledgers or recursively install servi
 local reentries=0;serviceHook=function(id)if id=='heroes/respawn'then reentries=reentries+1;if reentries<3 then assert(game:InitGameMode()==false)end end end
 game:InitGameMode();assert(reentries==1 and calls.timer==1 and particles==1)
 `));
-test('Activate reuses the root and never repeats completed dependent Init calls',()=>lua(`
+test('Activate reuses the root, checkpoints other services and forwards verified setup rebinding',()=>lua(`
 GameRules.EnfosSametC=game;require('addon_game_mode');Activate();local heroes=game.playerHeroes;heroes[0]={}
 Activate();assert(GameRules.EnfosSametC==game and game.playerHeroes==heroes)
 for _,id in ipairs({'waves/wave_manager','stats/match_report','tools/hero_test_room','setup/enfos_setup_manager','map/portals',
- 'spellbringer/spellbringer_service','economy/economy_manager','economy/ascended_shop','boons/boon_manager','heroes/aghanim_manager'})do assert(calls[id]==1,id..' repeated')end
+ 'spellbringer/spellbringer_service','economy/economy_manager','economy/ascended_shop','boons/boon_manager','heroes/aghanim_manager'})do assert(calls[id]==(id=='setup/enfos_setup_manager'and 2 or 1),id..' repeated')end
 `));
 test('Activate resumes at a failed dependent service and blocks reentry',()=>lua(`
 GameRules.EnfosSametC=game;require('addon_game_mode');local reentries=0
@@ -142,7 +142,7 @@ package.loaded['setup/enfos_setup_manager'].Init=function(_,w)assert(w==wave);co
 package.loaded['economy/ascended_shop'].Init=function(_,e)assert(e==econ);count('ascendedArgs')end
 local ready=false;package.loaded['map/portals'].Init=function()count('map/portals');return ready end
 require('addon_game_mode');assert(Activate()==false);local root=GameRules.EnfosSametC;assert(root and not calls['spellbringer/spellbringer_service'])
-ready=true;assert(Activate()==true and GameRules.EnfosSametC==root);assert(calls.setupArgs==1 and calls.ascendedArgs==1 and calls['map/portals']==2)
+ready=true;assert(Activate()==true and GameRules.EnfosSametC==root);assert(calls.setupArgs==2 and calls.ascendedArgs==1 and calls['map/portals']==2)
 `));
 test('native shop unavailability retries on explicit root Init without repeating completed rules',()=>lua(`
 local ready=false;package.loaded['economy/native_shop'].Init=function()count('economy/native_shop');return ready end
@@ -174,4 +174,20 @@ reject=false;assert(game:InitGameMode()==true);assert(S.stats[0]==row and row.go
 local think=S.OnThink;S.OnThink=function()error('stats update failed')end;assert(not pcall(statsFrames[1]));S.OnThink=think
 game:InitGameMode();assert(#statsFrames==2 and statsFrames[1]()==nil and statsFrames[2]()==0.5)
 assert(calls.timer==1 and calls.entity_hurt==1 and calls.entity_killed==1 and calls.npc_spawned==1 and row.goldEarned==17)
+`));
+test('Activate forwards actual setup rebinding to repair a failed context without resetting its match state',()=>lua(`
+package.loaded['setup/enfos_setup_manager']=nil
+DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP=2;DOTA_GAMERULES_STATE_HERO_SELECTION=4;phase=2
+function Time()return 100 end
+PlayerResource={IsValidPlayerID=function()return false end}
+CustomNetTables={SetTableValue=function()return true end}
+CustomGameEventManager={RegisterListener=function(_,name)count(name);return 0 end}
+local setupFrames={};mode.SetContextThink=function(_,name,fn)assert(name=='EnfosSetupState');setupFrames[#setupFrames+1]=fn end
+GameRules.EnfosSametC=game;require('addon_game_mode');assert(Activate()==true)
+local S=require('setup/enfos_setup_manager');local think=S.OnThink
+S.setupRemainingTime=12;S.selectedDifficulty='hard';local picks=S.playerPicks
+S.OnThink=function()error('setup update failed')end;assert(not pcall(setupFrames[1]));S.OnThink=think
+assert(Activate()==true and #setupFrames==2 and S.playerPicks==picks and S.selectedDifficulty=='hard'and S.setupRemainingTime==12)
+assert(setupFrames[1]()==nil and setupFrames[2]()==1 and S.setupRemainingTime==11)
+assert(calls.timer==1 and calls.enfos_lock_in_hero==1 and calls['waves/wave_manager']==1 and calls['tools/hero_test_room']==1)
 `));

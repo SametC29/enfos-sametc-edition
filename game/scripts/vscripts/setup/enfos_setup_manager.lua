@@ -21,54 +21,43 @@ EnfosSetupManager.HERO_ROSTER = require("heroes/roster")
 EnfosSetupManager.PICK_ACK_TIMEOUT = 2.0
 EnfosSetupManager.AUTHORITY_VERSION = "setup-authority-2026-11-26-1"
 EnfosSetupManager.FINALIZATION_VERSION = "setup-finalization-2026-11-26-1"
+EnfosSetupManager.INITIALIZATION_VERSION = "setup-initialization-2026-11-27-1"
 local HERO_IDS = {}
 for _, hero in ipairs(EnfosSetupManager.HERO_ROSTER) do HERO_IDS[hero.id] = true end
 
-function EnfosSetupManager:Init(waveManager)
-	self.waveManager = waveManager
-	self.selectedDifficulty = "normal"
-	self.setupRemainingTime = 45.0
-	self.heroSelectionRemainingTime = 90.0
-	self.isSetupComplete = false
-	self.finishRequested = false
-	self.finishFailureLogged = false
-	self.pendingPublications = {}
-	self.playerPicks = {}
-	self.pendingPicks = {}
-	self.teamPicks = {
-		[DOTA_TEAM_GOODGUYS or 2] = {},
-		[DOTA_TEAM_BADGUYS or 3] = {},
-	}
-
+local function initialize(self, waveManager)
+	if waveManager ~= nil then self.waveManager = waveManager end
+	self.selectedDifficulty = self.selectedDifficulty or "normal"
+	if self.setupRemainingTime == nil then self.setupRemainingTime = 45.0 end
+	if self.heroSelectionRemainingTime == nil then self.heroSelectionRemainingTime = 90.0 end
+	if self.isSetupComplete == nil then self.isSetupComplete = false end
+	if self.finishRequested == nil then self.finishRequested = false end
+	if self.finishFailureLogged == nil then self.finishFailureLogged = false end
+	self.pendingPublications = self.pendingPublications or {}
+	self.playerPicks = self.playerPicks or {}
+	self.pendingPicks = self.pendingPicks or {}
+	self.teamPicks = self.teamPicks or {}
+	self.teamPicks[2], self.teamPicks[3] = self.teamPicks[2] or {}, self.teamPicks[3] or {}
 	self:RegisterListeners()
-	GameRules:GetGameModeEntity():SetContextThink("EnfosSetupState", function()
-		local state=GameRules:State_Get()
-		if state>DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP and not self.isSetupComplete then
-			self.isSetupComplete, self.finishRequested = true, false
-			self:BroadcastSetupState()
-		end
-		self:RetryPublications()
-		if state>DOTA_GAMERULES_STATE_HERO_SELECTION then
-			self.heroSelectionRemainingTime=0
-			local published=self:BroadcastHeroSelectionState()
-			return (not published or next(self.pendingPublications) ~= nil) and 1 or nil
-		end
-		if state==DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP and not self.isSetupComplete then
-			if not self.finishRequested then
-				self.setupRemainingTime = math.max(0, self.setupRemainingTime - 1)
-				if self.setupRemainingTime <= 0 then
-					self:FinishSetup("timeout")
-					return 1 -- Retain selection updates or a failed native-start retry.
+	if not self.thinkerRunning then
+		local session = {}
+		self.thinkerSession, self.thinkerRunning = session, true
+		local ok, err = pcall(function()
+			GameRules:GetGameModeEntity():SetContextThink("EnfosSetupState", function()
+				if self.thinkerSession ~= session then return nil end
+				local ran, interval = pcall(self.OnThink, self)
+				if not ran or interval == nil then
+					if self.thinkerSession == session then self.thinkerSession, self.thinkerRunning = nil, nil end
 				end
-			end
-			self:BroadcastSetupState()
+				if not ran then error(interval) end
+				return interval
+			end, 1)
+		end)
+		if not ok then
+			if self.thinkerSession == session then self.thinkerSession, self.thinkerRunning = nil, nil end
+			error(err)
 		end
-		if state==DOTA_GAMERULES_STATE_HERO_SELECTION then
-			self.heroSelectionRemainingTime=GameRules:GetStateTransitionTime()
-			self:BroadcastHeroSelectionState()
-		end
-		return 1
-	end,1)
+	end
 	self:BroadcastSetupState()
 	for _,role in ipairs({"Tank","Fighter","Carry","Mage","Support"}) do
 		local heroes={}
@@ -77,25 +66,68 @@ function EnfosSetupManager:Init(waveManager)
 	end
 	self:BroadcastHeroSelectionState()
 
-	Log:Info("setup_manager", "EnfosSetupManager initialized; authority_version=%s", self.AUTHORITY_VERSION)
+	pcall(Log.Info, Log, "setup_manager", "EnfosSetupManager initialized; authority_version=%s", self.AUTHORITY_VERSION)
+end
+
+function EnfosSetupManager:Init(waveManager)
+	if self.initializing then return false end
+	self.initializing = true
+	local ok, err = pcall(initialize, self, waveManager)
+	self.initializing = nil
+	if not ok then error(err) end
+	return true
+end
+
+function EnfosSetupManager:OnThink()
+	local state=GameRules:State_Get()
+	if state>DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP and not self.isSetupComplete then
+		self.isSetupComplete, self.finishRequested = true, false
+		self:BroadcastSetupState()
+	end
+	self:RetryPublications()
+	if state>DOTA_GAMERULES_STATE_HERO_SELECTION then
+		self.heroSelectionRemainingTime=0
+		local published=self:BroadcastHeroSelectionState()
+		return (not published or next(self.pendingPublications) ~= nil) and 1 or nil
+	end
+	if state==DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP and not self.isSetupComplete then
+		if not self.finishRequested then
+			self.setupRemainingTime = math.max(0, self.setupRemainingTime - 1)
+			if self.setupRemainingTime <= 0 then
+				self:FinishSetup("timeout")
+				return 1 -- Retain selection updates or a failed native-start retry.
+			end
+		end
+		self:BroadcastSetupState()
+	end
+	if state==DOTA_GAMERULES_STATE_HERO_SELECTION then
+		self.heroSelectionRemainingTime=GameRules:GetStateTransitionTime()
+		self:BroadcastHeroSelectionState()
+	end
+	return 1
 end
 
 -- At most seven authored setup/selection channels. Optional UI delivery cannot
 -- gate native progression; the existing thinker retries only their latest data.
 function EnfosSetupManager:Publish(tableName, key, value)
 	local channel = tableName .. "/" .. key
+	local previous = self.pendingPublications[channel]
+	local entry = {tableName=tableName, key=key, value=value, warned=previous and previous.warned}
+	self.pendingPublications[channel] = entry
 	local ok, result = false, "net-table API unavailable"
 	if CustomNetTables and CustomNetTables.SetTableValue then
 		ok, result = pcall(CustomNetTables.SetTableValue, CustomNetTables, tableName, key, value)
 	end
+	-- Older completion must not erase newer data published during reentry.
+	if self.pendingPublications[channel] ~= entry then return ok and result ~= false end
 	if ok and result ~= false then
 		self.pendingPublications[channel] = nil
 		return true
 	end
-	if not self.pendingPublications[channel] then
-		Log:Warn("setup_manager", "Setup publication pending: channel=%s error=%s", channel, tostring(result))
+	if not entry.warned then
+		entry.warned = true
+		pcall(Log.Warn, Log, "setup_manager", "Setup publication pending: channel=%s error=%s", channel, tostring(result))
 	end
-	self.pendingPublications[channel] = {tableName=tableName, key=key, value=value}
 	return false
 end
 
@@ -133,30 +165,35 @@ function EnfosSetupManager:FinishSetup(source)
 end
 
 function EnfosSetupManager:RegisterListeners()
-	if self.listenersRegistered then return end
+	self.listenerHandles = self.listenerHandles or {}
+	self.listenerSessions = self.listenerSessions or {}
+	for _, input in ipairs({
+		{"dota_player_pick_hero", "BroadcastHeroSelectionState", true},
+		{"enfos_setup_set_difficulty", "OnSetDifficulty"},
+		{"enfos_setup_join_team", "OnJoinTeam"},
+		{"enfos_setup_start_game", "OnStartGame"},
+		{"enfos_lock_in_hero", "OnLockInHero"},
+	}) do
+		local name, method, native = input[1], input[2], input[3]
+		if self.listenerHandles[name] == nil then
+			local session = {}
+			self.listenerSessions[name] = session
+			local function dispatch(event)
+				if self.listenerSessions[name] == session then self[method](self, event) end
+			end
+			local ok, id = pcall(function()
+				if native then return ListenToGameEvent(name, dispatch, nil) end
+				-- EntityIndex is not the requesting player's identity.
+				return CustomGameEventManager:RegisterListener(name, function(_, event) dispatch(event) end)
+			end)
+			if not ok or id == false then
+				if self.listenerSessions[name] == session then self.listenerSessions[name] = nil end
+				error(ok and ("Listener rejected: " .. name) or id)
+			end
+			self.listenerHandles[name] = id or true
+		end
+	end
 	self.listenersRegistered = true
-	-- Query native state rather than trusting event payload hero/player indices.
-	if ListenToGameEvent then
-		ListenToGameEvent("dota_player_pick_hero", function() self:BroadcastHeroSelectionState() end, nil)
-	end
-
-	if CustomGameEventManager and CustomGameEventManager.RegisterListener then
-		CustomGameEventManager:RegisterListener("enfos_setup_set_difficulty", function(_, event)
-			self:OnSetDifficulty(event)
-		end)
-
-		CustomGameEventManager:RegisterListener("enfos_setup_join_team", function(_, event)
-			self:OnJoinTeam(event)
-		end)
-
-		CustomGameEventManager:RegisterListener("enfos_setup_start_game", function(_, event)
-			self:OnStartGame(event)
-		end)
-
-		CustomGameEventManager:RegisterListener("enfos_lock_in_hero", function(_, event)
-			self:OnLockInHero(event)
-		end)
-	end
 end
 
 -- A void SetSelectedHero call is a request. Only native selected-name state

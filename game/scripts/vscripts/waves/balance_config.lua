@@ -43,6 +43,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         bossResourceVersion=require("bosses/resource_gate").VERSION,
         setupAuthorityVersion=require("setup/enfos_setup_manager").AUTHORITY_VERSION,
         setupFinalizationVersion=require("setup/enfos_setup_manager").FINALIZATION_VERSION,
+        setupInitializationVersion=require("setup/enfos_setup_manager").INITIALIZATION_VERSION,
         scoreboardVersion=require("stats/scoreboard_manager").VERSION,
         scoreboardKillLifetimeVersion=require("stats/scoreboard_manager").KILL_LIFETIME_VERSION,
         scoreboardInitializationVersion=require("stats/scoreboard_manager").INITIALIZATION_VERSION,

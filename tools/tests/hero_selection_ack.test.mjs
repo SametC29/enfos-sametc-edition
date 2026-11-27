@@ -116,7 +116,7 @@ assert(registered==4 and nativeRegistered==1,'listener lifetime must be independ
 
 test('all56 roster heroes can be acknowledged by native name without waiting for an entity', () => lua(`
 for _,hero in ipairs(S.HERO_ROSTER) do
- selected={};S:Init();pick(0,hero.id)
+ selected={};require('tests/lib/setup_fixture').Selection(S);pick(0,hero.id)
  assert(confirmed(0)==hero.id and S.teamPicks[2][hero.id])
  assert(not pick(1,hero.id))
 end

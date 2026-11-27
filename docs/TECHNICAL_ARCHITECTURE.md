@@ -16,7 +16,8 @@ Adapt concrete paths/API calls to the actual repository and current Workshop Too
 Root startup lifetime (A072): Activate reuses GameRules.EnfosSametC in the same
 VM. InitGameMode retains selected-hero and starting-point ledgers. Checkpoint
 completed settings, filter, respawn, retired-trigger and ambient calls;
-Activate similarly checkpoints its ten dependent services in the original order.
+Activate checkpoints other dependent services in the original order; A074 forwards
+the verified state-preserving setup rebind so its context can recover as well.
 An explicit false dependent Init stops later work without checkpointing that step;
 errors remain visible and retryable. Both entry points reject synchronous reentry
 and release their guards after success/error. Completed destructive services,
@@ -835,9 +836,43 @@ Unacknowledged requests reserve that hero for their team for2server-time seconds
 matching the existing UI retry interval. Missing controllers, thrown calls,
 expiry, team changes and phase exit release pending reservations. A previously
 confirmed pick survives a temporary empty query. Reinitialization rebuilds from
-native names and does not register duplicate input/native listeners. Automatic
+native names, retains confirmed picks through empty native queries and preserves
+eligible pending requests. It does not register duplicate input/native listeners. Automatic
 setup expiry retains the thinker through the final selection snapshot. Actual
 native acknowledgement latency and duplicate arbitration remain owner Dota gates.
+
+Setup same-match initialization (A074): retain difficulty, non-nil clocks/flags,
+pending publications and player/request maps. Nil dependency input retains the
+previous wave manager; a supplied manager rebinds. Reconciliation still releases
+expired/wrong-team/wrong-phase reservations and rebuilds derived team picks from
+observed native names; retaining state does not bypass those existing rules.
+Create only missing defaults. No production reset or profile store is introduced.
+
+Bind all five required native/custom inputs independently, storing native handles
+including0 and one session per attempt. A missing/rejected/thrown registration
+stays visible/retryable and cannot suppress remaining listeners on retry. Unknown
+accepted-then-raised callbacks lose logical authorization; physical unsubscription
+without a returned handle is not certified. Bind input before the existing1s
+context. One session owns it; setup/callback failure or nil retirement releases
+only its own latch for explicit rearm. Stale contexts cannot act or clear newer
+ownership. Guard Init reentry and release on success/error. The old countdown/
+phase/native-finish body moves unchanged into OnThink; its clock interpretation
+is not newly certified.
+
+Reserve each of the seven latest UI entries before native transport. Only that
+entry's completion may clear/replace it; old success/failure cannot erase newer
+data or restore an obsolete failure. Carry one warned flag through the same
+outage and reserve it before protected diagnostics. Protect Init diagnostics too.
+Activate forwards this verified setup rebinding after Tools and before optional
+services, preserving all other checkpoints/order; a false result still stops
+later work. Snapshot setupInitializationVersion separately from authority and
+finalization metadata. No new timer/queue/world scan or hero/content/UI change.
+
+The test-only setup_fixture makes fresh setup/selection domains explicit while
+retaining the same fake bus/handles; callers own engine clock/players. Actual
+6997 startup/phase transitions, native event identity, relative/absolute clock,
+void acknowledgement, slot disappearance/replacement, module/map VM lifetime,
+reconnect, native selection latency and performance remain owner acceptance gates.
 
 Enfos passive HUD binding (2026-11-25): the wave HUD resolves the authored fifth
 ability from the existing `hero_selection_state/roster_<role>` chunks generated

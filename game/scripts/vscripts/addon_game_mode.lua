@@ -363,7 +363,7 @@ local function activate(game)
 		{"waves", function() return WaveManager:Init() end},
 		{"report", function() return require("stats/match_report"):Init() end},
 		{"tools", function() return require("tools/hero_test_room"):Init() end},
-		{"setup", function() return require("setup/enfos_setup_manager"):Init(WaveManager) end},
+		{"setup", function() return require("setup/enfos_setup_manager"):Init(WaveManager) end, true},
 		{"portals", function() return require("map/portals"):Init() end},
 		{"spellbringer", function() return require("spellbringer/spellbringer_service"):Init(WaveManager) end},
 		{"economy", function() return economyManager:Init(WaveManager) end},
@@ -372,7 +372,8 @@ local function activate(game)
 		{"aghanim", function() return require("heroes/aghanim_manager"):Init() end},
 	}
 	for _, service in ipairs(services) do
-		if not game.activatedServices[service[1]] then
+		-- Verified same-match setup rebinding can repair its retired/error context.
+		if service[3] or not game.activatedServices[service[1]] then
 			if service[2]() == false then return false end
 			game.activatedServices[service[1]] = true
 			print("[ENFOS_BOOT] " .. service[1] .. " initialized")

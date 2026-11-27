@@ -18,6 +18,7 @@ DOTA_DAMAGE_FLAG_REFLECTION=16;DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION=1024
 bit={band=function(a,b) return math.floor(a/b)%2==1 and b or 0 end}
 local phase=2
 function Time() return 0 end
+function ListenToGameEvent() return 0 end
 local setupSelected={}
 local players={[0]=2,[1]=2,[2]=3,[11]=2}
 PlayerResource={heroes={},IsValidPlayerID=function(_,id) return players[id]~=nil end,
@@ -44,7 +45,7 @@ test('setup denies non-host, missing identity and mid-match mutation',function()
  phase=7;S:OnSetDifficulty({PlayerID=0,difficulty='hell'});assert(S.selectedDifficulty=='hard')
 end)
 test('guest can join either team during setup without host privileges',function()
- phase=2;S:Init(nil)
+ phase=2;require('tests/lib/setup_fixture').Setup(S)
  local oldAssignment=PlayerResource.SetCustomTeamAssignment
  PlayerResource.SetCustomTeamAssignment=function(_,id,team) players[id]=team end
  players[1]=4

@@ -482,7 +482,7 @@ check('native Boss controller, pressure, resource and spawn-boundary regressions
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('native hero selection acknowledgement, setup authority and lifetime', () => {
- const result=nodeTests.run(['tools/tests/hero_selection_ack.test.mjs','tools/tests/setup_authority.test.mjs'],{encoding:'utf8'});
+ const result=nodeTests.run(['tools/tests/hero_selection_ack.test.mjs','tools/tests/setup_authority.test.mjs','tools/tests/setup_initialization.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('Ascended interrupted replacement and exact-item recovery', () => {

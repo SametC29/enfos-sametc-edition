@@ -1389,6 +1389,9 @@ test("setup manager handles difficulty, team assignment, same-team lock preventi
     }
 
     GameRules.GetGameModeEntity=function() return {SetContextThink=function() end} end
+    -- This direct-action fixture provides the mandatory native/custom input APIs.
+    ListenToGameEvent=function() return 0 end
+    CustomGameEventManager={RegisterListener=function() return 0 end}
     DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP=2;DOTA_GAMERULES_STATE_HERO_SELECTION=3
     GameRules.State_Get=function() return 2 end
     GameRules.PlayerHasCustomGameHostPrivileges=function() return true end

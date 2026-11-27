@@ -40,7 +40,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage | Remaining normal-shop restrictions, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
-| Setup, teams, difficulty and hero selection | A008 native pick acknowledgement/listener lifetime, A049 actor/host authority and A050 native start acknowledgement, failure retry and seven-channel publication recovery repaired | Remaining engine clock/native partial-failure boundaries, latency/duplicate arbitration, event identity and owner reconnect tests |
+| Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | A067 shares bounded validated owner resolution between rewards/stats; other helpers have baseline checks only | Global causes first, representative pilots, then each affected hero |
@@ -5673,3 +5673,118 @@ sentinels match with A019 normalization, five real release artifacts retain exac
 bytes, and owned diffs pass whitespace review. No gameplay/content/UI compile,
 native control or publication. Overall code coverage and owner native acceptance
 remain incomplete; do not mark the goal complete.
+
+## A074 — P1: setup rebinding erases match choices and partial registration permanently disables input (2026-11-27)
+
+**Cause / flow.** At dc64524, Setup:Init always resets difficulty, both clocks,
+completion/native-finish flags, confirmed/pending picks and pending publications.
+RegisterListeners sets one guard before its first of five native/custom calls;
+a partial failure or unavailable API leaves later controls absent on every retry.
+Init schedules the context again with no Lua ownership/rearm guard. A072 protects
+completed Activate steps, but a failed setup call has not completed and its retry
+still resets state; it also hides repair after a later setup callback error.
+Trace Activate order, all host/team/pick actions, native selection acknowledgement,
+pending reservations, native finish, setup/roster/selection publication, the1s
+context, Panorama consumers and test callers. Separately Publish stores after
+transport and clears unconditionally: an older completion can erase a newer
+failed snapshot or restore stale data after a newer success. Unprotected optional
+startup/publication diagnostics can interrupt these same paths.
+
+**Reproduction.** Test-only ENFOS_SETUP_TEST_REVISION preloads exact git-show
+dc64524 setup source without replacing working files. Final32 cases:31 failures,
+one unchanged cold-start/roster/countdown control (the failures include the new
+version metadata contract). Log:
+%TEMP%/enfos-setup-initialization-before-final-2026-11-27.log. Exercise all five
+inputs independently with false/throw/accepted-then-thrown outcomes, retained
+choices and pending native finish, context/API faults, reentry, diagnostics and
+three older/newer publication outcomes. These are explicit native/service mocks,
+not evidence that native registration raises after accepting in ordinary Dota.
+
+**Research.** Installed6997/11278692 remains Nov25 2026 17:52:45. MCP defines
+native ListenToGameEvent with event-table/nil-context and EventListenerID;
+custom RegisterListener receives EntityIndex plus event data and returns its own
+listener ID. Keep existing PlayerID/native validity/host checks; do not mistake
+EntityIndex for actor identity. SetContextThink is void; number/nil callback
+semantics are supported by the [primary generated API](https://docs.moddota.com/lua_server/declaration)
+and [official thinker mirror](https://www.dota2.com.cn/wiki/Dota_2_Workshop_Tools/Scripting/ThinkerFunctions.htm).
+No source establishes context acknowledgement or native relative/absolute
+GetStateTransitionTime acceptance. Reference-only Workshop3591082091
+scripts/vscripts/libraries/custom_indicator.lua, full1339 characters, retains a
+healthy-repeat listener guard but sets it early as well; reject it as evidence
+of partial-failure recovery. No external code/assets are imported.
+
+**Repair.** Fill only absent setup state; preserve non-nil zero/false/true clocks
+and flags, selected difficulty, pending publication/player/request table identities
+and an omitted dependency. Rebind a supplied wave manager. Native reconciliation
+still expires wrong-phase/team/deadline requests, preserves confirmed picks across
+empty native queries and rebuilds derived teamPicks; this is not a bypass of
+acknowledgement or duplicate rules. There is no production reset/profile API.
+
+Store each of the five handles independently, including0/legacy void adapters.
+Missing/rejected/thrown mandatory input fails visibly before starting the context.
+Retry only missing bindings and fence unknown accepted-then-raised callbacks.
+Physical unsubscription cannot be asserted when no handle was returned. One
+session owns EnfosSetupState; setup/callback failure or nil retirement releases
+only its own latch for explicit rearm. Stale callbacks cannot mutate clocks or
+clear newer ownership. Init rejects synchronous reentry and releases its guard
+on success/error. Extract the original countdown/native-finish body into OnThink;
+compare the extracted body exactly against dc64524 after removing one indentation
+level. Timing,45/90 defaults, native phase/finish and request-expiry rules remain
+unchanged; the native clock interpretation is still unverified.
+
+Reserve the latest pending entry before native publication and verify identity
+before handling completion. Old success/failure cannot erase a newer failure or
+restore a superseded row after success. Carry one warned flag through an outage;
+reserve it before protected logging. Protect Init diagnostics. Retain the seven
+authored channels, existing1s retry/terminal retirement and current wire schemas;
+no history queue, second timer, global unit scan, UI/locale or balance change.
+Snapshot setupInitializationVersion=setup-initialization-2026-11-27-1 separately.
+
+Activate now forwards this verified state-preserving setup rebind, in the same
+position after Tools and before optional services; other completed children stay
+checkpointed. Keep false-stop/error propagation. Adjust the two existing root
+forwarding-count assertions to the explicit new setup contract and add an actual
+Setup-through-Activate callback failure/recovery case retaining difficulty,
+clock/selection map, other services and root update/input counts.
+
+**Fixtures / validation.** All113 focused cases pass:
+%TEMP%/enfos-setup-initialization-focused-verified-2026-11-27.log. This includes32
+new setup cases, one actual setup/Activate case, prior startup/stats/init suites,
+all56 native-name acknowledgements and authority/selection UI cases. Use the
+test-only tests/lib/setup_fixture for explicit fresh selection domains in the
+56-hero loop and a fresh setup domain in the separate legacy case. It retains
+the same fake bus/handles; callers own clocks/players. No assertion is weakened
+to erase an actual current native pick.
+
+The first legacy46-case run reaches setup but lacks ListenToGameEvent; Fengari
+exits0 despite a Lua traceback, so it is not a pass:
+%TEMP%/enfos-setup-initialization-legacy-2026-11-27.log. Provide the mandatory
+native/custom APIs in that direct-action fixture and require its completion
+marker. Corrected46 cases pass:
+%TEMP%/enfos-setup-initialization-legacy-verified-2026-11-27.log. All23 separate
+audit regressions also pass:
+%TEMP%/enfos-setup-initialization-audit-regressions-2026-11-27.log.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Closes
+the setup state/reset/registration source concerns in A008/A050/A072, not their
+native gates or other child services. Owner full-server reload6997 must verify
+cold/partial/repeated Activate, real host/controller identity, native registration/
+context ordering, pending finish/pick acknowledgement, native time basis, final
+roster/selection replication, reconnect, VConsole and dense-event cost. Unknown
+physical subscriptions, void setter/silent context loss, hot module replacement,
+cross-map clock/VM lifetime and other action/query/log failure boundaries remain
+open. No hero/ability/KV/precache/map/asset change, compilation, Dota control,
+remote Git push or Workshop/live publication. Full-check evidence follows below;
+the overall all-code goal remains incomplete.
+
+**Final evidence.** npm run check exits0 with zero failed checks/170 invoked
+Node test files:%TEMP%/enfos-all-code-audit-2026-11-27-setup-initialization.log.
+All113 focused,46 legacy Lua and23 audit-regression cases pass, alongside
+existing source/native-data/KV/localization/map/hero/setup/transaction/lifecycle
+checks, wave pressure and12 native Boss kit/toggle mocks. Read-only model/resource
+validation exits0:303 icons/318 literal paths, rendering pending:
+%TEMP%/enfos-model-check-2026-11-27-setup-initialization.log. Seven contributor
+sentinels match with A019 normalization; five actual release artifacts remain
+byte-identical. Owned diffs pass whitespace review. Real native event/phase/
+clock/selection/VM/reconnect/VConsole/performance acceptance remains PENDING;
+the whole-code goal is not complete.

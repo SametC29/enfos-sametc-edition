@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All169 current files are registered;
+Node test processes by `tools/checks.mjs`. All170 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -48,6 +48,23 @@ Fixture callback dispatch now models native event-table/nil-context and older
 bound-context forms; all numerical and terminal assertions remain. Verify actual
 native subscription/context/VM/filter/reconnect/replication/performance in owner
 Dota. No automatic test constitutes that acceptance.
+
+Setup initialization regressions (A074) add32 cases: retained match/pick/request/
+clock/flag state, all five input failures independently, missing APIs, ID0,
+ambiguous native registration, stale callbacks, context failure/retirement/rearm,
+explicit dependency replacement, native pending finish, phase/expiry release,
+reentry, protected diagnostics and latest-publication identity under reentry.
+An actual Setup→Activate recovery case extends the root suite; healthy Activate
+now forwards this verified rebind while other services stay checkpointed. Related
+setup/selection/UI/root/death-policy/stats tests give113 focused passes. Optional
+ENFOS_SETUP_TEST_REVISION preloads exact historical setup source without swapping
+working files. The existing countdown body is compared unchanged after extraction.
+All56 native-name cases use explicit test-only fresh selection state, retaining
+all duplicate/acknowledgement assertions. Legacy fixtures provide mandatory input
+APIs and explicit fresh setup scope; tests/lib/setup_fixture is not a production
+reset API. Verify actual6997 clocks, events, native finish/selection latency,
+pending/final replication, partial/repeated Activate, reconnect, VConsole and
+performance in owner Dota. The overall native acceptance gate remains pending.
 
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/
