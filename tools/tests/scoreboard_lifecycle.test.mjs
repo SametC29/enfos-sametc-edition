@@ -14,7 +14,9 @@ GameRules={State_Get=function() return phase end,IsGamePaused=function() return 
  GetGameTime=function() return 100 end,SetGameWinner=function(_,team) winner=team end,
  GetGameModeEntity=function() return {SetContextThink=function(_,name,fn) assert(name=='ScoreboardManager_Think');frame=fn end} end}
 function Dynamic_Wrap(t,k) return t[k] end
-local listeners={};function ListenToGameEvent(name,fn) registrations=registrations+1;listeners[name]=fn end
+local listeners={};function ListenToGameEvent(name,fn,context)
+ registrations=registrations+1;listeners[name]=function(e)if context then return fn(context,e)end;return fn(e)end
+end
 function EmitGlobalSound() end
 function ScreenShake() end
 require('lib/log');Log.Info=function() end;Log.Warn=function(_,scope) if scope=='scoreboard' then warnings=warnings+1 end end
@@ -54,8 +56,8 @@ local function gold(amount,reason)
   'scoreboard observer changed native Gold event')
  balance=balance+event.gold
 end
-local function hurt(amount) listeners.entity_hurt(S,{entindex_attacker=1,entindex_killed=2,damage=amount}) end
-local function kill(index) listeners.entity_killed(S,{entindex_attacker=1,entindex_killed=index}) end
+local function hurt(amount) listeners.entity_hurt({entindex_attacker=1,entindex_killed=2,damage=amount}) end
+local function kill(index) listeners.entity_killed({entindex_attacker=1,entindex_killed=index}) end
 local function earned() hurt(120.5);kill(2);gold(50) end
 local function endByLife()
  Life:ApplyDamage(2,100,'fixture_elimination')

@@ -154,3 +154,24 @@ game:InitGameMode();game:InitGameMode();game:InitGameMode()
 assert(calls['map/hero_spawns']==3 and calls['economy/native_shop']==3)
 assert(calls['map/retired_triggers']==1 and calls['heroes/respawn']==1 and calls.SetModifyGoldFilter==1 and setupClock==1)
 `));
+test('root stops on an explicitly incomplete stats Init and retries before installing its own input or timer',()=>lua(`
+local ready=false;package.loaded['stats/scoreboard_manager'].Init=function()count('statsInit');return ready end
+assert(game:InitGameMode()==false and not calls.timer and not calls.npc_spawned and not calls.SetModifyGoldFilter)
+ready=true;assert(game:InitGameMode()==true and calls.timer==1 and calls.statsInit==2 and setupClock==1)
+`));
+test('actual stats context recovery remains reachable through production root rebinding',()=>lua(`
+package.loaded['stats/scoreboard_manager']=nil
+package.loaded['boons/boon_manager'].StopIfFinished=function()return false end
+PlayerResource={IsValidPlayerID=function(_,id)return id==0 end,GetSelectedHeroEntity=function()return nil end}
+CustomNetTables={SetTableValue=function()return true end}
+local statsFrames={};local reject=true
+mode.SetContextThink=function(_,name,fn)
+ assert(name=='ScoreboardManager_Think');if reject then error('stats timer rejected')end;statsFrames[#statsFrames+1]=fn
+end
+assert(not pcall(function()game:InitGameMode()end));local S=require('stats/scoreboard_manager')
+S:GoldFilter({player_id_const=0,gold=17,reason_const=13});local row=S.stats[0]
+reject=false;assert(game:InitGameMode()==true);assert(S.stats[0]==row and row.goldEarned==17 and #statsFrames==1)
+local think=S.OnThink;S.OnThink=function()error('stats update failed')end;assert(not pcall(statsFrames[1]));S.OnThink=think
+game:InitGameMode();assert(#statsFrames==2 and statsFrames[1]()==nil and statsFrames[2]()==0.5)
+assert(calls.timer==1 and calls.entity_hurt==1 and calls.entity_killed==1 and calls.npc_spawned==1 and row.goldEarned==17)
+`));

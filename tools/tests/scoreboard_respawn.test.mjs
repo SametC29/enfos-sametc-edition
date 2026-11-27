@@ -13,7 +13,9 @@ local phase=10
 GameRules={State_Get=function() return phase end,GetGameTime=function() return 100 end,
  GetGameModeEntity=function() return {SetContextThink=function() end} end}
 local handlers,rows={},{}
-function ListenToGameEvent(name,callback) assert(not handlers[name]);handlers[name]=callback;return 0 end
+function ListenToGameEvent(name,callback,context)
+ assert(not handlers[name]);handlers[name]=function(e)if context then return callback(context,e)end;return callback(e)end;return 0
+end
 CustomNetTables={SetTableValue=function(_,name,key,value) rows[name..'/'..key]=value;return true end}
 package.loaded['economy/economy_manager']={playerLumber={},GetLumber=function() return 0 end}
 -- Spawn side effects unrelated to scoreboard attribution are outside this fixture.
@@ -54,7 +56,7 @@ local mode=setmetatable({playerHeroes={},initializedHeroAbilityPoints={}},{__ind
 local function spawn(index,respawn) mode:OnNPCSpawned({entindex=index,is_respawn=respawn and 1 or 0}) end
 local function death(index,killer)
  entities[index].alive=false
- handlers.entity_killed(S,{entindex_attacker=killer or 1,entindex_killed=index})
+ handlers.entity_killed({entindex_attacker=killer or 1,entindex_killed=index})
 end
 `;
   const r = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', '-'], {

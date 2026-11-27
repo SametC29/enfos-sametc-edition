@@ -21,17 +21,32 @@ end
 ScoreboardManager.SYNC_INTERVAL = 0.5
 ScoreboardManager.VERSION = "scoreboard-lifecycle-2026-11-26-1"
 ScoreboardManager.KILL_LIFETIME_VERSION = "scoreboard-kill-lifetime-2026-11-26-1"
+ScoreboardManager.INITIALIZATION_VERSION = "scoreboard-initialization-2026-11-27-1"
 
-function ScoreboardManager:Init()
-	if self.initialized then return end
-	self.initialized = true
-	self.stats = {}
-	self.publicationFailures = {}
-	self.lastHurtSync = 0
+local function listen(self, field, eventName, method)
+	if self[field] ~= nil then return end
+	local session, token = {}, field .. "Session"
+	self[token] = session
+	local ok, id = pcall(function()
+		return ListenToGameEvent(eventName, function(event)
+			if self[token] == session then self[method](self, event) end
+		end, nil)
+	end)
+	if not ok or id == false then
+		if self[token] == session then self[token] = nil end
+		error(ok and ("Listener rejected: " .. eventName) or id)
+	end
+	self[field] = id or true -- Native ID0 and legacy void adapters are retained.
+end
+
+local function initialize(self)
+	self.stats = self.stats or {}
+	self.publicationFailures = self.publicationFailures or {}
+	self.lastHurtSync = self.lastHurtSync or 0
 
 	local maxPlayers = (DOTA_MAX_TEAM_PLAYERS or 24) - 1
 	for id = 0, maxPlayers do
-		self.stats[id] = {
+		self.stats[id] = self.stats[id] or {
 			damageDealt = 0,
 			kills = 0,
 			goldEarned = 0,
@@ -40,18 +55,42 @@ function ScoreboardManager:Init()
 		}
 	end
 
-	ListenToGameEvent("entity_hurt", Dynamic_Wrap(ScoreboardManager, "OnEntityHurt"), self)
-	ListenToGameEvent("entity_killed", Dynamic_Wrap(ScoreboardManager, "OnEntityKilled"), self)
+	listen(self, "hurtListener", "entity_hurt", "OnEntityHurt")
+	listen(self, "deathListener", "entity_killed", "OnEntityKilled")
 
-	-- Periodic sync thinker
-	if GameRules and GameRules:GetGameModeEntity() then
-		GameRules:GetGameModeEntity():SetContextThink("ScoreboardManager_Think", function()
-			return self:OnThink()
-		end, self.SYNC_INTERVAL)
+	-- A missing mandatory context is a retryable startup failure, not success.
+	if not self.thinkerRunning then
+		local session = {}
+		self.thinkerSession, self.thinkerRunning = session, true
+		local ok, err = pcall(function()
+			GameRules:GetGameModeEntity():SetContextThink("ScoreboardManager_Think", function()
+				if self.thinkerSession ~= session then return nil end
+				local ran, interval = pcall(self.OnThink, self)
+				if not ran or interval == nil then
+					if self.thinkerSession == session then self.thinkerSession, self.thinkerRunning = nil, nil end
+				end
+				if not ran then error(interval) end
+				return interval
+			end, self.SYNC_INTERVAL)
+		end)
+		if not ok then
+			if self.thinkerSession == session then self.thinkerSession, self.thinkerRunning = nil, nil end
+			error(err)
+		end
 	end
 
 	self:SyncAll()
-	Log:Info("system", "ScoreboardManager initialized successfully.")
+	self.initialized = true
+	pcall(Log.Info, Log, "system", "ScoreboardManager initialized successfully.")
+end
+
+function ScoreboardManager:Init()
+	if self.initializing then return false end
+	self.initializing = true
+	local ok, err = pcall(initialize, self)
+	self.initializing = nil
+	if not ok then error(err) end
+	return true
 end
 
 function ScoreboardManager:ResolvePlayerID(entity)
@@ -153,9 +192,9 @@ function ScoreboardManager:SyncPlayer(playerId)
 		return true
 	end
 	if not self.publicationFailures[playerId] then
-		Log:Warn("scoreboard", "Stats publication pending: player=%d error=%s", playerId, tostring(result))
+		self.publicationFailures[playerId] = true
+		pcall(Log.Warn, Log, "scoreboard", "Stats publication pending: player=%d error=%s", playerId, tostring(result))
 	end
-	self.publicationFailures[playerId] = true
 	return false
 end
 

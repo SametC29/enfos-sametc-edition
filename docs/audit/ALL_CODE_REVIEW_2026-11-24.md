@@ -46,7 +46,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Shared helpers, modifiers, particles, sounds and temporary units | A067 shares bounded validated owner resolution between rewards/stats; other helpers have baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A068 adds bounded final wave/Life delivery recovery; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
-| Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery, A051 scoreboard post-result counters/final publication, A061 respawned-unit kill latch, A062 optional report publication recovery and A067 validated shared owner attribution repaired | Remaining report/scoreboard participant and statistical interpretation boundaries, genuine reporting-logic failures; actual native ordinary/reincarnation/replication ordering/lifetime and memory/performance |
+| Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery, A051 scoreboard post-result counters/final publication, A061 respawned-unit kill latch, A062 optional report publication recovery, A067 validated shared owner attribution and A073 scoreboard partial-Init/context/root-rebind lifetime repaired | Remaining report/scoreboard participant and statistical interpretation boundaries, other query/logic failures and child lifetimes; actual native ordinary/reincarnation/replication ordering/lifetime and memory/performance |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired; A053 connects twelve omitted Node suites and adds a runtime invocation inventory gate; A069 binds complete current release membership, both UI source roots, project identity and local paths, and refreshes the actual stale wave HUD build | Remaining tools, standalone Lua-file reachability, assertion/scenario coverage, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
 
@@ -5578,3 +5578,98 @@ sentinels match with A019 normalization; five real release artifacts retain exac
 bytes. Owned source/test/docs diffs pass whitespace review. Owner native cold/
 partial/repeated startup, VConsole, VM/reconnect, ambient and performance gates
 remain PENDING; the whole-code goal is not complete.
+
+## A073 — P1: an interrupted scoreboard Init permanently suppresses its missing handlers/update (2026-11-27)
+
+**Root cause / flow.** At ab1ba25, ScoreboardManager:Init sets initialized=true
+before allocating rows, binding hurt/death events, scheduling its context,
+initial publication or logging. A listener/context/readback/log exception leaves
+that flag set; retry immediately returns. Missing mode silently skips the context
+and still claims initialization. Retired/errored update callbacks cannot rearm.
+The A072 root stats checkpoint also hides later explicit recovery after a fully
+successful startup. Trace Activate→root Init→stats Init→Gold filter, both combat
+events, spawn kill-latch restoration, bounded owner resolution, SyncPlayer/All,
+half-second update, terminal freeze and Panorama player_stats consumption. The
+module has no external reader requiring initialized to suppress recovery.
+
+**Before evidence.** New production-Lua fixture preloads exact git-showab1ba25
+scoreboard source via test-only ENFOS_STATS_TEST_REVISION, with no working-file
+swap. Final21 cases:20 failures/1 healthy cold/repeat control (the failure count
+includes the new version metadata contract). Log:
+%TEMP%/enfos-scoreboard-initialization-before-final-2026-11-27.log. Missing/rejected/
+accepted-then-raised inputs, missing/errored context, initial readback failure,
+later retirement/error, reentry, diagnostics and preexisting state are explicit
+adapters. They do not establish real native reproduction or exploitability.
+
+**Research / reference.** Current6997/11278692 steam.inf and MCP identify the
+native context setter as void, interval/nil callback, and event subscription as
+EventListenerID with one event-table callback/nil context. Compare the
+[primary generated API](https://docs.moddota.com/lua_server/declaration) and
+[official thinker mirror](https://www.dota2.com.cn/wiki/Dota_2_Workshop_Tools/Scripting/ThinkerFunctions.htm).
+These do not prove native slot acknowledgement/replacement or VM lifetime.
+Reference-only Workshop3591082091 scripts/vscripts/libraries/custom_indicator.lua,
+full1339 characters, also sets an early initialized guard before subscription.
+Its healthy-repeat pattern is not a valid partial-failure model; reject that
+part rather than copy it. Reuse existing Enfos session/retained-state patterns.
+No third-party code/assets, hero/ability/KV/precache content or new manager.
+
+**Repair.** Retain stats/player-row/publication-failure identities; create only
+absent player rows. Bind hurt/death once with independent attempt sessions and
+stored native handles including0/legacy void adapters. Missing/false/thrown
+mandatory setup remains visible and retryable, with unknown accepted-then-raised
+callbacks logically invalidated. One session owns the existing0.5s context;
+setup failure, callback error or nil retirement releases only its own latch for
+explicit rearm. Stale callbacks cannot act or clear replacement ownership.
+Guard synchronous reentry and clear its guard on success/error. Move initialized
+assignment after required setup/initial readback; do not use it to skip rebinding.
+
+SyncAll false remains optional UI delivery, retried by the existing context.
+Protect initialization diagnostics. Reserve row warning state before protected
+logging, so a warning exception/reentry cannot abort initialization or a committed
+kill. Successful delivery still clears that row's outage latch. Unexpected native
+readback/logic exceptions stay visible; explicit rebinding can recover the context
+without resetting counters. No automatic retry loop, second update or world scan.
+
+Forward stats Init on each explicit root rebinding instead of the A072 checkpoint.
+It now owns its own healthy input/context lifetime. Propagate an incomplete false
+result through root Init and Activate before starting later root work. Retain all
+other healthy root filters/listeners/context and ledgers. Two complementary root
+tests cover false-stop/retry and real stats context failure/recovery through the
+production entry. The normal Gold observer/counter semantics, owner resolver,
+per-life kill guard, post-result freeze and player_stats schema are unchanged.
+Snapshot scoreboardInitializationVersion=scoreboard-initialization-2026-11-27-1
+separately from A051/A061 metadata.
+
+**Verification / fixture correction.** All80 focused cases pass:21 new service,
+two added root and existing cold/death-policy/root/scoreboard lifecycle/respawn/
+owner/Gold/HUD cases. Log:
+%TEMP%/enfos-scoreboard-initialization-focused-verified-2026-11-27.log. Legacy
+tests/scoreboard_regressions.lua also passes. Lifecycle/respawn fake buses now
+dispatch one native event table, correctly adapting both explicit bound-context
+and nil-context subscriptions; no numeric, payout, duplicate, terminal or respawn
+expectation is weakened. Full check/final review evidence follows below.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Closes
+the stats early-initialized source concern in A072 and its completed-stats root
+checkpoint; native parent/other-child lifetime remains open. Owner full-server
+reload6997 must verify actual entity_hurt/entity_killed payloads, both filters,
+normal/respawn/reincarnation/disconnect/selected ownership, cold/partial/repeated
+startup, final replication/reconnect view, VConsole and dense-event performance.
+No logical session test proves physical unsubscription without a returned handle,
+native void acceptance, silent context disappearance/replacement, hot module
+replacement or map VM reset. Other query/logic failures and statistical meanings
+remain separate audit work. No native Dota control, compilation, map/asset change,
+remote Git push or Workshop/live publication; overall goal remains active.
+
+**Final verification.** npm run check exits0 with zero failed checks and169
+invoked Node test files:
+%TEMP%/enfos-all-code-audit-2026-11-27-scoreboard-initialization.log. All80 focused
+cases and the standalone scoreboard Lua regressions pass, alongside existing
+source/native-data/KV/localization/map/hero/setup/transaction/lifecycle checks,
+wave pressure and12 native Boss kit/toggle mocks. Read-only model validation
+exits0:303 ability icons/318 literal paths, rendering pending:
+%TEMP%/enfos-model-check-2026-11-27-scoreboard-initialization.log. Seven contributor
+sentinels match with A019 normalization, five real release artifacts retain exact
+bytes, and owned diffs pass whitespace review. No gameplay/content/UI compile,
+native control or publication. Overall code coverage and owner native acceptance
+remain incomplete; do not mark the goal complete.

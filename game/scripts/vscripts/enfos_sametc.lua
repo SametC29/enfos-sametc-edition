@@ -122,7 +122,9 @@ local function initialize(self)
 
 	-- Authoritative Stats & Scoreboard Manager
 	local stats=require("stats/scoreboard_manager")
-	stage(self, "stats", function() stats:Init() end)
+	-- Stats owns retained handles and can rearm a retired/failed update. Forward
+	-- explicit rebinding instead of hiding that recovery behind a root checkpoint.
+	if stats:Init() == false then return false end
 	stage(self, "goldFilter", function() gameMode:SetModifyGoldFilter(Dynamic_Wrap(stats, "GoldFilter"), stats) end)
 
 	-- Required input is installed before starting periodic gameplay work.
@@ -155,10 +157,10 @@ end
 function EnfosSametC:InitGameMode()
 	if self.initializing then return false end
 	self.initializing = true
-	local ok, err = pcall(initialize, self)
+	local ok, result = pcall(initialize, self)
 	self.initializing = nil
-	if not ok then error(err) end
-	return true
+	if not ok then error(result) end
+	return result ~= false
 end
 
 --------------------------------------------------------------------------------

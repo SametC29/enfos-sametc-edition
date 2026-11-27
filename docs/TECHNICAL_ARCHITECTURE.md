@@ -15,7 +15,7 @@ Adapt concrete paths/API calls to the actual repository and current Workshop Too
 
 Root startup lifetime (A072): Activate reuses GameRules.EnfosSametC in the same
 VM. InitGameMode retains selected-hero and starting-point ledgers. Checkpoint
-completed settings, filter, respawn, retired-trigger, ambient and stats calls;
+completed settings, filter, respawn, retired-trigger and ambient calls;
 Activate similarly checkpoints its ten dependent services in the original order.
 An explicit false dependent Init stops later work without checkpointing that step;
 errors remain visible and retryable. Both entry points reject synchronous reentry
@@ -37,7 +37,9 @@ gameInitializationVersion; no new manager, timer, actor reset or world scan.
 This is not a generic hot-reload/reset interface. Native void acceptance, silent
 slot loss, physical unknown subscriptions, failed child internals, partial native
 rule setters, ambient end-of-map index cleanup, module replacement and cross-map
-VM/clock lifetime remain open. Owner full-server reload6997 must establish cold/
+VM/clock lifetime remain open. A073 separately makes stats rebinding retryable;
+root Init forwards it and stops before later work on an explicit false result.
+Owner full-server reload6997 must establish cold/
 partial/repeated startup, progression/picks, actual filters/events, final retries,
 ambient rendering, reconnect, VConsole and performance. Mocks do not certify them.
 
@@ -946,6 +948,33 @@ Unexpected report logic errors still fail-stop the optional reporter, clear its
 live/pending references and permit the main callback to retire. Preserve schema2
 and snapshot matchReportPublicationVersion. Native return meaning, replication
 order, reconnect and worst-case final delivery cost remain owner Dota gates.
+
+Scoreboard initialization (A073): allocate only absent player rows and retain
+existing counter/delivery-failure tables. A completed initialized flag no longer
+suppresses mandatory binding/recovery. Bind both events before the existing
+half-second context, retaining handles including0. Missing/rejected/thrown setup
+is visible and retryable; attempt sessions invalidate unknown accepted-then-thrown
+callbacks logically, without claiming physical unsubscription. One session owns
+the context. Setup failure, callback error or nil retirement releases only its
+own latch for explicit rearm; stale callbacks cannot act or clear replacements.
+Guard synchronous reentry and release the guard after success/error. Set the
+completion marker after setup/initial readback rather than before all work.
+
+Root Init forwards stats rebinding instead of checkpointing it (A072 refinement).
+A false stats result stops later root work and propagates through Activate. Keep
+existing counters and the root's healthy filters/listeners/update while repairing
+stats. Initial SyncAll false remains optional delivery work; unexpected query/
+logic exceptions stay visible. Protect initialization info and reserve per-row
+publication warning state before protected diagnostics, so failed/reentrant
+logging cannot become a startup/committed-kill failure. Snapshot separate
+scoreboardInitializationVersion; keep counter semantics and player_stats schema.
+
+This does not introduce automatic recovery from a silently vanished context,
+certify native void acceptance/slot replacement, or repair every query failure.
+Owner full-server reload6997 must verify native hurt/death payloads, both filters,
+selected/respawned/disconnected participants, partial/repeated startup, final UI
+recovery, VConsole and dense-event cost. Physical unknown subscriptions and
+module/map VM lifetime remain pending; do not certify these from mock tests.
 
 Scoreboard lifecycle (A051): damage, kills and earned-Gold observers reuse the
 authoritative match-end/native POST_GAME gate. Ended events do not resolve/tag

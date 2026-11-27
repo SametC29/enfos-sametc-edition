@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All168 current files are registered;
+Node test processes by `tools/checks.mjs`. All169 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -33,7 +33,21 @@ and bounded map-start/shop repair forwarding. Keep cold-start/no-Gold-loss check
 for both maps. The optional test-only ENFOS_BOOT_TEST_REVISION preloads exact
 historical root/addon sources without changing working files. These20 new cases
 and related lifetime/publication tests give104 focused passes; actual owner
-startup, event/filter/particle/VM/reconnect acceptance remains pending.
+startup, event/filter/particle/VM/reconnect acceptance remains pending. A073 adds
+two root cases for an incomplete stats result and real stats callback recovery.
+
+Scoreboard initialization regressions (A073) exercise production binding, real
+damage/kill/Gold observers, partial listener/context/readback failure, preserved
+counter identities, missing APIs/entity, ID0, ambiguous accepted calls, stale
+callbacks, explicit rearm after retirement/error, terminal event freeze, reentry,
+missing rows, protected/reentrant diagnostics and data-only version metadata.
+The test-only ENFOS_STATS_TEST_REVISION preloads an exact historical stats source
+without changing working files. The21 new cases plus the two root additions and
+existing lifecycle/respawn/owner/Gold/HUD/startup suites give80 focused passes.
+Fixture callback dispatch now models native event-table/nil-context and older
+bound-context forms; all numerical and terminal assertions remain. Verify actual
+native subscription/context/VM/filter/reconnect/replication/performance in owner
+Dota. No automatic test constitutes that acceptance.
 
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/
