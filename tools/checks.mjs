@@ -334,7 +334,7 @@ check('production and local Tools map allowlist', () => {
   if (fs.existsSync('content/maps/enfos.vmap')) throw new Error('Unsafe placeholder source in canonical Enfos build tree');
 });
 check('isolated hero test room', () => {
-  const result=nodeTests.run(['tools/tests/hero_test_room.test.mjs','tools/tests/hero_test_room_initialization.test.mjs','tools/tests/tidehunter_shard_guard.test.mjs'],{encoding:'utf8'});
+  const result=nodeTests.run(['tools/tests/hero_test_room.test.mjs','tools/tests/hero_test_room_initialization.test.mjs','tools/tests/hero_test_room_switch.test.mjs','tools/tests/tidehunter_shard_guard.test.mjs'],{encoding:'utf8'});
   if(result.status!==0)throw new Error(result.stderr||result.stdout);
 });
 check('approved map/theme configuration and complete compiled dependencies', () => {

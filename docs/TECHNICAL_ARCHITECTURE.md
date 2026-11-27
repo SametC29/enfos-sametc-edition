@@ -865,9 +865,47 @@ Actual arena preparation still uses existing native leveling/upgrades/11 targets
 No hero ability, XP curve, rank, item or resource identifier is changed. The
 retained-state checks do not certify native handle equality, resources, UI/layout,
 reconnect or performance. Native precache/replacement exception/pending-latch/
-point-marker handling, other action/cleanup/terminal boundaries and module/map VM
-lifetime remain separate source/runtime audit work. Full owner restart6997 is
+point-marker handling is refined by A076 below. Other action/cleanup/terminal
+boundaries and native exception timing/module/map VM lifetime remain separate
+source/runtime audit work. Full owner restart6997 is
 required for acceptance; no production reset/profile API is introduced.
+
+Tools hero switching (A076): reserve one request on the owned selection before
+precache, with one callback-entry guard. A synchronous submission error releases
+that request for an explicit new pick without touching points; a late callback
+from the retired request cannot replace a hero. Completion observed synchronously
+before a submission exception wins. Duplicate callbacks cannot replay replacement,
+including when native selected-entity readback still returns the previous hero.
+Stale room/selection/hero/mode and native POST_GAME cancel before mutation. Reject
+new post-game picks and return-to-selection while a switch is pending. Retain the
+existing roster, player validation and zero native Gold/XP replacement arguments.
+
+Capture the exact root owner/point table/previous marker immediately before the
+native replacement and clear its slot for synchronous npc_spawned initialization.
+Protect the call. A valid different returned hero with the requested owner/name/
+team is success. After nil/null/old/errored return, query actual selected state:
+the requested new hero wins; an observed original hero reopens selection and
+restores the exact previous marker only if the same owner/table still holds nil.
+Never overwrite newer spawn initialization, another marker or a replaced table.
+No SetLevel/SetAbilityPoints, rank/item grant or normal XP curve change occurs here.
+
+Missing/errored native readback leaves one pending outcome. The existing Tools
+tick reconciles it without resubmitting precache/replacement, inventing a timeout
+or adding a timer. Another native hero retires the superseded request. Completion
+releases captured actor/owner/table references; native callback cache/collection
+is not thereby certified. Keep warning output protected/bounded per request.
+Publish settlement flags for the already validated request slot even if native
+player validity disappears; this is readonly UI state, not renewed write authority.
+The public lookup/publication entry points retain normal PlayerID validation.
+Snapshot toolsRoomSwitchVersion separately from initialization metadata.
+
+Native readback is a current observation, not proof of C++ exception atomicity or
+all late-event timing. Manual retry after observed old-hero failure is explicit;
+there is no automatic mutation replay. Owner6997 full restart must verify native
+return/selection/spawn order, exceptions accepted before raising, late spawn after
+failed readback/restoration, cosmetics/cache growth, reconnect and real points/
+HUD/items/targets before engine acceptance. Cross-request native exactly-once,
+physical cancellation and cleanup are not claimed by Lua request tokens.
 
 Setup same-match initialization (A074): retain difficulty, non-nil clocks/flags,
 pending publications and player/request maps. Nil dependency input retains the

@@ -35,7 +35,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime; A071 retains same-object Wave/Life/Boss state and fences registration/context retry; A072 retains the root object/ledgers, checkpoints completed startup and fences root handlers/update | Failed child Init internals, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority, context/handler acceptance and module/map VM lifetime |
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
-| Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools targets/resource callbacks and isolates Tools UI from startup | Remaining native/API/ability/target lifetime review, Tools switch exceptions/point markers and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
+| Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage | Remaining normal-shop restrictions, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
@@ -5886,3 +5886,122 @@ sentinels match with A019 normalization; five real release artifacts retain exac
 bytes, and owned diffs pass whitespace review. The two separately reproduced
 Pick defects remain open despite these green checks. Native arena/UI/VM/reconnect/
 VConsole/performance acceptance and the overall code audit remain incomplete.
+
+## A076 — P1: failed Tools switch submission/replacement strands selection and corrupts its point guard (2026-11-27)
+
+**Root cause / scope.** At243c1a8, Pick marks pending before an unprotected
+PrecacheUnitByNameAsync. Submission errors strand it. Its callback clears the
+player's starting-point guard before an unprotected ReplaceHeroWith; errors
+strand selection with an erased guard, while nil/null restores true regardless
+of the actual previous value. Callback identity is only room/selection/old hero:
+if selected-entity readback lags after a valid return, repeated callbacks can
+replace again. Native acceptance followed by an exception is not reconciled.
+Trace both registered requests, return-to-selection, resource completion, native
+replacement, root npc_spawned/match-level initialization, existing Tools tick,
+selection UI and A075's publication retry. No hero kit or ability is changed.
+
+**Before evidence.** The two diagnostics in A075 reproduce submission/replacement
+exceptions. New test-only ENFOS_SWITCH_TEST_REVISION preloads exact git-show
+243c1a8 Room source with no working-file replacement. Final31 cases:29 failures,
+two controls (healthy delayed flow and selection-identity retirement):
+%TEMP%/enfos-room-switch-before-verified-2026-11-27.log. Strengthen the reentry adapter
+to run before native selected-entity assignment; the earlier adapter changed
+selection first, so its rejection alone did not prove pending-request ownership.
+All native error/handle/timing cases remain explicit mocks, not engine incidence.
+
+**Research.** Current MCP/generated [primary server API](https://docs.moddota.com/lua_server/)
+defines precache as void with completion callback/playerId, ReplaceHeroWith as
+returning a hero, and selected-entity lookup as hero-or-nil. The
+[Valve Reborn notes](https://www.dota2.com/reborn/updates/?l=schinese) describe the
+optional player ID precaching that player's cosmetics. Keep it; do not treat
+precache's void return as resource readiness. Installed6997/11278692 remains
+Nov25 2026 17:52:45. The attempted current base-VPK
+scripts/vscripts/game/gameinit.lua lookup returns not-found through this reader;
+that does not prove the native wrapper is absent or establish its lifetime.
+
+Reference-only Workshop1092484716 scripts/vscripts/ui.lua, full31693 characters
+read with the relevant OnPlayerReselectHero excerpt inspected, precaches with
+player ID before replacement but uses early flags and a repeating timer while
+waiting for connection. It supplies no atomicity proof; reject unbounded polling/
+timer and stale actor assumptions. Workshop1236515820
+scripts/vscripts/items/item_ascention_scroll.lua, inspected first2500 of4760
+characters, directly changes ability points after replacement: reject for Enfos'
+existing progression policy. No reference code/assets imported. API signatures
+do not establish native exception atomicity or late selection/spawn timing.
+
+**Repair.** Reserve one owned request on selection before submission and one
+callback-entry guard before any reentrant/native work. Protect submission;
+unsubmitted/accepted-then-thrown requests without callback entry are retired and
+reopened without touching points. Late callbacks cannot act after a new request
+owns selection. A completed synchronous switch wins over a later submission
+exception. Duplicate callbacks cannot replace twice while lookup still returns
+the old hero. Retire stale room/selection/hero/mode before mutation; deny native
+POST_GAME picks/callback mutation and return-to-selection while pending. Check
+pending before native hero lookup, so an unavailable readback cannot break that
+request rejection.
+
+Immediately before replacement, capture exact root owner/table/old marker and
+clear its slot for the actual synchronous spawn path. Missing replacement API
+does not clear it. Protect mutation; accept a valid different returned hero with
+matching player/name/team. If return is nil/null/old/errored, inspect the actual
+primary: requested new hero wins, original hero permits explicit retry and exact
+restoration only into the same owner's unchanged nil slot. Preserve newer
+markers, table owners and synchronous new spawn initialization. Another primary
+supersedes the request without forcing another replacement.
+
+Missing/errored primary readback retains one pending outcome. Reconcile from the
+existing Tools tick without repeating mutation or precache, adding a timer or
+inventing a timeout. Protect reentrant readback and diagnostics; release captured
+actor/owner/table refs on completion. Settlement uses the already validated
+request slot to publish authoritative flags even if native validity disappeared.
+This introduces no new actor authorization and retains public PlayerID checks.
+Keep the existing roster, zero native Gold/XP arguments, level/point/rank/item
+rules and wire schema. Snapshot toolsRoomSwitchVersion separately.
+
+**Verification.** All120 focused cases pass:
+%TEMP%/enfos-room-switch-focused-final-2026-11-27.log. New31 plus existing
+Tools/init/actual arena/root/resource/AI lifecycle/selection UI cases cover
+submission/mutation failure and native readback outcomes, nil/false/object marker
+identity, old/new request/table ownership, stale/reentrant/duplicate completion,
+post-game, unknown outcome reconciliation and readonly settlement delivery.
+One actual root npc_spawned + real MatchLevels integration observes the cleared
+guard before granting Tools level6/five points; the marker remains true after
+accepted-then-thrown replacement. Existing native-leveling arena cases still
+assert level10/nine points, unchanged upgrades and11 targets. First focused run
+finds the pending check occurred after a potentially failing lookup; move that
+check before lookup, retaining the failure assertion. No existing numeric/ability/
+point expectation is weakened. The first full check passes172 invoked files:
+%TEMP%/enfos-all-code-audit-2026-11-27-room-switch.log. Further review finds two
+error-object conversions outside protected diagnostics. Their31-case probe has
+29passes/2failures before the refinement:
+%TEMP%/enfos-room-switch-diagnostic-conversion-before-2026-11-27.log. Protect message
+construction inside the warning call boundary too, for both request errors and
+optional Tools publication. The final120 focused cases pass after this repair;
+the final full check is running. Evidence follows below.
+
+**Acceptance / limits.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Closes A075's two
+known source defects and logical per-request callback replay, not native global
+exactly-once or physical cancellation. A selected-hero readback is an observation,
+not proof that an errored C++ operation can never commit later. Manual retry after
+observed old-hero failure remains explicit; no automatic mutation replay exists.
+Owner full restart6997 must verify native return/selection/spawn order, acceptance
+before exception, late spawn after old-hero readback/restoration, actual points/
+rank/HUD/items/targets, cosmetics/cache/memory growth, reconnect and VConsole.
+Unavailable outcomes remain pending rather than guessed. Other Tools action/
+cleanup/terminal edges, cross-map/module lifetime and all broader hero acceptance
+remain open. No skill/KV/precache identifier/map/asset/UI change or compilation,
+Dota control, remote Git push or Workshop/live publication; goal remains active.
+
+**Final verification.** Final npm run check exits0 with zero failed checks and
+172 invoked Node test files:
+%TEMP%/enfos-all-code-audit-2026-11-27-room-switch-verified.log. Final120 focused
+cases pass, alongside existing source/native-data/KV/localization/map/hero/setup/
+transaction/lifecycle checks, wave pressure and12 native Boss kit/toggle mocks.
+Read-only model/resource validation exits0:303 icons/318 literal paths resolve,
+rendering pending:%TEMP%/enfos-model-check-2026-11-27-room-switch.log. No resource
+path changes follow that check. Seven contributor sentinels match with A019
+normalization, five real release artifacts retain exact bytes, and owned diffs
+pass whitespace review. Native mutation/readback/spawn atomicity, real progression/
+UI/reconnect/cache/cleanup/performance and broader audit gates remain PENDING.
+This is source repair of A075's demonstrated switch defects, not engine or
+whole-code completion.

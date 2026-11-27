@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All171 current files are registered;
+Node test processes by `tools/checks.mjs`. All172 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -81,6 +81,24 @@ capability. Owner6997 must verify native Tools/map isolation, event identity,
 target/controller/resource continuity, UI recovery/reconnect, VConsole and cost.
 Precache/replacement exception/point-marker diagnostics still expose separate
 open source defects; passing this suite does not certify the entire switch path.
+
+Tools switch regressions (A076) add31 cases covering healthy delayed submission,
+missing/throwing/accepted-then-thrown precache, synchronous completed-before-error,
+duplicate callbacks with old selected-entity readback, nil/null/old/errored native
+replacement, exact nil/false/object marker restoration, newer marker/table owners,
+observed acceptance after native error, unknown outcome retention/read-only tick
+reconciliation, reentry, stale contexts, POST_GAME, protected diagnostics and UI
+settlement after native player disappearance. Actual root npc_spawned plus real
+match-level initialization prove the cleared guard precedes level6/five-point
+setup; existing actual arena cases still assert level10/nine points/upgrades.
+The optional ENFOS_SWITCH_TEST_REVISION preloads exact historical Room source.
+All120 focused switch/Tools/root/resource/lifecycle/selection cases pass. Protect
+diagnostic conversion as well as the log call: two extra error-object cases must
+not strand submission or prevent optional publication/native settlement. These
+repair A075's two known source paths but do not certify C++ exception atomicity,
+late spawn after readback/restoration, callback/cache GC, native cosmetics/items,
+post-game cleanup, reconnect, UI or performance. Owner full restart6997 remains
+required; no native exactly-once/cancellation claim follows from the mocks.
 
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/

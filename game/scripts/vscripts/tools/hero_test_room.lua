@@ -3,6 +3,7 @@ local Room={enabled=false,rooms={},lastAction={},selection={}}
 local Log=require('lib/log')
 local Validation=require('lib/validation')
 Room.INITIALIZATION_VERSION='tools-room-initialization-2026-11-27-1'
+Room.SWITCH_VERSION='tools-room-switch-2026-11-27-1'
 function Room:IsEnabled() return self.enabled and IsInToolsMode() and GetMapName()=='enfos_test' end
 function Room:PublishValue(tableName,key,value)
     self.pendingPublications=self.pendingPublications or {}
@@ -18,7 +19,7 @@ function Room:PublishValue(tableName,key,value)
     if ok and result~=false then self.pendingPublications[channel]=nil;return true end
     if not record.warned then
         record.warned=true
-        pcall(Log.Warn,Log,'hero_test','publication_pending channel=%s error=%s',channel,tostring(result))
+        pcall(function()Log:Warn('hero_test','publication_pending channel=%s error=%s',channel,tostring(result):sub(1,512))end)
     end
     return false
 end
@@ -67,36 +68,124 @@ function Room:PublishSelection(id)
     local s=self.selection[id]
     return self:PublishValue('hero_test_room','player_'..id,{open=s and s.open or false,pending=s and s.pending or false})
 end
+local function switchAllowed(self)
+    return self:IsEnabled() and not (DOTA_GAMERULES_STATE_POST_GAME
+        and GameRules:State_Get()>=DOTA_GAMERULES_STATE_POST_GAME)
+end
+local function ownsSwitch(self,id,request)
+    local selection=request.selection
+    return not request.finished and selection and self.selection[id]==selection and selection.switchRequest==request
+end
+local function switchWarning(request,id,reason)
+    if request.warned then return end
+    request.warned=true
+    pcall(function()Log:Warn('hero_test','hero_switch_pending_or_failed player=%d target=%s error=%s',id,request.name,tostring(reason):sub(1,512))end)
+end
+local function publishSwitch(self,id,selection)
+    -- The request's slot/hero was validated before reservation. Settlement must
+    -- still publish its authoritative flags if that player has since vanished.
+    self:PublishValue('hero_test_room','player_'..id,{open=selection.open or false,pending=selection.pending or false})
+end
+local function finishSwitch(self,id,request,success,close)
+    local owns=ownsSwitch(self,id,request);local selection=request.selection
+    if request.finished then return end
+    request.finished,request.succeeded=true,success
+    if owns then
+        selection.switchRequest=nil;selection.pending=false
+        if success or close then selection.open=false end
+    end
+    -- Native precache may retain its callback. Release captured actor/table refs.
+    request.selection,request.state,request.hero=nil,nil,nil
+    request.pointOwner,request.pointTable,request.pointMarker=nil,nil,nil
+    if owns then publishSwitch(self,id,selection) end
+    if success then pcall(Log.Info,Log,'hero_test','hero_switched player=%d hero=%s',id,request.name) end
+end
+local function validReplacement(unit,id,request)
+    local ok,valid=pcall(function()
+        return unit and unit~=request.hero and not unit:IsNull() and unit:IsRealHero() and not unit:IsIllusion()
+            and unit:GetPlayerID()==id and unit:GetUnitName()==request.name
+            and (unit:GetTeamNumber()==2 or unit:GetTeamNumber()==3)
+    end)
+    return ok and valid
+end
+function Room:ReconcileSwitch(id)
+    local selection=self.selection[id];local request=selection and selection.switchRequest
+    if not request or not ownsSwitch(self,id,request) or not request.awaitingOutcome or request.reconciling then return end
+    if self.rooms[id]~=request.state then finishSwitch(self,id,request,false,true);return end
+    request.reconciling=true
+    local ok,current,outcome=pcall(function()
+        local h=self:Hero(id)
+        if not h then return nil end
+        return h,h==request.hero and 'original' or (h:GetUnitName()==request.name and 'accepted' or 'superseded')
+    end)
+    request.reconciling=nil
+    if not ownsSwitch(self,id,request) then return end
+    if self.rooms[id]~=request.state then finishSwitch(self,id,request,false,true);return end
+    if not ok or not current then
+        switchWarning(request,id,ok and 'native replacement outcome unavailable' or current)
+        return false -- No blind replay or invented timeout while native state is unknown.
+    end
+    if outcome=='original' then
+        local owner,points=request.pointOwner,request.pointTable
+        if points and GameRules.EnfosSametC==owner and owner.initializedHeroAbilityPoints==points and points[id]==nil then
+            points[id]=request.pointMarker
+        end
+        switchWarning(request,id,'native replacement did not replace the selected hero')
+        finishSwitch(self,id,request,false,false)
+    else
+        finishSwitch(self,id,request,outcome=='accepted',true)
+    end
+    return true
+end
 function Room:Pick(event)
-    if not self:IsEnabled() or not event then return false end
+    if not switchAllowed(self) or not event then return false end
     local id,name=event.PlayerID,event.hero_name
     local state=self.rooms[id]
-    local hero=self:Hero(id)
     local selection=self.selection[id]
-    if not selection or not selection.open or selection.pending or not hero or not state or state.hero~=hero
-        or type(name)~='string' or name==hero:GetUnitName() then return false end
+    if not selection or not selection.open or selection.pending or type(name)~='string' then return false end
+    local hero=self:Hero(id)
+    if not hero or not state or state.hero~=hero or name==hero:GetUnitName() then return false end
     local listed=false
     for _,entry in ipairs(require('heroes/roster')) do
         if entry.id==name then listed=true;break end
     end
     if not listed then return false end
-    selection.pending=true;self:PublishSelection(id)
-    PrecacheUnitByNameAsync(name,function()
-        if not self:IsEnabled() or self.selection[id]~=selection or self.rooms[id]~=state
-            or self:Hero(id)~=hero then return end
-        local mode=GameRules.EnfosSametC
-        if mode and mode.initializedHeroAbilityPoints then mode.initializedHeroAbilityPoints[id]=nil end
-        local replacement=PlayerResource:ReplaceHeroWith(id,name,0,0)
-        if not replacement or replacement:IsNull() then
-            if mode and mode.initializedHeroAbilityPoints then mode.initializedHeroAbilityPoints[id]=true end
-            selection.pending=false;self:PublishSelection(id)
-            Log:Warn('hero_test','hero_switch_failed player=%d target=%s',id,name)
-            return
+    local request={selection=selection,state=state,hero=hero,name=name}
+    selection.pending=true;selection.switchRequest=request;publishSwitch(self,id,selection)
+    local function ready()
+        if request.callbackEntered or request.finished then return end
+        request.callbackEntered=true -- Reserve before any native call/reentrant event.
+        local ran,err=pcall(function()
+            if not ownsSwitch(self,id,request) or not switchAllowed(self) or self.rooms[id]~=request.state
+                or self:Hero(id)~=request.hero then finishSwitch(self,id,request,false,true);return end
+            if not PlayerResource.ReplaceHeroWith then
+                switchWarning(request,id,'native replacement API unavailable');finishSwitch(self,id,request,false,false);return
+            end
+            local owner=GameRules.EnfosSametC
+            local points=owner and owner.initializedHeroAbilityPoints
+            request.pointOwner,request.pointTable=owner,points
+            if points then request.pointMarker=points[id];points[id]=nil end
+            request.mutationAttempted=true
+            local replaced,result=pcall(PlayerResource.ReplaceHeroWith,PlayerResource,id,request.name,0,0)
+            if not ownsSwitch(self,id,request) then finishSwitch(self,id,request,false,true);return end
+            if replaced and validReplacement(result,id,request) then finishSwitch(self,id,request,true,true);return end
+            request.awaitingOutcome=true
+            if not replaced then switchWarning(request,id,result) end
+            self:ReconcileSwitch(id)
+        end)
+        if not ran then
+            switchWarning(request,id,err)
+            if request.mutationAttempted and ownsSwitch(self,id,request) then request.awaitingOutcome=true
+            else finishSwitch(self,id,request,false,false) end
         end
-        selection.open=false;selection.pending=false;self:PublishSelection(id)
-        Log:Info('hero_test','hero_switched player=%d hero=%s',id,name)
-    end,id)
-    return true
+    end
+    if not ownsSwitch(self,id,request) then finishSwitch(self,id,request,false,true);return false end
+    local submitted,err=pcall(PrecacheUnitByNameAsync,name,ready,id)
+    if not submitted then
+        switchWarning(request,id,err)
+        if not request.callbackEntered then finishSwitch(self,id,request,false,false) end
+    end
+    return submitted or request.succeeded==true
 end
 function Room:Plan()
     local waves=require('waves/wave_definitions')
@@ -220,6 +309,7 @@ function Room:Tick()
         if not self.resources:IsPlanReady(self.plan) then return end
     end
     for id=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
+        self:ReconcileSwitch(id)
         local state=self.rooms[id]
         local boss=state and state.bossIndex and state.units and state.units[11]
         if boss and (boss:IsNull() or not boss:IsAlive()) then
@@ -243,6 +333,7 @@ function Room:Action(event)
     local now=GameRules:GetGameTime()
     if now-(self.lastAction[id] or -10)<0.5 then return false end
     if event.action~='reset' and event.action~='refresh' and event.action~='health' and event.action~='selection' then return false end
+    if event.action=='selection' and self.selection[id] and self.selection[id].pending then return false end
     self.lastAction[id]=now
     if event.action=='selection' then
         -- Reuse the authored roster; the server validates the subsequent pick.
