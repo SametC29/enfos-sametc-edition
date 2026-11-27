@@ -370,6 +370,8 @@ check('wave and portal runtime regressions', () => {
   const result = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', 'tests/runtime_regressions.lua'], { encoding: 'utf8' });
   console.log(result.stdout);
   if (result.status !== 0 || result.stderr || !result.stdout.includes('runtime regression tests passed')) throw new Error('Runtime regression tests failed: ' + result.stderr);
+  const publication=nodeTests.run(['tools/tests/wave_life_publication.test.mjs'],{encoding:'utf8'});
+  if(publication.status!==0)throw Error(publication.stderr||publication.stdout);
 });
 check('native no-Gold-loss death policy at complete game-mode startup', () => {
   const result=nodeTests.run(['tools/tests/death_gold_policy.test.mjs'],{encoding:'utf8'});

@@ -34,7 +34,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime | Remaining other-service lifetime, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority and whole-addon repeated initialization |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures | Required Endless implementation/tuning, Recovery trigger/restoration, full scheduler/data-initialization recovery, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects | Required Endless implementation/tuning, Recovery trigger/restoration, full scheduler/data-initialization recovery, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; existing controller/pressure/resource/spawn cases run in the main check | Remaining native/API/ability/target lifetime review, other initialization/recovery edges and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
@@ -45,7 +45,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | A067 shares bounded validated owner resolution between rewards/stats; other helpers have baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
-| Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
+| Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A068 adds bounded final wave/Life delivery recovery; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
 | Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery, A051 scoreboard post-result counters/final publication, A061 respawned-unit kill latch, A062 optional report publication recovery and A067 validated shared owner attribution repaired | Remaining report/scoreboard participant and statistical interpretation boundaries, genuine reporting-logic failures; actual native ordinary/reincarnation/replication ordering/lifetime and memory/performance |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired; A053 connects twelve omitted Node suites and adds a runtime invocation inventory gate | Remaining tools, standalone Lua-file reachability, assertion/scenario coverage, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
 | Documentation vs approved current behavior | Contextual reading | Reconcile superseded roster/courier/progression/mode statements without changing product silently |
@@ -5040,3 +5040,117 @@ lifecycle checks, wave pressure and12 native Boss kit/toggle mocks pass. All
 seven protected contributor sentinels match with A019 normalization; owned diffs
 pass whitespace review. Actual native ownership/event/VConsole/performance
 acceptance remains PENDING.
+
+
+## A068 — P1: optional wave/Life presentation can strand leaked actors and skip elimination (2026-11-27)
+
+**Root cause / trace.** At8c9b4ef, LifeCore:SetLife commits Life then publishes
+before CheckGameOver. ApplyDamage similarly commits damage/reporting, then calls
+sound/shake and publishes before elimination. Any thrown optional call skips the
+winner even with Life already zero. ProcessLeak has already latched enfosLeaked,
+so it cannot simply retry the same unit. Even after fixing only Life delivery,
+WaveManager:OnCreepRemoved publishes its status before returning to ForceKill/
+UTIL_Remove; a shared UI outage can still strand an already-unregistered living
+actor. WaveManager initialization/transitions also depend on that raw setter.
+Trace both wave_info keys, wave HUD/scoreboard consumers, Init/Sync/OnThink,
+actual Core→ProcessLeak→damage/report→winner→retirement/removal and the existing
+main postgame update. This is a source control-flow defect under injected boundary
+failure, not evidence of a specific live native outage.
+
+**Before evidence.** After correcting the observation fixture to count only UI-
+failure diagnostics (ordinary LEAK warnings are intended), ten initial cases
+produce nine failures and one healthy native-argument/payload control pass:
+%TEMP%/enfos-wave-life-publication-before-final-2026-11-27.log. Tests call actual
+LifeCore/WaveManager/Report/Boon methods with explicit native adapters. Ordinary
+and Boss leak examples reproduce Life commitment followed by aborted cleanup or
+winner. Owner engine reproduction remains PENDING; no Dota/VConsole control used.
+
+**Research.** Installed steam.inf remains6997/SourceRevision11278692,
+Nov25 17:52:45. Current MCP exposes SetTableValue(table,key,handle):bool,
+EmitGlobalSound(string):nil and ScreenShake(Vector,float,float,float,float,0|1,bool):nil.
+[Generated primary API](https://docs.moddota.com/lua_server/declaration) supplies
+the same boundaries. Void effects are not acknowledgement receipts. Valve's
+Custom Nettables page returned403; this is recorded rather than treated as read.
+The original reporter's [Valve issue31393](https://github.com/ValveSoftware/Dota2-Gameplay/issues/31393)
+described a7.41 Vector/ScreenShake regression and confirmed its fix on2026-03-25;
+the issue is closed. It is historical evidence that this boundary can change,
+NOT proof6997 still has that issue, and no guessed Vector conversion is added.
+
+Reference-only Enfo's Survival3591082091
+scripts/vscripts/triggerhpradiant.lua (full5486-character read) latches a portal
+score, updates team health, plays portal presentation and finally declares a
+winner; optional leaderboard submission is protected with pcall. That known
+optional/mandatory distinction is useful, but its unprotected presentation order
+is not a correctness model. Its20-Life Boss penalty,50-round assumptions, global
+unit scan and leaderboard dependency are rejected for Enfos SametC. No code or
+assets imported and no permission/license inferred from Workshop visibility.
+
+**Repair.** Keep each existing manager responsible for its fixed wire key and
+one latest pending snapshot. Missing/throwing/explicit-false setters return pending
+without escaping into gameplay; ordinary nil adapters remain compatible. Protected
+warning once per channel/outage,512-character detail. Obsolete failed records
+cannot duplicate the warning already owned by a newer pending row. Successful writes clear
+only their own record, preserving a newer pending row created during reentry.
+No historical queue or new state service. Main's existing quarter-second update
+retries stored rows before native POST_GAME retirement and keeps only that final
+publication work alive until all existing channels are clear. Retry never rebuilds
+payloads, scans/prunes units, processes a leak, changes Life, awards resources,
+spawns or replays transient effects. Wire keys/fields and all numeric rules remain.
+
+Protect leak sound and shake separately with two bounded consecutive-failure
+counters, one protected warning per effect/outage and reset on successful use.
+A missing/failed effect does not suppress the other attempt or mandatory Life/
+winner/removal work. No delayed sound/shake replay. Existing sound names, Core
+positions and shake arguments remain unchanged; asset rendering/audibility are
+still owner acceptance, not certified from mocks. Snapshot
+wavePublicationVersion=wave-life-publication-2026-11-27-1 in data-only config,
+without importing engine-bound managers just to inspect metadata.
+
+**Verification.** Thirteen new cases plus existing wave death/spawn recovery,
+Boon lifecycle, economy publication, selected-hero tracking, match-report delivery
+and native credit regressions give101 passes:
+%TEMP%/enfos-wave-life-publication-focused-final-2026-11-27.log. New cases cover actual
+normal/Boss leak accounting/report freeze/vote closure/winner/removal, startup,
+Life setter/restoration/cap, shared/missing/rejected/accepted-then-thrown delivery,
+latest-only and independent recovery, postgame main retirement without gameplay,
+native effect arguments, nil adapter compatibility, bounded UI/effect warnings,
+failed diagnostics, absent sound/failing shake, metadata and transport reentry.
+Register the suite in the existing wave/portal group. The before fixture correction
+changes only which warnings are observed; no Life, cleanup or winner assertion is
+weakened. Existing fixtures required no migration in the focused run.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner6997
+Dota must verify real Core/actor/death callback order, current zero-Life/report/
+Boon/native winner behavior, actual two-row HUD/scoreboard replication/reconnect,
+sound/shake and error recovery, VConsole and dense-wave/final update cost. A
+successful setter still does not prove the client rendered a row; final retries
+end with the server VM. Genuine payload-construction/mandatory native kill/remove/
+winner failures and whole-LifeCore/WaveManager initialization remain open rather
+than silently swallowed. Match limits, hero skills/KV, balance, map/assets and
+localization unchanged. No new listener/timer, engine control, remote Git push or
+Workshop/live publication.
+
+
+**Initial full verification.** Full npm run check exits0 with zero failed checks:
+%TEMP%/enfos-all-code-audit-2026-11-27-wave-life-publication.log. A later addition
+to the reentry case exposes duplicate diagnostics from obsolete failed records
+(12 pass,1 fail):
+%TEMP%/enfos-wave-life-publication-reentry-warning-before-2026-11-27.log. Warning ownership was restricted to the current pending record before repeating
+focused/full checks. The initial invocation gate reports164 Node test files. All101 focused cases and existing source/
+native-data/KV/localization/map/hero/Boon/setup/transaction/lifecycle checks,
+wave pressure and12 native Boss kit/toggle mocks pass. Existing fixtures require
+no migration. All seven protected contributor sentinels match with A019
+normalization; owned diffs pass whitespace review. Installed Dota remains6997/
+11278692. Native leak/winner/replication/effect/VConsole/performance acceptance
+remains PENDING.
+
+
+**Final verification after the diagnostic repair.** Full npm run check exits0
+with zero failed checks:
+%TEMP%/enfos-all-code-audit-2026-11-27-wave-life-publication-final.log. The runner
+invokes all164 Node test files. All101 focused cases pass with the strengthened
+reentry assertion, and the complete source/native-data/KV/localization/map/hero/
+Boon/setup/transaction/lifecycle checks, wave pressure and12 native Boss kit/toggle
+mocks pass. All seven protected contributor sentinels still match with A019
+normalization; owned diffs pass whitespace review. Native acceptance remains
+PENDING. No contributor changes staged or remote publication performed.

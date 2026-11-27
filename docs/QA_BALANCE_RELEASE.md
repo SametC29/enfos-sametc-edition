@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All163 current files are registered;
+Node test processes by `tools/checks.mjs`. All164 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -353,6 +353,21 @@ damage/mitigation/flags and existing four-language card30/20 presentation. No ne
 asset or UI resource compilation; runtime/VConsole acceptance remains PENDING.
 
 ## 6. Combat benchmarks
+
+Wave/Life presentation (A068, tools/tests/wave_life_publication.test.mjs): thirteen
+cases exercise actual manager initialization, normal/Boss leak, Life setter/
+restoration, reporting, Boon closure, hostile/Boss retirement and the main final
+update with native adapters. Missing/thrown/false and accepted-then-thrown UI
+transport cannot strand a leaked actor or skip a zero-Life winner. Retain only
+latest rows and recover each channel independently; older accepted reentry
+cannot erase a newer pending Life snapshot. Sound/shake failures are independent,
+including absent functions, bounded diagnostics and recovery without replay.
+Healthy native arguments, leak penalties and legacy nil returns remain compatible.
+Final postgame retry does not restart effects, visibility or gameplay. All101
+focused wave/reward/Boon/report/economy/selection cases pass offline. Owner6997
+Dota must verify real Core entry/death ordering, zero-Life/end/reconnect, two-row
+replication, sound/shake, VConsole and dense-wave cost. Native effect and delivery
+acceptance, mandatory winner/remove errors and same-object resets remain open.
 
 Shared player attribution (A067, tools/tests/player_owner.test.mjs): thirteen
 cases exercise actual stats and wave reward/Boss death methods with mocked native

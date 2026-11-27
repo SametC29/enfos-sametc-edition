@@ -662,8 +662,30 @@ end
 --------------------------------------------------------------------------------
 -- NetTable Sync
 --------------------------------------------------------------------------------
+-- Latest wire snapshot only; transport does not own authoritative gameplay.
+function WaveManager:PublishNetTable(value)
+    local prior = self.pendingPublication
+    local record = {value=value, warned=prior and prior.warned}
+    self.pendingPublication = record
+    local ok, result = false, "net-table API unavailable"
+    if CustomNetTables and CustomNetTables.SetTableValue then
+        ok, result = pcall(CustomNetTables.SetTableValue, CustomNetTables, "wave_info", "status", value)
+    end
+    if ok and result ~= false then
+        if self.pendingPublication == record then self.pendingPublication = nil end
+    elseif self.pendingPublication == record and not record.warned then
+        record.warned = true
+        pcall(function() Log:Warn("wave_manager", "wave_publication_pending error=%s", tostring(result):sub(1,512)) end)
+    end
+    return self.pendingPublication == nil
+end
+
+function WaveManager:RetryPublications()
+    if not self.pendingPublication then return true end
+    return self:PublishNetTable(self.pendingPublication.value)
+end
+
 function WaveManager:SyncNetTable()
-	if not CustomNetTables then return end
 
 	local waveDef = WaveDefinitions:GetWave(self.currentWave)
 	local nextWaveNum = (self.state == WaveManager.STATE_PREPARATION or self.state == WaveManager.STATE_BOSS_INCOMING)
@@ -679,7 +701,7 @@ function WaveManager:SyncNetTable()
 		summaries[team] = Rewards:Estimate(plan)
 	end
 
-	CustomNetTables:SetTableValue("wave_info", "status", {
+	return self:PublishNetTable({
 		solo_support = self.matchConfig and self.matchConfig.solo and 1 or 0,
 		current_wave = self.currentWave,
 		next_wave = nextWaveNum,

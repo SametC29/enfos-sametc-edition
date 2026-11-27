@@ -130,6 +130,20 @@ end
 --------------------------------------------------------------------------------
 -- Effects
 --------------------------------------------------------------------------------
+local function leakEffect(self, channel, effect, ...)
+    local ok, err = pcall(effect, ...)
+    self.leakEffectFailures = self.leakEffectFailures or {}
+    if ok then
+        self.leakEffectFailures[channel] = nil
+    else
+        local count = (self.leakEffectFailures[channel] or 0) + 1
+        self.leakEffectFailures[channel] = count
+        if count == 1 then
+            pcall(function() Log:Warn("life_core", "life_effect_failed channel=%s error=%s", channel, tostring(err):sub(1,512)) end)
+        end
+    end
+end
+
 function LifeCore:PlayLeakEffects(team, damage)
 	local corePos = LifeCore.CORE_POSITIONS[team]
 	if not corePos then return end
@@ -137,14 +151,14 @@ function LifeCore:PlayLeakEffects(team, damage)
 	-- Sound notification
 	if damage >= 5 then
 		-- Boss leak alert
-		EmitGlobalSound("Hero_Terrorblade.Sunder.Target")
+		leakEffect(self, "sound", EmitGlobalSound, "Hero_Terrorblade.Sunder.Target")
 	else
 		-- Standard leak alert
-		EmitGlobalSound("Hero_Life_Stealer.Consume.Target")
+		leakEffect(self, "sound", EmitGlobalSound, "Hero_Life_Stealer.Consume.Target")
 	end
 
 	-- Screen shake for defending players
-	ScreenShake(corePos, 8.0, 150.0, 0.6, 2000, 0, true)
+	leakEffect(self, "shake", ScreenShake, corePos, 8.0, 150.0, 0.6, 2000, 0, true)
 end
 
 --------------------------------------------------------------------------------
@@ -183,10 +197,31 @@ end
 --------------------------------------------------------------------------------
 -- NetTable Sync
 --------------------------------------------------------------------------------
-function LifeCore:SyncNetTable()
-	if not CustomNetTables then return end
+-- Latest wire snapshot only; transport does not own authoritative gameplay.
+function LifeCore:PublishNetTable(value)
+    local prior = self.pendingPublication
+    local record = {value=value, warned=prior and prior.warned}
+    self.pendingPublication = record
+    local ok, result = false, "net-table API unavailable"
+    if CustomNetTables and CustomNetTables.SetTableValue then
+        ok, result = pcall(CustomNetTables.SetTableValue, CustomNetTables, "wave_info", "team_life", value)
+    end
+    if ok and result ~= false then
+        if self.pendingPublication == record then self.pendingPublication = nil end
+    elseif self.pendingPublication == record and not record.warned then
+        record.warned = true
+        pcall(function() Log:Warn("life_core", "life_publication_pending error=%s", tostring(result):sub(1,512)) end)
+    end
+    return self.pendingPublication == nil
+end
 
-	CustomNetTables:SetTableValue("wave_info", "team_life", {
+function LifeCore:RetryPublications()
+    if not self.pendingPublication then return true end
+    return self:PublishNetTable(self.pendingPublication.value)
+end
+
+function LifeCore:SyncNetTable()
+	return self:PublishNetTable({
 		goodguys = self.life[DOTA_TEAM_GOODGUYS or 2] or 0,
 		badguys = self.life[DOTA_TEAM_BADGUYS or 3] or 0,
 	})

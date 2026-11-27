@@ -161,6 +161,28 @@ starts empty; no production financial reset API is added. Snapshot
 waveRewardInitializationVersion separately. WaveManager/whole-addon reinitialization,
 map-restart VM lifetime and actual native data/callback ordering remain open.
 
+Wave/Life presentation (A068): each existing manager retains at most one latest
+wire snapshot for its fixed wave_info key (status or team_life). Missing/thrown/
+explicit-false net-table transport cannot abort initialization, committed Life
+changes, elimination or leak retirement. Preserve payloads and nil-return adapter
+compatibility; clear only the same accepted record so older calls cannot discard
+newer pending snapshots. Warn once per channel/outage, with protected diagnostics.
+The main quarter-second update retries stored rows before its native end gate;
+postgame continuation is publication-only and retires once all existing channels
+are delivered. Retry performs no payload recalculation, spawning, entity scans,
+resource mutation, leak processing or effects. Rows are latest state, not history
+or a reliable native delivery receipt. Existing Sync payload construction and
+mandatory native winner/kill/remove behavior remain separate failure boundaries.
+
+Leak sound and shake calls are independently protected, retaining their existing
+native identifiers/arguments. One failure cannot block the other notification,
+Life resolution or hostile cleanup. Two bounded diagnostic counters warn once
+per consecutive failing effect channel and clear on success. Do not retry timed
+effects when transport recovers. Snapshot wavePublicationVersion from data-only
+config; no new listener/thinker/schema or hero ability change. Actual native
+replication/effects/winner ordering and load remain owner Dota gates. LifeCore/
+WaveManager whole-service reset and mandatory native failure recovery stay open.
+
 Player attribution (A067): wave last-hit bonuses and scoreboard attribution use
 one read-only lib/player_owner resolver, rather than depending on each other's
 service. Prefer a valid direct GetPlayerOwnerID, then GetPlayerID, then native

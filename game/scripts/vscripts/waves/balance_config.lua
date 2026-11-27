@@ -6,7 +6,8 @@ local Config = {VERSION="2026-10-04-opening-balance-6",SPAWN_DELIVERY_VERSION="w
     HOSTILE_AI_VERSION="hostile-ai-lifecycle-2026-11-26-1",BOSS_TRACKING_VERSION="boss-registration-lifetime-2026-11-26-1",
     SPELLBRINGER_PUBLICATION_VERSION="spellbringer-publication-2026-11-26-1",
     SPELLBRINGER_INITIALIZATION_VERSION="spellbringer-initialization-2026-11-26-1",
-    SELECTED_HERO_TRACKING_VERSION="selected-hero-tracking-2026-11-26-1"}
+    SELECTED_HERO_TRACKING_VERSION="selected-hero-tracking-2026-11-26-1",
+    WAVE_PUBLICATION_VERSION="wave-life-publication-2026-11-27-1"}
 local DIFFICULTY = {
     casual={hp=0.75,damage=0.80}, normal={hp=1,damage=1},
     hard={hp=1.25,damage=1.10}, nightmare={hp=1.5,damage=1.20}, hell={hp=2,damage=1.35},
@@ -26,6 +27,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         spellbringerInitializationVersion=Config.SPELLBRINGER_INITIALIZATION_VERSION,
         selectedHeroTrackingVersion=Config.SELECTED_HERO_TRACKING_VERSION,
         waveSpawnVersion=Config.SPAWN_DELIVERY_VERSION,
+        wavePublicationVersion=Config.WAVE_PUBLICATION_VERSION,
         waveResolutionVersion=Config.WAVE_RESOLUTION_VERSION,
         reportTrackingVersion=Config.REPORT_TRACKING_VERSION,
         waveRewardVersion=require("waves/rewards").VERSION,
