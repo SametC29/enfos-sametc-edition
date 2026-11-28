@@ -81,6 +81,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         nativeShopVersion=require("economy/native_shop").VERSION,
         economyPublicationVersion=require("economy/economy_manager").PUBLICATION_VERSION,
         economyInitializationVersion=require("economy/economy_manager").INITIALIZATION_VERSION,
+        lumberTransferVersion=require("economy/economy_manager").LUMBER_TRANSFER_VERSION,
         requestPlayerVersion=require("lib/validation").PLAYER_ID_VERSION,
         playerOwnerVersion=require("lib/player_owner").VERSION,
         fullSupportThrough=10,boonEvery=5,hostileCapEnabled=false,heroEvolutionVersion="hero-evolution-1",

@@ -611,6 +611,22 @@ callback timing, both clients, slot use/drop/transfer, reconnect/death/end,
 base-stat/price/points and VFX/SFX/VConsole/performance remain owner PENDING.
 Value/handle observations are not engine atomicity or causal-receipt proof.
 
+Lumber transfer settlement (A096,tools/tests/lumber_transfer_settlement.test.mjs)
+adds50 cases. Loading exact860dccc Economy in memory gives nine healthy controls,
+40 failed assertions and one intentionally skipped new-version metadata check.
+The final13 related suites pass243 cases. Cover paired balance visibility before
+observers, thrown Info/quote/transport/warning callbacks, independent latest-row
+retry, registered listeners, same/reverse/shared-recipient synchronous reentry,
+permission exceptions and context replacement, latest balances, both protected
+subsets, invalid/false/non-integral/non-finite ledgers, representable deltas,
+same-match Init, unrelated participants, disconnect eligibility, pause/end and
+snapshot version. Do not reset Boons after a terminal state to emulate unpause:
+terminal closure is intentionally irreversible; pause recovery is a separate
+case. No test is native Gold settlement, network request deduplication, or actual
+two-client acceptance. Owner6997 reconnect, UI convergence, VConsole and dense-
+wave overhead remain PENDING. A097 separately reproduces unacknowledged native
+currency outcomes; healthy mocks and the overall check do not close that risk.
+
 Tome feedback regressions (A087,tools/tests/tome_feedback.test.mjs) exercise the
 actual three inventory item classes and custom UI purchase service/listener.
 Exact88b51eb production modules give one healthy control/25 failures; final26

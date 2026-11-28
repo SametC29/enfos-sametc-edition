@@ -336,6 +336,28 @@ connection listener, currency ledger, timer or transaction manager. Warn once
 per row/outage. Snapshot economyPublicationVersion; native transport/reconnect
 timing and actual item/Gold behavior remain owner Dota acceptance gates.
 
+Lumber transfer settlement (A096,2026-11-28): validate the latest sender and
+recipient totals/protected subsets, then assign both totals with no native,
+log or publication callback between them. Reject malformed balances and a delta
+that cannot be represented exactly; ordinary transfers never spend or move
+protected bonus Lumber. Keep the connected-sender/same-team rule and permit an
+offline recipient. Reserve both bounded participant slots before permission
+queries and retain this synchronous guard through final observers; release on
+success or failure. Unrelated players remain independent and same-match Init
+does not reset an active guard. This is not network request deduplication or a
+persistent currency lock. Snapshot lumberTransferVersion.
+
+Reuse the prior Tome publication wrapper for generic economy delivery. Catch
+builder and transport errors in mutation/initialization/recovery paths, retain
+the latest bounded player row, and isolate retry failures so one broken builder
+cannot starve another player's snapshot. A warning failure cannot prevent
+marking the row pending. ModifyLumber's optional Info logging cannot interrupt a
+committed ledger mutation. Recovery is still data-only in the existing thinker,
+including POST_GAME; there is no financial replay or new timer. Native Gold
+conversion/transfer outcome settlement is separate open A097, not certified by
+the pure-Lua Lumber-pair repair. Direct external SyncNetTable callers and other
+service integrations still need their own semantic review.
+
 Tome purchase authority (A094,2026-11-28): the existing Economy UI/listener and
 PurchaseTome service own the per-player/type quote, stat and count. The three
 physical Tome definitions are ItemPurchasable0; NativeShop's bounded exact-name

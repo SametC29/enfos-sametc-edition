@@ -15,6 +15,28 @@ local EconomyManager = {}
 EconomyManager.__index = EconomyManager
 EconomyManager.PUBLICATION_VERSION = "economy-publication-2026-11-26-1"
 EconomyManager.INITIALIZATION_VERSION = "economy-initialization-2026-11-26-1"
+EconomyManager.LUMBER_TRANSFER_VERSION = "lumber-transfer-settlement-2026-11-28-1"
+
+local function matchSlot(id)
+	return type(id)=="number" and id>=0 and id<(DOTA_MAX_TEAM_PLAYERS or 24) and id==math.floor(id)
+end
+
+-- A committed ledger never depends on building or delivering optional UI.
+-- Catch the whole builder as well as transport; retain only the latest row.
+local function publishEconomy(self,id)
+	if not matchSlot(id) then return false end
+	local ok,result=pcall(self.SyncNetTable,self,id)
+	if not ok or result==false then
+		self.pendingPublications=self.pendingPublications or {}
+		local first=not self.pendingPublications[id]
+		self.pendingPublications[id]=true
+		if first then
+			pcall(function()Log:Warn("economy","Economy snapshot builder pending: player=%d error=%s",id,tostring(result))end)
+		end
+		return false
+	end
+	return true
+end
 
 -- Conversion seeds (docs/GAME_DESIGN_MASTER.md § 21)
 EconomyManager.GOLD_TO_LUMBER_RATE = 100 -- 100 Gold = 1 Lumber (1000 Gold -> 10 Lumber)
@@ -93,17 +115,18 @@ function EconomyManager:SyncNetTable(playerId)
 		self.pendingPublications[playerId] = nil
 		return true
 	end
-	if not self.pendingPublications[playerId] then
-		Log:Warn("economy", "Economy publication pending: player=%d error=%s", playerId, tostring(result))
-	end
+	local first=not self.pendingPublications[playerId]
 	self.pendingPublications[playerId] = true
+	if first then
+		pcall(function()Log:Warn("economy", "Economy publication pending: player=%d error=%s", playerId, tostring(result))end)
+	end
 	return false
 end
 
 function EconomyManager:SyncAllNetTables()
 	local synced = true
 	for id = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
-		if not self:SyncNetTable(id) then synced = false end
+		if not publishEconomy(self,id) then synced = false end
 	end
 	return synced
 end
@@ -111,7 +134,9 @@ end
 -- The existing main thinker retries at most one latest row per native slot.
 -- Rebuild from current ledgers/prices; never replay the original transaction.
 function EconomyManager:RetryPublications()
-	for id in pairs(self.pendingPublications or {}) do self:SyncNetTable(id) end
+	for id=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
+		if self.pendingPublications and self.pendingPublications[id] then publishEconomy(self,id) end
+	end
 	return not self.pendingPublications or next(self.pendingPublications) == nil
 end
 
@@ -211,10 +236,10 @@ function EconomyManager:ModifyLumber(playerId, amount, reason, allowBonus)
 	if bonusSpent > 0 then self.playerBonusLumber[playerId] = bonus - bonusSpent end
 	self.playerLumber[playerId] = updated
 
-	Log:Info("economy", "Player %d Lumber modified: %d -> %d (Delta: %d, Reason: %s)",
-		playerId, current, updated, amount, tostring(reason or "generic"))
+	pcall(function()Log:Info("economy", "Player %d Lumber modified: %d -> %d (Delta: %d, Reason: %s)",
+		playerId, current, updated, amount, tostring(reason or "generic"))end)
 
-	self:SyncNetTable(playerId)
+	publishEconomy(self,playerId)
 	return updated, bonusSpent
 end
 
@@ -317,37 +342,54 @@ function EconomyManager:TransferGold(senderId, recipientId, amount)
 end
 
 function EconomyManager:TransferLumber(senderId, recipientId, amount)
-	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
-	if senderId == nil or recipientId == nil or senderId == recipientId then return false end
-	if not Validation.PlayerID(senderId) or not Validation.PlayerID(recipientId) then return false end
-
-	-- Must be on the same team
-	if PlayerResource:GetTeam(senderId) ~= PlayerResource:GetTeam(recipientId) then
-		Log:Warn("economy", "REJECTED: Player %d attempted cross-team lumber transfer to Player %d", senderId, recipientId)
-		return false
-	end
-
-	-- Sender must be active and connected
-	if PlayerResource:GetConnectionState(senderId) ~= DOTA_CONNECTION_STATE_CONNECTED then
-		return false
-	end
-
+	if not matchSlot(senderId) or not matchSlot(recipientId) or senderId==recipientId then return false end
 	amount = Validation.Amount(amount)
-	if not amount then return false end
-	if amount <= 0 then return false end
-
-	local senderLumber = self:GetConvertibleLumber(senderId)
-	if senderLumber < amount then
-		Log:Warn("economy", "REJECTED: Player %d insufficient lumber to transfer %d (has %d)", senderId, amount, senderLumber)
-		return false
+	if not amount or amount<1 then return false end
+	-- Reserve both participants before any native permission query. Keep this
+	-- synchronous guard through optional observers; no persistent financial lock.
+	self.activeLumberTransfers=self.activeLumberTransfers or {}
+	local active=self.activeLumberTransfers
+	if active[senderId] or active[recipientId] then return false end
+	local token={}
+	active[senderId],active[recipientId]=token,token
+	local players,total,bonus=PlayerResource,self.playerLumber,self.playerBonusLumber
+	local ok,accepted=pcall(function()
+		if not Validation.CanMutateMatch(Boons:StopIfFinished())
+			or not Validation.PlayerID(senderId) or not Validation.PlayerID(recipientId) then return false end
+		local team=players:GetTeam(senderId)
+		if team~=players:GetTeam(recipientId)
+			or players:GetConnectionState(senderId)~=DOTA_CONNECTION_STATE_CONNECTED then return false end
+		if not Validation.CanMutateMatch(Boons:StopIfFinished()) or PlayerResource~=players
+			or self.playerLumber~=total or self.playerBonusLumber~=bonus
+			or self.activeLumberTransfers~=active or active[senderId]~=token or active[recipientId]~=token
+			or type(total)~="table" or type(bonus)~="table" then return false end
+		-- All external permission calls precede these reads. Validate both latest
+		-- ledgers and write the pair without a native/log/UI callback in between.
+		local function value(row,id)
+			if row[id]==nil then return 0 end
+			return row[id]
+		end
+		local from,to=value(total,senderId),value(total,recipientId)
+		local fromBonus,toBonus=value(bonus,senderId),value(bonus,recipientId)
+		local function balance(value,protected)
+			return type(value)=="number" and value>=0 and value<math.huge and value%1==0
+				and type(protected)=="number" and protected>=0 and protected<=value and protected%1==0
+		end
+		if not balance(from,fromBonus) or not balance(to,toBonus) or from-fromBonus<amount then return false end
+		local debited,credited=from-amount,to+amount
+		if from-debited~=amount or credited-to~=amount then return false end
+		total[senderId],total[recipientId]=debited,credited
+		publishEconomy(self,senderId)
+		publishEconomy(self,recipientId)
+		pcall(function()Log:Info("economy", "TRANSFER: Player %d sent %d Lumber to teammate Player %d", senderId, amount, recipientId)end)
+		return true
+	end)
+	if not ok then
+		pcall(function()Log:Warn("economy","Lumber transfer rejected before settlement: sender=%d recipient=%d error=%s",senderId,recipientId,tostring(accepted))end)
 	end
-
-	-- Execute transfer
-	self:ModifyLumber(senderId, -amount, "transfer_sent")
-	self:ModifyLumber(recipientId, amount, "transfer_received")
-
-	Log:Info("economy", "TRANSFER: Player %d sent %d Lumber to teammate Player %d", senderId, amount, recipientId)
-	return true
+	if active[senderId]==token then active[senderId]=nil end
+	if active[recipientId]==token then active[recipientId]=nil end
+	return ok and accepted==true
 end
 
 --------------------------------------------------------------------------------
@@ -412,13 +454,7 @@ local function pendingTome(receipt,reason)
 	receipt.warnedPhase=receipt.phase
 	pcall(function()Log:Warn("economy","Tome purchase pending: player=%d phase=%s reason=%s",receipt.id,receipt.phase,receipt.reason)end)
 end
-local function publishTome(self,id)
-	local ok=pcall(self.SyncNetTable,self,id)
-	if not ok then
-		self.pendingPublications=self.pendingPublications or {}
-		self.pendingPublications[id]=true
-	end
-end
+local publishTome=publishEconomy
 
 local function clearTome(self,id,receipt)
 	if self.pendingTomePurchases==receipt.pending and receipt.pending[id]==receipt then receipt.pending[id]=nil end

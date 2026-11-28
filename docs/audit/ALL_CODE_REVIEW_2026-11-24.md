@@ -37,7 +37,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
-| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired; A087 isolates Tome feedback; A088 gates consumable entry; A094 closes fixed-price native Tome purchases; A095 shares UI debit/item-charge/stat observations, exact item/actor eligibility and phase-specific recovery | Actual native causal attribution, charge/deletion/stack/ownership timing, gate/visibility/filter delivery, other currency settlement/reentrancy, payload/rate-limit boundaries and native/reconnect behavior remain PENDING |
+| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired; A087 isolates Tome feedback; A088 gates consumable entry; A094 closes fixed-price native Tome purchases; A095 shares UI debit/item-charge/stat observations, exact item/actor eligibility and phase-specific recovery; A096 commits pure Lumber transfers before optional observers and isolates whole snapshot-builder recovery | A097 native conversion/Gold-transfer outcomes remain OPEN; actual native causal attribution, charge/deletion/stack/ownership timing, gate/visibility/filter delivery, other currency settlement/reentrancy, payload/rate-limit boundaries and native/reconnect behavior remain PENDING |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation/delivery; A078–A080 retain Blessing ownership; A082 settles paid original deletion; A083 verifies cleanup/exact-slot restoration; A084 isolates sale credits; A085 retains/reconciles unknown sale deletion and retryable credits; A086 requires exact-item deletion for Blessing completion | Legacy records, permanently unresolved/lost ownership and frozen terminal sales, other normal-shop/creation/transport failures, native credit/deletion/slot/reentry/late acceptance and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
@@ -7851,3 +7851,117 @@ dense-wave recovery cost still require owner evidence. These observations are
 not native atomicity/exactly-once proof or a live-exploit report. Unknown states
 remain held. Other currency/native item integrations and the full audit remain
 open. No Dota control, map/release rebuild, remote push or Workshop publication.
+
+## A096 — P2: optional observers can split a pure Lumber transfer
+
+**Scope / cause.** Follow the real registered enfos_transfer_lumber event through
+Validation, Economy.TransferLumber, ModifyLumber, logging, snapshot construction,
+NetTable delivery and the root's existing RetryPublications. The old sender
+ModifyLumber commits first, then logs/builds its row before recipient credit.
+A thrown Info or exchange-price builder therefore strands the sender debit.
+A054 protects transport only; A095's whole-builder wrapper protects only Tomes.
+Warning failures can additionally escape before a failed row is marked pending,
+and one broken builder can abort the recovery loop before its peers. Reentry
+while publishing exposes a half-completed pair. This is isolated source/mock
+evidence, not proof of an observed exploit or native engine exception.
+
+**Research / provenance.** Read current economy, validation, Boon price refresh,
+registered events, mirrored economy UI and architecture/QA/design/reference
+rules. MCP confirms GetConnectionState(PlayerID):DOTAConnectionState_t and the
+native Gold signatures listed in A097 below. Re-opened current
+[ModDota server API](https://docs.moddota.com/lua_server/) on2026-11-28. Local
+CUSTOM HERO CLASH2141071809 search for transfer_gold finds no match; bounded
+ModifyGold results point at ai_core.lua126 and modifier_auto_attack.lua665,
+whose snippets spend native Gold around item/upgrade behavior rather than
+provide a two-player custom-Lumber ledger protocol. They supply no native
+settlement guarantee. REFERENCE_ONLY; no external code/data/assets imported.
+No hero skill, modifier, resource, precache, KV or class changes are needed.
+
+**Repair.** Keep the existing Economy service and amounts. Reserve both bounded
+participant slots before external permission queries. Require current match
+permission, valid native IDs, same team and connected sender; preserve offline
+recipient eligibility. Capture service/ledger/guard identities and recheck them
+after queries. Read both latest totals/protected subsets immediately before the
+pure assignment, validate finite nonnegative integral balances/provenance and
+exactly representable deltas, and assign debit/credit together without callbacks
+between them. Protected bonus subsets stay with their owners. No tax, speculative
+refund, normal-item change or persistent lock. Same-match Init retains the guard;
+all exits release the matching slots; unrelated pairs can proceed. This guards
+synchronous reentry only, not duplicate completed network requests.
+
+Only after both totals commit, publish both rows and attempt the aggregate
+transfer log under protection. Lift the existing whole Tome publication wrapper
+into the shared helper and reuse it for ModifyLumber, SyncAllNetTables and bounded
+RetryPublications. Catch query/build failures as well as transport, mark pending
+before optional diagnostics, isolate peer retries and never replay a financial
+request. Protect ModifyLumber Info logging. Tome calls keep the same wrapper
+contract. No new manager/timer/backend or client-visible string; existing EN/TR/
+RU/zh-CN and the approved Ascended-only bonus rule remain unchanged. Snapshot
+lumberTransferVersion=lumber-transfer-settlement-2026-11-28-1.
+
+**Reproduction / verification.** New50-case
+tools/tests/lumber_transfer_settlement.test.mjs preloads exact860dccc Economy
+in memory, never swaps working source. Final historical run yields nine healthy
+controls,40 failures and one explicitly skipped new-version metadata check:
+%TEMP%/enfos-lumber-transfer-before-final-2026-11-28.log. An initial32-case run
+gave six/26; a test that moved a terminal game back to active was corrected to
+separate irreversible closure from temporary pause, not used as defect evidence.
+Expand malformed ledger/provenance and precision cases, fund the third-party
+reentry sender so that assertion is meaningful, and add Init/unrelated-pair and
+metadata controls. No failing expectation is weakened into an unsafe success.
+
+Final13 related suites pass243 cases, including all50 new tests:
+%TEMP%/enfos-lumber-transfer-related-final-2026-11-28.log. Cases cover observer
+ordering, optional faults, peer recovery, direct/event paths, synchronous
+reentry, permission failure/context/lifecycle, current-ledger arithmetic,
+protected provenance and eligibility. Read-only resource verification exits0:
+303icons/318literal paths, actual rendering pending:
+%TEMP%/enfos-model-check-2026-11-28-lumber-transfer-settlement.log.
+
+Final full check exits0, zero failed checks and all183 registered Node test files
+invoked (invocation coverage, not engine/line coverage):
+%TEMP%/enfos-all-code-audit-2026-11-28-lumber-transfer-settlement.log. Owned
+whitespace checks pass; all7 contributor WIP and all5 actual-release artifact
+hashes match their retained sentinels. No source/test changes follow this full
+run, and no real release/map artifact is rebuilt.
+
+**Acceptance.** SOURCE_IMPLEMENTED / ENGINE_PENDING. Actual6997 two-client transfers,
+disconnected recipient/reconnect row convergence, logging/VConsole behavior,
+real callback timing and dense-wave update cost require owner evidence. This
+unit does not settle native Gold outcomes, other external SyncNetTable callers,
+network payload/rate limits or the comprehensive audit. No Dota control, map or
+release rebuild, remote push or publication.
+
+## A097 — P2 OPEN: native currency outcomes are assumed before paired settlement
+
+**Source-positive reproduction.** The actual current Economy still returns
+success and grants10 Lumber after a synthetic SpendGold call leaves1000 Gold
+unchanged. A same-team Gold transfer likewise credits recipient100 while the
+sender's refused debit changes nothing. In the reverse conversion, a synthetic
+ModifyGold that makes no change still consumes10 ordinary Lumber and reports
+success. Probe requires empty stderr, exit0 and all three markers in
+%TEMP%/enfos-native-currency-unsettled-probe-2026-11-28.log:
+SOURCE_PROBE_UNPAID_GOLD_TO_LUMBER, SOURCE_PROBE_UNPAID_GOLD_TRANSFER,
+SOURCE_PROBE_UNCREDITED_LUMBER_TO_GOLD. No engine refusal or live exploit has
+been established. These fault adapters expose missing source acknowledgement;
+they do not prove undocumented native refusal behavior.
+
+**Cause / required work.** ConvertGoldToLumber, ConvertLumberToGold and TransferGold
+still chain native calls with no captured receipt, immediate observation or
+phase-specific ownership. Optional logging/query callbacks can also interfere.
+MCP freshly confirms SpendGold(PlayerID,int,reason):nil,
+ModifyGold(PlayerID,int,bool,reason):int, GetGold(PlayerID):int. Neither a nil
+SpendGold return nor ModifyGold's unspecified integer is a documented causal
+transaction acknowledgement. Scoreboard's GoldFilter is an observer, not a
+settlement authority. Preserve named reasons,100/90 rates, captured Boon bonus,
+Ascended-only provenance and connected-sender/offline-recipient policy.
+
+Next unit must separate one-shot native submission/unknown outcomes from safe
+unsubmitted recovery and pure paired ledger commit, bound per-player ownership,
+fence relevant reentry and respect existing Tome/Ascended flows and root end
+gates. Never infer causality from later matching balances, resubmit an unknown
+native effect or mint a speculative refund. A blocked recipient must not acquire
+a permanent guard from another player's uncertain gift. Any new pending client
+state needs both mirrored UI roots and four locales. Automated fault tests,
+native-cap/timing/GoldFilter/multiple-client owner evidence and full preservation
+are required. OPEN, no repair or runtime acceptance claimed by A096's green run.
