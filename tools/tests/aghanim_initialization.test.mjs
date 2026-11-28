@@ -165,3 +165,51 @@ hero.enfosBlessingTransaction=t;local pause=GameRules.IsGamePaused;GameRules.IsG
 assert(not A:RecoverBlessingTransaction(hero)and hero.enfosBlessingTransaction==t and settled==0 and not t.busy)
 GameRules.IsGamePaused=pause;assert(A:RecoverBlessingTransaction(hero)and settled==1 and not hero.enfosBlessingTransaction)
 `));
+
+test('failed optional acquisition logs cannot leave tracked Scepter or Shard without its modifier',()=>lua(`
+hero.scepter=true;hero.shard=true;infoThrows=true
+assert(pcall(productionUpdate,A,hero,'Tank'))
+assert(A.activeScepters[901]and A.activeShards[901]and hero.mods.modifier_enfos_scepter_upgrade and hero.mods.modifier_enfos_shard_upgrade and grants==2)
+infoThrows=false;productionUpdate(A,hero,'Tank');assert(grants==2 and removed==0)
+`));
+
+test('failed optional loss logs cannot strand modifiers after their tracked ownership is cleared',()=>lua(`
+hero.scepter=true;hero.shard=true;productionUpdate(A,hero,'Tank');assert(grants==2)
+hero.scepter=false;hero.shard=false;infoThrows=true;assert(pcall(productionUpdate,A,hero,'Tank'))
+assert(not A.activeScepters[901]and not A.activeShards[901]and not next(hero.mods)and removed==2)
+infoThrows=false;productionUpdate(A,hero,'Tank');assert(removed==2 and grants==2)
+`));
+
+test('actual periodic acquisition and loss survive logging failure without retiring context or repeating effects',()=>lua(`
+A.UpdateHeroAghanimState=productionUpdate;A:Init();infoThrows=true;hero.scepter=true;hero.shard=true
+assert(frames[1]()==1 and A.thinkerRunning and grants==2 and queries==24)
+assert(frames[1]()==1 and grants==2 and removed==0 and queries==48)
+hero.scepter=false;hero.shard=false
+assert(frames[1]()==1 and removed==2 and not next(hero.mods)and A.thinkerRunning)
+assert(frames[1]()==1 and grants==2 and removed==2 and sets==1)
+`));
+
+test('the actual structured logger cannot interrupt upgrades when its clock formatting fails',()=>lua(`
+dofile('game/scripts/vscripts/lib/log.lua')
+GameRules.GetGameTime=function()return 'unavailable' end
+hero.scepter=true;hero.shard=true;assert(pcall(productionUpdate,A,hero,'Support'))
+assert(hero.mods.modifier_enfos_scepter_upgrade and hero.mods.modifier_enfos_shard_upgrade and grants==2)
+hero.scepter=false;hero.shard=false;assert(pcall(productionUpdate,A,hero,'Support'))
+assert(not next(hero.mods)and removed==2 and not A.activeScepters[901]and not A.activeShards[901])
+`));
+
+test('unavailable optional logging does not prevent either upgrade transition',()=>lua(`
+Log.Info=nil;hero.scepter=true;hero.shard=true;assert(pcall(productionUpdate,A,hero,'Mage'))
+hero.scepter=false;hero.shard=false;assert(pcall(productionUpdate,A,hero,'Mage'))
+assert(grants==2 and removed==2 and not next(hero.mods))
+`));
+
+test('healthy generic transitions preserve one grant and removal per upgrade in all five roles',()=>lua(`
+for _,role in ipairs({'Tank','Fighter','Carry','Mage','Support'})do
+ hero.scepter=true;hero.shard=true;productionUpdate(A,hero,role);productionUpdate(A,hero,role)
+ assert(A.activeScepters[901]and A.activeShards[901]and hero.mods.modifier_enfos_scepter_upgrade and hero.mods.modifier_enfos_shard_upgrade)
+ hero.scepter=false;hero.shard=false;productionUpdate(A,hero,role);productionUpdate(A,hero,role)
+ assert(not A.activeScepters[901]and not A.activeShards[901]and not next(hero.mods))
+end
+assert(grants==10 and removed==10)
+`));

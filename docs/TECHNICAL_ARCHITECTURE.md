@@ -635,6 +635,16 @@ No new timer, manager, stat/native-ownership/hero-kit/modifier-body change.
 Entry fences do not prove native mid-call atomicity, transition acknowledgement,
 index reuse or actual runtime effects; those remain separate gates.
 
+Aghanim transition diagnostics (A090,2026-11-28): independently protect Info
+logging, including argument formatting, in Scepter/Shard acquisition and loss.
+An unavailable/throwing log sink or real logger clock-format error cannot skip
+the existing modifier/hero-hook work after tracking has changed or retire the
+periodic callback. Preserve effect identifiers, parameters, hook order and native
+error handling. This prevents new optional-log interruption; it does not repair
+old tracked-but-unapplied state or establish native modifier acknowledgement.
+Rejected native add/removal still leaves registry/effect disagreement (A091 OPEN);
+do not reset match tracking, replay upgrade grants or claim engine acceptance.
+
 Blessing consumption (2026-11-24): both Shop conversion and item use call
 `AghanimManager:ConsumeBlessing`. It reserves the hero, grants the existing
 permanent state, and observes native item removal before committing payment or

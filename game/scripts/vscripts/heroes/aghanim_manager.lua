@@ -482,7 +482,7 @@ function AghanimManager:EnsureLichShardAbility(hero)
 end
 
 function AghanimManager:OnScepterAcquired(hero, role)
-	Log:Info("aghanim_manager", "Aghanim's Scepter activated on hero (Role: %s)", tostring(role))
+	pcall(function() Log:Info("aghanim_manager", "Aghanim's Scepter activated on hero (Role: %s)", tostring(role)) end)
 
 	if hero.AddNewModifier then
 		pcall(function()
@@ -495,7 +495,7 @@ function AghanimManager:OnScepterAcquired(hero, role)
 end
 
 function AghanimManager:OnScepterLost(hero)
-	Log:Info("aghanim_manager", "Aghanim's Scepter removed from hero.")
+	pcall(function() Log:Info("aghanim_manager", "Aghanim's Scepter removed from hero.") end)
 	if hero.RemoveModifierByName then
 		hero:RemoveModifierByName("modifier_enfos_scepter_upgrade")
 	end
@@ -503,7 +503,7 @@ end
 
 function AghanimManager:OnShardAcquired(hero, role)
 	local roleData = self.SHARD_ROLE_BUFFS[role] or self.SHARD_ROLE_BUFFS.Tank
-	Log:Info("aghanim_manager", "Aghanim's Shard activated on hero (Role: %s - %s)", tostring(role), roleData.name)
+	pcall(function() Log:Info("aghanim_manager", "Aghanim's Shard activated on hero (Role: %s - %s)", tostring(role), roleData.name) end)
 
 	if hero.AddNewModifier then
 		pcall(function()
@@ -527,7 +527,7 @@ function AghanimManager:OnShardAcquired(hero, role)
 end
 
 function AghanimManager:OnShardLost(hero)
-	Log:Info("aghanim_manager", "Aghanim's Shard removed from hero.")
+	pcall(function() Log:Info("aghanim_manager", "Aghanim's Shard removed from hero.") end)
 	if hero.RemoveModifierByName then
 		hero:RemoveModifierByName("modifier_enfos_shard_upgrade")
 	end

@@ -130,6 +130,18 @@ native replay or synthetic compensation. Existing DK/Gyro/Lich integrations are
 regressions, not56-hero runtime acceptance. Owner6997 checks real callbacks,
 upgrade effects, receipts, pause/result/reconnect and VConsole/performance.
 
+Aghanim diagnostic regressions (A090) extend initialization/transition checks
+to27 cases. Exacted5e0c5 gives22 passes/five failures; six related final suites
+give145 passes. Use actual UpdateHeroAghanimState and actual modifier add/remove
+paths, direct calls and the real periodic wrapper. Test acquisition/loss against
+throwing/unavailable logs, actual lib/log.lua with bad clock formatting, no
+context retirement or duplicate grants/removals, and healthy transitions in all
+five roles. Positive probes verify the earlier log-failure case now completes.
+Separate positive probes still reproduce rejected native modifier add/removal
+with registry disagreement (A091); these are pending fixes, not passing acceptance
+tests. Owner6997 checks effects, callback timing, existing stale tracking,
+reconnect and VConsole; generic mocks do not certify56 hero kits or native APIs.
+
 Blessing rollback boundaries (A078) add13 cases to the existing12-case suite:
 pre/post-removal query errors, non-Boolean observations, independent peer cleanup,
 busy release, transaction/phase replacement during native callbacks, protected
