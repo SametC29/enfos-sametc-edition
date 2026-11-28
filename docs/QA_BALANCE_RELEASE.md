@@ -144,6 +144,15 @@ Owner must verify real6997 inventory timing, both native failure outcomes, exact
 dense-event/VConsole behavior after a full restart. No automatic native removal
 retry or full-code/native acceptance claim follows.
 
+Shared Aghanim pending-entry regressions (A080) add three cases using the actual
+production UpdateHeroAghanimState, rather than the periodic fixture's update stub.
+All four transaction phases defer acquisition; preexisting tracking survives
+without reading provisional ownership; an actual unknown-consuming Shop record
+cannot acquire an upgrade through a direct caller before settlement. After
+release, normal acquisition/loss occurs once. Exact7b35e13 gives40 passes/three
+new failures. Final related six suites give127 passes. Direct Tools readiness,
+native hook reentry, real upgrade effects and owner Dota acceptance remain open.
+
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/
 future profiles, talent removal and four wave content/curve/rework/audit suites.

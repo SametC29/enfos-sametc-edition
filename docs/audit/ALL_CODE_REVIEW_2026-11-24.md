@@ -42,7 +42,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
-| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed; A077 repairs shared Aghanim Init/context/parent-rebind lifetime without changing kits | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value, Aghanim transition/entity-index/transaction boundaries and owner engine acceptance remain open |
+| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed; A077 repairs shared Aghanim Init/context/parent-rebind lifetime; A078–A080 retain rollback/consumption/payment ownership and defer direct upgrade reconciliation while pending, without changing kits | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value, Aghanim transition/entity-index/reentrant-callback boundaries, Tools readiness and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | A067 shares bounded validated owner resolution between rewards/stats; other helpers have baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A068 adds bounded final wave/Life delivery recovery; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
@@ -6269,3 +6269,58 @@ contributor sentinels match with A019 normalization, five real release artifacts
 retain exact bytes, and owned diffs pass whitespace review. Source repair of the
 newly reproduced consuming/payment defect is validated; native/legacy/remaining
 all-code acceptance stays explicitly PENDING.
+
+## A080 — P2: direct Aghanim update bypasses pending Blessing ownership (2026-11-28)
+
+**Cause / scope.** A078 guards only the periodic dispatch. The shared
+UpdateHeroAghanimState at7b35e13 still reads provisional consumed flags and writes
+active tracking/invokes upgrade hooks when called directly. Room:Prepare is an
+actual nonperiodic caller; Shop/item completion also uses this shared entry.
+Thus a transaction whose ownership/payment is still unknown can be treated as
+committed through another path. Existing tracking can also be removed if a direct
+call observes temporary ownership loss. Trace all three direct callers plus the
+periodic path, Consume/recovery phases and native/role dispatch. No modifier body,
+hero skill/classification, KV, asset or balance behavior is redesigned.
+
+**Evidence / research.** MCP's current HasScepter Boolean and the
+[primary API](https://docs.moddota.com/lua_server/declaration) describe native
+ownership observation; neither certifies project payment completion. The local
+6997/11278692 baseline remains. Reference-only3591082091 books.lua, read fully
+for A079, applies its modifier before a deferred exact-item removal and has no
+payment reservation. Its timing illustrates why granted state is not a settlement
+receipt; no code/assets imported. Existing Enfos transaction ownership is the
+authority. Use the actual UpdateHeroAghanimState captured before the fixture's
+periodic-update stub. Exact git-show7b35e13 gives40 prior passes/three new failures:
+%TEMP%/enfos-aghanim-pending-before-2026-11-28.log.
+
+**Repair / validation.** Add the same pending-transaction guard at the shared
+entry, before ownership reads/integration hooks/tracking. Keep the periodic guard
+too, so its role lookup and dispatched overrides also respect pending state.
+No mutation/retry/timer/reset is added. Advance the existing data-only
+blessingRollbackVersion to revision2. Three source cases cover granting/consuming/
+settling/rollback, preservation of preexisting tracking without native queries,
+and actual unknown Shop consumption through a direct caller. Released state still
+acquires or loses tracking normally, once. All127 focused cases pass:
+%TEMP%/enfos-aghanim-pending-focused-2026-11-28.log. Existing43 Blessing, Aghanim
+initialization, Tools/init/switch and restricted-Lumber contracts are retained.
+Read-only models/resources exit0,303 icons/318 literal paths, rendering pending:
+%TEMP%/enfos-model-check-2026-11-28-aghanim-pending.log. Full checks running.
+
+**Acceptance / limits.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. The fixture proves
+shared entry behavior, not all56 native kits or an actual Tools session. Tools
+Prepare readiness may still rely on provisional HasScepter/HasShard reads even
+though upgrade reconciliation is now deferred. Reentry starting a transaction
+inside an already-running reconciliation, tracking acknowledgement/lifetime and
+native ownership timing remain separate work. Owner full restart6997 must verify
+direct Tools/pending conversion, release, final modifiers/skills/FX/audio, pause/
+reconnect, VConsole and event cost. No skill/KV/value/asset/UI/map change, compile,
+engine control, remote push or Workshop/live publication; overall goal stays open.
+
+**Final evidence.** npm run check exits0, zero failures/173 invoked Node files:
+%TEMP%/enfos-all-code-audit-2026-11-28-aghanim-pending.log. Existing source/native-
+data/KV/localization/map/hero/economy/lifetime checks, wave pressure and12 native
+Boss kit/toggle mocks pass. All127 focused cases pass; the read-only model check
+exits0 as recorded above. Seven contributor sentinels match with A019 normalization,
+five real release artifacts retain their bytes, and owned diffs pass whitespace
+review. No resource paths changed. This validates the shared entry repair only;
+native ownership/hooks/Tools readiness and full-code acceptance remain PENDING.

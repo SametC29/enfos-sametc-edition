@@ -516,6 +516,17 @@ for such old state. Lost/replaced transaction owners or selected heroes, native
 late acceptance after a retained-item observation, physical atomicity, other
 Ascended transaction/feedback boundaries and actual gameplay remain open gates.
 
+Shared upgrade entry boundary (A080): UpdateHeroAghanimState itself defers while
+the hero retains any Blessing transaction. This extends the periodic-loop guard
+to direct Tools/item callers, before ownership queries, hero integration hooks
+or tracking-map writes. Provisional grant/rollback state cannot trigger acquisition
+or erase existing tracking through those direct calls. Once the reservation is
+released, existing native ownership/role dispatch and transitions resume unchanged.
+Snapshot blessingRollbackVersion revision2. No native HasScepter rule, modifier
+content, kit, value, resource or timer changes. Tools preparation readiness and
+transactions beginning inside an already-running reconciliation remain separate
+review/engine gates; this is an entry guard, not full callback atomicity.
+
 `DotaCompatibilityAudit`
 - base item IDs,
 - relevant APIs,

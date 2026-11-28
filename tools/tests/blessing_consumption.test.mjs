@@ -61,6 +61,7 @@ function hero:EmitSound() feedback=feedback+1 end
 PlayerResource={IsValidPlayerID=function(_,id) return id==0 end,GetTeam=function() return 2 end,
  GetSelectedHeroEntity=function(_,id) if id==0 then return hero end end}
 local A=require('heroes/aghanim_manager')
+local productionUpdate=A.UpdateHeroAghanimState
 local lastRole
 A.UpdateHeroAghanimState=function(_,_,role) updates=updates+1;lastRole=role end
 A:Init()
@@ -455,4 +456,38 @@ local legacy={phase='consuming',modifiers={custom,native}};hero.enfosBlessingTra
 local count=0;Log.Error=function()count=count+1;error('diagnostic failed')end
 assert(thinker()==1 and thinker()==1 and hero.enfosBlessingTransaction==legacy and not legacy.busy and count==1)
 assert(E:GetLumber(0)==40 and E:GetBonusLumber(0)==20 and grants==0 and removals==0 and feedback==0 and updates==0)
+`));
+
+test('direct upgrade reconciliation defers provisional ownership in every active Blessing phase and resumes after release',()=>lua(`
+hero.GetEntityIndex=function()return 901 end;hero.modifiers[native]=true
+A.HasShard=function()return false end
+local acquired=0;A.OnScepterAcquired=function(_,h,role)assert(h==hero and role=='Tank');acquired=acquired+1 end
+for _,phase in ipairs({'granting','consuming','settling','rollback'})do
+ local transaction={phase=phase};hero.enfosBlessingTransaction=transaction
+ productionUpdate(A,hero,'Tank')
+ assert(hero.enfosBlessingTransaction==transaction and not A.activeScepters[901]and not A.activeShards[901]and acquired==0)
+end
+hero.enfosBlessingTransaction=nil;productionUpdate(A,hero,'Tank');productionUpdate(A,hero,'Tank')
+assert(A.activeScepters[901]and acquired==1)
+`));
+
+test('direct pending reconciliation preserves preexisting upgrade tracking without reading provisional native state',()=>lua(`
+hero.GetEntityIndex=function()return 901 end;A.activeScepters[901]=true;A.activeShards[901]=true
+A.HasScepter=function()error('pending ownership must not be read')end
+hero.enfosBlessingTransaction={phase='settling'}
+assert(pcall(productionUpdate,A,hero,'Tank')and A.activeScepters[901]and A.activeShards[901])
+hero.enfosBlessingTransaction=nil;A.HasScepter=function()return false end;A.HasShard=function()return false end
+local lost=0;A.OnScepterLost=function()lost=lost+1 end;A.OnShardLost=function()lost=lost+1 end
+productionUpdate(A,hero,'Tank');assert(not A.activeScepters[901]and not A.activeShards[901]and lost==2)
+`));
+
+test('actual unknown consumption cannot acquire an upgrade through a nonperiodic caller before payment settlement',()=>lua(`
+hero.GetEntityIndex=function()return 901 end;item('item_ultimate_scepter');hero.rejectRemove=false
+local read,remove=hero.GetItemInSlot,hero.RemoveItem
+hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('query unavailable')end end
+assert(pcall(purchase)and hero.enfosBlessingTransaction.phase=='consuming')
+A.HasShard=function()return false end;local acquired=0;A.OnScepterAcquired=function()acquired=acquired+1 end
+productionUpdate(A,hero,'Tank');assert(not A.activeScepters[901]and acquired==0 and E:GetLumber(0)==0)
+hero.GetItemInSlot=read;thinker();productionUpdate(A,hero,'Tank')
+assert(not hero.enfosBlessingTransaction and A.activeScepters[901]and acquired==1 and E:GetLumber(0)==0)
 `));

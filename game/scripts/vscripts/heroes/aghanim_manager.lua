@@ -393,6 +393,8 @@ end
 
 function AghanimManager:UpdateHeroAghanimState(hero, role)
 	if not hero or (hero.IsNull and hero:IsNull()) then return end
+	-- Tools/item callers share the periodic loop's pending-ownership boundary.
+	if hero.enfosBlessingTransaction then return end
 
 	local entIndex = hero.GetEntityIndex and hero:GetEntityIndex() or tostring(hero)
 	local hasScepter = self:HasScepter(hero)
