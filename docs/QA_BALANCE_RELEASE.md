@@ -113,6 +113,20 @@ generic/hero upgrade value, native ownership rule, transition or modifier body
 changes. Verify real6997 startup, callbacks/void acceptance, native hero/upgrade/
 rollback state, reconnect, VM/context loss and dense-event cost in owner Dota.
 
+Blessing rollback boundaries (A078) add13 cases to the existing12-case suite:
+pre/post-removal query errors, non-Boolean observations, independent peer cleanup,
+busy release, transaction/phase replacement during native callbacks, protected
+warning/error logs and unprintable grant/removal errors. Pending ownership defers
+only that hero's upgrade update; a healthy peer still updates. Exact d851f5b
+manager source gives12 passes/13 failures; the final related six suites give95
+passes. Full checks report zero failures and173 invoked Node files. Read-only
+resource validation resolves303 icons/318 literal paths. Actual modifier/item
+deletion, payment, pause/death/reconnect, VFX/SFX and native upgrade acceptance
+remain owner Dota tests. A separate positive diagnostic reproduces a still-open
+post-consumption ownership-query exception: the item disappears but the consuming
+reservation and unpaid Shop conversion remain. Green rollback tests do not close
+that consumption/settlement defect or broader transaction boundaries.
+
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/
 future profiles, talent removal and four wave content/curve/rework/audit suites.

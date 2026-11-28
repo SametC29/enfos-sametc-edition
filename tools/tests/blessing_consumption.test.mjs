@@ -2,6 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 
+let override='';
+if(process.env.ENFOS_BLESSING_TEST_REVISION){
+  const r=spawnSync('git',['show',process.env.ENFOS_BLESSING_TEST_REVISION+':game/scripts/vscripts/heroes/aghanim_manager.lua'],{encoding:'utf8'});
+  assert.equal(r.status,0,r.stderr);override="package.preload['heroes/aghanim_manager']=function(...)\n"+r.stdout+'\nend\n';
+}
+
 function lua(body) {
   const setup = `
 package.path='game/scripts/vscripts/?.lua;'..package.path
@@ -69,7 +75,7 @@ local native='modifier_item_ultimate_scepter_consumed'
 local function purchase() return S:PurchaseUpgrade(0,'item_ascended_aghanims_blessing') end
 `;
   const r = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', '-'], {
-    input: setup + body + "\nprint('PASS shared Blessing consumption')\n", encoding: 'utf8',
+    input: override + setup + body + "\nprint('PASS shared Blessing consumption')\n", encoding: 'utf8',
   });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.equal(r.stderr, '', r.stdout + r.stderr);
@@ -210,4 +216,96 @@ for _,route in ipairs({'shop','cast'}) do
  end
 end
 assert(cases==30)
+`));
+
+test('failed rollback presence inspection releases its busy guard and lets an independently confirmed peer modifier clean up',()=>lua(`
+local base=item('item_ultimate_scepter');hero.rejectCleanup=true;assert(not purchase())
+local transaction=hero.enfosBlessingTransaction;local has=hero.HasModifier;hero.rejectCleanup=false
+hero.HasModifier=function(self,name)if name==custom then error('presence query failed')end;return has(self,name)end
+local ok,result=pcall(A.RecoverBlessingTransaction,A,hero)
+assert(ok and not result and hero.enfosBlessingTransaction==transaction and not transaction.busy)
+assert(hero.modifiers[custom]and not hero.modifiers[native]and hero.items[0]==base and E:GetLumber(0)==40)
+hero.HasModifier=has;thinker();assert(not hero.enfosBlessingTransaction and not hero:HasModifier(custom)and E:GetLumber(0)==40)
+`));
+test('failed inspection after native removal retains uncertainty without pinning busy or replaying observed absent modifiers',()=>lua(`
+item('item_ultimate_scepter');hero.rejectCleanup=true;assert(not purchase());local transaction=hero.enfosBlessingTransaction
+hero.rejectCleanup=false;local has,remove=hero.HasModifier,hero.RemoveModifierByName;local after=false
+hero.HasModifier=function(self,name)if after and name==custom then error('post-remove query failed')end;return has(self,name)end
+hero.RemoveModifierByName=function(self,name)remove(self,name);if name==custom then after=true end end
+assert(pcall(A.RecoverBlessingTransaction,A,hero));assert(hero.enfosBlessingTransaction==transaction and not transaction.busy)
+assert(not hero.modifiers[custom]and not hero.modifiers[native]);local count=cleanup
+hero.HasModifier=has;assert(A:RecoverBlessingTransaction(hero)and cleanup==count and not hero.enfosBlessingTransaction)
+`));
+test('an unknown rollback does not reconcile provisional upgrade state or stop healthy peers in the existing periodic update',()=>lua(`
+item('item_ultimate_scepter');hero.rejectCleanup=true;assert(not purchase());local has=hero.HasModifier
+hero.HasModifier=function(self,name)if name==custom then error('presence unavailable')end;return has(self,name)end
+local peer={IsNull=function()return false end,IsAlive=function()return true end,GetUnitName=function()return 'npc_dota_hero_lina'end}
+PlayerResource.GetSelectedHeroEntity=function(_,id)if id==0 then return hero elseif id==1 then return peer end end
+local seen={};A.UpdateHeroAghanimState=function(_,h)seen[h]=true end
+assert(thinker()==1 and not seen[hero]and seen[peer]and hero.enfosBlessingTransaction and not hero.enfosBlessingTransaction.busy)
+hero.HasModifier=has;hero.rejectCleanup=false;assert(thinker()==1 and seen[hero]and not hero.enfosBlessingTransaction)
+`));
+test('pending rollback postpones upgrade reconciliation until the existing reservation has been resolved',()=>lua(`
+item('item_ultimate_scepter');hero.rejectCleanup=true;assert(not purchase());thinker()
+assert(updates==0 and hero.enfosBlessingTransaction and E:GetLumber(0)==40)
+hero.rejectCleanup=false;thinker();assert(updates==1 and not hero.enfosBlessingTransaction)
+`));
+test('rollback cannot erase a newer transaction or remove its remaining modifiers during native removal reentry',()=>lua(`
+item('item_ultimate_scepter');hero.rejectCleanup=true;assert(not purchase());local old=hero.enfosBlessingTransaction
+hero.rejectCleanup=false;local remove=hero.RemoveModifierByName;local newer={phase='granting',modifiers={native}}
+hero.RemoveModifierByName=function(self,name)remove(self,name);self.enfosBlessingTransaction=newer end
+assert(not A:RecoverBlessingTransaction(hero)and hero.enfosBlessingTransaction==newer and not old.busy and hero.modifiers[native])
+assert(E:GetLumber(0)==40)
+`));
+test('a changed rollback phase loses cleanup authorization while its old busy guard is released',()=>lua(`
+item('item_ultimate_scepter');hero.rejectCleanup=true;assert(not purchase());local transaction=hero.enfosBlessingTransaction
+hero.rejectCleanup=false;local remove=hero.RemoveModifierByName
+hero.RemoveModifierByName=function(self,name)remove(self,name);transaction.phase='granting'end
+assert(not A:RecoverBlessingTransaction(hero)and hero.enfosBlessingTransaction==transaction and not transaction.busy and hero.modifiers[native])
+`));
+test('rollback diagnostics cannot escape the purchase path or stop the existing callback',()=>lua(`
+Log.Error=function()error('diagnostic failed')end
+item('item_ultimate_scepter');hero.rejectCleanup=true;local ok,result=pcall(purchase)
+assert(ok and not result and hero.enfosBlessingTransaction and not hero.enfosBlessingTransaction.busy and E:GetLumber(0)==40)
+assert(thinker()==1);hero.rejectCleanup=false;assert(thinker()==1 and not hero.enfosBlessingTransaction)
+`));
+test('rejection diagnostics cannot prevent immediate rollback of a retained item',()=>lua(`
+Log.Warn=function()error('warning failed')end
+local base=item('item_ultimate_scepter');local ok,result=pcall(purchase)
+assert(ok and not result and hero.items[0]==base and E:GetLumber(0)==40 and not hero.enfosBlessingTransaction)
+assert(not hero:HasModifier(custom)and not hero:HasModifier(native))
+`));
+test('unprintable native removal failure cannot strand granting or rollback state',()=>lua(`
+hero.RemoveItem=function()error(setmetatable({},{__tostring=function()error('conversion failed')end}))end
+local base=item('item_ultimate_scepter');local ok,result=pcall(purchase)
+assert(ok and not result and hero.items[0]==base and E:GetLumber(0)==40 and not hero.enfosBlessingTransaction)
+assert(not hero:HasModifier(custom)and not hero:HasModifier(native))
+`));
+test('unprintable grant error still reaches owned rollback without losing funding',()=>lua(`
+A.ApplyBlessing=function(_,h)h.modifiers[custom]=true;error(setmetatable({},{__tostring=function()error('conversion failed')end}))end
+local base=item('item_ultimate_scepter');local ok,result=pcall(purchase)
+assert(ok and not result and hero.items[0]==base and E:GetLumber(0)==40 and not hero.enfosBlessingTransaction and not hero.modifiers[custom])
+`));
+test('observed absence wins over removal errors even when their error objects cannot be formatted',()=>lua(`
+item('item_ultimate_scepter');hero.rejectCleanup=true;assert(not purchase());hero.rejectCleanup=false
+hero.RemoveModifierByName=function(self,name)self.modifiers[name]=nil;error(setmetatable({},{__tostring=function()error('conversion failed')end}))end
+assert(A:RecoverBlessingTransaction(hero)and not hero.enfosBlessingTransaction and E:GetLumber(0)==40)
+assert(not hero.modifiers[custom]and not hero.modifiers[native])
+`));
+test('nonboolean presence results cannot authorize native cleanup or release an unverified reservation',()=>lua(`
+item('item_ultimate_scepter');hero.rejectCleanup=true;assert(not purchase());local transaction=hero.enfosBlessingTransaction
+local has=hero.HasModifier;local count=cleanup
+for _,entry in ipairs({{}, {value=1},{value='false'},{value={}}})do
+ hero.HasModifier=function()return entry.value end
+ assert(not A:RecoverBlessingTransaction(hero)and hero.enfosBlessingTransaction==transaction and not transaction.busy and cleanup==count)
+end
+hero.HasModifier=has;hero.rejectCleanup=false;assert(A:RecoverBlessingTransaction(hero)and not hero.enfosBlessingTransaction)
+`));
+test('a nil post-removal query retains uncertainty until explicit absence can be observed',()=>lua(`
+item('item_ultimate_scepter');hero.rejectCleanup=true;assert(not purchase());local transaction=hero.enfosBlessingTransaction
+hero.rejectCleanup=false;local has,remove=hero.HasModifier,hero.RemoveModifierByName;local after=false
+hero.HasModifier=function(self,name)if after and name==custom then return nil end;return has(self,name)end
+hero.RemoveModifierByName=function(self,name)remove(self,name);if name==custom then after=true end end
+assert(not A:RecoverBlessingTransaction(hero)and hero.enfosBlessingTransaction==transaction and not transaction.busy)
+hero.HasModifier=has;assert(A:RecoverBlessingTransaction(hero)and not hero.enfosBlessingTransaction)
 `));

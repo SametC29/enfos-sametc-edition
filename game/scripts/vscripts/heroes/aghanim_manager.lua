@@ -167,9 +167,12 @@ function AghanimManager:OnThink()
 			local hero = PlayerResource:GetSelectedHeroEntity(playerId)
 			if hero and not hero:IsNull() and hero:IsAlive() then
 				self:RecoverBlessingTransaction(hero)
-				local heroName = hero.GetUnitName and hero:GetUnitName() or ""
-				local role = hero.heroRole or self:DetectHeroRole(heroName)
-				self:UpdateHeroAghanimState(hero, role)
+				-- A pending grant/rollback is not committed upgrade ownership yet.
+				if not hero.enfosBlessingTransaction then
+					local heroName = hero.GetUnitName and hero:GetUnitName() or ""
+					local role = hero.heroRole or self:DetectHeroRole(heroName)
+					self:UpdateHeroAghanimState(hero, role)
+				end
 			end
 		end
 	end
@@ -199,27 +202,47 @@ end
 
 -- Roll back only this attempted grant. If native modifier removal is refused,
 -- retain the per-hero reservation and retry in the existing one-second thinker.
+local function blessingReason(value)
+	local ok,text=pcall(tostring,value)
+	return ok and text:sub(1,512) or "unprintable_error"
+end
 function AghanimManager:RecoverBlessingTransaction(hero)
 	if not hero or hero:IsNull() then return false end
 	local transaction=hero.enfosBlessingTransaction
 	if not transaction or transaction.phase~="rollback" or transaction.busy then return false end
 	transaction.busy=true
 	local complete=true
-	for _, name in ipairs(transaction.modifiers) do
-		if hero:HasModifier(name) then
-			local ok,err=pcall(hero.RemoveModifierByName,hero,name)
-			if not ok then transaction.reason=tostring(err) end
-			if hero:HasModifier(name) then complete=false end
+	local function owns()return hero.enfosBlessingTransaction==transaction and transaction.phase=="rollback"end
+	local function uncertain(reason)complete=false;transaction.reason=blessingReason(reason)end
+	local ran,err=pcall(function()
+		for _, name in ipairs(transaction.modifiers) do
+			if not owns() then complete=false;return end
+			local inspected,present=pcall(hero.HasModifier,hero,name)
+			if not owns() then complete=false;return end
+			if not inspected then uncertain(present)
+			elseif type(present)~="boolean" then uncertain("modifier presence unavailable")
+			elseif present then
+				local removed,reason=pcall(hero.RemoveModifierByName,hero,name)
+				if not owns() then complete=false;return end
+				if not removed then transaction.reason=blessingReason(reason) end
+				local checked,remaining=pcall(hero.HasModifier,hero,name)
+				if not owns() then complete=false;return end
+				if not checked then uncertain(remaining)
+				elseif type(remaining)~="boolean" then uncertain("modifier removal observation unavailable")
+				elseif remaining then complete=false end
+			end
 		end
-	end
+	end)
 	transaction.busy=false
+	if not ran then uncertain(err) end
+	if not owns() then return false end
 	if complete then
 		hero.enfosBlessingTransaction=nil
 		return true
 	end
 	if not transaction.logged then
 		transaction.logged=true
-		Log:Error("aghanim_manager","Blessing rollback pending: reason=%s",tostring(transaction.reason or "modifier_retained"))
+		pcall(function()Log:Error("aghanim_manager","Blessing rollback pending: reason=%s",blessingReason(transaction.reason or "modifier_retained"))end)
 	end
 	return false
 end
@@ -249,12 +272,12 @@ function AghanimManager:ConsumeBlessing(hero,item)
 			hero.enfosBlessingTransaction=nil
 			return true
 		end
-		transaction.reason=removed and "item_retained" or tostring(err)
+		transaction.reason=removed and "item_retained" or blessingReason(err)
 	else
-		transaction.reason=ok and "grant_rejected" or tostring(granted)
+		transaction.reason=ok and "grant_rejected" or blessingReason(granted)
 	end
 	transaction.phase="rollback"
-	Log:Warn("aghanim_manager","Blessing transaction rejected: item=%s reason=%s",name,transaction.reason)
+	pcall(Log.Warn,Log,"aghanim_manager","Blessing transaction rejected: item=%s reason=%s",name,transaction.reason)
 	self:RecoverBlessingTransaction(hero)
 	return false
 end

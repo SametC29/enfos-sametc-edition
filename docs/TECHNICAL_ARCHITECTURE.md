@@ -461,6 +461,25 @@ item recreation is used. Native deletion/rollback and hero upgrade acceptance
 remain owner Dota gates; the retained-stat values and native item classes are
 unchanged. See A010 in the whole-code audit.
 
+Blessing rollback failure boundaries (A078,2026-11-28): protect each of the two
+modifier observations and removals, require Boolean observations, and always
+release the rollback busy latch. Unknown presence never authorizes removal;
+independently confirmed peer modifiers can still be cleaned. Unknown absence
+retains the transaction for the existing1s recovery loop. Check transaction
+identity and rollback phase after native callbacks before any further mutation
+or clearing; an older cleanup cannot erase a newer reservation. Protect optional
+diagnostics and error-string conversion, including grant/consumption rejection.
+Defer this hero's upgrade reconciliation while its transaction remains pending;
+healthy peers still update. Snapshot blessingRollbackVersion from data-only
+balance config. No additional timer, item recreation, debit or balance change.
+
+This does not settle unknown item-consumption outcomes. A reproduced ownership
+query exception after actual RemoveItem consumption leaves the earlier consuming
+phase pending with no Shop debit. The item's absence, payment and final upgrade
+must be reconciled together; blindly rolling back or replaying removal would be
+unsafe. This distinct source defect remains open after A078. Native modifier/
+inventory acknowledgement, reconnect and hero effects remain owner engine gates.
+
 `DotaCompatibilityAudit`
 - base item IDs,
 - relevant APIs,
