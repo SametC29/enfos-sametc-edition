@@ -305,6 +305,49 @@ original-validity read. Require live original acknowledgement as well as exact
 slot; failed/deferred observations retain the deadline. Full checks are rerun
 after this correction; the earlier green run does not validate the final source.
 
+Ascended recovery lifecycle (A103,tools/tests/ascended_recovery_lifecycle.test.mjs)
+adds68 cases. Exact5976808 Shop gives24 controls/43 failures/one new-version skip.
+Cover authoritative/native end, pause, death, actor/service/record-map loss during
+eligibility/clock/liveness/inventory/cleanup/insertion/positioning; admitted-read
+reentry and Init; preserved immediate rollback allowances; accepted-then-thrown
+insertion and later positioning without re-adding; known consumption receipt-only
+completion; separate sound/particle/result boundaries; and actual root dispatch.
+Required clock failure propagates only after releasing the matching latch; test
+both before native work and after accepted insertion. Final five initial item
+suites pass195 cases; broader fixture corrections and full-run outcomes are in A103.
+
+Fix missing whitespace before end in generated test callbacks, then rerun against
+the old source: those initial Lua parse failures are not production evidence.
+Three initial cleanup-slot cases incorrectly required a later inventory query to
+prevent an earlier deletion. Move those assertions to the next unsubmitted
+insertion, retaining the already submitted deletion/handle evidence. The first
+related run gives185/189; its fourth failure attempted POST_GAME then resumed the
+same match. Keep live rebind/pause/death/pacing/commit assertions before terminal
+state; a separate fresh pending-commit case preserves the receipt and proves a
+regressed native phase cannot resume the ended match. Never clear the end flag.
+
+First full run invokes190 Node files and fails four groups/eleven cases. Two Lua
+fixtures and four Node fixtures supplied thin inventory actors without primary
+class/player/team methods. Complete those intended real heroes, preserving every
+55-Lumber, charged-handle/slot, bonus split,90/95% refund, listener and once-only
+assertion. The publication fixture's now-primary actors reach the existing health
+hook; isolate that unrelated diagnostic with a no-op spy while retaining actual
+root, economy, shop/receipt and inventory paths. Actual Health integration is
+covered in A102. No hero-kit/contributor assertions are changed.
+
+Final nine related suites pass232 cases; shared46 Lua/23 audit cases pass too.
+Final full check exits0, zero failed checks, all190 Node files invoked, plus
+existing wave-pressure/native-Boss source/mock gates. Read-only resources pass303
+icons/318 paths; all17 map records and7 contributor/5 release sentinels match after
+the final run. Source remains unchanged after the first full run; only the
+documented fixture corrections follow it. Logs and exact scope are in A103.
+
+Immediate compensation and completion of already submitted consumption remain
+distinct from a new parent upgrade, whose stale post-allocation admission is
+OPEN A104. Native exact-slot/deletion/combination timing, cleanup exceptions,
+multiplayer/reconnect/VConsole/VFX/audio and performance remain owner PENDING.
+No source/mock test establishes native atomicity or whole-code acceptance.
+
 Ascended sale credit regressions (A084) add18 cases using actual Shop/economy
 receipts and real ledgers. Exact55e67b5 modules give five controls/13 failures;
 the data-only metadata control uses current config. Related eight suites give141

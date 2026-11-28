@@ -40,6 +40,13 @@ for id=0,1 do
  function h:GetBaseStrength()return self.strength end
  heroes[id]=h
 end
+for actorId,actor in pairs(heroes) do
+ actor.playerId=actorId;actor.team=actorId==2 and 3 or 2
+ actor.IsRealHero=function()return true end;actor.IsIllusion=function()return false end
+ actor.IsClone=function()return false end;actor.IsTempestDouble=function()return false end
+ actor.GetPlayerID=function(self)return self.playerId end
+ actor.GetTeamNumber=function(self)return self.team end
+end
 PlayerResource={IsValidPlayerID=function(_,id) return heroes[id]~=nil end,GetTeam=function() return 2 end,
  GetConnectionState=function() return 2 end,GetSelectedHeroEntity=function(_,id) return heroes[id] end,
  GetGold=function(_,id) return gold[id] end,

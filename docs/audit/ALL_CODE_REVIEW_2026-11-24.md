@@ -33,8 +33,8 @@ baseline, not proof that integration, engine behavior or all code paths work.
 
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
-| Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime; A071 retains same-object Wave/Life/Boss state and fences registration/context retry; A072 retains the root object/ledgers, checkpoints completed startup and fences root handlers/update; A101 fences root/shop/stash/spawn terminal dispatch and final data retirement | A102 adds shared current-actor authority to root/shop/stash delivery; A103 inner Ascended recovery end boundary, child-internal terminal checks, failed child Init internals, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority, context/handler acceptance and module/map VM lifetime |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, A099 adds native reward Gold attempt observations and shared fencing; A100 fences XP lookup/dispatch end and actor/map context; A101 root/shop/stash terminal dispatch repaired in source; A102 selected-actor dispatch repaired in source; A103 inner recovery terminal boundary OPEN, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
+| Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime; A071 retains same-object Wave/Life/Boss state and fences registration/context retry; A072 retains the root object/ledgers, checkpoints completed startup and fences root handlers/update; A101 fences root/shop/stash/spawn terminal dispatch and final data retirement | A102 adds shared current-actor authority to root/shop/stash delivery; A103 fences deferred Ascended recovery; A104 parent upgrade admission OPEN, child-internal terminal checks, failed child Init internals, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority, context/handler acceptance and module/map VM lifetime |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, A099 adds native reward Gold attempt observations and shared fencing; A100 fences XP lookup/dispatch end and actor/map context; A101 root/shop/stash terminal dispatch repaired in source; A102 selected-actor dispatch repaired in source; A103 deferred recovery repaired in source; A104 parent upgrade admission OPEN, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired; A087 isolates Tome feedback; A088 gates consumable entry; A094 closes fixed-price native Tome purchases; A095 shares UI debit/item-charge/stat observations, exact item/actor eligibility and phase-specific recovery; A096 commits pure Lumber transfers before optional observers and isolates whole snapshot-builder recovery | A097 adds native conversion/Gold-transfer attempt observations, retained ownership and safe unsubmitted recovery; actual native causal attribution, charge/deletion/stack/ownership timing, gate/visibility/filter delivery, other currency settlement/reentrancy, payload/rate-limit boundaries and native/reconnect behavior remain PENDING |
@@ -8708,7 +8708,7 @@ dense-wave repeated-check cost remain PENDING. No engine acceptance, all-code
 completion, Dota control, map/release rebuild, remote Git push or Workshop upload.
 A103 and other required semantic/runtime gates remain open; goal stays active.
 
-## A103 — P2 OPEN: deferred Ascended recovery can restore an item after an inner authoritative result
+## A103 — P2: deferred Ascended recovery can restore an item after an inner authoritative result (source repaired; owner runtime pending)
 
 **Source-positive evidence.** Actual root + shared current-actor helper + real
 AscendedShop/Economy/Boons, with only unrelated reward/health/native-engine calls
@@ -8724,7 +8724,7 @@ SOURCE_PROBE_ROOT_ASCENDED_RECOVERY_WRITES_AFTER_AUTHORITATIVE_END in
 and original-item recovery code are real; the query-triggered result and native
 AddItem effects are explicit adapters, not owner engine occurrence evidence.
 
-**Required continuation.** Trace all RecoverPendingItem callers (root, upgrade
+**Original repair scope (addressed below).** Trace all RecoverPendingItem callers (root, upgrade
 preflight and immediate rollback), FinishPendingUpgrade and receipt ownership.
 Separate later deferred item work from already submitted transaction observation/
 settlement and immediate compensating rollback under existing project policy.
@@ -8732,5 +8732,127 @@ Reproduce authoritative/native end, pause, selection/deletion, slots and native
 exceptions at child boundaries. Preserve exact handles/protected Lumber/financial
 receipts, avoid replay/speculative refunds/recreation, and repair the shared
 child guard without silently changing immediate rollback intent. Confirm current
-native API semantics and keep owner-runtime acceptance separate. OPEN; root
+native API semantics and keep owner-runtime acceptance separate. Root
 wrappers do not establish child-internal completion or atomicity.
+
+**Research/root cause.** Installed6997/SourceRevision11278692 rechecked on Nov29.
+Current MCP documents AddItem(CDOTA_Item):CDOTA_Item, GetItemInSlot(int):item|nil,
+SwapItems(int,int):nil and UTIL_Remove(entity):nil. Primary ModDota
+https://docs.moddota.com/lua_server/ agrees on inventory read/mutation APIs; a
+normal/void return is not exact-handle/slot or deletion acknowledgement. Reference-
+only Roshan Defense Reborn2468947502 override/cdota_basenpc.lua around1938 scans
+special slots17..23, creates a new enhancement and repositions it. REJECT that
+creation/slot convention for Enfos restoration, which requires the same captured
+original in normal slots0..14. No imported code/assets; license/asset rights are
+not inferred from Workshop visibility. Existing Enfos A082/A083 supply the
+transaction/observation policy. Native-write ordering lacked repeated lifecycle/
+current-actor admission; busy began after native eligibility/retry queries.
+
+**Repair.** RecoverPendingItem acquires the retained record's busy/token before
+native permission/selection/clock queries. Capture record map, hero, original/
+replacement, slot, native player service, economy and payment identities. Reuse
+A102 current-primary checks, then live/unpaused/alive authoritative/native
+admission before every later deferred cleanup/AddItem/SwapItems. Record/map/phase/
+actor changes retire stale work. Validate native match-slot and captured inventory
+slot shapes before integer calls. Unknown/throwing selection defers without losing
+the deadline. Observe inventory with bounded0..14 reads/live-handle checks; do not
+redirect to another hero or let diagnostic errors escape.
+
+Preserve explicit immediate=true compensating rollback's pause/death/end allowance
+and A083 cleanup policy; it is not new parent-upgrade authorization. Accepted
+AddItem interrupted before positioning retains the same owned original for later
+slot-only recovery; do not re-add it. An already submitted final SwapItems can be
+acknowledged from exact live handle/slot after result without another native
+step. Replacement cleanup keeps Boolean deletion plus absence observations,
+known-live retry pacing and both identities for unknown outcomes. No fabricated
+item/refund or native exactly-once claim. Unsubmitted blocked/deferred work keeps
+its deadline; attempted failed work keeps the existing1s pacing.
+
+The existing commit body is private behind common admission (the old public
+FinishPendingUpgrade had one internal caller). Observation of already submitted
+original deletion may complete captured provenance/payment data even if its
+observation raises the result. Never delete/pay again. Gate native sound and
+particle independently on current actor/end state; settled balance publication,
+logs and purchase reporting remain optional data observers. Keep busy ownership
+through observation/settlement/finalization and release only the matching token.
+Required missing/non-finite/throwing clock errors propagate after release,
+including failure after accepted insertion. Native read/diagnostic failures retain
+recoverable state. No new timer/service, catalog/price/resource/locale/hero/ability/
+progression change. Snapshot ascendedRecoveryLifecycleVersion independently as
+ascended-recovery-lifecycle-2026-11-29-1; retain prior commit/restoration versions.
+
+**Reproduction/regression.** New68 cases use real Shop/Economy/Boons and explicit
+native item/selection adapters; actual root integration stubs only unrelated
+reward/health/vision. Require empty stderr and RECOVERY_LIFECYCLE_PASS. Exact
+5976808 Shop gives24 controls/43 failures/one skipped new-version metadata case:
+%TEMP%/enfos-recovery-lifecycle-historical-final-2026-11-29.log. Initial generated
+callbacks lacked whitespace before end; discard parse failures as production
+evidence and rerun corrected tests against the old source. First corrected five
+item suites give185/189: three cleanup-slot assertions required a later inventory
+read to prevent an earlier deletion. Assert instead that this later read/result
+stops the next unsubmitted insertion, retaining prior deletion/handle evidence.
+The fourth case attempted POST_GAME then resumed the same match; keep live
+rebind/death/pause/pacing/commit assertions before terminal, and add a fresh
+pending-terminal receipt case proving no resumption from a regressed phase.
+Add clock and post-commit publication/sound/result/selection-reentry reviews.
+Final five item suites pass195 cases:
+%TEMP%/enfos-recovery-lifecycle-reviewed-final-2026-11-29.log.
+
+**Broader fixture review.** First full check invokes190 Node files, fails four
+groups/eleven cases:
+%TEMP%/enfos-all-code-audit-2026-11-29-recovery-lifecycle-final.log. Shared Lua
+purchase/audit actors and four Node fixtures (bonus_lumber, economy_initialization,
+economy_lifecycle, economy_publication) omit primary class/player/team methods.
+Complete their intended real actors instead of weakening admission or financial/
+identity assertions. All46 shared Lua and23 audit cases then pass with original
+55-Lumber, charged-handle, slot, listener/refund/bonus/once-only assertions:
+%TEMP%/enfos-recovery-lifecycle-shared-lua-final-2026-11-29.log and
+%TEMP%/enfos-recovery-lifecycle-audit-lua-final-2026-11-29.log. Node fixture review
+then gives223/232: now-primary publication actors reach an unrelated Health hook
+without native IsServer/GetUnitName. Isolate that diagnostic with a no-op spy;
+retain actual root/economy/shop/receipt/inventory work. Real Health/root remains
+A102. Final nine related Node suites pass232 cases:
+%TEMP%/enfos-recovery-lifecycle-related-final-2-2026-11-29.log. No source changes
+after the first full run starts; only fixture contract corrections.
+
+**Final validation.** Final full check exits0, zero failed checks, all190 Node
+files invoked (invocation, not semantic/engine coverage),46 shared Lua/23 audit
+cases and existing wave-pressure/native-Boss source/mock gates:
+%TEMP%/enfos-all-code-audit-2026-11-29-recovery-lifecycle-final-2.log. Read-only
+resources pass303 icons/318 paths:
+%TEMP%/enfos-model-check-2026-11-29-recovery-lifecycle.log. All7 protected contributor
+sentinels (A019-only normalization) and5 release hashes match again after the
+final run; all17 map records match. No source/test edits follow the last full
+run's start; only evidence documents are finalized before commit. Native6997
+deletion/slot/combination/reentry timing, compensating cleanup, reconnect/
+multiplayer/VConsole/VFX/audio and dense-wave cost remain owner PENDING. These
+source/mock results do not establish native atomicity, thirty-item runtime
+acceptance or whole-goal completion. No Dota control, real map/release rebuild,
+remote Git push or Workshop upload. Goal remains active; A104 and other required
+semantic/runtime gates remain open.
+
+## A104 — P2 OPEN: parent Ascended upgrade continues after a result inside native allocation
+
+**Source-positive evidence.** Actual normal PurchaseUpgrade + real Shop/Economy/
+Boons: start with one item_blade_mail and55 Lumber (25 ordinary/30 protected),
+finish Boons inside the native CreateItem adapter, then return the allocated
+replacement normally. Native phase remains below POST_GAME. The parent still
+detaches/delivers, reserves55, deletes the original and completes the purchase.
+Its explicit immediate recovery legitimately settles that already consumed
+receipt, but cannot authorize the parent's earlier post-result native steps.
+Assert replacement in slot12, original deleted, both Lumber ledgers0, one
+replacement AddItem/one original removal and no pending record. Require
+SOURCE_PROBE_ASCENDED_UPGRADE_CONTINUES_AFTER_ALLOCATION_END, empty stderr/exit0:
+%TEMP%/enfos-ascended-upgrade-allocation-end-open-2026-11-29.log. Engine allocation/
+result timing is modeled, not owner Dota evidence.
+
+**Required continuation.** Trace normal eligibility/current actor/base,
+allocation, detachment, delivery, slot/state transfer, price reservation and
+original-deletion admission, plus Aghanim-special routing. Fence parent identity/
+phase/lifecycle at native callback boundaries, not only deferred recovery. Retain
+allocated/partially delivered handles and captured payment obligations; compensate
+from proven observations without duplicate deletion/payment/refund or recreation.
+Preserve A103's immediate-compensation/known-consumption settlement policy.
+Reproduce actual entry/child integrations and exceptions, verify current native
+APIs and keep owner-native/FX/audio acceptance separate. OPEN; A103 is not parent
+transaction completion evidence.

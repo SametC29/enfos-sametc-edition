@@ -358,6 +358,9 @@ test('Ascended failure restores the same charged item and stash slot without cha
  function hero:TakeItem(it) for i,v in pairs(self.slots) do if v==it then self.slots[i]=nil end end end
  function hero:AddItem(it) if it~=base then return nil end;self.slots[0]=it;return it end
  function hero:SwapItems(a,b) self.slots[a],self.slots[b]=self.slots[b],self.slots[a] end
+ function hero:IsRealHero()return true end;function hero:IsIllusion()return false end
+ function hero:IsClone()return false end;function hero:IsTempestDouble()return false end
+ function hero:GetPlayerID()return 0 end;function hero:GetTeamNumber()return 2 end
  PlayerResource.heroes[0]=hero
  local lumber=85;shop.economyManager={GetLumber=function() return lumber end,ModifyLumber=function(_,_,n) lumber=lumber+n end}
  CreateItem=function() return {IsNull=function(self)return self.removed==true end} end

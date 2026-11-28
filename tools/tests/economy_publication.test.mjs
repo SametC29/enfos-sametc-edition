@@ -49,6 +49,13 @@ for id=0,2 do
  function h:GetBaseStrength()return self.strength or 0 end
  heroes[id]=h
 end
+for actorId,actor in pairs(heroes) do
+ actor.playerId=actorId;actor.team=actorId==2 and 3 or 2
+ actor.IsRealHero=function()return true end;actor.IsIllusion=function()return false end
+ actor.IsClone=function()return false end;actor.IsTempestDouble=function()return false end
+ actor.GetPlayerID=function(self)return self.playerId end
+ actor.GetTeamNumber=function(self)return self.team end
+end
 PlayerResource={IsValidPlayerID=function(_,id) return heroes[id]~=nil end,
  GetTeam=function(_,id) return id==2 and 3 or 2 end,
  GetConnectionState=function(_,id) return states[id] end,
@@ -65,6 +72,8 @@ local S=require('economy/ascended_shop');S:Init(E)
 local function pendingCount()
  local count=0;for _ in pairs(E.pendingPublications or {}) do count=count+1 end;return count
 end
+-- Publication tests isolate read-only hero diagnostics; actual root delivery remains live.
+package.loaded['heroes/health']={OnSpawn=function()end}
 local function main()
  require('enfos_sametc')
  return setmetatable({playerHeroes={}},{__index=EnfosSametC})

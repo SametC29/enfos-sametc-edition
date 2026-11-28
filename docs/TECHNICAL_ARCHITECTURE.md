@@ -718,6 +718,37 @@ gates and same-object Init behavior. Snapshot ascendedRestorationVersion from
 data-only config. Native deletion/slot/reentry/auto-combination timing and owner
 gameplay acceptance remain separate gates; no item recreation or guessed refund.
 
+Ascended recovery lifecycle (A103,2026-11-29): take the retained record's busy
+latch/token before native player/hero/selection/retry-clock queries. Capture the
+record map, original/replacement/hero/slot, player service, economy and payment
+identities. Recheck the current primary actor and ownership around observations,
+and live/unpaused/alive admission immediately before deferred cleanup, insertion
+or positioning. A result before native POST_GAME is terminal too. Lost actors,
+records or maps retire the old continuation; do not redirect, refund or recreate
+items. Missing/throwing selection defers without losing the prior deadline.
+
+The explicit immediate=true path preserves existing compensating rollback's
+pause/death/end allowance, subject to exact ownership. It is not permission for
+the parent to start a new upgrade after end (separate A104). An already submitted
+AddItem/SwapItems can still be acknowledged from exact live-handle/slot evidence;
+no later native step follows a lost admission. Accepted insertion interrupted
+before positioning remains pending and resumes positioning without re-adding.
+Replacement cleanup preserves A083's Boolean deletion/absence acknowledgement
+and paced retry policy; there is no exactly-once native cleanup claim.
+
+Move the existing commit completion body behind the common recovery admission.
+Observation of already submitted original deletion may finish the captured
+receipt with data-only provenance/settlement, even if that observation raises the
+result. Gate native sound and particle separately on current actor/terminal state;
+balance publication, logs and committed purchase reporting remain optional data
+observers. Never repeat original deletion or payment. Required clock failures
+propagate after matching-latch release; native read/diagnostic failures preserve
+the record. Keep the at-most1s retry policy, preserving deadlines for deferred or
+unsubmitted blocked work. Snapshot ascendedRecoveryLifecycleVersion independently
+of prior commit/restoration versions. No new timer/manager, price/resource/locale
+or hero ability change. Owner engine/reconnect/VFX/audio/performance acceptance
+and A104's parent upgrade admission remain separate.
+
 Ascended sale credit boundary (A084,2026-11-28): prepare a captured refund receipt
 through EconomyManager before deleting the item. Validate ledger readiness,
 match-slot shape and finite whole total/restricted amounts; no native/UI/log call

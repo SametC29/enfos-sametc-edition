@@ -1221,6 +1221,12 @@ test("ascended upgrade requires base item and sufficient lumber", function()
         end,
         EmitSound = function() end,
     }
+    function hero:IsRealHero() return true end
+    function hero:IsIllusion() return false end
+    function hero:IsClone() return false end
+    function hero:IsTempestDouble() return false end
+    function hero:GetPlayerID() return 0 end
+    function hero:GetTeamNumber() return 2 end
     PlayerResource.heroes[0] = hero
 
     -- 1. Missing base item check: hero has nothing in inventory

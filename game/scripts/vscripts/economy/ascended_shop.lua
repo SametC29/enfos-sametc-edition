@@ -323,123 +323,173 @@ end
 
 -- Native deletion is submitted once by PurchaseUpgrade. Recovery observes that
 -- exact original and settles the retained receipt; it never deletes it again.
-function AscendedShop:FinishPendingUpgrade(playerId,hero,pending)
-	local function owns()
-		return self.pendingRestorations[playerId]==pending
-			and (pending.phase=="committing" or pending.phase=="settling")
-	end
-	if not owns() or pending.busy then return false end
-	pending.busy=true
+local function finishPendingUpgrade(self,playerId,hero,pending,owns,players)
 	local ran,committed=pcall(function()
-		if not pending.payment or not pending.economy then return false end
+		if not owns() or not pending.payment or not pending.economy then return false end
 		if pending.phase=="committing" then
 			local removed=pending.item:IsNull()
 			if not owns() or removed~=true then return false end
 			pending.phase="settling"
 		end
 		pending.replacement.enfosAscendedBonusLumberSpent=pending.payment.bonus
-		if pending.economy:SettleAscendedLumber(pending.payment,true)~=true then return false end
+		if not owns() or pending.economy:SettleAscendedLumber(pending.payment,true)~=true then return false end
 		if not owns() then return false end
 		pending.phase="committed"
 		self.pendingRestorations[playerId]=nil
 		return true
 	end)
-	pending.busy=false
-	if ran and committed then
-		publishPayment(pending.economy,playerId)
-		if hero.EmitSound then pcall(hero.EmitSound,hero,"Item.PickUpGemWorld") end
-		if ParticleManager then pcall(function()
-			local fx=ParticleManager:CreateParticle("particles/generic_hero_status/hero_levelup.vpcf",PATTACH_ABSORIGIN_FOLLOW,hero)
-			ParticleManager:ReleaseParticleIndex(fx)
-		end) end
-		pcall(Log.Info,Log,"ascended_shop","SUCCESS: Player %d upgraded %s -> %s (Cost: %d Lumber)",playerId,pending.baseName,pending.id,pending.cost)
-		pcall(function()require("stats/match_report"):AscendedPurchased(playerId,pending.id)end)
-		return true
+	if not ran and owns() then pending.reason=transactionReason(committed) end
+	if not ran or not committed then return false end
+
+	-- Receipt completion is data-only, including a result during observation of
+	-- already submitted deletion. New native success cues need a current actor.
+	local function feedbackReady()
+		return not Boons:StopIfFinished() and Validation.SelectedHero(playerId,hero,players)==hero
+			and not Boons:StopIfFinished()
 	end
-	if owns() then
-		pending.nextRetryAt=Time()+1
-		if not ran then pending.reason=transactionReason(committed) end
-		if not pending.commitLogged then
-			pending.commitLogged=true
-			pcall(Log.Error,Log,"ascended_shop","Upgrade commit pending: player=%d item=%s reason=%s",playerId,pending.id,pending.reason or "awaiting_deletion_or_payment")
-		end
-	end
-	return false
+	publishPayment(pending.economy,playerId)
+	if feedbackReady() and hero.EmitSound then pcall(hero.EmitSound,hero,"Item.PickUpGemWorld") end
+	if feedbackReady() and ParticleManager then pcall(function()
+		local fx=ParticleManager:CreateParticle("particles/generic_hero_status/hero_levelup.vpcf",PATTACH_ABSORIGIN_FOLLOW,hero)
+		ParticleManager:ReleaseParticleIndex(fx)
+	end) end
+	pcall(Log.Info,Log,"ascended_shop","SUCCESS: Player %d upgraded %s -> %s (Cost: %d Lumber)",playerId,pending.baseName,pending.id,pending.cost)
+	pcall(function()require("stats/match_report"):AscendedPurchased(playerId,pending.id)end)
+	return true
 end
 
--- Retry through the existing game-mode thinker, never by recreating an item.
--- Immediate rollback can run once inside the failed transaction; later attempts
--- are paced and cannot reenter another purchase/recovery for this player.
-function AscendedShop:RecoverPendingItem(playerId, hero, immediate)
-	local pending = self.pendingRestorations and self.pendingRestorations[playerId]
+-- Native admission/read callbacks share the journal's existing busy latch.
+-- Immediate compensating rollback retains its pause/death/end allowance; later
+-- recovery must not start another native mutation after losing live admission.
+function AscendedShop:RecoverPendingItem(playerId,hero,immediate)
+	if type(playerId)~="number" or playerId<0 or playerId>=(DOTA_MAX_TEAM_PLAYERS or 24)
+		or playerId~=math.floor(playerId) then return false end
+	local records=self.pendingRestorations
+	local pending=records and records[playerId]
 	if not pending or pending.busy then return false end
-	if pending.phase~="restoring" and pending.phase~="committing" and pending.phase~="settling" then return false end
-	if not hero or hero:IsNull() or hero~=pending.hero
-		or PlayerResource:GetSelectedHeroEntity(playerId)~=hero then return false end
-	if not immediate then
-		if not hero:IsAlive() or GameRules:IsGamePaused()
-			or GameRules:State_Get()>=DOTA_GAMERULES_STATE_POST_GAME then return false end
-	end
-	if pending.phase~="restoring" then
-		if not immediate and Time()<(pending.nextRetryAt or 0) then return false end
-		return self:FinishPendingUpgrade(playerId,hero,pending)
-	end
-	local function owns()return self.pendingRestorations[playerId]==pending and pending.phase=="restoring"end
-	pending.busy=true
-	local item=pending.item
-	local deferred=false
-	local ok, restored=pcall(function()
-		if not immediate and Time()<(pending.nextRetryAt or 0) then
-			deferred=true
-			if pending.replacement then return false end
-			local slot=itemSlot(hero,item)
-			if not owns() or slot~=pending.slot then return false end
-			return item:IsNull()==false and owns()
+	local phase=pending.phase
+	if phase~="restoring" and phase~="committing" and phase~="settling" then return false end
+	local item,slot,replacement=pending.item,pending.slot,pending.replacement
+	if not hero or pending.hero~=hero or type(slot)~="number" or slot<0 or slot>14 or slot%1~=0 then return false end
+	local players,economy,payment=PlayerResource,pending.economy,pending.payment
+	local token={}
+	pending.busy,pending.recoveryToken=true,token
+	immediate=immediate==true
+	local attempted,deferred,blocked=false,false,false
+	local clockFailed,clockError=false,nil
+	local function clock()
+		local ok,value=pcall(Time)
+		if not ok or type(value)~="number" or value~=value or value==math.huge or value==-math.huge then
+			clockFailed,clockError=true,ok and "Ascended recovery clock unavailable" or value
+			error(clockError)
 		end
-		local replacement=pending.replacement
+		return value
+	end
+	local function owns()
+		return self.pendingRestorations==records and records[playerId]==pending
+			and pending.recoveryToken==token and pending.busy==true and PlayerResource==players
+			and pending.hero==hero and pending.item==item and pending.slot==slot
+			and pending.replacement==replacement and pending.economy==economy and pending.payment==payment
+			and (phase=="restoring" and pending.phase=="restoring"
+				or phase~="restoring" and (pending.phase=="committing" or pending.phase=="settling"))
+	end
+	local function current()
+		return owns() and Validation.SelectedHero(playerId,hero,players)==hero and owns()
+	end
+	local function ready()
+		if not immediate and not Validation.CanMutateMatch(Boons:StopIfFinished()) then blocked=true;return false end
+		if not owns() or Validation.SelectedHero(playerId,hero,players,not immediate)~=hero or not owns() then
+			blocked=true;return false
+		end
+		if not immediate and not Validation.CanMutateMatch(Boons:StopIfFinished()) then blocked=true;return false end
+		return owns()
+	end
+	local function slotOf(handle)
+		if not current() then return nil end
+		for index=0,14 do
+			if hero:IsNull()~=false then return nil end
+			if hero:GetItemInSlot(index)==handle then
+				if current() then return index end
+				return nil
+			end
+		end
+		if current() then return -1 end
+		return nil
+	end
+	local ok,result=pcall(function()
+		if not ready() then return false end
+		if not immediate and clock()<(pending.nextRetryAt or 0) then
+			deferred=true
+			if phase~="restoring" or replacement then return false end
+			local actual=slotOf(item)
+			return actual==slot and item:IsNull()==false and current()
+		end
+		if not ready() then return false end
+		if phase~="restoring" then return finishPendingUpgrade(self,playerId,hero,pending,owns,players) end
 		if replacement then
 			local removed=replacement:IsNull()
-			if not owns() or type(removed)~="boolean" then return false end
+			if not current() or type(removed)~="boolean" then return false end
 			if not removed then
+				if not ready() then return false end
+				attempted=true
 				local ran,reason=pcall(UTIL_Remove,replacement)
 				if not owns() then return false end
 				if not ran then pending.reason=transactionReason(reason) end
 				removed=replacement:IsNull()
 				if not owns() or removed~=true then return false end
 			end
-			if itemSlot(hero,replacement)>=0 or not owns() then return false end
-			pending.replacement=nil
+			local actual=slotOf(replacement)
+			if actual~= -1 or not owns() then return false end
+			pending.replacement,replacement=nil,nil
 		end
-		if item:IsNull()~=false or not owns() then return false end
-		local slot=itemSlot(hero,item)
-		if not owns() then return false end
-		if slot<0 then
-			-- A native call can accept the item then raise; inspect ownership even
-			-- when it throws, rather than discarding this exact handle again.
+		if not current() or item:IsNull()~=false or not current() then return false end
+		local actual=slotOf(item)
+		if actual==nil or not owns() then return false end
+		if actual<0 then
+			if not ready() then return false end
+			attempted=true
 			pcall(hero.AddItem,hero,item)
 			if not owns() then return false end
-			slot=itemSlot(hero,item)
+			actual=slotOf(item)
 		end
-		if not owns() or slot<0 then return false end
-		if slot~=pending.slot then pcall(hero.SwapItems,hero,slot,pending.slot) end
+		if actual==nil or actual<0 or not owns() then return false end
+		if actual~=slot then
+			if not ready() then return false end
+			attempted=true
+			pcall(hero.SwapItems,hero,actual,slot)
+		end
 		if not owns() then return false end
-		local finalSlot=itemSlot(hero,item)
-		return owns() and finalSlot==pending.slot
+		local finalSlot=slotOf(item)
+		return finalSlot==slot and item:IsNull()==false and current()
 	end)
-	pending.busy=false
-	if not owns() then return false end
-	if ok and restored==true then
-		self.pendingRestorations[playerId]=nil
-		pcall(Log.Info,Log,"ascended_shop","Original item recovered: player=%d slot=%d",playerId,pending.slot)
-		return true
-	end
-	if not deferred then pending.nextRetryAt=Time()+1 end
-	if not pending.logged then
-		pending.logged=true
-		pcall(Log.Error,Log,"ascended_shop","Original item recovery pending: player=%d slot=%d reason=%s",
-			playerId,pending.slot,transactionReason(ok and "not_restored" or restored))
-	end
-	return false
+	local finalized,finalError=pcall(function()
+		if clockFailed or (ok and result and phase~="restoring") then return end
+		if not owns() then return end
+		if ok and result==true then
+			records[playerId]=nil
+			pcall(Log.Info,Log,"ascended_shop","Original item recovered: player=%d slot=%d",playerId,slot)
+			return
+		end
+		if not deferred and (attempted or not blocked) then
+			local nextRetryAt=clock()+1
+			if owns() then pending.nextRetryAt=nextRetryAt end
+		end
+		if not owns() then return end
+		if phase~="restoring" then
+			if not ok then pending.reason=transactionReason(result) end
+			if not pending.commitLogged then
+				pending.commitLogged=true
+				pcall(Log.Error,Log,"ascended_shop","Upgrade commit pending: player=%d item=%s reason=%s",playerId,pending.id,pending.reason or "awaiting_deletion_or_payment")
+			end
+		elseif not pending.logged and not blocked then
+			pending.logged=true
+			pcall(Log.Error,Log,"ascended_shop","Original item recovery pending: player=%d slot=%d reason=%s",playerId,slot,transactionReason(ok and "not_restored" or result))
+		end
+	end)
+	if pending.recoveryToken==token then pending.recoveryToken=nil;pending.busy=false end
+	if clockFailed then error(clockError) end
+	if not finalized then error(finalError) end
+	return ok and result==true
 end
 
 --------------------------------------------------------------------------------

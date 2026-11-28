@@ -147,8 +147,8 @@ UTIL_Remove=function()deleted=deleted+1 end;assert(not purchase());local pending
 E:Init();S:Init(E);assert(S.pendingRestorations[0]==pending and E:GetLumber(0)==0)
 base.removed=true;paused=true;now=102;assert(not S:RecoverPendingItem(0,hero)and S.pendingRestorations[0]==pending)
 paused=false;hero.dead=true;assert(not S:RecoverPendingItem(0,hero)and reports==0)
-hero.dead=false;phase=11;assert(not S:RecoverPendingItem(0,hero)and reports==0)
-phase=10;assert(S:RecoverPendingItem(0,hero)and reports==1 and deleted==1)
+hero.dead=false;assert(S:RecoverPendingItem(0,hero)and reports==1 and deleted==1)
+phase=11;assert(not S:RecoverPendingItem(0,hero)and reports==1 and not S.pendingRestorations[0])
 `));
 test('all thirty normal entries retain exact final cost and bonus provenance in every owned slot after accepted-then-thrown deletion',()=>lua(`
 local remove=UTIL_Remove;UTIL_Remove=function(it)remove(it);if it==base then error('accepted deletion')end end
