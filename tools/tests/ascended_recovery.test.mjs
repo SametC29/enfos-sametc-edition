@@ -147,9 +147,6 @@ for i=1,40 do EnfosSametC:OnThink() end
 assert(addCalls==initial,'same-time thinker calls must not retry repeatedly')
 paused=true;now=102;EnfosSametC:OnThink();assert(addCalls==initial)
 paused=false;hero.dead=true;EnfosSametC:OnThink();assert(addCalls==initial)
-hero.dead=false;phase=8
-assert(EnfosSametC:OnThink()==nil and addCalls==initial and S.pendingRestorations[0])
-phase=7
 hero.dead=false;hero.rejectBase=false;EnfosSametC:OnThink()
 assert(hero.items[12]==base and not S.pendingRestorations[0] and addCalls==initial+1)
 EnfosSametC:OnThink();assert(addCalls==initial+1 and charged==0)
@@ -396,4 +393,16 @@ ${unavailable==='deleted'?'base.removed=true':"base.IsNull=function()error('orig
 local adds=addCalls;local deadline=pending.nextRetryAt
 local ran,result=pcall(S.RecoverPendingItem,S,0,hero)
 assert(ran and not result and S.pendingRestorations[0]==pending and not pending.busy and pending.nextRetryAt==deadline and addCalls==adds and charged==0)
+`));
+
+test('terminal root retains an undelivered rollback and cannot resume it from a regressed native phase',()=>lua(`
+assert(not purchase());local pending=S.pendingRestorations[0];local initial=addCalls
+package.loaded['waves/rewards']={FlushXP=function()error('terminal XP replay')end,FlushGoldCredits=function()error('terminal Gold replay')end}
+function AddFOWViewer()error('terminal vision write')end
+require('enfos_sametc')
+EnfosSametC.playerHeroes={[0]=hero}
+hero.rejectBase=false;now=102;phase=8
+assert(EnfosSametC:OnThink()==nil and addCalls==initial and S.pendingRestorations[0]==pending)
+phase=7;assert(EnfosSametC:OnThink()==nil and addCalls==initial and S.pendingRestorations[0]==pending)
+assert(charged==0 and not hero.items[12])
 `));

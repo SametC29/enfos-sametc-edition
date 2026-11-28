@@ -33,8 +33,8 @@ baseline, not proof that integration, engine behavior or all code paths work.
 
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
-| Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime; A071 retains same-object Wave/Life/Boss state and fences registration/context retry; A072 retains the root object/ledgers, checkpoints completed startup and fences root handlers/update | Failed child Init internals, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority, context/handler acceptance and module/map VM lifetime |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, A099 adds native reward Gold attempt observations and shared fencing; A100 fences XP lookup/dispatch end and actor/map context; A101 root/shop/stash terminal boundary remains OPEN, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
+| Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime; A071 retains same-object Wave/Life/Boss state and fences registration/context retry; A072 retains the root object/ledgers, checkpoints completed startup and fences root handlers/update; A101 fences root/shop/stash/spawn terminal dispatch and final data retirement | A102 live selected-actor continuity, child-internal terminal checks, failed child Init internals, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority, context/handler acceptance and module/map VM lifetime |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, A099 adds native reward Gold attempt observations and shared fencing; A100 fences XP lookup/dispatch end and actor/map context; A101 root/shop/stash terminal dispatch repaired in source; A102 selected-actor continuity OPEN, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired; A087 isolates Tome feedback; A088 gates consumable entry; A094 closes fixed-price native Tome purchases; A095 shares UI debit/item-charge/stat observations, exact item/actor eligibility and phase-specific recovery; A096 commits pure Lumber transfers before optional observers and isolates whole snapshot-builder recovery | A097 adds native conversion/Gold-transfer attempt observations, retained ownership and safe unsubmitted recovery; actual native causal attribution, charge/deletion/stack/ownership timing, gate/visibility/filter delivery, other currency settlement/reentrancy, payload/rate-limit boundaries and native/reconnect behavior remain PENDING |
@@ -8434,10 +8434,11 @@ edit follows the final full run; only evidence records are finalized. Owner6997 
 clone/selection/end timing, native XP return/delta behavior, dedicated/multiple-
 client/reconnect, VConsole and dense-wave overhead remain PENDING. No claim of
 native atomicity, XP settlement, actual rank-up/49point acceptance or whole-code
-completion. Separate root lifecycle issue A101 remains open. No Dota control,
+completion. Root lifecycle issue A101 is repaired in source below; A102 selected-
+actor continuity remains open. No Dota control,
 UI compile, real map/release rebuild, remote push or Workshop upload.
 
-## A101 — P2 OPEN: root world updates ignore authoritative end before native POST_GAME
+## A101 — P2: root world updates ignore authoritative end before native POST_GAME (source repaired; owner runtime pending)
 
 **Source-positive evidence.** Call actual EnfosSametC.OnThink after Boons.EndMatch
 while native State_Get still returns10. Its only root retirement gate checks
@@ -8451,12 +8452,157 @@ SOURCE_PROBE_AUTHORITATIVE_END_ROOT_MUTATES_SHOP_AND_STASH in
 %TEMP%/enfos-root-authoritative-end-open-2026-11-28.log. Native calls are explicit
 adapters, not owner Dota timing/visual evidence.
 
-**Required continuation.** Trace root/publication retirement, authoritative/native
+**Original repair scope (addressed below).** Trace root/publication retirement, authoritative/native
 end, child recovery/lookup callbacks, direct shop/stash/spawn entrypoints and
 healthy paused behavior. Stop new world/Gold/XP/item/shop mutations after the
 authoritative result, including late closure inside an update, while allowing
 bounded final data-only publication/retry. Preserve reconnect hero authority,
 normal Dota shop/recipe/backpack behavior, existing transient retry ownership and
 match-local progression. Research native callbacks/APIs and reproduce relevant
-direct/integrated paths before repair. OPEN; A100's XP gate is not a root-wide
+direct/integrated paths before repair. A100's XP gate is not a root-wide
 terminal barrier or comprehensive completion proof.
+
+**Research/root cause.** Installed steam.inf remains6997 / SourceRevision11278692
+(2026-11-28 read). Fresh MCP confirms State_Get returns DOTA_GameState,
+SwapItems(int,int) returnsnil and SpawnDOTAShopTriggerRadiusApproximate(Vector,
+float) returns CDOTA_ShopTrigger. The project used a template-style native phase
+retirement without sharing LifeCore's earlier authoritative result. Review Valve
+addon-template source mirrored by SteamTracking:
+https://github.com/SteamTracking/GameTracking-Dota2/blob/master/game/dota_addons/addon_template/scripts/vscripts/addon_game_mode.lua
+Its simple POST_GAME stop establishes neither custom result ordering nor final
+UI-queue ownership. Valve Thinking page retrieval was unavailable; no claim of
+fresh access to that page. Reference-only local Roshan Defense Reborn2468947502
+scripts/vscripts/libraries/timers.lua103 comments out the native POST_GAME stop;
+it supplies no Enfos authoritative-end solution. No foreign code/assets imported,
+API deprecation or native atomicity claim. Reuse Boons.StopIfFinished instead of
+inventing another manager or imposing player-request pause policy on root work.
+
+**Repair.** OnThink checks the shared terminal state before world work and between
+recovery, vision, reward, selection and per-hero dispatch calls. Direct stash
+delivery checks before every swap in both passes. Native world/personal shop
+paths recheck after native lookup/factory/setter calls, retaining already created
+valid handles without another setter/cleanup after end. Fence a cached world
+trigger validity read before success or universal-shop setup. Root spawn handling
+stops before/between existing setup, point initialization and courier removal
+calls. No authored skill, modifier, points, progression, roster or item/recipe
+identity changes; these are root lifecycle dispatch checks. Wrappers do not make
+every child-internal native call atomic or establish its runtime acceptance.
+
+The existing root callback retries the same six data channels. Inspect current
+pending maps/single-row markers after all publication callbacks: a later publisher
+may queue an earlier channel after its successful return. A result arriving
+during this tick gets at most one additional bounded data-only pass, avoiding
+retirement from stale initial booleans. Failed final rows retain0.25s retry;
+drained delivery returnsnil. Retain financial records/carries without replay or
+deletion. Refresh avoids publishing a partial hero cache after end; spawn checks
+its final selected-hero lookup before cache assignment. Active/paused world work
+and independent child pause gates remain unchanged. Add match snapshot field
+rootTerminalVersion=root-terminal-boundary-2026-11-28-1; retain A052's separate
+nativeShopVersion. No new timer/service, speculative native rollback, blanket
+hero rewrite, visible strings or resource/UI compilation.
+
+**Reproduction/regression.** New70-case root_terminal_boundary.test.mjs runs
+actual root/native-shop/stash code with explicit native adapters, actual Boons
+end semantics, bounded child-call spies and publication-queue adapters. Require
+empty stderr and ROOT_TERMINAL_PASS for each Lua invocation. Historical exact
+174ca47 root/native-shop gives10 controls/59 failures/1 new-version metadata skip:
+%TEMP%/enfos-root-terminal-historical-final-2026-11-28.log. The original55-case pre-repair
+run gives5 controls/50 failures, then all55 pass after the initial repair. A warm-
+cache review first gives62/64, failing both cached-trigger-validity cases:
+%TEMP%/enfos-root-terminal-review-before-2026-11-28.log; fix the production gate,
+not the assertions. First11 related suites give304/305; the Tools publication-
+only Boon fixture lacks StopIfFinished. Supply its phase predicate, preserving
+pending-row/no-scan/no-replay assertions; production already provides the method.
+Before the later readiness review,12 related suites including the then66 new cases give371 passes:
+%TEMP%/enfos-root-terminal-related-final-2026-11-28.log. Checks invokes the new
+file via the existing inventory. Cover authoritative/native end, late callbacks,
+six final queues, stale prior success, failed final single row, factory/setter/
+cache/origin boundaries, stash/backpack, spawn/courier/selection dispatch,
+retained receipts/carries, multiple heroes, metadata, healthy pause, same handles
+and HOME reuse. These source/mock regressions do not simulate every child/native
+event or provide actual visual/performance evidence.
+
+**Broader fixture review.** The first full run invokes188 Node files and fails
+two check groups/three cases:
+%TEMP%/enfos-all-code-audit-2026-11-28-root-terminal-final.log. A Tools native-
+replacement integration fixture also supplied a Boon stub with only RefreshHero;
+add the same native terminal predicate without altering level6/five-point/cleared-
+guard assertions. Two root Ascended tests attempted POST_GAME then returned the
+same match to active, contradicting the authoritative irreversible end contract.
+Keep live restore/commit/retry/sound/report/receipt assertions before ending;
+add two separate fresh-fixture pending-terminal cases, retaining the exact pending
+commit/rollback record and zero new Gold/XP/vision/delivery. Regressing a native
+phase adapter afterwards must not resume that ended match. No clearing Boons'
+authoritative flag to pass tests. These three fixtures plus Tools initialization
+and all66 new cases pass164 cases in five suites:
+%TEMP%/enfos-root-terminal-fixture-final-2026-11-28.log. Production source remains
+unchanged through the second full run; only these fixture corrections/new cases.
+
+**Readiness-cache review.** The second full run passes all checks/188 invoked
+Node files (final-2 log). An additional actual Shop probe then shows the initial
+repair caches a newly created trigger before SetShopType returns. If that setter
+throws, the next Init/FollowHero advertises cached readiness and bypasses the
+failed setup. This is a new first-repair error, not a preexisting production
+defect or an engine observation. Positive marker
+SOURCE_PROBE_PREMATURE_SHOP_CACHE_HIDES_SETTER_FAILURE, empty stderr/exit0:
+%TEMP%/enfos-root-terminal-cache-review-before-2026-11-28.log. Four added world/
+personal and before/after-effect exception cases first fail with66/70 passes:
+%TEMP%/enfos-root-terminal-setter-review-before-2026-11-28.log. Preserve original
+live cache ordering: cache after normal SetShopType return; retain a factory
+result before setup only when its return/validity callback already ended the
+match. Keep native exception propagation, without catching/replaying the write
+or claiming a void return proves engine readiness. Fresh MCP confirms
+CDOTA_ShopTrigger.SetShopType(DOTA_SHOP_TYPE):nil. Existing unknown native
+exception/orphan-handle behavior remains owner pending, not silently certified.
+Final root/native delivery suites pass82 cases (70 new plus12 existing):
+%TEMP%/enfos-root-terminal-shop-final-2026-11-28.log. This source correction
+justifies a third full run; no source/test edit follows that run's start.
+
+**Final validation.** Final full checks exit0, zero failed checks, all188 Node
+test files invoked (invocation, not semantic or engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-28-root-terminal-final-3.log. Read-only resources
+pass303 icons/318 literal paths:
+%TEMP%/enfos-model-check-2026-11-28-root-terminal.log. All7 protected contributor
+sentinels (A019-only fixture normalization) and5 release hashes match again after
+the final run, before commit. The map integrity gate confirms all17 recorded
+files. Only evidence documents are finalized after the last full run starts;
+no further source/test changes. Owner6997 native end/callback/spawn/selection
+timing, normal shop/recipe/backpack, multiple-client/reconnect/VConsole and dense-
+wave overhead remain PENDING. No Dota control, map/release rebuild, remote Git
+push or Workshop upload. Overall goal stays active; A102 and other mandatory
+semantic/runtime gates remain open.
+
+## A102 — P2 OPEN: root delivery retains the prior selected hero after a live callback replaces it
+
+**Source-positive evidence.** A101 preserves A063's bounded selected-hero refresh,
+but RefreshPlayerHeroes takes a cache at the start of live delivery. If
+RecoverPendingItem changes the authoritative selected hero for that slot before
+returning, root continues XP/shop/stash dispatch with the cached old actor. The
+actual root/native-shop/stash paths move both original old-hero stash items to
+its inventory and position the personal shop on that actor, while the newly
+selected real hero retains its stash item. No end flag is set; A101 correctly
+does not treat it as terminal. The adapter probe asserts selected[0]==replacement,
+oldHero.slots[0]==original, replacement.slots[9]==fresh and shop position equal
+to the old hero's position, then prints
+SOURCE_PROBE_ROOT_DELIVERS_TO_PREVIOUS_SELECTED_HERO with empty stderr/exit0:
+%TEMP%/enfos-root-selected-actor-open-2026-11-28.log. Temporary harness extraction
+normalizes CRLF; its initial extraction error is not production failure evidence.
+Native actor replacement is modeled, not observed owner Dota timing.
+
+Fresh MCP lookup confirms CDOTA_PlayerResource.GetSelectedHeroEntity(PlayerID)
+returns CDOTA_BaseNPC_Hero|nil. Current root GetSelectedPlayerHero additionally
+checks match-slot validity, real-hero/illusion/clone/Tempest/boss status, player
+identity and both team authorities; keep these exclusions when sharing a guard.
+Direct FollowHero currently checks only real/illusion and native player validity;
+direct stash delivery checks only live/alive. Inspect existing shared selection/
+participation helpers before adding duplicate services or introducing a root/shop
+require cycle. No implementation or owner-native acceptance yet for A102.
+
+**Required continuation.** Trace selected-actor lifetime across actual recovery/
+reward/native callbacks and direct shop/stash entrypoints. Reproduce stale or
+removed outgoing actors; preserve current-hero ownership, clone/illusion
+exclusions, native receipts/handle identity and healthy delayed selection. Repair
+with bounded current-authority checks, without blanket hero rewrites, callback
+replay or relying only on npc_spawned cache writes. Verify required native API
+facts and owner-runtime cases. OPEN; A101 does not certify live actor continuity
+within child calls.

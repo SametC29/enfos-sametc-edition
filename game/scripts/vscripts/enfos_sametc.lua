@@ -1,11 +1,12 @@
 --------------------------------------------------------------------------------
 -- enfos_sametc.lua
--- Main game mode class for Enfos Team Survival — SametC Edition
+-- Main game mode class for Enfos Team Survival â€” SametC Edition
 --------------------------------------------------------------------------------
 
 require("lib/log")
 local InventoryTransfer = require("lib/inventory_transfer")
 local Validation = require("lib/validation")
+local Boons = require("boons/boon_manager")
 
 local function ReadBuildVersion()
 	return "1.0.2"
@@ -50,7 +51,7 @@ local function initialize(self)
 
 	stage(self, "banner", function()
 		Log:Info("system", "========================================")
-		Log:Info("system", "Enfos Team Survival — SametC Edition")
+		Log:Info("system", "Enfos Team Survival â€” SametC Edition")
 		Log:Info("system", "Build: %s", self.buildVersion)
 		Log:Info("system", "========================================")
 	end)
@@ -167,10 +168,12 @@ end
 -- Helper: Direct Inventory & Stash Auto-Transfer / Auto-Combine
 --------------------------------------------------------------------------------
 function EnfosSametC:TransferStashToInventory(hero)
+	if Boons:StopIfFinished() then return end
 	if not hero or hero:IsNull() or not hero:IsAlive() then return end
 
 	-- 1. Check stash slots (9 to 14) and move items into inventory (0..5) or backpack (6..8)
 	for stashSlot = 9, 14 do
+		if Boons:StopIfFinished() then return end
 		local item = hero:GetItemInSlot(stashSlot)
 		if item and not item:IsNull() then
 			-- Prefer main inventory slots 0 to 5 first so recipes auto-combine
@@ -192,6 +195,7 @@ function EnfosSametC:TransferStashToInventory(hero)
 			end
 
 			if targetSlot ~= nil then
+				if Boons:StopIfFinished() then return end
 				hero:SwapItems(stashSlot, targetSlot)
 			end
 		end
@@ -200,10 +204,12 @@ function EnfosSametC:TransferStashToInventory(hero)
 	-- 2. If main inventory (0..5) has an empty slot and backpack (6..8) has items,
 	-- promote backpack items to main inventory so recipes auto-combine smoothly.
 	for mainSlot = 0, 5 do
+		if Boons:StopIfFinished() then return end
 		if hero:GetItemInSlot(mainSlot) == nil then
 			for bpSlot = 6, 8 do
 				local bpItem = hero:GetItemInSlot(bpSlot)
 				if bpItem and not bpItem:IsNull() then
+					if Boons:StopIfFinished() then return end
 					hero:SwapItems(bpSlot, mainSlot)
 					break
 				end
@@ -266,47 +272,80 @@ end
 function EnfosSametC:RefreshPlayerHeroes()
 	local current = {}
 	for playerId = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
+		if Boons:StopIfFinished() then return end
 		local hero = self:GetSelectedPlayerHero(playerId)
 		if hero then current[playerId] = hero end
 	end
-	self.playerHeroes = current
+	if not Boons:StopIfFinished() then self.playerHeroes = current end
+end
+
+-- Retry only retained data. Recheck every channel after all callbacks: a later
+-- publisher can queue a newer row in an earlier, previously successful channel.
+local function retryPublications()
+	local publishers = {
+		require("economy/economy_manager"), Boons, require("stats/match_report"),
+		require("waves/life_core"), require("waves/wave_manager"), require("tools/hero_test_room"),
+	}
+	local synced = true
+	for _, publisher in ipairs(publishers) do
+		if not publisher:RetryPublications() then synced = false end
+	end
+	for _, publisher in ipairs(publishers) do
+		if publisher.pendingPublication or next(publisher.pendingPublications or {}) ~= nil then synced = false end
+	end
+	return synced
+end
+
+local function finalPublicationInterval()
+	if retryPublications() then return nil end
+	return 0.25
 end
 
 function EnfosSametC:OnThink()
-	local economySynced = require("economy/economy_manager"):RetryPublications()
-	local boonsSynced = require("boons/boon_manager"):RetryPublications()
-	local reportSynced = require("stats/match_report"):RetryPublications()
-	local lifeSynced = require("waves/life_core"):RetryPublications()
-	local waveSynced = require("waves/wave_manager"):RetryPublications()
-	local toolsSynced = require("tools/hero_test_room"):RetryPublications()
-	if GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME then
-		if not economySynced or not boonsSynced or not reportSynced or not lifeSynced or not waveSynced or not toolsSynced then return 0.25 end
-		return nil
+	-- Native phase can lag LifeCore's authoritative result. Close before data
+	-- delivery, and never use a pre-result delivery receipt to retire a late end.
+	local ended = Boons:StopIfFinished()
+	local synced = retryPublications()
+	if ended then
+		if synced then return nil end
+		return 0.25
 	end
+	if Boons:StopIfFinished() then return finalPublicationInterval() end
 
 	require("economy/ascended_shop"):RetryPendingSales()
+	if Boons:StopIfFinished() then return finalPublicationInterval() end
 	require("economy/economy_manager"):RetryPendingCurrencyOperations()
+	if Boons:StopIfFinished() then return finalPublicationInterval() end
 	require("economy/economy_manager"):RetryPendingTomePurchases()
+	if Boons:StopIfFinished() then return finalPublicationInterval() end
 
 	-- Permanent 100% full map vision
 	AddFOWViewer(DOTA_TEAM_GOODGUYS, Vector(0, 0, 0), 20000, 1.5, false)
+	if Boons:StopIfFinished() then return finalPublicationInterval() end
 	AddFOWViewer(DOTA_TEAM_BADGUYS, Vector(0, 0, 0), 20000, 1.5, false)
+	if Boons:StopIfFinished() then return finalPublicationInterval() end
 
-	-- Direct-to-inventory purchasing: auto-transfer stash items into inventory/backpack
 	local rewards = require("waves/rewards")
 	rewards:FlushGoldCredits()
+	if Boons:StopIfFinished() then return finalPublicationInterval() end
 	self:RefreshPlayerHeroes()
+	if Boons:StopIfFinished() then return finalPublicationInterval() end
 	for playerId, hero in pairs(self.playerHeroes) do
 		if hero and not hero:IsNull() and hero:IsAlive() then
+			if Boons:StopIfFinished() then return finalPublicationInterval() end
 			require("economy/ascended_shop"):RecoverPendingItem(playerId,hero)
+			if Boons:StopIfFinished() then return finalPublicationInterval() end
 			rewards:FlushXP(playerId)
+			if Boons:StopIfFinished() then return finalPublicationInterval() end
 			-- Selection can become authoritative after npc_spawned; report once when ready.
 			require("heroes/health").OnSpawn(hero)
+			if Boons:StopIfFinished() then return finalPublicationInterval() end
 			require("economy/native_shop"):FollowHero(hero)
+			if Boons:StopIfFinished() then return finalPublicationInterval() end
 			self:TransferStashToInventory(hero)
 		end
+		if Boons:StopIfFinished() then return finalPublicationInterval() end
 	end
-
 	return 0.25
 end
 
@@ -323,12 +362,15 @@ function EnfosSametC:OnGameRulesStateChange()
 end
 
 function EnfosSametC:OnNPCSpawned(event)
+	if Boons:StopIfFinished() then return end
 	local spawnedUnit = EntIndexToHScript(event.entindex)
-	if not spawnedUnit or spawnedUnit:IsNull() then return end
+	if not spawnedUnit or spawnedUnit:IsNull() or Boons:StopIfFinished() then return end
 	require("stats/scoreboard_manager"):OnUnitSpawned(spawnedUnit)
+	if Boons:StopIfFinished() then return end
 
 	-- Eliminate any courier spawned by engine
 	if spawnedUnit:IsCourier() then
+		if Boons:StopIfFinished() then return end
 		spawnedUnit:RemoveSelf()
 		return
 	end
@@ -338,15 +380,25 @@ function EnfosSametC:OnNPCSpawned(event)
 	local playerId = spawnedUnit:IsRealHero() and spawnedUnit:GetPlayerID() or -1
 	if spawnedUnit:IsRealHero() and (team == DOTA_TEAM_GOODGUYS or team == DOTA_TEAM_BADGUYS)
 		and playerId and playerId >= 0 then
+		if Boons:StopIfFinished() then return end
 		require("map/hero_spawns"):ConfigureHero(spawnedUnit)
+		if Boons:StopIfFinished() then return end
 		require("heroes/hero_power"):Apply(spawnedUnit)
+		if Boons:StopIfFinished() then return end
 		require("boons/boon_manager"):RefreshHero(spawnedUnit)
+		if Boons:StopIfFinished() then return end
 		require("heroes/innates"):Apply(spawnedUnit)
+		if Boons:StopIfFinished() then return end
 		require("heroes/match_levels"):InitializeStartingAbilityPoints(
 			spawnedUnit, self.initializedHeroAbilityPoints)
+		if Boons:StopIfFinished() then return end
 		require("heroes/health").OnSpawn(spawnedUnit)
+		if Boons:StopIfFinished() then return end
 		require('tools/hero_test_room'):OnSpawn(spawnedUnit)
-		if self:GetSelectedPlayerHero(playerId) == spawnedUnit then
+		if Boons:StopIfFinished() then return end
+		local selectedHero = self:GetSelectedPlayerHero(playerId)
+		if Boons:StopIfFinished() then return end
+		if selectedHero == spawnedUnit then
 			self.playerHeroes[playerId] = spawnedUnit
 		end
 	end

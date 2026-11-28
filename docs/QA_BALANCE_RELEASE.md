@@ -957,7 +957,55 @@ obsolete value; retain no-mutation/carry-preservation assertions. Preserve the
 four explicit native XP arguments supported by primary docs/examples; MCP's
 extra cloneCount field does not authorize guessing a default. Native6997
 ABI/cap/delta/clone/selection timing, two-client/reconnect/VConsole and cost remain
-owner PENDING. The root-wide post-result mutation gap remains open A101.
+owner PENDING. A101 below repairs the root-wide post-result dispatch gap in source.
+
+Root terminal boundary (A101,tools/tests/root_terminal_boundary.test.mjs) adds70
+source/mock cases; exact174ca47 root/native-shop modules give10 controls/59 failures
+and one skipped new-version metadata case. The original source-positive probe
+reproduces two vision writes, one native shop spawn and one inventory swap after
+Boons.EndMatch while native state remains10. An earlier12 related suites pass371
+cases. Cover authoritative/native11/12 end before entry and during root callbacks,
+all six final publication channels, a later publisher queuing an earlier channel,
+late failed single-row delivery, direct stash/backpack/native-shop gates, cached
+trigger validity, native factory/setter callbacks, root spawn setup/courier paths,
+retained financial journals/carries, multiple heroes, healthy pause and metadata.
+
+A warm-cache review first fails two cases against the first repair: trigger
+validity can finish the match before universal-shop setup or a misleading cached
+success. Recheck before either outcome, preserving the already returned handle.
+The first related run has304/305 passes; its Tools publication fixture replaced
+Boons with a publication-only stub missing the existing terminal method. Give
+that stub the native phase predicate; keep row-retry/no-scan/no-replay assertions.
+Existing native shop, item-handle, active/paused, reward and report assertions
+remain intact. Owner6997 actual end/callback timing, trigger/recipe/backpack
+behavior, spawn setup, VConsole, multiple-client/reconnect and dense-wave cost
+remain PENDING. Root fences do not establish child-internal atomicity or whole-
+game acceptance. Separate A102 selected-actor continuity gap remains OPEN.
+
+First full run invokes188 Node files, failing two groups/three fixture cases.
+The Tools switch integration likewise replaces Boons with a RefreshHero-only stub;
+supply its terminal predicate while preserving level6/five-point initialization
+assertions. Two Ascended root fixtures attempted POST_GAME then resumed the same
+match. Keep their live recovery/commit/retry/once-only assertions before end;
+add two independent pending-terminal cases retaining the exact financial record
+with no reward/vision dispatch. A regressed native phase afterwards cannot resume
+the authoritative ended match. Do not clear its flag. Five focused suites pass164
+cases after these corrections; production stays unchanged through the second
+full run, which passes188 invoked Node files with zero failed checks.
+
+A later readiness-cache review adds four world/personal native setter exception
+cases, first failing with66/70 passes. The first repair cached before SetShopType
+returned, letting a subsequent call bypass failed setup. Restore live cache
+ordering after normal setter return; preserve a factory handle before setup only
+when the preceding callback has already ended the match. Preserve native error
+propagation and avoid automatic replay or interpreting nil as readiness proof.
+Unknown native/orphan cleanup remains owner pending. Final root/native delivery
+suites pass82 cases (all70 new plus12 existing). Rerun the full check after this
+source correction; the prior green full run is not final acceptance for new code.
+Final full check exits0 with zero failed checks and188 invoked Node files, plus
+the existing wave-pressure/native-Boss source/mock gates. Read-only resource
+verification passes303 icons/318 paths; all17 map records and7 contributor/5
+release sentinels remain intact. Logs and separate owner-runtime gates are in A101.
 
 Reward initialization regressions (A066,
 `tools/tests/reward_initialization.test.mjs`) preserve whole/fractional Gold/XP

@@ -198,9 +198,10 @@ require('enfos_sametc');local root=setmetatable({playerHeroes={}},{__index=Enfos
 local deliveries=0;root.TransferStashToInventory=function()deliveries=deliveries+1 end
 for n=1,40 do assert(root:OnThink()==0.25)end
 assert(S.pendingRestorations[0]==pending and deleted==1 and reports==0 and deliveries==40)
-base.removed=true;now=102;phase=11;assert(root:OnThink()==nil and S.pendingRestorations[0]==pending and reports==0)
-phase=10;assert(root:OnThink()==0.25 and not S.pendingRestorations[0]and reports==1 and deleted==1)
+base.removed=true;now=102;assert(root:OnThink()==0.25 and not S.pendingRestorations[0]and reports==1 and deleted==1)
 root:OnThink();assert(reports==1 and deleted==1 and E:GetLumber(0)==0)
+phase=11;local delivered=deliveries;assert(root:OnThink()==nil)
+phase=10;assert(root:OnThink()==nil and deliveries==delivered and reports==1 and deleted==1)
 `));
 
 test('pending commit settles its original economy receipt even if the shop is rebound to another service',()=>lua(`
@@ -216,4 +217,14 @@ package.loaded['economy/ascended_shop']=nil;class=nil
 local config=require('waves/balance_config')
 assert(config.Snapshot('normal',1,1).ascendedCommitVersion=='ascended-commit-2026-11-28-1')
 assert(not package.loaded['economy/ascended_shop'])
+`));
+
+test('actual terminal root preserves a confirmed pending commit even if a phase adapter later reports active',()=>lua(`
+UTIL_Remove=function()deleted=deleted+1 end;assert(not purchase());local pending=S.pendingRestorations[0]
+package.loaded['waves/rewards']={FlushXP=function()error('terminal XP replay')end,FlushGoldCredits=function()error('terminal Gold replay')end}
+function AddFOWViewer()error('terminal vision write')end
+require('enfos_sametc');local root=setmetatable({playerHeroes={}},{__index=EnfosSametC})
+base.removed=true;now=102;phase=11
+assert(root:OnThink()==nil and S.pendingRestorations[0]==pending and reports==0 and deleted==1)
+phase=10;assert(root:OnThink()==nil and S.pendingRestorations[0]==pending and reports==0 and deleted==1)
 `));

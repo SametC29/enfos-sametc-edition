@@ -264,7 +264,8 @@ ModDota API and reference examples show the established four explicit arguments.
 Preserve the latter call without guessing a fifth literal/default; actual native
 ABI/cap/clone semantics and concurrent actor timing remain owner acceptance work.
 This is admission/dispatch repair, not full XP settlement certification. A101
-records a separate root/shop/stash authoritative-end gap outside Rewards.
+records the separate root/shop/stash boundary repair outside Rewards; live
+selected-actor continuity inside a root tick remains A102.
 
 Reward same-match initialization (A066): preserve existing Gold/XP carry,
 in-flight maps and uncertain-attempt diagnostics by identity. Initializing during
@@ -1741,6 +1742,32 @@ and still move if a factory later disappears. Startup logs failed world coverage
 instead of claiming complete access. No replacement shop/item/recipe service is
 introduced. Existing same-hero SwapItems delivery retains its source priority,
 item handles and opaque state; legacy courier Move/Range is not this code path.
+Root terminal boundary (A101,2026-11-28) reuses Boons.StopIfFinished before
+periodic world work and between recovery, vision, reward, selection and per-hero
+dispatch calls. Direct stash delivery checks before each native swap in both
+stash-first and backpack-promotion passes. Native world/personal shop creation
+and setters stop after authoritative/native end; retain valid handles already
+created by a preceding call, without speculative cleanup/recreation. During live
+setup, cache readiness only after SetShopType returns normally, retaining the
+original native exception behavior; a pre-setup factory handle is retained when
+its return/validity callback has already ended the match. Fence cached
+trigger validity and origin reads too. Root spawn handling stops before/between
+setup calls, including courier removal. These wrappers do not certify child-
+internal native writes or change authored skills/points/progression.
+
+The existing root callback retries all six retained data channels, then checks
+current pending maps/single-row receipts after the final callback. A later channel
+may queue a newer row in an earlier channel despite its earlier successful return.
+If the result arrives during this tick, run at most one additional bounded data-
+only pass; never retire from initial pre-result flags. Failed final rows retain
+the existing0.25s callback; drained final delivery returnsnil. No new timer/manager,
+financial replay, journal deletion or forced item/unit cleanup. Pause remains
+separate: normal vision/shop/stash keeps its prior policy; financial services
+retain their own pause gates. Snapshot independent rootTerminalVersion=
+root-terminal-boundary-2026-11-28-1. A102 records selected-hero replacement during
+a live root tick. Native6997 end/selection/trigger/recipe timing, reconnect,
+VConsole and performance remain owner acceptance work.
+
 Snapshot `nativeShopVersion` as `native-shop-delivery-2026-11-26-1`. Native purchase/
 combination/cooldown/access and unknown native exceptions remain owner pending.
 

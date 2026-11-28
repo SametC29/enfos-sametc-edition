@@ -166,6 +166,7 @@ function class(t)t.__index=t;return t end
 DOTA_TEAM_GOODGUYS=2;DOTA_TEAM_BADGUYS=3;DOTA_ModifyXP_Unspecified=0
 for _,entry in ipairs({{'stats/scoreboard_manager','OnUnitSpawned'},{'map/hero_spawns','ConfigureHero'},
  {'heroes/hero_power','Apply'},{'boons/boon_manager','RefreshHero'},{'heroes/innates','Apply'},{'heroes/health','OnSpawn'}})do package.loaded[entry[1]]={[entry[2]]=function()end}end
+package.loaded['boons/boon_manager'].StopIfFinished=function()return phase>=DOTA_GAMERULES_STATE_POST_GAME end
 require('enfos_sametc');setmetatable(GameRules.EnfosSametC,EnfosSametC)
 local levels=require('heroes/match_levels');local xp=levels:BuildXPThresholds()
 nativeHook=function(h)
