@@ -359,7 +359,8 @@ test('Ascended failure restores the same charged item and stash slot without cha
  function hero:SwapItems(a,b) self.slots[a],self.slots[b]=self.slots[b],self.slots[a] end
  PlayerResource.heroes[0]=hero
  local lumber=85;shop.economyManager={GetLumber=function() return lumber end,ModifyLumber=function(_,_,n) lumber=lumber+n end}
- CreateItem=function() return {} end;UTIL_Remove=function(it) assert(it~=base) end
+ CreateItem=function() return {IsNull=function(self)return self.removed==true end} end
+ UTIL_Remove=function(it) assert(it~=base);it.removed=true end
  local ok=shop:PurchaseUpgrade(0,'item_ascended_thornplate')
  assert(not ok and lumber==85 and hero.slots[12]==base and base.charges==17)
  assert(not shop:Sellback(0,{IsNull=function() return false end,GetAbilityName=function() return 'item_ascended_thornplate' end}))

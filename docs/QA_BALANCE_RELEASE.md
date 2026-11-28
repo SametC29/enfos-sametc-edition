@@ -189,6 +189,27 @@ real deferred deletion/IsNull timing, exact funds/provenance, all30 native items
 slot/cooldown/charges, pending sale blocking, final UI/FX/audio/report/reconnect
 and VConsole/performance. Mock/source success is not native receipt/atomicity.
 
+Ascended restoration regressions (A083) extend the existing suite with refused/
+deferred/unknown replacement deletion outside the original inventory, Boolean
+observation contracts, after-deletion errors, exact slot placement, changed
+record/phase ownership, protected diagnostics/unprintable errors and the early
+retry-gate read. An actual root OnThink case verifies continued XP/inventory
+delivery during query/log outages. Another450-case loop covers all30 normal
+entries/all15 slots with refused positioning, preserving the occupying item and
+avoiding another AddItem after the original is owned. The earlier450 rejected
+rollback cases and A082's450 commit cases remain. The audit Lua fixture now
+models IsNull/deletion explicitly instead of a no-op native adapter, preserving
+its existing assertions. Real native deletion/slot/auto-combination/reconnect,
+UI/VFX/audio and performance acceptance remain owner tests.
+
+The final29-case restoration suite gives12 controls/17 failures against exact
+5c6aa37 Shop source; final related six suites give120 passes. Additional review
+catches two unsafe early-acknowledgement cases in the first repair (27 passes/
+two failures): a deleted original still referenced by a slot and a failed
+original-validity read. Require live original acknowledgement as well as exact
+slot; failed/deferred observations retain the deadline. Full checks are rerun
+after this correction; the earlier green run does not validate the final source.
+
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/
 future profiles, talent removal and four wave content/curve/rework/audit suites.

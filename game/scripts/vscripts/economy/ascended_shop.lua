@@ -210,43 +210,65 @@ function AscendedShop:RecoverPendingItem(playerId, hero, immediate)
 	if not immediate then
 		if not hero:IsAlive() or GameRules:IsGamePaused()
 			or GameRules:State_Get()>=DOTA_GAMERULES_STATE_POST_GAME then return false end
-		if pending.phase~="restoring" and Time()<(pending.nextRetryAt or 0) then return false end
-		if Time()<(pending.nextRetryAt or 0)
-			and (pending.replacement or itemSlot(hero,pending.item)<0) then return false end
 	end
-	if pending.phase~="restoring" then return self:FinishPendingUpgrade(playerId,hero,pending) end
+	if pending.phase~="restoring" then
+		if not immediate and Time()<(pending.nextRetryAt or 0) then return false end
+		return self:FinishPendingUpgrade(playerId,hero,pending)
+	end
+	local function owns()return self.pendingRestorations[playerId]==pending and pending.phase=="restoring"end
 	pending.busy=true
 	local item=pending.item
+	local deferred=false
 	local ok, restored=pcall(function()
+		if not immediate and Time()<(pending.nextRetryAt or 0) then
+			deferred=true
+			if pending.replacement then return false end
+			local slot=itemSlot(hero,item)
+			if not owns() or slot~=pending.slot then return false end
+			return item:IsNull()==false and owns()
+		end
 		local replacement=pending.replacement
 		if replacement then
-			if not replacement.IsNull or not replacement:IsNull() then UTIL_Remove(replacement) end
-			if itemSlot(hero,replacement)>=0 then return false end
+			local removed=replacement:IsNull()
+			if not owns() or type(removed)~="boolean" then return false end
+			if not removed then
+				local ran,reason=pcall(UTIL_Remove,replacement)
+				if not owns() then return false end
+				if not ran then pending.reason=transactionReason(reason) end
+				removed=replacement:IsNull()
+				if not owns() or removed~=true then return false end
+			end
+			if itemSlot(hero,replacement)>=0 or not owns() then return false end
 			pending.replacement=nil
 		end
-		if item:IsNull() then return false end
+		if item:IsNull()~=false or not owns() then return false end
 		local slot=itemSlot(hero,item)
+		if not owns() then return false end
 		if slot<0 then
 			-- A native call can accept the item then raise; inspect ownership even
 			-- when it throws, rather than discarding this exact handle again.
 			pcall(hero.AddItem,hero,item)
+			if not owns() then return false end
 			slot=itemSlot(hero,item)
 		end
-		if slot<0 then return false end
+		if not owns() or slot<0 then return false end
 		if slot~=pending.slot then pcall(hero.SwapItems,hero,slot,pending.slot) end
-		return itemSlot(hero,item)>=0
+		if not owns() then return false end
+		local finalSlot=itemSlot(hero,item)
+		return owns() and finalSlot==pending.slot
 	end)
 	pending.busy=false
-	if ok and restored then
+	if not owns() then return false end
+	if ok and restored==true then
 		self.pendingRestorations[playerId]=nil
-		Log:Info("ascended_shop","Original item recovered: player=%d slot=%d",playerId,itemSlot(hero,item))
+		pcall(Log.Info,Log,"ascended_shop","Original item recovered: player=%d slot=%d",playerId,pending.slot)
 		return true
 	end
-	pending.nextRetryAt=Time()+1
+	if not deferred then pending.nextRetryAt=Time()+1 end
 	if not pending.logged then
 		pending.logged=true
-		Log:Error("ascended_shop","Original item recovery pending: player=%d slot=%d reason=%s",
-			playerId,pending.slot,tostring(ok and "not_restored" or restored))
+		pcall(Log.Error,Log,"ascended_shop","Original item recovery pending: player=%d slot=%d reason=%s",
+			playerId,pending.slot,transactionReason(ok and "not_restored" or restored))
 	end
 	return false
 end

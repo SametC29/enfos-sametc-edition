@@ -476,6 +476,31 @@ and actual thirty-item effects remain separate audit/owner engine gates. No item
 recreation, guessed charge/refund, automatic deletion retry, price/value/resource/
 locale change or persistent profile is introduced.
 
+Ascended restoration acknowledgement (A083,2026-11-28): a missing replacement
+in the original hero's inventory does not prove deletion. Require Boolean
+replacement liveness before authorizing cleanup, then explicit IsNull=true and
+local inventory absence before releasing that handle or returning the original.
+Unknown/null-query failures retain both identities and release busy. Keep the
+existing at-most1s cleanup retry policy for a known-live replacement; do not claim
+native exactly-once cleanup. A deletion observed after an errored cleanup call
+needs no repeat removal. This is distinct from A082's one original-deletion
+submission during a paid commit.
+
+Protect the early retry-gate inventory observation under the restoration busy
+latch; deferred observations cannot postpone the original deadline. Complete
+restoration only after the exact original is observed in its captured slot.
+An early ready-slot acknowledgement also requires Boolean original liveness;
+a stale slot reference or failed validity query cannot clear the reservation.
+Refused/unknown SwapItems leaves the record pending and retries positioning
+without another AddItem for an already owned original. Check record identity and
+restoring phase after native observations/mutations, before further work/clearing.
+Protect success/pending diagnostics and bounded error conversion; no optional
+query/log can interrupt root XP/delivery after core recovery. Retain all original
+charges/cooldown, prices, restricted provenance, pause/death/post-game/selection
+gates and same-object Init behavior. Snapshot ascendedRestorationVersion from
+data-only config. Native deletion/slot/reentry/auto-combination timing and owner
+gameplay acceptance remain separate gates; no item recreation or guessed refund.
+
 Aghanim initialization lifetime (A077): retain activeScepters/activeShards tables,
 including upgrades observed before this service's first Init during partial
 bootstrap. A prior initialized flag cannot suppress binding/recovery. One session

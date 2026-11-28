@@ -38,7 +38,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage; A078 protects rollback ownership/query/diagnostic failures; A079 retains unknown Blessing consumption/payment; A082 observes normal-original deletion and settles reserved payment without replay | Legacy pending records without identity, unresolved/lost ownership, other normal-shop/creation/rollback/sale/transport failures, native deletion/late acceptance and all30 engine acceptance; distinct PvE extensions remain open |
+| Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation/delivery; A078–A080 retain Blessing transaction ownership; A082 observes paid original deletion/settles receipts; A083 observes replacement cleanup/exact-slot restoration and fences recovery ownership/diagnostics | Legacy records without identity, unresolved/lost ownership, other normal-shop/creation/sale/transport failures, native deletion/slot/reentry/late acceptance and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
@@ -6524,3 +6524,111 @@ contributor sentinels match with A019 normalization, five real release artifacts
 retain their exact bytes, and owned diffs pass whitespace review. The source
 commit/payment repair is validated; actual native deletion, item effects and the
 remaining audit/engine acceptance stay explicitly PENDING.
+
+## A083 — P1: Ascended rollback equates inventory absence with deletion and clears unverified restoration/ownership (2026-11-28)
+
+**Cause / impact.** At5c6aa37, RecoverPendingItem treats a replacement missing
+from the original hero's inventory as cleaned after void UTIL_Remove. A live
+detached/transferred replacement can survive while the base is returned and its
+reservation/sale exclusion disappears. The same function accepts any owned base
+slot after an unconfirmed SwapItems, clears newer records after native reentry,
+and performs raw retry-gate/diagnostic work outside protection. A query/log error
+can abort root XP/inventory delivery even when core recovery is coherent. Trace
+every Purchase/CanUpgrade/root recovery call, both normal commit/rollback phases,
+pending-handle sale exclusion, exact item/slot/state, native deletion/positioning,
+ordinary/restricted funds and shared optional diagnostics. No hero skill/KV/item
+identity, modifier body, price/refund/value or resource change is intended.
+
+**Research / reference.** Local6997/11278692 remains current. MCP and the
+[primary server API](https://docs.moddota.com/lua_server/declaration) declare
+UTIL_Remove and SwapItems void. Current MCP supplies CEntityInstance:IsNull's
+Boolean deletion declaration; the online dump omits inherited IsNull, which is
+not removal evidence. Installed game/bin/win64/vscript.dll contains IsNull
+(SHA256 d9f92ec9faac84643f33abbbcabfb2cbf01a5220bcdad7f34491feb0e19495b4);
+the exact catalog help sentence is not present. Symbol/declaration presence is
+not engine acceptance. Neither a void return nor absence from one inventory proves
+global deletion or placement. Reference-only ANIME OVERTHROW1331857008
+scripts/vscripts/items/item_anime_zenitsu.lua (full1701 chars) captures exact items/
+slots, detaches them, replaces a hero, then adds/swaps them back. It performs no
+post-swap acknowledgement or rollback/Enfos payment protocol. Useful exact-handle/
+slot comparison, not a safety guarantee; no code/assets imported. The3591082091
+SwapItems search has no matches. Reuse the existing project recovery service.
+
+**Before evidence.** Extend ascended_recovery.test.mjs, retaining all original
+11 cases and their numeric/identity/provenance assertions. Optional
+ENFOS_ASCENDED_RECOVERY_TEST_REVISION preloads exact historical Shop source without
+working-file swaps. Final29 cases against5c6aa37 give12 passes/17 failures:
+%TEMP%/enfos-ascended-restoration-before-final-2026-11-28.log. Current data-only
+snapshot metadata is one control. Initial21 cases give11 prior passes/ten new
+failures. These are source/native-adapter reproductions, not observed C++ failures
+in an owner match or17 independent native bugs.
+
+**Repair.** Inspect replacement liveness as a Boolean before cleanup; unknown
+state authorizes no deletion or restoration. After a cleanup attempt, require
+explicit deletion and local inventory absence before dropping the replacement
+handle or returning the base. Observe deletion even after an errored removal;
+known deletion needs no repeat native removal. Retain the existing at-most1s
+retry policy for a known-live replacement, distinct from A082's single original
+deletion submission during paid commit. Do not claim native exactly-once cleanup.
+
+Move the early retry-gate scan under the busy/protected restoration boundary.
+Deferred/failed early observations do not extend the original retry deadline.
+Release busy on all protected outcomes. Complete only on the captured exact base
+in its original slot; unconfirmed positioning stays pending and retries SwapItems
+without AddItem once the base is owned. Fence record identity/restoring phase
+after native observations/mutations and before clearing: old work cannot continue
+cleanup, swap, restore or clear newer ownership after losing authority. Protect
+pending/success diagnostics and bounded error conversion, and remove the optional
+extra inventory query from the success log. Existing price/funds/bonus provenance,
+charges/cooldown, admission, pause/death/post-game and rebind rules remain.
+Snapshot ascendedRestorationVersion from data-only balance config. No new manager,
+timer, global scan, item recreation, guessed refund or asset/map/UI/locale change.
+
+**Additional review correction.** The first repair's shortcut for an already
+restored slot skipped original liveness. Two added cases fail against that repair
+(27 passes/two failures): stale deleted handle in the slot and throwing original
+validity query:%TEMP%/enfos-ascended-restoration-early-ack-before-2026-11-28.log.
+Require Boolean live acknowledgement too, retaining ownership/deadline on failure.
+The old source can also fail these cases by postponing the deadline; do not infer
+that all failures have the same mechanism. The earlier full green run validates
+only its earlier source, not this final correction. Final full run follows.
+
+**Focused verification.** All120 cases pass across the six related suites:
+%TEMP%/enfos-ascended-restoration-focused-verified-2026-11-28.log. The29 restoration
+cases include refused/deferred/non-Boolean/throwing deletion, after-acceptance
+cleanup error, exact-slot refusal, unchanged charge/cooldown, changed record/phase,
+protected logs/unprintable errors, early query/deadline and original validity.
+Actual root OnThink continues XP/delivery through recovery query/log failures,
+then restores the same original. An additional450-case loop covers all30 normal
+entries/all15 slots with an occupying item and refused positioning: no displaced
+handle loss or repeated AddItem for an owned base. Existing450 rejected rollback
+and A082's450 commit cases, exhaustive refund/protected funding and all other
+expectations remain. The old audit Lua fixture now explicitly models IsNull and
+deletion instead of CreateItem returning an empty table/no-op removal; all its
+assertions remain. No contributor Lich fixture/assertion is changed.
+
+Read-only models/resources exit0,303 icons/318 literal paths, rendering pending:
+%TEMP%/enfos-model-check-2026-11-28-ascended-restoration-verified.log. The corrected
+full check is running:%TEMP%/enfos-all-code-audit-2026-11-28-ascended-restoration-verified.log.
+Evidence follows only after its authoritative completion.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Native
+deletion/slot observation timing, repeated cleanup safety, movement/combination
+side effects, silent lost handles/selected owners, pre-admission query failures,
+other creation/sale/transport and legacy record boundaries remain open. The exact
+restored slot is an acknowledgement point; normal stash auto-delivery may later
+move that same handle. Owner full restart6997 must verify cleanup/restore/slot/
+reentry, native charges/cooldown/provenance, full inventory, pause/death/post-game/
+reconnect, FX/audio/UI, VConsole and event cost. No native/all30/full-code completion,
+Dota control, compilation, real package rebuild, remote push or Workshop/live
+publication. The comprehensive audit goal stays active.
+
+**Final evidence.** Corrected npm run check exits0, zero failures/175 invoked
+Node files:%TEMP%/enfos-all-code-audit-2026-11-28-ascended-restoration-verified.log.
+All120 focused cases,46 legacy and23 audit Lua cases, other source/native-data/
+KV/localization/map/hero/lifetime checks, wave pressure and12 native Boss kit/
+toggle mocks pass. Read-only resource validation exits0 as recorded above; no
+resource paths changed afterward. Seven contributor sentinels match with A019
+normalization, five real release artifacts retain exact bytes, and owned diffs
+pass whitespace review. This validates the final source acknowledgement/ownership/
+diagnostic repair only; native restoration and whole-code acceptance remain PENDING.

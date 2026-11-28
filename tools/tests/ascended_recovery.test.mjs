@@ -2,6 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 
+let override='';
+if(process.env.ENFOS_ASCENDED_RECOVERY_TEST_REVISION){
+  const r=spawnSync('git',['show',process.env.ENFOS_ASCENDED_RECOVERY_TEST_REVISION+':game/scripts/vscripts/economy/ascended_shop.lua'],{encoding:'utf8'});
+  assert.equal(r.status,0,r.stderr);override="package.preload['economy/ascended_shop']=function(...)\n"+r.stdout+'\nend\n';
+}
+
 function lua(body) {
   const setup = `
 package.path='game/scripts/vscripts/?.lua;'..package.path
@@ -75,7 +81,7 @@ S:Init(E)
 local function purchase() return S:PurchaseUpgrade(0,'item_ascended_thornplate') end
 `;
   const r = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', '-'], {
-    input: setup + body + "\nprint('PASS exact item recovery')\n", encoding: 'utf8',
+    input: override + setup + body + "\nprint('PASS exact item recovery')\n", encoding: 'utf8',
   });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.equal(r.stderr, '', r.stdout + r.stderr);
@@ -229,4 +235,165 @@ assert(S.pendingRestorations[0].item==base and charged==0 and created==1)
 hero.items[5]=nil;now=104
 assert(S:RecoverPendingItem(0,hero))
 assert(hero.items[12]==base and hero.items[5]==occupant and not S.pendingRestorations[0])
+`));
+
+test('an unowned but still-live replacement cannot authorize base restoration when void cleanup is refused',()=>lua(`
+hero.rejectBase=false;local remove=UTIL_Remove;local requests=0;local refuse=true
+UTIL_Remove=function(it)requests=requests+1;if not refuse then remove(it)end end
+assert(not purchase());local pending=S.pendingRestorations[0]
+assert(pending and pending.replacement and not pending.replacement:IsNull()and hero.items[12]~=base)
+assert(not pending.busy and requests==1 and E:GetLumber(0)==55 and E:GetBonusLumber(0)==30 and charged==0)
+for n=1,40 do assert(not S:RecoverPendingItem(0,hero))end
+assert(requests==1 and S.pendingRestorations[0]==pending)
+refuse=false;now=102;assert(S:RecoverPendingItem(0,hero)and hero.items[12]==base and requests==2 and charged==0)
+`));
+
+test('deferred replacement deletion is observed before base restoration and no additional cleanup is submitted once deleted',()=>lua(`
+hero.rejectBase=false;local replacement;local requests=0
+UTIL_Remove=function(it)replacement=it;requests=requests+1 end
+assert(not purchase());local pending=S.pendingRestorations[0]
+assert(pending and pending.replacement==replacement and not replacement:IsNull()and hero.items[12]~=base)
+replacement.removed=true;now=102
+assert(S:RecoverPendingItem(0,hero)and hero.items[12]==base and requests==1 and not S.pendingRestorations[0])
+`));
+
+test('nonboolean replacement liveness cannot authorize deletion or restoration',()=>lua(`
+hero.rejectBase=false;local create=CreateItem;local remove=UTIL_Remove;local requests=0;local read
+local observed
+CreateItem=function(name)local it=create(name);read=it.IsNull;it.IsNull=function()return observed end;return it end
+UTIL_Remove=function(it)requests=requests+1;remove(it)end
+assert(not purchase());local pending=S.pendingRestorations[0];assert(pending and pending.replacement and requests==0 and hero.items[12]~=base)
+for _,entry in ipairs({{}, {value=1},{value='false'},{value={}}})do
+ observed=entry.value;now=now+2
+ assert(not S:RecoverPendingItem(0,hero)and S.pendingRestorations[0]==pending and not pending.busy and requests==0)
+end
+pending.replacement.IsNull=read;now=now+2
+assert(S:RecoverPendingItem(0,hero)and hero.items[12]==base and requests==1 and charged==0)
+`));
+
+test('unknown deletion observation after cleanup retains both identities and releases busy until explicit deletion is observed',()=>lua(`
+hero.rejectBase=false;local remove=UTIL_Remove;local read;local requests=0
+UTIL_Remove=function(it)requests=requests+1;remove(it);read=it.IsNull;it.IsNull=function()error('deleted-state observation unavailable')end end
+assert(not purchase());local pending=S.pendingRestorations[0]
+assert(pending and pending.replacement and not pending.busy and hero.items[12]~=base and requests==1)
+pending.replacement.IsNull=read;now=102
+assert(S:RecoverPendingItem(0,hero)and hero.items[12]==base and requests==1 and charged==0)
+`));
+
+test('a refused native slot swap cannot complete restoration in the wrong slot or cause another AddItem attempt',()=>lua(`
+hero.rejectBase=false;local swap=hero.SwapItems;hero.SwapItems=function()end
+assert(not purchase());local pending=S.pendingRestorations[0]
+assert(pending and hero.items[0]==base and hero.items[12]~=base and not pending.busy)
+local adds=addCalls;hero.SwapItems=swap;now=102
+assert(S:RecoverPendingItem(0,hero)and hero.items[12]==base and addCalls==adds and charged==0)
+`));
+
+test('native restore callback cannot let an older cleanup clear a newer pending record',()=>lua(`
+hero.rejectBase=false;local newer={phase='upgrading',hero=hero};local older;local swaps=0
+hero.SwapItems=function()swaps=swaps+1 end
+hero.onAdd=function(it)if it==base then older=S.pendingRestorations[0];S.pendingRestorations[0]=newer end end
+assert(not purchase())
+assert(S.pendingRestorations[0]==newer and older and not older.busy and swaps==0 and hero.items[0]==base and charged==0)
+`));
+
+test('native replacement cleanup cannot restore the original or clear ownership after its pending record is replaced',()=>lua(`
+hero.rejectBase=false;local newer={phase='upgrading',hero=hero};local older;local remove=UTIL_Remove
+UTIL_Remove=function(it)older=S.pendingRestorations[0];remove(it);S.pendingRestorations[0]=newer end
+assert(not purchase())
+assert(S.pendingRestorations[0]==newer and older and not older.busy and hero.items[12]~=base and addCalls==1 and charged==0)
+`));
+
+test('successful recovery diagnostics cannot escape after core restoration or interrupt the caller',()=>lua(`
+assert(not purchase());hero.rejectBase=false;now=102;Log.Info=function()error('diagnostic unavailable')end
+local ran,restored=pcall(S.RecoverPendingItem,S,0,hero)
+assert(ran and restored and hero.items[12]==base and not S.pendingRestorations[0]and charged==0)
+`));
+
+test('pending recovery diagnostics cannot escape purchase or pin the busy latch',()=>lua(`
+Log.Error=function()error('diagnostic unavailable')end
+local ran,result=pcall(purchase);assert(ran and not result and S.pendingRestorations[0]and not S.pendingRestorations[0].busy)
+hero.rejectBase=false;now=102;assert(S:RecoverPendingItem(0,hero)and hero.items[12]==base and charged==0)
+`));
+
+test('a retry-gate inventory observation error stays recoverable without escaping or postponing the original deadline',()=>lua(`
+assert(not purchase());local pending=S.pendingRestorations[0];assert(not pending.replacement)
+local read=hero.GetItemInSlot;local deadline=pending.nextRetryAt
+hero.GetItemInSlot=function()error('retry-gate inventory unavailable')end;now=100.5
+local ran,result=pcall(S.RecoverPendingItem,S,0,hero)
+assert(ran and not result and S.pendingRestorations[0]==pending and not pending.busy and pending.nextRetryAt==deadline)
+hero.GetItemInSlot=read;hero.rejectBase=false;now=102
+assert(S:RecoverPendingItem(0,hero)and hero.items[12]==base and charged==0)
+`));
+
+test('observed replacement deletion wins over a thrown cleanup call without another removal submission',()=>lua(`
+hero.rejectBase=false;local remove=UTIL_Remove;local requests=0
+UTIL_Remove=function(it)requests=requests+1;remove(it);error('after native deletion')end
+assert(not purchase()and hero.items[12]==base and not S.pendingRestorations[0]and requests==1 and charged==0)
+assert(not S:RecoverPendingItem(0,hero)and requests==1)
+`));
+
+test('all thirty normal entries in all fifteen slots wait for exact slot restoration without re-adding the original or displacing its occupant',()=>lua(`
+local swap,remove=hero.SwapItems,UTIL_Remove;local cases=0
+E.playerLumber[0]=85;E.playerBonusLumber[0]=30;hero.rejectBase=false
+for _,entry in ipairs(S.ITEMS)do if entry.id~='item_ascended_aghanims_blessing'then for slot=0,14 do
+ local occupant={IsNull=function()return false end};hero.items={[slot]=base}
+ base.GetAbilityName=function()return entry.baseItem end
+ hero.SwapItems=function()end
+ UTIL_Remove=function(it)remove(it);hero.items[slot]=occupant end
+ assert(not S:PurchaseUpgrade(0,entry.id))
+ local pending=S.pendingRestorations[0];assert(pending and hero.items[slot]==occupant and not pending.busy)
+ local adds=addCalls;hero.SwapItems=swap;now=now+2
+ assert(S:RecoverPendingItem(0,hero)and hero.items[slot]==base and addCalls==adds and not S.pendingRestorations[0])
+ local retained=false;for s=0,14 do if hero.items[s]==occupant then retained=true end end
+ assert(retained and base.charges==17 and base.secondary==3 and base.cooldown==9 and not base:IsNull()and charged==0)
+ assert(E:GetLumber(0)==85 and E:GetBonusLumber(0)==30);cases=cases+1
+end end end
+assert(cases==450 and created==450)
+`));
+
+test('actual root update continues XP and delivery after recovery query and diagnostic failures, then restores the same item',()=>lua(`
+assert(not purchase());local pending=S.pendingRestorations[0];local read=hero.GetItemInSlot
+package.loaded['waves/rewards']={FlushGoldCredits=function()end,FlushXP=function()end}
+local xp,deliveries=0,0;package.loaded['waves/rewards'].FlushXP=function()xp=xp+1 end
+package.loaded['heroes/health']={OnSpawn=function()end};package.loaded['economy/native_shop']={FollowHero=function()end}
+function AddFOWViewer()end
+require('enfos_sametc');local root=setmetatable({playerHeroes={}},{__index=EnfosSametC})
+root.TransferStashToInventory=function()deliveries=deliveries+1 end
+hero.GetItemInSlot=function()error('recovery inventory unavailable')end;now=100.5
+local ran,result=pcall(root.OnThink,root)
+assert(ran and result==0.25 and S.pendingRestorations[0]==pending and not pending.busy and xp==1 and deliveries==1)
+hero.GetItemInSlot=read;hero.rejectBase=false;now=102;Log.Info=function()error('recovery diagnostic unavailable')end
+ran,result=pcall(root.OnThink,root)
+assert(ran and result==0.25 and not S.pendingRestorations[0]and hero.items[12]==base and xp==2 and deliveries==2 and charged==0)
+`));
+
+test('changed restoration phase loses cleanup authority even if native swap placed the base in its original slot',()=>lua(`
+hero.rejectBase=false;local swap=hero.SwapItems;local pending
+hero.SwapItems=function(self,a,b)pending=S.pendingRestorations[0];swap(self,a,b);pending.phase='upgrading'end
+assert(not purchase()and S.pendingRestorations[0]==pending and pending.phase=='upgrading'and not pending.busy and hero.items[12]==base and charged==0)
+`));
+
+test('restoration version is snapshotted without importing shop runtime',()=>lua(`
+package.loaded['economy/ascended_shop']=nil;class=nil
+local config=require('waves/balance_config')
+assert(config.Snapshot('normal',1,1).ascendedRestorationVersion=='ascended-restoration-2026-11-28-1')
+assert(not package.loaded['economy/ascended_shop'])
+`));
+
+test('unprintable native cleanup observation errors retain recoverable ownership without escaping diagnostics',()=>lua(`
+local create=CreateItem;local read
+CreateItem=function(name)local it=create(name);read=it.IsNull;it.IsNull=function()error(setmetatable({},{__tostring=function()error('error formatting failed')end}))end;return it end
+local ran,result=pcall(purchase);local pending=S.pendingRestorations[0]
+assert(ran and not result and pending and pending.replacement and not pending.busy and charged==0)
+pending.replacement.IsNull=read;hero.rejectBase=false;now=102
+assert(S:RecoverPendingItem(0,hero)and hero.items[12]==base and not S.pendingRestorations[0])
+`));
+
+for(const unavailable of ['deleted','throw'])test(`early restoration acknowledgement rejects an original whose validity is ${unavailable}`,()=>lua(`
+assert(not purchase());local pending=S.pendingRestorations[0];assert(not pending.replacement)
+hero.items[12]=base;now=100.5
+${unavailable==='deleted'?'base.removed=true':"base.IsNull=function()error('original validity unavailable')end"}
+local adds=addCalls;local deadline=pending.nextRetryAt
+local ran,result=pcall(S.RecoverPendingItem,S,0,hero)
+assert(ran and not result and S.pendingRestorations[0]==pending and not pending.busy and pending.nextRetryAt==deadline and addCalls==adds and charged==0)
 `));
