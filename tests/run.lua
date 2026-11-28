@@ -1512,6 +1512,7 @@ test("ascended shop converts scepter to aghanims blessing and frees slot", funct
             for s, it in pairs(self.items) do
                 if it == item then self.items[s] = nil break end
             end
+            item.removed=true
         end,
         AddItemByName = function(self, name)
             local it = {
@@ -1532,7 +1533,7 @@ test("ascended shop converts scepter to aghanims blessing and frees slot", funct
     PlayerResource.heroes[0] = hero
 
     -- 1. Give hero item_ultimate_scepter and 40 Lumber
-    local scepterItem = { IsNull = function() return false end, GetAbilityName = function() return "item_ultimate_scepter" end }
+    local scepterItem = { IsNull = function(self) return self.removed==true end, GetAbilityName = function() return "item_ultimate_scepter" end }
     hero.items[0] = scepterItem
     EconomyManager:ModifyLumber(0, 40, "test")
 

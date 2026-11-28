@@ -632,7 +632,7 @@ inventory acknowledgement, reconnect and hero effects remain owner engine gates.
 Blessing consumption settlement (A079,2026-11-28): the same per-hero transaction
 retains the exact item handle, caller settlement and success feedback. Keep busy
 during native grant/removal and refuse reentrant recovery. Submit RemoveItem once;
-protect the15-slot ownership observation. A failed observation leaves consuming
+the original15-slot ownership observation is strengthened by A086 below. A failed observation leaves consuming
 pending, with no deletion replay, guessed rollback, recreation or success effects.
 The existing1s alive/unpaused/pre-post-game loop retries only observation. Fence
 transaction identity/phase after native or caller callbacks.
@@ -678,6 +678,24 @@ Snapshot blessingRollbackVersion revision2. No native HasScepter rule, modifier
 content, kit, value, resource or timer changes. Tools preparation readiness and
 transactions beginning inside an already-running reconciliation remain separate
 review/engine gates; this is an entry guard, not full callback atomicity.
+
+Blessing deletion evidence (A086,2026-11-28): observing consumption first calls
+IsNull on the exact captured item under the existing protected busy region.
+Only Boolean true confirms deletion and commits the retained settlement receipt;
+confirmed deletion needs no original-inventory query. Boolean false plus exact
+ownership in one of the15 original-hero slots confirms retention and refunds the
+reserved ordinary/bonus split before fresh-modifier rollback. A detached or
+transferred live item, non-Boolean result, missing method or failed observation
+remains consuming, with reserved funds and provisional modifiers retained. No
+success announcement or acquisition reconciliation occurs while pending. The
+existing1s thinker only observes/settles; it never resubmits native deletion.
+Fence exact transaction identity/consuming phase after native reads and always
+release busy, including unknown evidence. Snapshot blessingConsumptionVersion
+revision2. No new timer, manager, price, hero-kit, modifier-body or resource change.
+Actual native item deletion, delayed native acceptance after a retained-item
+observation, lost/changed selected heroes, terminal/death lifetime and consumed
+effects/VFX/SFX remain owner engine gates. This source proof requirement does not
+make the engine call and settlement physically atomic or certify all56 kits.
 
 `DotaCompatibilityAudit`
 - base item IDs,

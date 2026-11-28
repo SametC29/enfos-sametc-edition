@@ -80,6 +80,13 @@ end
 local custom='modifier_item_ascended_aghanims_blessing_consumed'
 local native='modifier_item_ultimate_scepter_consumed'
 local function purchase() return S:PurchaseUpgrade(0,'item_ascended_aghanims_blessing') end
+local function obscureDeletion(it)
+ it.observedIsNull=it.IsNull;it.IsNull=function()error('deletion observation unavailable')end
+end
+local function restoreDeletion()
+ local t=hero.enfosBlessingTransaction
+ if t and t.item and t.item.observedIsNull then t.item.IsNull=t.item.observedIsNull end
+end
 `;
   const r = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', '-'], {
     input: override + setup + body + "\nprint('PASS shared Blessing consumption')\n", encoding: 'utf8',
@@ -322,13 +329,13 @@ for _,route in ipairs({'shop','cast'})do
  hero.items={};hero.modifiers={};hero.rejectRemove=false;E.playerLumber[0]=40;E.playerBonusLumber[0]=20
  local base=item(route=='shop'and 'item_ultimate_scepter'or 'item_ascended_aghanims_blessing')
  local read,remove=hero.GetItemInSlot,hero.RemoveItem
- hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('post-consumption query failed')end end
+ hero.RemoveItem=function(self,it)remove(self,it);obscureDeletion(it);self.GetItemInSlot=function()error('post-consumption query failed')end end
  local count=removals;local fx=feedback
  local ok,result=pcall(function()if route=='shop'then return purchase()else return base:OnSpellStart()end end)
- assert(ok and not result and base:IsNull()and hero.enfosBlessingTransaction.phase=='consuming')
+ assert(ok and not result and base.observedIsNull(base)and hero.enfosBlessingTransaction.phase=='consuming')
  assert(E:GetLumber(0)==(route=='shop'and 0 or 40)and E:GetBonusLumber(0)==(route=='shop'and 0 or 20)and feedback==fx)
  assert(thinker()==1 and removals==count+1 and hero.enfosBlessingTransaction and not hero.enfosBlessingTransaction.busy)
- hero.GetItemInSlot=read;assert(thinker()==1 and not hero.enfosBlessingTransaction and feedback==fx+1)
+ hero.GetItemInSlot=read;restoreDeletion();assert(thinker()==1 and not hero.enfosBlessingTransaction and feedback==fx+1)
  thinker();assert(removals==count+1 and feedback==fx+1 and hero:HasModifier(custom)and hero:HasModifier(native))
  hero.RemoveItem=remove
 end
@@ -336,11 +343,11 @@ end
 
 test('unknown retained consumption refunds exact ordinary and restricted funding alongside intervening gains',()=>lua(`
 local base=item('item_ultimate_scepter');local read,remove=hero.GetItemInSlot,hero.RemoveItem
-hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('query unavailable')end end
+hero.RemoveItem=function(self,it)remove(self,it);obscureDeletion(it);self.GetItemInSlot=function()error('query unavailable')end end
 assert(pcall(purchase)and hero.enfosBlessingTransaction and E:GetLumber(0)==0)
 E:ModifyLumber(0,7,'during_pending');E:GrantBonusLumber(0,3,'during_pending_bonus')
 assert(E:GetLumber(0)==10 and E:GetBonusLumber(0)==3)
-hero.GetItemInSlot=read;thinker()
+hero.GetItemInSlot=read;restoreDeletion();thinker()
 assert(not hero.enfosBlessingTransaction and hero.items[0]==base and E:GetLumber(0)==50 and E:GetBonusLumber(0)==23)
 assert(not hero:HasModifier(custom)and not hero:HasModifier(native)and feedback==0 and removals==1)
 thinker();assert(E:GetLumber(0)==50 and E:GetBonusLumber(0)==23)
@@ -358,10 +365,10 @@ for _,route in ipairs({'shop','cast'})do for slot=0,14 do
  hero.items={};hero.modifiers={};hero.rejectRemove=false;E.playerLumber[0]=40;E.playerBonusLumber[0]=20
  local base=item(route=='shop'and 'item_ultimate_scepter'or 'item_ascended_aghanims_blessing',slot)
  local read,remove=hero.GetItemInSlot,hero.RemoveItem;local count=removals
- hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('query unavailable')end end
+ hero.RemoveItem=function(self,it)remove(self,it);obscureDeletion(it);self.GetItemInSlot=function()error('query unavailable')end end
  assert(pcall(function()if route=='shop'then purchase()else base:OnSpellStart()end end))
  thinker();thinker();assert(removals==count+1 and hero.enfosBlessingTransaction)
- hero.GetItemInSlot=read;thinker();assert(not hero.enfosBlessingTransaction and removals==count+1 and base:IsNull())
+ hero.GetItemInSlot=read;restoreDeletion();thinker();assert(not hero.enfosBlessingTransaction and removals==count+1 and base:IsNull())
  assert(E:GetLumber(0)==(route=='shop'and 0 or 40)and E:GetBonusLumber(0)==(route=='shop'and 0 or 20))
  hero.RemoveItem=remove;cases=cases+1
 end end
@@ -370,10 +377,10 @@ assert(cases==30)
 
 test('pending consumption retains payment and item identity across service rebinding, pause and death',()=>lua(`
 local base=item('item_ultimate_scepter');hero.rejectRemove=false;local read,remove=hero.GetItemInSlot,hero.RemoveItem
-hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('query unavailable')end end
+hero.RemoveItem=function(self,it)remove(self,it);obscureDeletion(it);self.GetItemInSlot=function()error('query unavailable')end end
 assert(pcall(purchase));local transaction=hero.enfosBlessingTransaction;assert(transaction and transaction.item==base and E:GetLumber(0)==0)
 A:Init();E:Init();S:Init(E);assert(hero.enfosBlessingTransaction==transaction and E:GetLumber(0)==0)
-hero.GetItemInSlot=read;paused=true;thinker();assert(hero.enfosBlessingTransaction==transaction and feedback==0)
+hero.GetItemInSlot=read;restoreDeletion();paused=true;thinker();assert(hero.enfosBlessingTransaction==transaction and feedback==0)
 paused=false;hero.dead=true;thinker();assert(hero.enfosBlessingTransaction==transaction and feedback==0)
 hero.dead=false;thinker();assert(not hero.enfosBlessingTransaction and feedback==1 and removals==1 and E:GetLumber(0)==0)
 `));
@@ -431,9 +438,9 @@ assert(purchase()and E:GetLumber(0)==0 and not hero.enfosBlessingTransaction and
 test('failed economy publication during pending consumption preserves its retry row and exact payment ownership',()=>lua(`
 item('item_ultimate_scepter');hero.rejectRemove=false;local read,remove=hero.GetItemInSlot,hero.RemoveItem
 E.SyncNetTable=function()error('row construction failed')end
-hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('query unavailable')end end
+hero.RemoveItem=function(self,it)remove(self,it);obscureDeletion(it);self.GetItemInSlot=function()error('query unavailable')end end
 assert(pcall(purchase)and hero.enfosBlessingTransaction and E.pendingPublications[0]and E:GetLumber(0)==0 and E:GetBonusLumber(0)==0)
-hero.GetItemInSlot=read;thinker();assert(not hero.enfosBlessingTransaction and E.pendingPublications[0]and E:GetLumber(0)==0 and feedback==1)
+hero.GetItemInSlot=read;restoreDeletion();thinker();assert(not hero.enfosBlessingTransaction and E.pendingPublications[0]and E:GetLumber(0)==0 and feedback==1)
 `));
 
 test('a quote that loses funding before reservation cannot grant, consume or refund money it never reserved',()=>lua(`
@@ -446,7 +453,7 @@ assert(grants==0 and removals==0 and not hero.enfosBlessingTransaction and feedb
 
 test('consumption recovery respects post-game retirement and never consumes or settles while the callback is retired',()=>lua(`
 item('item_ultimate_scepter');hero.rejectRemove=false;local remove=hero.RemoveItem
-hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('query unavailable')end end
+hero.RemoveItem=function(self,it)remove(self,it);obscureDeletion(it);self.GetItemInSlot=function()error('query unavailable')end end
 assert(pcall(purchase));local transaction=hero.enfosBlessingTransaction;assert(transaction and E:GetLumber(0)==0)
 phase=8;assert(thinker()==nil and hero.enfosBlessingTransaction==transaction and feedback==0 and removals==1)
 `));
@@ -484,10 +491,108 @@ productionUpdate(A,hero,'Tank');assert(not A.activeScepters[901]and not A.active
 test('actual unknown consumption cannot acquire an upgrade through a nonperiodic caller before payment settlement',()=>lua(`
 hero.GetEntityIndex=function()return 901 end;item('item_ultimate_scepter');hero.rejectRemove=false
 local read,remove=hero.GetItemInSlot,hero.RemoveItem
-hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('query unavailable')end end
+hero.RemoveItem=function(self,it)remove(self,it);obscureDeletion(it);self.GetItemInSlot=function()error('query unavailable')end end
 assert(pcall(purchase)and hero.enfosBlessingTransaction.phase=='consuming')
 A.HasShard=function()return false end;local acquired=0;A.OnScepterAcquired=function()acquired=acquired+1 end
 productionUpdate(A,hero,'Tank');assert(not A.activeScepters[901]and acquired==0 and E:GetLumber(0)==0)
-hero.GetItemInSlot=read;thinker();productionUpdate(A,hero,'Tank')
+hero.GetItemInSlot=read;restoreDeletion();thinker();productionUpdate(A,hero,'Tank')
 assert(not hero.enfosBlessingTransaction and A.activeScepters[901]and acquired==1 and E:GetLumber(0)==0)
+`));
+
+test('a live detached Blessing input cannot commit in either route or any owned slot, and late deletion never repeats removal',()=>lua(`
+local cases=0
+for _,route in ipairs({'shop','cast'})do for slot=0,14 do
+ hero.items={};hero.modifiers={};E.playerLumber[0]=40;E.playerBonusLumber[0]=20
+ local it=item(route=='shop'and 'item_ultimate_scepter'or 'item_ascended_aghanims_blessing',slot)
+ hero.RemoveItem=function(self,handle)removals=removals+1;self.items[slot]=nil end
+ local count,fx=removals,feedback
+ local ok,result=pcall(function()if route=='shop'then return purchase()else return it:OnSpellStart()end end)
+ local transaction=hero.enfosBlessingTransaction
+ assert(ok and not result and transaction and transaction.phase=='consuming'and not transaction.busy and not it:IsNull()and feedback==fx)
+ thinker();thinker();assert(hero.enfosBlessingTransaction==transaction and removals==count+1 and feedback==fx)
+ it.removed=true;thinker();thinker()
+ assert(not hero.enfosBlessingTransaction and removals==count+1 and feedback==fx+1)
+ assert(E:GetLumber(0)==(route=='shop'and 0 or 40)and E:GetBonusLumber(0)==(route=='shop'and 0 or 20))
+ cases=cases+1
+end end
+assert(cases==30)
+`));
+
+test('confirmed global deletion settles both routes despite unavailable original inventory reads',()=>lua(`
+for _,route in ipairs({'shop','cast'})do
+ hero.items={};hero.modifiers={};hero.rejectRemove=false;E.playerLumber[0]=40;E.playerBonusLumber[0]=20
+ local it=item(route=='shop'and 'item_ultimate_scepter'or 'item_ascended_aghanims_blessing')
+ local read,remove=hero.GetItemInSlot,hero.RemoveItem
+ hero.RemoveItem=function(self,handle)remove(self,handle);self.GetItemInSlot=function()error('inventory unavailable')end end
+ local fx,count=feedback,removals
+ local ran=pcall(function()if route=='shop'then assert(purchase())else it:OnSpellStart()end end)
+ assert(ran and it:IsNull()and not hero.enfosBlessingTransaction and feedback==fx+1 and removals==count+1)
+ assert(E:GetLumber(0)==(route=='shop'and 0 or 40))
+ hero.GetItemInSlot=read;hero.RemoveItem=remove
+end
+`));
+
+test('nonboolean deletion evidence cannot commit detached items or refund retained items',()=>lua(`
+for _,detach in ipairs({false,true})do
+ hero.items={};hero.modifiers={};E.playerLumber[0]=40;E.playerBonusLumber[0]=20
+ local it=item('item_ultimate_scepter');local value
+ hero.RemoveItem=function(self,handle)removals=removals+1;if detach then self.items[0]=nil end;handle.IsNull=function()return value end end
+ assert(not purchase());local transaction=hero.enfosBlessingTransaction
+ assert(transaction and transaction.phase=='consuming'and E:GetLumber(0)==0 and feedback==0)
+ for _,row in ipairs({{}, {v=0},{v=1},{v='true'},{v={}}})do
+  value=row.v;thinker();assert(hero.enfosBlessingTransaction==transaction and not transaction.busy and E:GetLumber(0)==0 and feedback==0)
+ end
+ value=false;hero.items[0]=it;thinker()
+ assert(not hero.enfosBlessingTransaction and E:GetLumber(0)==40 and E:GetBonusLumber(0)==20 and not hero:HasModifier(custom)and not hero:HasModifier(native))
+end
+`));
+
+test('a thrown or absent deletion API retains the exact input and reserved funding without refunding an owned item',()=>lua(`
+local it=item('item_ultimate_scepter');local read=it.IsNull
+hero.RemoveItem=function(_,handle)removals=removals+1;handle.IsNull=function()error('query unavailable')end end
+local ran,result=pcall(purchase);local transaction=hero.enfosBlessingTransaction
+assert(ran and not result and transaction and transaction.phase=='consuming'and E:GetLumber(0)==0 and feedback==0)
+it.IsNull=nil;thinker();assert(hero.enfosBlessingTransaction==transaction and not transaction.busy and E:GetLumber(0)==0)
+it.IsNull=read;thinker();assert(not hero.enfosBlessingTransaction and E:GetLumber(0)==40 and E:GetBonusLumber(0)==20 and removals==1)
+`));
+
+test('a detached live input transferred elsewhere keeps its reservation until exact-item retention or deletion is known',()=>lua(`
+local it=item('item_ultimate_scepter');local elsewhere={}
+hero.RemoveItem=function(self,handle)removals=removals+1;self.items[0]=nil;elsewhere[1]=handle end
+assert(not purchase());local transaction=hero.enfosBlessingTransaction
+assert(transaction and elsewhere[1]==it and not it:IsNull()and E:GetLumber(0)==0 and feedback==0)
+thinker();assert(hero.enfosBlessingTransaction==transaction and removals==1)
+elsewhere[1]=nil;hero.items[14]=it;thinker()
+assert(not hero.enfosBlessingTransaction and E:GetLumber(0)==40 and E:GetBonusLumber(0)==20 and feedback==0 and removals==1)
+assert(not hero:HasModifier(custom)and not hero:HasModifier(native))
+`));
+
+test('a deletion observation callback cannot settle or clear a newer Blessing owner',()=>lua(`
+local it=item('item_ultimate_scepter');local old;local newer={phase='granting'}
+hero.RemoveItem=function(self,handle)
+ removals=removals+1;self.items[0]=nil;old=self.enfosBlessingTransaction
+ handle.IsNull=function()self.enfosBlessingTransaction=newer;return true end
+end
+local ran,result=pcall(purchase)
+assert(ran and not result and old and not old.busy and hero.enfosBlessingTransaction==newer and feedback==0 and E:GetLumber(0)==0)
+`));
+
+test('a deletion observation callback cannot advance a changed phase or recursively settle the active input',()=>lua(`
+local it=item('item_ultimate_scepter');local seen
+hero.RemoveItem=function(self,handle)
+ removals=removals+1;self.items[0]=nil
+ handle.IsNull=function()
+  local t=self.enfosBlessingTransaction;seen=t.busy and not A:RecoverBlessingTransaction(self)
+  t.phase='rollback';return true
+ end
+end
+local ran,result=pcall(purchase);local transaction=hero.enfosBlessingTransaction
+assert(ran and not result and seen and transaction.phase=='rollback'and not transaction.busy and feedback==0 and E:GetLumber(0)==0)
+`));
+
+test('global-deletion Blessing contract is recorded in the data-only match snapshot',()=>lua(`
+package.loaded['heroes/aghanim_manager']=nil;class=nil
+local config=require('waves/balance_config')
+assert(config.Snapshot('normal',1,1).blessingConsumptionVersion=='blessing-consumption-2026-11-28-2')
+assert(not package.loaded['heroes/aghanim_manager'])
 `));

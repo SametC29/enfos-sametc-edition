@@ -225,18 +225,26 @@ function AghanimManager:RecoverBlessingTransaction(hero)
 			return false
 		end
 		transaction.busy=true
-		local inspected,present=pcall(owns_blessing_item,hero,transaction.item)
+		local inspected,consumed=pcall(function()
+			local deleted=transaction.item:IsNull()
+			if hero.enfosBlessingTransaction~=transaction or transaction.phase~="consuming" then return nil end
+			if deleted==true then return true end
+			if deleted==false and owns_blessing_item(hero,transaction.item) then return false end
+			-- Absence from this hero does not prove global deletion: the item may
+			-- still exist on the ground or another unit. Keep its reservation.
+			return nil
+		end)
 		transaction.busy=false
 		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="consuming" then return false end
-		if not inspected then
-			transaction.reason=blessingReason(present)
+		if not inspected or type(consumed)~="boolean" then
+			transaction.reason=inspected and "item_deletion_unconfirmed" or blessingReason(consumed)
 			if not transaction.consumptionLogged then
 				transaction.consumptionLogged=true
 				pcall(Log.Warn,Log,"aghanim_manager","Blessing consumption observation pending: reason=%s",transaction.reason)
 			end
 			return false
 		end
-		transaction.consumed=not present
+		transaction.consumed=consumed
 		transaction.phase="settling"
 	end
 	if transaction.phase=="settling" then
@@ -300,7 +308,7 @@ function AghanimManager:RecoverBlessingTransaction(hero)
 end
 
 -- Shared by the Shop's Scepter conversion and the consumable item callback.
--- A void RemoveItem call is committed only after actual ownership disappears.
+-- A void RemoveItem call is committed only after exact-item deletion is observed.
 function AghanimManager:ConsumeBlessing(hero,item,options)
 	if not hero or hero:IsNull() or not item or item:IsNull() or hero.enfosBlessingTransaction then return false end
 	local name=item:GetAbilityName()

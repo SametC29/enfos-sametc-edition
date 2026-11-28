@@ -12,7 +12,7 @@ local Config = {VERSION="2026-10-04-opening-balance-6",SPAWN_DELIVERY_VERSION="w
     GAME_INITIALIZATION_VERSION="game-initialization-2026-11-27-1",
     AGHANIM_INITIALIZATION_VERSION="aghanim-initialization-2026-11-27-1",
     BLESSING_ROLLBACK_VERSION="blessing-rollback-2026-11-28-2",
-    BLESSING_CONSUMPTION_VERSION="blessing-consumption-2026-11-28-1",
+    BLESSING_CONSUMPTION_VERSION="blessing-consumption-2026-11-28-2",
     PORTAL_INITIALIZATION_VERSION="portal-initialization-2026-11-28-1",
     ASCENDED_COMMIT_VERSION="ascended-commit-2026-11-28-1",
     ASCENDED_RESTORATION_VERSION="ascended-restoration-2026-11-28-1",

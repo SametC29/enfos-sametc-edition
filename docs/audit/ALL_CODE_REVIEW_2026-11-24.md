@@ -38,7 +38,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation/delivery; A078–A080 retain Blessing ownership; A082 settles paid original deletion; A083 verifies cleanup/exact-slot restoration; A084 isolates sale credits; A085 retains/reconciles unknown sale deletion and retryable credits | Legacy records, permanently unresolved/lost ownership and frozen terminal sales, other normal-shop/creation/transport failures, native credit/deletion/slot/reentry/late acceptance and all30 engine acceptance; distinct PvE extensions remain open |
+| Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation/delivery; A078–A080 retain Blessing ownership; A082 settles paid original deletion; A083 verifies cleanup/exact-slot restoration; A084 isolates sale credits; A085 retains/reconciles unknown sale deletion and retryable credits; A086 requires exact-item deletion for Blessing completion | Legacy records, permanently unresolved/lost ownership and frozen terminal sales, other normal-shop/creation/transport failures, native credit/deletion/slot/reentry/late acceptance and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
@@ -6852,4 +6852,83 @@ owner gates. Owner full restart6997 must verify both rates/funding types, native
 deletion/credit ordering/reentry, no duplicate native money, death/reconnect,
 terminal behavior, HUD/VConsole and event cost. No engine/full-code completion,
 Dota control, compilation, real package rebuild, remote push or Workshop/live
+publication. The comprehensive audit goal remains active.
+
+## A086 — P2: Blessing commits consumption from absence in one hero's inventory
+
+**Cause / impact.** Follow both actual entry paths: Shop PurchaseUpgrade →
+ConsumeBlessing, and item_ascended_aghanims_blessing:OnSpellStart → ConsumeBlessing.
+A079 preserves the input/payment identity across query failure, but its consuming
+read still sets consumed=not owns_blessing_item. A live item detached, dropped or
+transferred elsewhere therefore commits the permanent state and Shop40-Lumber
+receipt although exact-item deletion is unconfirmed. An unavailable inventory
+query also delays settlement unnecessarily when the exact item is already known
+deleted. This is a source failure-path reproduction, not a claim the current
+native RemoveItem normally detaches items instead of deleting them.
+
+**Research / scope.** Current installed Steam metadata remains6997/11278692,
+Nov25 2026. Recheck MCP CEntityInstance:IsNull():bool (underlying C++ deletion)
+and CDOTA_BaseNPC:RemoveItem(item):nil (inventory removal plus deletion), plus
+the current primary [server API dump](https://docs.moddota.com/lua_server/).
+The online dump confirms RemoveItem but omits inherited IsNull; A083's installed
+vscript.dll symbol evidence is retained, not relabeled runtime acceptance.
+Re-read reference-only Roshan Defense Reborn2468947502,
+scripts/vscripts/shared_inventory.lua (8600 characters, untruncated): OnPutItem
+stores metadata, calls RemoveItem/UTIL_Remove and publishes. It supplies no
+deletion acknowledgement/payment journal proof; do not copy that assumption or
+its code/assets. Read the architecture/design/QA, reference/runtime and hero
+guidelines contextually. This repair changes shared transaction observation only;
+no skill, native upgrade dispatch, modifier body, kit classification, KV, assets,
+precache, visible/localized string or stat changes. Individual56-hero acceptance
+is outside this unit and remains pending.
+
+**Before evidence.** Preload exact1f9b6d7 Aghanim/economy/Shop/item modules through
+the existing historical loader without replacing working files. Previous43 cases
+pass; all seven added behavioral cases fail:
+%TEMP%/enfos-blessing-deletion-before-2026-11-28.log. They reproduce live-item
+false completion, unknown evidence causing commit/refund, unnecessarily delayed
+confirmed deletion and missing observation callback fences. Metadata control is
+added afterward and uses the current data-only config.
+
+**Repair.** Within the retained consuming busy region, inspect the captured
+item's IsNull first. Only Boolean true approves consumption; Boolean false plus
+exact ownership in the original hero's15 slots approves rejection/refund.
+Live absence or unknown/non-Boolean/error/missing deletion observation holds the
+same reservation and funds for later observation. Confirmed deletion needs no
+inventory read. Fence exact transaction identity and consuming phase after
+native reads, release busy on every protected outcome, and retain the existing
+one-time bounded diagnostic. No removal replay, automatic item recreation,
+guessed compensation, new timer or manager. Both caller routes retain their
+existing settlement/feedback paths; Shop quote40 and bonus-first receipt are
+unchanged. Data-only snapshot blessingConsumptionVersion advances to revision2.
+
+**Regression quality / evidence.** Existing ownership-failure cases now make
+both inventory and deletion observations unavailable, then explicitly restore
+both; all original funding/provenance/lifecycle/non-replay assertions remain.
+Their earlier single-query injection would correctly complete with confirmed
+global deletion under the new behavior. A separate new case verifies that path.
+Legacy tests/run.lua Scepter adapter marks deletion and exposes it through IsNull;
+previously it only detached an always-live handle. No protected Lich test changes.
+Final Blessing suite51 cases; six related suites159 passes:
+%TEMP%/enfos-blessing-deletion-related-2026-11-28.log. New live-detachment matrix
+covers both routes/all15 slots (30 cases), retains the original30 query-recovery
+cases and adds transferred-item return/refund, unknown reads, phase/owner changes
+and reentry. Read-only models/resources exit0 with303 icons/318 literal paths:
+%TEMP%/enfos-model-check-2026-11-28-blessing-deletion.log. Rendering pending.
+Full check exits0 with zero failed checks and all176 registered Node files
+invoked (not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-28-blessing-deletion.log.
+Final diff whitespace check passes; all7 protected contributor-work hashes and
+all5 real-release artifact hashes remain identical. No source/test edits follow
+the successful full run; final documentation only records its evidence.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner
+must verify real6997 deletion/retention timing, both routes, exact40-Lumber and
+restricted provenance, modifier rollback/consumed effects, pause/death/reconnect,
+VFX/SFX and VConsole/event cost after full restart. Provisional modifiers remain
+installed while consumption is unknown; this change does not prove native
+effects are hidden or physically atomic. Late native acceptance after observed
+retention, lost selected heroes/handles/owners, legacy identity-free records and
+terminal retirement remain gates; never silently reset or compensate them.
+No Dota control, compilation, release rebuild, remote Git push or Workshop/live
 publication. The comprehensive audit goal remains active.

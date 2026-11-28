@@ -153,6 +153,21 @@ release, normal acquisition/loss occurs once. Exact7b35e13 gives40 passes/three
 new failures. Final related six suites give127 passes. Direct Tools readiness,
 native hook reentry, real upgrade effects and owner Dota acceptance remain open.
 
+Blessing deletion-evidence regressions (A086) add seven behavioral cases and one
+snapshot control to the previous43-case suite. Exact1f9b6d7 production modules
+give43 passes/seven failures before the metadata control is added. Final six
+related suites give159 passes; the Blessing suite has51 cases. Cover both Shop
+and item-cast routes, all15 slots (30 delayed-deletion cases), detached/transferred
+live inputs, Boolean/unknown/error/missing deletion reads, exact retained-item
+refund, newer transaction/phase and recursive read callbacks, plus immediate
+completion after confirmed deletion despite inventory-query failure. Previous
+pending-ownership adapters explicitly fail both deletion and inventory reads,
+then restore both; retain all funding, lifecycle and non-replay assertions.
+Legacy Scepter adapter now marks real deletion instead of mere detachment.
+Read-only resources resolve303 icons/318 literal paths. Native deletion timing,
+40-Lumber provenance, rollback, actual upgrade effects/FX/audio and VConsole
+remain owner Dota acceptance; mock passes do not close those gates.
+
 Portal lifetime regressions (A081) add13 cases and an actual-through-Activate
 integration case. Exact696765a portal source gives three controls/ten failures;
 the data-only metadata control uses current config. Old root modules give24
@@ -408,7 +423,10 @@ Assert:
   A committed item remains sellable with the correct restricted refund.
   Before/after-removal native exceptions must respectively allow retry without
   payout or finish one refund after observed removal; no replay or frozen marker.
-- Blessing Shop/item consumption observes actual item removal, charges once,
+- Blessing Shop/item consumption requires exact-item Boolean deletion proof;
+  an absent but live/transferred item stays pending without success or removal
+  replay. Confirmed deletion can finish despite unavailable inventory queries.
+  It charges once,
   rejects duplicate permanent state and rolls back only the fresh grant on
   refusal; failed cleanup remains tracked and is retried with pause/end guards.
 
