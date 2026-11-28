@@ -444,6 +444,38 @@ item until capacity returns. Stash auto-delivery can subsequently move a restore
 item under its existing policy. Permanent original-handle loss/hero replacement
 requires diagnosis; it is not disguised as a fabricated refund or duplicate item.
 
+Normal Ascended commit (A082,2026-11-28): after replacement delivery and native
+charge/cooldown transfer, reserve the captured price through the existing economy
+receipt. If the quote lost funding during delivery, reject it before original
+deletion and use the existing exact-handle rollback. Store the originating economy,
+receipt, both handles, price/IDs and committing/settling phase in the existing
+pendingRestorations record. No additional transaction manager or timer.
+
+Submit UTIL_Remove on the original once, while busy. Detachment alone is not
+deletion: require explicit Boolean IsNull=true for that exact original. A void
+return, retained original, read error or non-Boolean observation leaves committing
+pending with funds unavailable. The existing selected-hero recovery path retries
+observation at most once per second while alive/unpaused/before POST_GAME, never
+native deletion. Confirmed deletion wins over a thrown removal call. Pending
+original/replacement handles remain excluded from sellback across inventories.
+
+Write exact restricted-Lumber provenance to the replacement, then idempotently
+commit the captured receipt. Failed acknowledgement retains settling for receipt-
+only retry, including an error after the debit already committed. Fence record/
+phase ownership before clearing or acting on a newer transaction. Keep busy
+through optional balance publication so its callback cannot settle the transaction
+ahead of the original caller. Reserve the bounded economy retry row before optional
+delivery. Independently protect existing audio, particle, log and report after
+core completion; recovery never replays them. Rebinding the Shop uses the receipt's
+original economy instance. Snapshot ascendedCommitVersion from data-only config.
+
+Native item deletion timing/atomicity, unknown outcomes that never resolve, lost
+selected/transaction owners, legacy interrupted upgrading records without payment
+identity, detached original-handle loss, other rollback/sale/creation boundaries
+and actual thirty-item effects remain separate audit/owner engine gates. No item
+recreation, guessed charge/refund, automatic deletion retry, price/value/resource/
+locale change or persistent profile is introduced.
+
 Aghanim initialization lifetime (A077): retain activeScepters/activeShards tables,
 including upgrades observed before this service's first Init during partial
 bootstrap. A prior initialized flag cannot suppress binding/recovery. One session

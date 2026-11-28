@@ -61,8 +61,17 @@ function UTIL_Remove(item)
  item.removed=true
 end
 local S=require('economy/ascended_shop')
-S:Init({GetLumber=function() return 55 end,ModifyLumber=function(_,id,amount)
- charged=charged+amount;return 0,30 end})
+local E=require('economy/economy_manager');E:Init()
+E:ModifyLumber(0,25,'fixture_ordinary');E:GrantBonusLumber(0,30,'fixture_restricted')
+-- Count committed cost using the production receipt, preserving every existing
+-- numerical/rollback expectation instead of emulating the new payment logic.
+local settle=E.SettleAscendedLumber
+E.SettleAscendedLumber=function(self,receipt,consumed)
+ local prior=receipt.phase;local result=settle(self,receipt,consumed)
+ if result and consumed and prior=='reserved'then charged=charged-receipt.amount end
+ return result
+end
+S:Init(E)
 local function purchase() return S:PurchaseUpgrade(0,'item_ascended_thornplate') end
 `;
   const r = spawnSync(process.execPath, ['node_modules/fengari-node-cli/src/lua-cli.js', '-'], {

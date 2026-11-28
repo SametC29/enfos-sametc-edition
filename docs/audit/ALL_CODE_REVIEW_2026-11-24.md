@@ -38,7 +38,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage; A078 protects rollback ownership/query/diagnostic failures; A079 retains unknown consumption and reserves/settles exact caller payment | Legacy pending records without identity, lost/replaced ownership, other normal-shop/commit/transport failures, native deletion/late acceptance/rollback and all30 engine acceptance; distinct PvE extensions remain open |
+| Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage; A078 protects rollback ownership/query/diagnostic failures; A079 retains unknown Blessing consumption/payment; A082 observes normal-original deletion and settles reserved payment without replay | Legacy pending records without identity, unresolved/lost ownership, other normal-shop/creation/rollback/sale/transport failures, native deletion/late acceptance and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
@@ -6413,3 +6413,114 @@ comparison passes. Seven contributor sentinels match with A019 normalization and
 five real release artifacts retain exact bytes; owned diffs pass whitespace review.
 This closes the demonstrated portal source/parent/audio boundaries only; physical
 native behavior and the remaining whole-code/hero scope remain PENDING.
+
+## A082 — P1: normal Ascended finalization loses deletion/payment outcome after delivery (2026-11-28)
+
+**Cause / impact.** At e02b800, normal PurchaseUpgrade protects detachment,
+replacement delivery and native charge/cooldown transfer, then calls UTIL_Remove
+on the original outside the protected boundary. An exception after actual deletion
+leaves the delivered replacement unpaid and pending.phase=upgrading, which no
+recovery path handles. A void no-op removal can instead commit despite a still-
+live detached original. Later ModifyLumber/log exceptions can split payment,
+restricted refund provenance and pending ownership. A quote can also lose funding
+inside native delivery before the original is deleted. Trace all30 normal entries,
+the special Blessing path, Shop event/OrderFilter/sale exclusions, exact handles,
+economy receipt/bonus ledger, root recovery and optional UI/FX/report delivery.
+No hero skill/modifier body, native item identity/stat, price or asset is changed.
+
+**Research / reference.** Current installed6997/11278692 remains the local
+baseline. MCP/current [primary API](https://docs.moddota.com/lua_server/declaration)
+declare TakeItem as detachment returning the item, AddItem as inventory delivery,
+UTIL_Remove void, and CEntityInstance:IsNull Boolean indicating underlying C++
+deletion. Detachment/void return is not a deletion receipt. Those declarations do
+not establish synchronous deletion or exception atomicity. Reference-only Roshan
+Defense Reborn2468947502 scripts/vscripts/shared_inventory.lua (full8600 chars)
+stores item metadata, calls RemoveItem then UTIL_Remove, and separately creates/
+adds or drops requested items. It lacks Enfos payment/provenance/readback recovery
+and cannot establish these guarantees. No code/assets imported. Reuse the existing
+A079 economy receipt and A009 exact-handle pending record, not another manager.
+
+**Before evidence.** New ascended_commit.test.mjs uses the actual EconomyManager
+ledgers/receipt and Shop, with explicit native deletion/delivery/error adapters.
+ENFOS_ASCENDED_COMMIT_TEST_REVISION preloads exact git-show e02b800 Shop source
+without swapping working files. Final17 cases:two controls/15 failures:
+%TEMP%/enfos-ascended-commit-before-final-2026-11-28.log. Healthy source behavior
+and current data-only snapshot are controls. The first12 cases give one pass/
+11 failures. These are source reproductions, not evidence that current native
+C++ raises those failures during an owner match.
+
+**Repair.** After confirmed replacement delivery/state transfer, reserve the
+captured price through the existing economy receipt. If delivery consumed funds
+elsewhere, reject the stale quote and restore the exact base before deletion.
+Store both handles, originating economy/receipt, quote/IDs and committing/settling
+phase in pendingRestorations. Submit original UTIL_Remove once while busy.
+Require exact Boolean IsNull=true to advance: thrown/read/non-Boolean/retained
+outcomes remain pending with funds reserved. A deletion observed after an error
+still commits. Never recreate/delete the original again or guess a refund.
+
+Extend the existing selected-hero recovery dispatch to these phases, preserving
+alive/pause/post-game gates and at-most1s observation retries. This is the existing
+root callback, no new timer/global scan. Write exact restricted-Lumber provenance
+to the replacement and idempotently commit the receipt. If acknowledgement fails,
+retain settling and retry only that receipt, including an after-commit exception.
+Retain existing pending-handle sale exclusion across inventories. Fence record/
+phase ownership before later mutation/clearing; an older caller cannot settle or
+clear a newer record. Keep busy through optional payment publication, so its
+callback cannot complete the transaction before the original caller resumes.
+
+Share the existing bounded economy-publication helper with the special Blessing
+route, preserving its behavior. Publish the latest row separately after receipt
+ownership; protect optional sound, particle, success log and report independently
+after core completion. Each is attempted once, not replayed on recovery. Use the
+receipt's original economy even after Shop rebind. Snapshot ascendedCommitVersion
+from data-only balance config. No product price/refund/value/cooldown/charges/
+resource/locale change, profile storage, new transaction service or deletion retry.
+
+**Verification / test quality.** All102 focused cases pass across six suites:
+%TEMP%/enfos-ascended-commit-focused-verified-2026-11-28.log. New17 cases cover
+healthy commit, before/after/unknown deletion, null-query errors/non-Boolean values,
+one mutation, native/publication reentry, stale quote, receipt acknowledgement,
+newer-owner fencing, original-economy rebind, pause/death/post-game, actual root
+OnThink completion, optional UI/FX/audio/log/report and data-only snapshot.
+An internal450-case loop covers every normal entry/all15 slots after accepted-
+then-thrown deletion. Existing450 rejected delivery/rollback cases and exhaustive
+funding/refund splits remain intact. Numeric, identity, slot and provenance
+assertions are not reduced.
+
+The old recovery fixture now uses production EconomyManager receipts, counting
+committed cost rather than emulating settlement. The old tests/run.lua base adapter
+now reports deletion when its formerly no-op UTIL_Remove is called; all46 legacy
+assertions remain. Register the new suite in the existing Ascended check group.
+A callback-local assertion in the initial publication reentry test could be
+swallowed by pcall. Move observations/assertions outside that boundary: the
+strengthened test fails against the first repair (13 passes/one failure), exposing
+premature completion and prompting the busy-through-publication fix. Do not call
+the earlier false-positive test a valid regression result.
+
+Read-only model/resource validation exits0,303 icons/318 literal paths, rendering
+pending:%TEMP%/enfos-model-check-2026-11-28-ascended-commit.log. Full check running;
+already-observed46 legacy,14 runtime,6 spawn,9 power,303 hero-kit and23 audit mocks
+pass. Final evidence follows after authoritative process completion.
+
+**Acceptance / remaining work.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Confirming
+IsNull is not proof of future native atomicity or that every deletion completes
+within a bound. An unresolved outcome retains funds/handles rather than charging
+again, refunding or retrying native deletion. Legacy interrupted upgrading records
+lack a receipt and are not silently migrated. Lost/replaced transaction/selected
+owners, missing/destroyed replacement handles, creation/rollback/sale failures,
+other native queries/reentry and all30 PvE-extension/effect acceptance remain
+separate work. Owner full restart6997 must verify deferred deletion timing, exact
+price/bonus conservation, native item state, pending sale block, late completion,
+UI/FX/audio/report/reconnect, VConsole and event cost. No native/gameplay/full-code
+certification, Dota control, compilation, real release rebuild, remote push or
+Workshop/live publication. The comprehensive audit goal remains active.
+
+**Final evidence.** npm run check exits0, zero failed checks/175 invoked Node
+files:%TEMP%/enfos-all-code-audit-2026-11-28-ascended-commit.log. All102 focused,
+46 legacy and other source/native-data/KV/localization/map/hero/lifetime checks
+pass, along with wave pressure and12 native Boss kit/toggle mocks. Read-only
+resource validation exits0 as above; no resource paths changed afterward. Seven
+contributor sentinels match with A019 normalization, five real release artifacts
+retain their exact bytes, and owned diffs pass whitespace review. The source
+commit/payment repair is validated; actual native deletion, item effects and the
+remaining audit/engine acceptance stay explicitly PENDING.

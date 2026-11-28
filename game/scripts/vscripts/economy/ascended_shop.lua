@@ -141,20 +141,80 @@ local function itemSlot(hero, item)
 	return -1
 end
 
+local function publishPayment(economy,playerId)
+	economy.pendingPublications=economy.pendingPublications or {}
+	economy.pendingPublications[playerId]=true
+	pcall(economy.SyncNetTable,economy,playerId)
+end
+
+local function transactionReason(value)
+	local ok,text=pcall(tostring,value)
+	return ok and text:sub(1,512) or "unprintable_error"
+end
+
+-- Native deletion is submitted once by PurchaseUpgrade. Recovery observes that
+-- exact original and settles the retained receipt; it never deletes it again.
+function AscendedShop:FinishPendingUpgrade(playerId,hero,pending)
+	local function owns()
+		return self.pendingRestorations[playerId]==pending
+			and (pending.phase=="committing" or pending.phase=="settling")
+	end
+	if not owns() or pending.busy then return false end
+	pending.busy=true
+	local ran,committed=pcall(function()
+		if not pending.payment or not pending.economy then return false end
+		if pending.phase=="committing" then
+			local removed=pending.item:IsNull()
+			if not owns() or removed~=true then return false end
+			pending.phase="settling"
+		end
+		pending.replacement.enfosAscendedBonusLumberSpent=pending.payment.bonus
+		if pending.economy:SettleAscendedLumber(pending.payment,true)~=true then return false end
+		if not owns() then return false end
+		pending.phase="committed"
+		self.pendingRestorations[playerId]=nil
+		return true
+	end)
+	pending.busy=false
+	if ran and committed then
+		publishPayment(pending.economy,playerId)
+		if hero.EmitSound then pcall(hero.EmitSound,hero,"Item.PickUpGemWorld") end
+		if ParticleManager then pcall(function()
+			local fx=ParticleManager:CreateParticle("particles/generic_hero_status/hero_levelup.vpcf",PATTACH_ABSORIGIN_FOLLOW,hero)
+			ParticleManager:ReleaseParticleIndex(fx)
+		end) end
+		pcall(Log.Info,Log,"ascended_shop","SUCCESS: Player %d upgraded %s -> %s (Cost: %d Lumber)",playerId,pending.baseName,pending.id,pending.cost)
+		pcall(function()require("stats/match_report"):AscendedPurchased(playerId,pending.id)end)
+		return true
+	end
+	if owns() then
+		pending.nextRetryAt=Time()+1
+		if not ran then pending.reason=transactionReason(committed) end
+		if not pending.commitLogged then
+			pending.commitLogged=true
+			pcall(Log.Error,Log,"ascended_shop","Upgrade commit pending: player=%d item=%s reason=%s",playerId,pending.id,pending.reason or "awaiting_deletion_or_payment")
+		end
+	end
+	return false
+end
+
 -- Retry through the existing game-mode thinker, never by recreating an item.
 -- Immediate rollback can run once inside the failed transaction; later attempts
 -- are paced and cannot reenter another purchase/recovery for this player.
 function AscendedShop:RecoverPendingItem(playerId, hero, immediate)
 	local pending = self.pendingRestorations and self.pendingRestorations[playerId]
-	if not pending or pending.phase~="restoring" or pending.busy then return false end
+	if not pending or pending.busy then return false end
+	if pending.phase~="restoring" and pending.phase~="committing" and pending.phase~="settling" then return false end
 	if not hero or hero:IsNull() or hero~=pending.hero
 		or PlayerResource:GetSelectedHeroEntity(playerId)~=hero then return false end
 	if not immediate then
 		if not hero:IsAlive() or GameRules:IsGamePaused()
 			or GameRules:State_Get()>=DOTA_GAMERULES_STATE_POST_GAME then return false end
+		if pending.phase~="restoring" and Time()<(pending.nextRetryAt or 0) then return false end
 		if Time()<(pending.nextRetryAt or 0)
 			and (pending.replacement or itemSlot(hero,pending.item)<0) then return false end
 	end
+	if pending.phase~="restoring" then return self:FinishPendingUpgrade(playerId,hero,pending) end
 	pending.busy=true
 	local item=pending.item
 	local ok, restored=pcall(function()
@@ -253,16 +313,11 @@ function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
 	if ascendedId == "item_ascended_aghanims_blessing" then
 		local AghanimManager = require("heroes/aghanim_manager")
 		local economy,receipt=self.economyManager,nil
-		local function publishPayment()
-			economy.pendingPublications=economy.pendingPublications or {}
-			economy.pendingPublications[playerId]=true
-			pcall(economy.SyncNetTable,economy,playerId)
-		end
 		if not AghanimManager:ConsumeBlessing(hero,baseItem,{
 			reserve=function()
 				receipt=economy:ReserveAscendedLumber(playerId,entry.lumber)
 				if receipt then
-					publishPayment()
+					publishPayment(economy,playerId)
 					pcall(Log.Info,Log,"ascended_shop","Blessing payment reserved: player=%d lumber=%d bonus=%d",playerId,receipt.amount,receipt.bonus)
 				end
 				return receipt~=nil
@@ -271,7 +326,7 @@ function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
 				if not receipt then return not consumed end
 				local pending=receipt.phase=="reserved"
 				if not economy:SettleAscendedLumber(receipt,consumed) then return false end
-				publishPayment()
+				publishPayment(economy,playerId)
 				if pending then pcall(Log.Info,Log,"ascended_shop","Blessing payment settled: player=%d consumed=%s lumber=%d bonus=%d",playerId,tostring(consumed),receipt.amount,receipt.bonus) end
 				return true
 			end,
@@ -296,14 +351,19 @@ function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
 	local newItem=CreateItem(ascendedId,hero,hero)
 	if not newItem then return false,"item_creation_failed" end
 	self.pendingRestorations=self.pendingRestorations or {}
-	local pending={hero=hero,item=baseItem,slot=slot,replacement=newItem,phase="upgrading"}
+	local pending={hero=hero,item=baseItem,slot=slot,replacement=newItem,phase="upgrading",
+		economy=self.economyManager,id=ascendedId,cost=entry.lumber,baseName=entry.baseItem}
 	self.pendingRestorations[playerId]=pending
+	local function ownsUpgrade()return self.pendingRestorations[playerId]==pending and pending.phase=="upgrading"end
 	local stage="detach"
 	local ok, delivered=pcall(function()
 		hero:TakeItem(baseItem)
+		if not ownsUpgrade() then return false end
 		if itemSlot(hero,baseItem)>=0 then return false end
 		stage="add"
+		if not ownsUpgrade() then return false end
 		hero:AddItem(newItem)
+		if not ownsUpgrade() then return false end
 		local actualSlot=itemSlot(hero,newItem)
 		if actualSlot<0 then return false end
 		stage="slot_and_state"
@@ -313,32 +373,31 @@ function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
 		if baseItem.GetSecondaryCharges and newItem.SetSecondaryCharges then newItem:SetSecondaryCharges(baseItem:GetSecondaryCharges()) end
 		return true
 	end)
+	if not ownsUpgrade() then return false,"item_creation_failed" end
 	if not ok or not delivered then
 		pending.phase="restoring"
-		Log:Warn("ascended_shop","Upgrade rollback: player=%d item=%s stage=%s reason=%s",
-			playerId,ascendedId,stage,tostring(ok and "not_delivered" or delivered))
+		pcall(Log.Warn,Log,"ascended_shop","Upgrade rollback: player=%d item=%s stage=%s reason=%s",
+			playerId,ascendedId,stage,transactionReason(ok and "not_delivered" or delivered))
 		self:RecoverPendingItem(playerId,hero,true)
 		return false,"item_creation_failed"
 	end
-	UTIL_Remove(baseItem)
-	local _, bonusSpent = self.economyManager:ModifyLumber(playerId,-entry.lumber,"ascended_upgrade_"..ascendedId,true)
-	newItem.enfosAscendedBonusLumberSpent = bonusSpent or 0
-	self.pendingRestorations[playerId]=nil
-
-	-- Audio & Visual feedback
-	if hero.EmitSound then
-		hero:EmitSound("Item.PickUpGemWorld")
+	local reserved,receipt=pcall(pending.economy.ReserveAscendedLumber,pending.economy,playerId,pending.cost)
+	if receipt and reserved then pending.payment=receipt end
+	if not ownsUpgrade() then return false,"item_creation_failed" end
+	if not reserved or not receipt then
+		pending.phase="restoring"
+		self:RecoverPendingItem(playerId,hero,true)
+		return false,"item_creation_failed"
 	end
-	if ParticleManager then
-		local fx = ParticleManager:CreateParticle("particles/generic_hero_status/hero_levelup.vpcf", PATTACH_ABSORIGIN_FOLLOW, hero)
-		ParticleManager:ReleaseParticleIndex(fx)
-	end
-
-	Log:Info("ascended_shop", "SUCCESS: Player %d upgraded %s -> %s (Cost: %d Lumber)",
-		playerId, entry.baseItem, ascendedId, entry.lumber)
-	require("stats/match_report"):AscendedPurchased(playerId, ascendedId)
-
-	return true, "success", newItem
+	pending.phase,pending.busy="committing",true
+	local removed,reason=pcall(UTIL_Remove,baseItem)
+	if self.pendingRestorations[playerId]~=pending or pending.phase~="committing" then pending.busy=false;return false,"item_creation_failed" end
+	if not removed then pending.reason=transactionReason(reason) end
+	publishPayment(pending.economy,playerId)
+	pending.busy=false
+	if self.pendingRestorations[playerId]~=pending or pending.phase~="committing" then return false,"item_creation_failed" end
+	if self:RecoverPendingItem(playerId,hero,true) then return true,"success",newItem end
+	return false,"item_creation_failed"
 end
 
 --------------------------------------------------------------------------------

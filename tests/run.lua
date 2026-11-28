@@ -1210,7 +1210,7 @@ test("ascended upgrade requires base item and sufficient lumber", function()
     assert(reason1 == "missing_base_item", "Reason must be missing_base_item")
 
     -- 2. Give hero item_blade_mail, but 0 Lumber
-    local heartItem = { IsNull = function() return false end, GetAbilityName = function() return "item_blade_mail" end }
+    local heartItem = { IsNull = function(self) return self.removed == true end, GetAbilityName = function() return "item_blade_mail" end }
     hero.items[0] = heartItem
     local can2, reason2 = AscendedShop:CanUpgrade(0, "item_ascended_thornplate")
     assert(can2 == false, "Upgrade with 0 lumber must fail")
@@ -1225,7 +1225,7 @@ test("ascended upgrade requires base item and sufficient lumber", function()
     hero.AddItem=function(self,it) self.items[0]=it;return it end
     hero.SwapItems=function(self,a,b) self.items[a],self.items[b]=self.items[b],self.items[a] end
     CreateItem=function(name) return {IsNull=function() return false end,GetAbilityName=function() return name end} end
-    UTIL_Remove=function() end
+    UTIL_Remove=function(item) item.removed=true end
     local okUpgrade, _, newItem = AscendedShop:PurchaseUpgrade(0, "item_ascended_thornplate")
     assert(okUpgrade == true, "PurchaseUpgrade must succeed")
     assert(EconomyManager:GetLumber(0) == 0, "55 Lumber must be deducted")

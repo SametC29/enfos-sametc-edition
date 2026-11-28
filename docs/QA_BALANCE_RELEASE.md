@@ -166,6 +166,29 @@ accept-then-throw adapter retains cooldown/exit state and does not replay moveme
 after explicit rearm. These are mock/source guarantees, not physical cancellation,
 actual movement acknowledgement or owner native sound/navigation acceptance.
 
+Normal Ascended commit regressions (A082) add17 cases using the actual economy
+ledgers/receipts and Shop. Exact e02b800 Shop source gives two controls/15 failures;
+the snapshot metadata control uses current data-only config. Cover healthy
+commit, before/after deletion errors, retained/non-Boolean/throwing deletion
+observations, single mutation submission, payment/bonus conservation, receipt
+acknowledgement failure, stale quote, newer-owner fences, publication/native
+reentry, optional feedback failures, rebind, pause/death/post-game and actual root
+OnThink integration. All30 normal entries in all15 slots also commit after an
+accepted-then-thrown deletion (450 internal cases); existing450 rejected rollback
+cases and every old refund/funding assertion remain. Final related six suites give
+102 passes. The legacy recovery fixture now uses real EconomyManager receipts to
+count committed cost; it does not emulate new settlement. The old monolithic Lua
+fixture's no-op deletion is changed to mark its base handle deleted, matching the
+explicit native adapter contract while keeping all numerical assertions.
+
+An initial reentry assertion inside a protected publication callback could be
+swallowed. Move observations/assertions outside that boundary; the strengthened
+test fails against the first repair and prompts the busy-through-publication fix.
+Do not infer validity from a passing callback-local assert. Owner6997 must verify
+real deferred deletion/IsNull timing, exact funds/provenance, all30 native items,
+slot/cooldown/charges, pending sale blocking, final UI/FX/audio/report/reconnect
+and VConsole/performance. Mock/source success is not native receipt/atomicity.
+
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/
 future profiles, talent removal and four wave content/curve/rework/audit suites.
