@@ -7,6 +7,7 @@ function lua(body) {
 package.path='game/scripts/vscripts/?.lua;'..package.path
 local freshBoonFixture=require('tests/lib/boon_fixture')
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
+function Time() return 100 end
 DOTA_CONNECTION_STATE_CONNECTED=2
 DOTA_GAMERULES_STATE_POST_GAME=11
 GameRules={State_Get=function() return 10 end,IsGamePaused=function() return false end}
@@ -20,7 +21,7 @@ for id=0,2 do
         AddExperience=function(self,n) self.xp=self.xp+n end,
         ModifyStrength=function(self,n) self.stats=self.stats+n end,
         GetItemInSlot=function(self,slot) return self.items[slot] end,
-        RemoveItem=function(self,item) for slot,value in pairs(self.items) do if value==item then self.items[slot]=nil end end end}
+        RemoveItem=function(self,item) for slot,value in pairs(self.items) do if value==item then self.items[slot]=nil end end;item.removed=true end}
 end
 PlayerResource={IsValidPlayerID=function(_,id) return teams[id]~=nil end,
     GetTeam=function(_,id) return teams[id] end,GetConnectionState=function(_,id) return states[id] end,
@@ -124,7 +125,7 @@ local S=require('economy/ascended_shop');S:Init(E)
 local baseCost=S.LOOKUP['item_ascended_thornplate'].gold
 local normalRefund=math.floor(baseCost*0.9)
 local favoredRefund=math.floor(baseCost*0.95)
-local function item() return {IsNull=function() return false end,
+local function item() return {IsNull=function(self) return self.removed==true end,
     GetAbilityName=function() return 'item_ascended_thornplate' end} end
 local first=item();heroes[0].items[0]=first
 local ok,g,l=S:Sellback(0,first);assert(ok and g==normalRefund and l==49)

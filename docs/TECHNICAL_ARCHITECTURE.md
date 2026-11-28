@@ -528,13 +528,52 @@ a failure status and false result rather than claiming all refunds completed.
 Healthy three-value callers retain their result contract. Snapshot
 ascendedSaleCreditVersion from data-only balance config.
 
-This closes post-observation credit interruption only. A reproduced inventory
-query exception after item consumption still strands the sale before either
-credit, despite the captured item receipt; an authoritative recovery journal is
-still required. Unknown Gold cannot be reconstructed from a concurrent balance
-read or retried blindly. Other native removal/ownership/credit failures, missing
-API recovery and real sale/refund acceptance remain open. No item recreation,
-fabricated compensation, rate/value/KV/asset/UI/locale or progression change.
+A084 alone closes post-observation credit interruption. Its reproduced earlier
+inventory-query/receipt gap is addressed by A085 below. Unknown Gold still cannot
+be reconstructed from a concurrent balance read or retried blindly. Native
+removal/credit/late-acceptance and real sale/refund acceptance remain open.
+
+Ascended sale recovery (A085,2026-11-28): pendingSales retains at most one sale
+per native match slot in the existing Shop service, before native RemoveItem.
+Capture exact item, original hero, player/economy/quote and credit receipt; retain
+these across Init. Another sale for that actor or reserved item cannot overwrite
+the journal. Busy covers native removal and recovery, including diagnostics;
+old record/phase callbacks cannot clear or credit newer ownership. Deletion proof
+is recorded separately from phase, so changing a phase cannot authorize credit.
+
+Submit item removal once. Explicit Boolean IsNull=true confirms global deletion
+and allows credits even if an inventory query is unavailable. A live original
+still observed in its original hero rejects the sale and clears only that
+attempt's item flags/receipt; retry is a new explicit player request. A detached/
+transferred live item, unknown/non-Boolean/null-query failure remains pending;
+absence from one inventory is insufficient. No deletion replay or item recreation.
+
+The existing0.25s root update calls bounded sale recovery before selected-hero
+delivery, after the native POST_GAME gate. Retry each active sale at most once
+per second while unpaused and before the authoritative/native match end. Seller
+death or selected-hero replacement does not redirect/prevent the already captured
+credit. Ended matches retain unresolved records frozen; no post-result credit or
+automatic revival after a lower native state read. Immediate completion preserves
+the already authorized inline sale's existing behavior; native callback atomicity
+and mid-call end transitions remain owner engine gates.
+
+Retry only the pure idempotent Lumber receipt and a known-unsubmitted Gold call.
+Mark Gold attempted before native submission; it is never replayed after either
+success or uncertain error. When Lumber is acknowledged and Gold has been
+attempted, release retry ownership as committed or uncertain. Uncertainty stays
+in the receipt/historical aggregates and is not reported as confirmed payment.
+A missing API/uncredited Lumber retains retryable work. Aggregate failures dedupe
+per receipt/resource, allowing unsubmitted-to-unconfirmed transition without
+doubling the requested amount; diagnostic keys use only the two allowed outcomes.
+These historical aggregates are not current debt/payout queues. Optional balance
+delivery/logging cannot replay core work. Finalization releases busy before
+surfacing required retry-clock errors. Snapshot ascendedSaleRecoveryVersion from
+data-only config. No new manager/timer, price/rate/value/resource/UI/locale/profile.
+
+Legacy item-only flags without a journal, permanently lost handles/record owners,
+unresolvable native outcomes, physical deletion/late acceptance, Gold result/
+clamping and full owner runtime acceptance remain separate audit gates. Preserve
+the journal rather than guess a debit/refund, timeout compensation or native replay.
 
 Aghanim initialization lifetime (A077): retain activeScepters/activeShards tables,
 including upgrades observed before this service's first Init during partial

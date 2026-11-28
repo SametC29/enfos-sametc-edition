@@ -1245,7 +1245,7 @@ test("ascended sellback refunds 90% underlying gold and 90% lumber", function()
     PlayerResource.gold = { [0] = 500 }
 
     local worldheart = {
-        IsNull = function() return false end,
+        IsNull = function(self) return self.removed == true end,
         GetAbilityName = function() return "item_ascended_worldheart" end,
     }
     local hero = {
@@ -1257,6 +1257,7 @@ test("ascended sellback refunds 90% underlying gold and 90% lumber", function()
             for s, it in pairs(self.items) do
                 if it == item then self.items[s] = nil break end
             end
+            item.removed=true
         end,
     }
     PlayerResource.heroes[0] = hero

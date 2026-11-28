@@ -283,6 +283,8 @@ function EnfosSametC:OnThink()
 		return nil
 	end
 
+	require("economy/ascended_shop"):RetryPendingSales()
+
 	-- Permanent 100% full map vision
 	AddFOWViewer(DOTA_TEAM_GOODGUYS, Vector(0, 0, 0), 20000, 1.5, false)
 	AddFOWViewer(DOTA_TEAM_BADGUYS, Vector(0, 0, 0), 20000, 1.5, false)

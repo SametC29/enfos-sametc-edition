@@ -13,7 +13,7 @@ local phase=10
 local visits,recoveries,xp,health=0,0,0,0
 GameRules={State_Get=function() return phase end,SetUseUniversalShopMode=function(_,v) assert(v) end}
 function AddFOWViewer() visits=visits+1 end
-package.loaded['economy/ascended_shop']={RecoverPendingItem=function() recoveries=recoveries+1 end}
+package.loaded['economy/ascended_shop']={RetryPendingSales=function()end,RecoverPendingItem=function() recoveries=recoveries+1 end}
 package.loaded['waves/rewards']={FlushXP=function() xp=xp+1 end,FlushGoldCredits=function() end}
 package.loaded['heroes/health']={OnSpawn=function() health=health+1 end}
 local selectedHero

@@ -229,6 +229,34 @@ not correct behavior or a passing settlement gate. Owner6997 must verify native
 Gold return/filter/clamping, deletion/ownership timing, exact restricted refunds,
 pause/death/reconnect, final HUD and VConsole. Source tests do not close those gates.
 
+Ascended sale journal regressions (A085) expand the sale suite to37 cases. Exact
+6eb96e0 Shop/economy/root modules give19 controls/18 failures; current data-only
+snapshot controls are identified separately. Final related eleven suites give153
+passes (the earlier nine-suite run gives142).
+Cover direct deletion proof during ownership-query outage; unknown observation/
+quote/receipt retention and rebind; live detached items; non-Boolean observations;
+late retained-item rejection; native reentry; API-return recovery versus uncertain
+Gold non-replay; delayed Lumber acknowledgement; per-receipt diagnostic dedupe;
+death, pause and permanent terminal freeze; changed actor/economy/record/phase;
+actual root recovery and required clock failure. An additional465-case loop covers
+all31 catalog entries/all15 slots with delayed deletion; the4762 funding-split
+matrix remains intact. Do not collapse these internal cases into engine coverage.
+
+The first repair's phase/diagnostic-key gaps give33 passes/two failures before
+fixing explicit deletion evidence and bounded outcomes; a later clock-finalization
+case gives36 passes/one failure before ensuring busy release. The first combined
+pause/death/end fixture incorrectly tried to resume an ended match: split it into
+pre-end dead recovery and irreversible terminal-freeze cases, retaining the product
+rule. Two root service adapters gain the new retry hook; bonus-Lumber and legacy
+sale adapters now model actual deletion instead of inventory detachment, preserving
+all prior numerical assertions. The first full run exposes the Merchant Favor
+fixture's same no-op deletion and missing Time adapter; provide the native clock/
+deleted-handle contract without changing its95% expectations, then rerun full
+checks. Owner6997 must verify real API ordering, proof/
+retained timing, both refund components, no duplicate native credits, reconnect,
+terminal behavior, HUD/VConsole and performance. Native exactly-once/late-acceptance
+and full financial acceptance are not proven by mocks.
+
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/
 future profiles, talent removal and four wave content/curve/rework/audit suites.

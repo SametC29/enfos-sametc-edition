@@ -38,7 +38,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation/delivery; A078–A080 retain Blessing ownership; A082 settles paid original deletion; A083 verifies cleanup/exact-slot restoration; A084 makes observed-sale Lumber credit atomic/independent of uncertain Gold | Reproduced unknown sale ownership still strands both credits; legacy records, unresolved/lost ownership, other normal-shop/creation/transport failures, native credit/deletion/slot/reentry/late acceptance and all30 engine acceptance; distinct PvE extensions remain open |
+| Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation/delivery; A078–A080 retain Blessing ownership; A082 settles paid original deletion; A083 verifies cleanup/exact-slot restoration; A084 isolates sale credits; A085 retains/reconciles unknown sale deletion and retryable credits | Legacy records, permanently unresolved/lost ownership and frozen terminal sales, other normal-shop/creation/transport failures, native credit/deletion/slot/reentry/late acceptance and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
@@ -6739,3 +6739,117 @@ resource-path edits. Seven contributor sentinels match with A019 normalization,
 five real release artifacts retain exact bytes, and owned diffs pass whitespace
 review. The post-observation credit repair is validated; the reproduced earlier
 sale-query/journal gap and owner native/all-code acceptance remain PENDING.
+
+## A085 — P1: consumed Ascended sale has no authoritative observation/credit recovery journal (2026-11-28)
+
+**Cause / scope.** The A084 positive diagnostic at6eb96e0 removes an item, then
+fails its raw ownership query: both refunds remain absent and the resolved flag
+blocks retry. An item-only receipt cannot resume through root updates. Absence
+from one hero also does not prove a detached/transferred item was globally
+deleted. Missing native Gold or a known-uncredited Lumber receipt similarly has
+no retained retry owner. Trace both sale entry points, exact item/hero/actor,
+credit receipts/diagnostics, pending-upgrade exclusion, Init/rebind, root update,
+selected/dead actors, pause/authoritative/native end and UI delivery. No item/
+hero mechanics, costs, refund ratios or resources are redesigned.
+
+**Research / reference.** Installed6997/11278692 remains current. MCP supplies
+CEntityInstance:IsNull Boolean deletion semantics and RemoveItem's void deletion
+API; the [primary server API](https://docs.moddota.com/lua_server/) documents
+RemoveItem/GetItemInSlot, while inherited IsNull's online omission/native symbol
+evidence is recorded in A083. A void return/inventory absence is not global
+deletion proof or exception atomicity. Reference-only Roshan Defense Reborn
+2468947502 scripts/vscripts/shared_inventory.lua (full8600-char response;
+OnPutItem section rechecked) stores metadata before RemoveItem/UTIL_Remove and
+publishes without a transaction/readback journal. Useful sequencing comparison,
+not a guarantee; no code/assets imported. Reuse A079/A082/A084 receipt, ownership,
+bounded polling and uncertain-native-credit rules within the existing Shop.
+
+**Before evidence.** Expand the existing sale suite to37 cases. Historical
+preload now includes exact6eb96e0 Shop/economy/root modules without working-file
+swaps. Final baseline gives19 controls/18 failures:
+%TEMP%/enfos-ascended-sale-journal-before-final-2026-11-28.log. Existing18 credit
+cases and current data-only recovery snapshot are controls. Initial32 cases give
+18 passes/14 failures. These injected native errors/ordering are explicit adapters,
+not current engine occurrence or18 independent native bugs.
+
+**Repair.** Retain at most one pendingSales record per native slot before item
+removal, capturing item, original hero, player, economy and immutable refund
+quote/receipt. Retain across Init. Another sale cannot overwrite that actor's
+record or resell a reserved item elsewhere. Busy covers native submission and
+recovery. Submit RemoveItem once; retry only observations and eligible credit.
+Explicit IsNull=true records deletion evidence separately from phase and allows
+credits without the failing inventory query. Live item still in the original
+hero rejects the attempt and clears only its own flags/receipt; another removal
+requires explicit player action. Detached/live/unknown/non-Boolean observations
+retain the journal without refund, recreation or blind deletion replay.
+
+Fence record identity and expected phase after callbacks. A phase change alone
+cannot authorize credits without recorded deletion evidence. Protect finalization
+so required retry-clock errors remain visible after releasing busy; the receipt
+can recover when the clock is repaired/rearmed. Existing root0.25s update invokes
+the bounded retry before selected-hero delivery, after its POST_GAME gate. Pending
+observations/credits are paced at1s; dead or replaced selected heroes do not
+redirect/prevent the captured sale. Pause and authoritative/native match end freeze
+background work permanently, preserving existing terminal policy. No post-result
+credit, timeout compensation or automatic match revival is introduced.
+
+Use the same idempotent Lumber receipt; retry it only while unacknowledged. A
+known-unsubmitted Gold call can run once when its API returns. Reserve the native
+attempt before calling and never replay it after success or uncertain failure,
+even while waiting for Lumber. Once no retryable work remains, release ownership
+as committed or uncertain; uncertainty remains in receipts/historical aggregates,
+not falsely declared paid. Per-receipt/resource diagnostic dedupe prevents a missing
+API-to-uncertain transition from doubling requested sums/counts. Restrict outcomes
+before creating aggregate fields; log each allowed outcome edge at most once per
+slot/resource. These are historical failures, not current debt or payout queues.
+Optional publication/logging stays protected and cannot resubmit money. Snapshot
+ascendedSaleRecoveryVersion from data-only config. No new manager/timer/global
+entity scan, product values, KV, assets, locales, UI source, profile or backend.
+
+**Review corrections / fixture quality.** Two tests expose gaps in the first
+repair (33 passes/two failures): phase bypass without deletion proof and arbitrary
+diagnostic keys:%TEMP%/enfos-ascended-sale-journal-phase-before-2026-11-28.log.
+A later retry-clock case gives36 passes/one failure before finalization releases
+busy:%TEMP%/enfos-ascended-sale-journal-clock-before-2026-11-28.log. The initial
+combined pause/death/end case incorrectly resumed a match after Boons latched its
+end. Split into valid pre-end dead recovery and permanent terminal freeze; do not
+weaken the product rule. Two root adapters explicitly add the new retry API.
+Bonus-Lumber/legacy sale adapters now mark native deletion, not just detachment.
+The first full run has one failed group: Merchant Favor's adapter likewise leaves
+an always-live item and omits Time. Correct that adapter's clock/deletion contract,
+preserving every90%/95%/ownership/refund assertion; rerun full checks afterward.
+
+**Focused evidence.** All153 cases pass across eleven related suites:
+%TEMP%/enfos-ascended-sale-journal-focused-verified-2026-11-28.log. Cover unknown
+observation/quote/receipt retention, global deletion versus detached live items,
+late rejection, API-return versus unknown-Gold non-replay, delayed Lumber, reentry,
+phase/owner changes, missing readiness/clock, rebind, changed/dead actor, pause/
+terminal freeze and actual root integration. Add465 delayed-deletion cases across
+all31 catalog entries/all15 slots; keep A084's4762 funding-split matrix and all
+earlier purchase/rollback/commit/refund assertions. Re-run the original positive
+probe against final source: item gone, exactly one removal/Gold call,2115 quoted
+Gold/49 Lumber refunded, final Gold12115 and67 Lumber/34 restricted. Marker
+MOCK_FIXED_SALE_AFTER_POST_CONSUMPTION_OWNERSHIP_QUERY_FAILURE is recorded in
+%TEMP%/enfos-ascended-sale-observation-fixed-2026-11-28.log. This closes A084's
+demonstrated source gap; the marker is still mock evidence, not Dota acceptance.
+
+Models/resources exit0,303 icons/318 literal paths, rendering pending:
+%TEMP%/enfos-model-check-2026-11-28-ascended-sale-journal.log. No resource paths
+change afterward. Corrected full check exits0 with zero failed checks; all176
+registered Node test files are invoked (not line or engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-28-ascended-sale-journal-verified.log.
+Final diff whitespace check passes. All7 protected contributor-work hashes and
+all5 real-release artifact hashes match their retained sentinels. No source or
+test changes follow this successful full run; the final edit records evidence.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Recorded
+deletion/retention is an observation, not proof an errored native call can never
+commit later. Legacy item-only flags without this journal, lost native handles/
+record owners, irreconcilable outcomes and terminal-frozen sales require diagnosis;
+do not synthesize payments, resets or compensating items. Native Gold return/
+filter/clamp, mid-call end/reload/VM lifetime and all30 item/hero effects remain
+owner gates. Owner full restart6997 must verify both rates/funding types, native
+deletion/credit ordering/reentry, no duplicate native money, death/reconnect,
+terminal behavior, HUD/VConsole and event cost. No engine/full-code completion,
+Dota control, compilation, real package rebuild, remote push or Workshop/live
+publication. The comprehensive audit goal remains active.

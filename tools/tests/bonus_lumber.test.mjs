@@ -21,7 +21,7 @@ for id=0,2 do
     heroes[id]={items={},IsNull=function() return false end,IsAlive=function() return true end,
         GetItemInSlot=function(self,slot) return self.items[slot] end,
         TakeItem=function(self,item) for slot,value in pairs(self.items) do if value==item then self.items[slot]=nil end end end,
-        RemoveItem=function(self,item) if self.rejectRemove then return end;self:TakeItem(item) end,
+        RemoveItem=function(self,item) if self.rejectRemove then return end;self:TakeItem(item);item.removed=true end,
         AddItem=function(self,item) if self.rejectAdd then return end;for slot=0,14 do if not self.items[slot] then self.items[slot]=item;return item end end end,
         SwapItems=function(self,a,b) self.items[a],self.items[b]=self.items[b],self.items[a] end}
 end
