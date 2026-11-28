@@ -17,16 +17,18 @@ local function ConsumeTome(ability, statKey, amount)
 		caster:ModifyIntellect(amount)
 	end
 
-	-- Sound & visual effects
-	caster:EmitSound("Item.TomeOfKnowledge")
-	local fx = ParticleManager:CreateParticle("particles/generic_hero_status/hero_levelup.vpcf", PATTACH_ABSORIGIN_FOLLOW, caster)
-	ParticleManager:ReleaseParticleIndex(fx)
-
 	-- Spend charge and remove item
 	ability:SpendCharge()
-	if ability:GetCurrentCharges() <= 0 then
+	if not ability:IsNull() and ability:GetCurrentCharges() <= 0 then
 		caster:RemoveItem(ability)
 	end
+
+	-- Optional feedback cannot strand a stat grant before charge consumption.
+	if caster.EmitSound then pcall(caster.EmitSound,caster,"Item.TomeOfKnowledge") end
+	if ParticleManager then pcall(function()
+		local fx = ParticleManager:CreateParticle("particles/generic_hero_status/hero_levelup.vpcf", PATTACH_ABSORIGIN_FOLLOW, caster)
+		ParticleManager:ReleaseParticleIndex(fx)
+	end) end
 end
 
 --------------------------------------------------------------------------------

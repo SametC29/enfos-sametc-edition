@@ -37,7 +37,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
-| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
+| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired; A087 isolates Tome feedback from charge consumption/final price delivery | Required native Gold/stat/charge transaction/reentrancy, inventory Tome eligibility and native purchase-price escalation, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation/delivery; A078–A080 retain Blessing ownership; A082 settles paid original deletion; A083 verifies cleanup/exact-slot restoration; A084 isolates sale credits; A085 retains/reconciles unknown sale deletion and retryable credits; A086 requires exact-item deletion for Blessing completion | Legacy records, permanently unresolved/lost ownership and frozen terminal sales, other normal-shop/creation/transport failures, native credit/deletion/slot/reentry/late acceptance and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
@@ -6932,3 +6932,73 @@ retention, lost selected heroes/handles/owners, legacy identity-free records and
 terminal retirement remain gates; never silently reset or compensate them.
 No Dota control, compilation, release rebuild, remote Git push or Workshop/live
 publication. The comprehensive audit goal remains active.
+
+## A087 — P2: optional Tome feedback interrupts charge consumption or final price delivery
+
+**Cause / scope.** Read all three item KV entries, items/tomes.lua, the custom
+UI economy JS/XML → enfos_buy_tome → PurchaseTome listener/service, count/price
+snapshot and existing delivery retry path. Inventory item callbacks grant +2
+base stat, then call unprotected sound/CreateParticle/ReleaseParticleIndex before
+SpendCharge. An optional error leaves the single charged item live after the stat
+grant; repeated eligible casts can grant more stats without spending it. Custom
+UI purchases already pay/grant/increment count before feedback, but an error in
+any of those effects or Info logging skips final row publication and handler
+completion. A054's protected transport is never reached. No claim that the
+current installed sound routinely errors or that a live exploit was observed.
+
+**Research.** Installed6997/11278692 remains current locally (Nov25 2026).
+Native item_tome_of_knowledge KV is obsolete/nonpurchasable, XP-based and not a
+replacement for authored match-only attribute Tomes. MCP confirms native
+ModifyStrength adds base stat then CalculateStatBonus, GetCurrentCharges returns
+int and SpendCharge returns nil. MCP catalog exposes SpendCharge(delayRemove),
+while the current primary [server API dump](https://docs.moddota.com/lua_server/)
+lists no argument. Preserve the existing call; do not infer deletion timing or
+atomicity from either signature. Reference-only AGHANIM'S PATHFINDERS2208582400,
+scripts/vscripts/items/item_tome_of_greater_knowledge.lua (1783 characters,
+untruncated) uses the same levelup particle/sound and SpendCharge(FrameTime()).
+It performs unprotected effects, so is not proof of failure safety. No code or
+assets imported. Native soundevents/game_sounds_items.vsndevts_c exists; raw
+vpk_read is compiled/truncated binary, not event-resolution/playback evidence.
+No sound/particle identifier changes. Hero skill bodies, classes, KV and precache
+remain untouched; hero rollout/56-kit runtime acceptance is not claimed.
+
+**Before evidence.** Historical loader preloads exact88b51eb item/economy modules
+without changing working files. One healthy stacked-charge control passes;
+25 added fault/ordering assertions fail:
+%TEMP%/enfos-tome-feedback-before-final-2026-11-28.log. The repeated-attempt case
+allows another cast only while the exact item remains live with positive charge,
+exposing repeat stats after the old sound failure rather than calling a deleted
+item. Earlier25-case run has one control/24 failures; the final case extends it.
+
+**Repair.** Inventory Tomes complete their unchanged required stat → SpendCharge
+→ empty-item removal path before optional feedback. If native SpendCharge has
+already invalidated the item, skip the later charge read/removal. Independently
+protect sound and particle delivery in both routes; protect custom purchase Info
+logging so authoritative Tome counts/prices reach SyncNetTable and its existing
+latest-row retry channel. Keep required native errors visible rather than hiding
+them in an all-purpose pcall. No auto-replay, guessed payment/attribute rollback,
+new ledger/timer/manager, balance/price/growth/point/profile change or new assets.
+
+**After evidence.** New26-case suite covers3 stats ×2 routes ×3 effect failures,
+missing optional APIs, stacked charges, automatic item deletion, required-error
+visibility, feedback ordering, optional logs, registered listener and repeat-cast
+attempts. Fengari assertions require empty stderr and completion marker, not just
+exit0. Seven related suites pass67 cases:
+%TEMP%/enfos-tome-feedback-related-2026-11-28.log. Full check exits0/zero failed
+checks and invokes all177 registered Node test files (not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-28-tome-feedback.log. Read-only model/resource
+validation exits0 with303 icons/318 literal paths; rendering pending:
+%TEMP%/enfos-model-check-2026-11-28-tome-feedback.log.
+
+**Acceptance / remaining work.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner Dota
+6997 verifies all three attribute paths, single/stacked item charges and actual
+deletion, UI count/escalating next price, FX/audio, reconnect and VConsole. Native
+Gold/stat/charge/removal uncertain outcomes and reentrancy, inventory-item pause/
+end/actor eligibility, native fixed-price item route versus escalating UI prices,
+and particle creation/release unknown outcomes remain separate audit/runtime
+gates. This unit closes optional interruption, not atomic native transactions.
+Final owned diff whitespace check passes. All7 protected contributor-work hashes
+and all5 actual release artifact hashes match their sentinels. No source/test
+changes follow successful full checks; final documentation records the evidence.
+No Dota control, map/package build, remote push or Workshop/live publication.
+The comprehensive all-code audit goal remains active.

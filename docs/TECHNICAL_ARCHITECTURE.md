@@ -336,6 +336,21 @@ connection listener, currency ledger, timer or transaction manager. Warn once
 per row/outage. Snapshot economyPublicationVersion; native transport/reconnect
 timing and actual item/Gold behavior remain owner Dota acceptance gates.
 
+Tome feedback boundary (A087,2026-11-28): inventory STR/AGI/INT Tome callbacks
+finish their existing stat/charge/removal sequence before optional sound/particle
+delivery. If SpendCharge already invalidates the native item, do not query its
+charges or remove it again. Independently protect sound and particle work so a
+failed sound does not skip the particle attempt or leave a reusable paid charge.
+The custom UI PurchaseTome path also protects sound, particle and optional Info
+logging separately before final authoritative count/price publication through
+the existing economy retry channel. Preserve500 base price, authored10%/Boon5%
+growth, +2 stat, pregame availability, identifiers and resources. No new manager,
+timer, automatic mutation retry or progression state. Required native Gold/stat/
+charge/removal errors remain visible; this boundary does not make those calls
+atomic, compensate uncertain native outcomes or certify actual VFX/SFX cleanup.
+Inventory-item pause/end/input eligibility and direct native purchase-price
+escalation remain separate review/runtime gates.
+
 Economy same-match initialization (2026-11-26, A055): Economy:Init fills missing
 slot ledgers without resetting earned/bonus Lumber, paid Tome counts or pending
 publication. A freshly loaded server module still starts with zero funds; no

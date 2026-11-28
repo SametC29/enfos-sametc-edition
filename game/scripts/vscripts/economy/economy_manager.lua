@@ -420,14 +420,14 @@ function EconomyManager:PurchaseTome(playerId, tomeType)
 
 	-- Visual and sound effects
 	if hero.EmitSound then
-		hero:EmitSound("Item.TomeOfKnowledge")
+		pcall(hero.EmitSound,hero,"Item.TomeOfKnowledge")
 	end
-	if ParticleManager then
+	if ParticleManager then pcall(function()
 		local fx = ParticleManager:CreateParticle("particles/generic_hero_status/hero_levelup.vpcf", PATTACH_ABSORIGIN_FOLLOW, hero)
 		ParticleManager:ReleaseParticleIndex(fx)
-	end
+	end) end
 
-	Log:Info("economy", "TOME: Player %d purchased %s Tome (+%d stat) for %d Gold. Total %s tomes: %d",
+	pcall(Log.Info,Log,"economy", "TOME: Player %d purchased %s Tome (+%d stat) for %d Gold. Total %s tomes: %d",
 		playerId, tomeType:upper(), self.TOME_STAT_BONUS, cost, tomeType, self.tomePurchases[playerId][tomeType])
 
 	self:SyncNetTable(playerId)

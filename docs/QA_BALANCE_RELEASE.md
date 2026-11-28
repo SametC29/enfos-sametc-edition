@@ -466,6 +466,21 @@ reconnect/latest HUD, final delivery and outage cost in owner Dota/VConsole.
 The fault injection is not an observed live network failure or exploit, and
 does not prove rollback of arbitrary native currency/item exceptions.
 
+Tome feedback regressions (A087,tools/tests/tome_feedback.test.mjs) exercise the
+actual three inventory item classes and custom UI purchase service/listener.
+Exact88b51eb production modules give one healthy control/25 failures; final26
+cases pass. Test all3 stats/both routes against sound, particle creation and
+particle release errors, missing optional APIs, stacked charges, automatic native
+charge deletion, consumption-before-feedback, failed Info logging and final
+count/next-price delivery. A repeated native-style cast attempt against a still
+live charged item exposes the old repeat-stat fault. Required stat/charge errors
+stay visible and are never automatically replayed. Seven related suites give67
+passes; full checks exit0/zero failures with177 invoked Node files. Read-only
+models/resources resolve303 icons/318 literal paths. Owner6997 Dota verifies
+native charge deletion/timing, all3 stats, stack/sell/reconnect and actual effects/
+sound/VConsole. Native mutation atomicity and inventory-item eligibility are
+separate gates; optional-error isolation does not certify them.
+
 Economy same-match initialization regressions (A055,
 `tools/tests/economy_initialization.test.mjs`) use a native-style append-only
 listener fixture and dispatch all five economy requests after repeated Init.

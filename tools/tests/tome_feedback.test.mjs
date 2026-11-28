@@ -1,0 +1,140 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+
+let override='';
+if(process.env.ENFOS_TOME_FEEDBACK_TEST_REVISION){
+  for(const module of ['items/tomes','economy/economy_manager']){
+    const r=spawnSync('git',['show',process.env.ENFOS_TOME_FEEDBACK_TEST_REVISION+':game/scripts/vscripts/'+module+'.lua'],{encoding:'utf8'});
+    assert.equal(r.status,0,r.stderr);
+    override+="package.preload['"+module+"']=function(...)\n"+r.stdout+'\nend\n';
+  }
+}
+
+function lua(body){
+  const setup=`
+package.path='game/scripts/vscripts/?.lua;'..package.path
+function class(t)t.__index=t;return t end
+DOTA_MAX_TEAM_PLAYERS=24;DOTA_GAMERULES_STATE_POST_GAME=11
+DOTA_ModifyGold_PurchaseConsumable=3;PATTACH_ABSORIGIN_FOLLOW=1
+GameRules={State_Get=function()return 10 end,IsGamePaused=function()return false end}
+require('lib/log');Log.Info=function()end;Log.Warn=function()end
+local modes={};local sounds,creates,releases,spends,removes=0,0,0,0,0
+local gold,stats,rows,listeners=10000,{str=0,agi=0,int=0},{},{}
+local hero={}
+function hero:IsNull()return false end
+function hero:IsRealHero()return true end
+function hero:IsAlive()return true end
+function hero:ModifyStrength(n)stats.str=stats.str+n end
+function hero:ModifyAgility(n)stats.agi=stats.agi+n end
+function hero:ModifyIntellect(n)stats.int=stats.int+n end
+function hero:EmitSound(name)
+ assert(name=='Item.TomeOfKnowledge');sounds=sounds+1
+ if modes.sound then error('sound unavailable')end
+end
+function hero:RemoveItem(it)removes=removes+1;it.removed=true end
+ParticleManager={CreateParticle=function(_,path,attach,target)
+ creates=creates+1;assert(path=='particles/generic_hero_status/hero_levelup.vpcf'and attach==1 and target==hero)
+ if modes.create then error('particle creation unavailable')end
+ return 77
+end,ReleaseParticleIndex=function(_,id)
+ releases=releases+1;assert(id==77)
+ if modes.release then error('particle release unavailable')end
+end}
+PlayerResource={IsValidPlayerID=function(_,id)return id==0 end,GetTeam=function()return 2 end,
+ GetSelectedHeroEntity=function()return hero end,GetGold=function()return gold end,
+ SpendGold=function(_,id,n,reason)assert(id==0 and reason==3);gold=gold-n;spends=spends+1 end}
+CustomNetTables={SetTableValue=function(_,name,key,row)rows[name..'/'..key]=row end}
+CustomGameEventManager={RegisterListener=function(_,name,fn)listeners[name]=fn end}
+local E=require('economy/economy_manager');E:Init()
+require('items/tomes')
+local function tome(stat,charges)
+ local it=setmetatable({charges=charges or 1},{__index=_G['item_enfos_tome_'..stat]})
+ function it:IsNull()return self.removed==true end
+ function it:GetCaster()return hero end
+ function it:GetSpecialValueFor(key)assert(key=='stat_bonus');return 2 end
+ function it:SpendCharge()
+  spends=spends+1;self.charges=self.charges-1
+  if self.autoDelete and self.charges==0 then self.removed=true end
+ end
+ function it:GetCurrentCharges()assert(not self.removed,'read of deleted native item');return self.charges end
+ return it
+end
+`;
+  const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','-'],{
+    input:override+setup+body+"\nprint('TOME_FEEDBACK_PASS')\n",encoding:'utf8',timeout:30000,
+  });
+  assert.equal(r.status,0,r.stdout+r.stderr);
+  assert.equal(r.stderr,'',r.stdout+r.stderr);
+  assert.match(r.stdout,/TOME_FEEDBACK_PASS/);
+}
+
+for(const route of ['item','shop'])for(const stat of ['str','agi','int'])for(const failure of ['sound','create','release']){
+  test(`${route} ${stat}: ${failure} failure cannot interrupt consumption or final economy delivery`,()=>lua(`
+modes.${failure}=true
+if '${route}'=='item'then
+ local it=tome('${stat}');local ran=pcall(it.OnSpellStart,it)
+ assert(ran and it:IsNull()and it.charges==0 and spends==1 and removes==1 and gold==10000)
+else
+ local ran,result=pcall(E.PurchaseTome,E,0,'${stat}')
+ assert(ran and result and gold==9500 and spends==1)
+ assert(E.tomePurchases[0]['${stat}']==1 and rows['economy_state/0']['tome_${stat}_count']==1 and rows['economy_state/0']['tome_${stat}_cost']==550)
+end
+assert(stats['${stat}']==2 and sounds==1 and creates==1 and releases==('${failure}'=='create'and 0 or 1))
+`));
+}
+
+test('healthy stacked inventory tomes grant one stat increment per charge and remove only the empty item',()=>lua(`
+for _,stat in ipairs({'str','agi','int'})do
+ local it=tome(stat,3)
+ it:OnSpellStart();assert(not it:IsNull()and it.charges==2 and stats[stat]==2)
+ it:OnSpellStart();assert(not it:IsNull()and it.charges==1 and stats[stat]==4)
+ it:OnSpellStart();assert(it:IsNull()and it.charges==0 and stats[stat]==6)
+end
+assert(spends==9 and removes==3 and sounds==9 and creates==9 and releases==9 and gold==10000)
+`));
+
+test('unavailable optional sound and particle APIs do not leave inventory tomes reusable',()=>lua(`
+hero.EmitSound=nil;ParticleManager=nil
+for _,stat in ipairs({'str','agi','int'})do local it=tome(stat);assert(pcall(it.OnSpellStart,it)and it:IsNull()and stats[stat]==2)end
+assert(spends==3 and removes==3 and sounds==0 and creates==0)
+`));
+
+test('native charge deletion requires no subsequent inventory read or second removal',()=>lua(`
+local it=tome('str');it.autoDelete=true
+local ran=pcall(it.OnSpellStart,it)
+assert(ran and it:IsNull()and stats.str==2 and spends==1 and removes==0 and sounds==1 and creates==1 and releases==1)
+`));
+
+test('inventory success feedback follows charge consumption and cannot interrupt that operation',()=>lua(`
+local it=tome('agi');local sound=hero.EmitSound
+hero.EmitSound=function(self,name)assert(spends==1 and it:IsNull()and stats.agi==2);sound(self,name)end
+it:OnSpellStart();assert(spends==1 and removes==1 and sounds==1)
+`));
+
+test('a failed optional purchase log cannot skip authoritative Tome count and next price publication',()=>lua(`
+Log.Info=function()error('log transport unavailable')end
+local ran,result=pcall(E.PurchaseTome,E,0,'int')
+assert(ran and result and gold==9500 and stats.int==2 and E.tomePurchases[0].int==1)
+assert(rows['economy_state/0'].tome_int_count==1 and rows['economy_state/0'].tome_int_cost==550 and spends==1)
+`));
+
+test('registered Tome purchase callback reaches the final row after optional delivery failures',()=>lua(`
+modes.sound=true;modes.create=true;Log.Info=function()error('logging unavailable')end
+local ran=pcall(listeners.enfos_buy_tome,0,{PlayerID=0,tome_type='str'})
+assert(ran and gold==9500 and stats.str==2 and E.tomePurchases[0].str==1 and rows['economy_state/0'].tome_str_cost==550)
+assert(spends==1 and sounds==1 and creates==1 and releases==0)
+`));
+
+test('required stat and charge errors remain visible and never trigger automatic mutation replay',()=>lua(`
+hero.ModifyStrength=function()error('required native stat failed')end
+local it=tome('str');assert(not pcall(it.OnSpellStart,it)and spends==0 and sounds==0 and creates==0)
+local other=tome('agi');other.SpendCharge=function()error('required native charge failed')end
+assert(not pcall(other.OnSpellStart,other)and stats.agi==2 and spends==0 and sounds==0 and creates==0)
+`));
+
+test('a failing sound cannot leave the same single charge available for repeated native cast attempts',()=>lua(`
+modes.sound=true;local it=tome('str')
+for n=1,3 do if not it:IsNull()and it.charges>0 then pcall(it.OnSpellStart,it)end end
+assert(stats.str==2 and it:IsNull()and spends==1 and removes==1 and sounds==1 and creates==1 and releases==1)
+`));
