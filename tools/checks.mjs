@@ -486,7 +486,7 @@ check('native hero selection acknowledgement, setup authority and lifetime', () 
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('Ascended interrupted replacement and exact-item recovery', () => {
- const result=nodeTests.run(['tools/tests/ascended_recovery.test.mjs','tools/tests/ascended_commit.test.mjs','tools/tests/ascended_sale_credit.test.mjs','tools/tests/blessing_consumption.test.mjs','tools/tests/aghanim_initialization.test.mjs','tools/tests/aghanim_reconciliation.test.mjs','tools/tests/witch_doctor_shard_recovery.test.mjs'],{encoding:'utf8'});
+ const result=nodeTests.run(['tools/tests/ascended_recovery.test.mjs','tools/tests/ascended_commit.test.mjs','tools/tests/ascended_sale_credit.test.mjs','tools/tests/ascended_gold_settlement.test.mjs','tools/tests/blessing_consumption.test.mjs','tools/tests/aghanim_initialization.test.mjs','tools/tests/aghanim_reconciliation.test.mjs','tools/tests/witch_doctor_shard_recovery.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('economy lifecycle, player IDs, native Gold reason and reconnect Boss rewards', () => {

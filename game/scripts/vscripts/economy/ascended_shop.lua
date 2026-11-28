@@ -187,6 +187,52 @@ local function ownsSale(self,id,pending,phase)
 		and (phase and pending.phase==phase or not phase and (pending.phase=="observing" or pending.phase=="crediting"))
 end
 
+local function goldInteger(value)
+	return type(value)=="number" and value>=0 and value<=2147483647 and value%1==0
+end
+
+local function attemptSaleGold(self,id,pending)
+	local receipt=pending.receipt
+	local function unsubmitted(reason)
+		pcall(self.RecordSaleCreditFailure,self,id,"gold",receipt.goldRefund,reason,"unsubmitted",receipt)
+	end
+	local players,economy=receipt.players,receipt.economy
+	if not players or players~=PlayerResource or type(players.GetGold)~="function"
+		or type(players.ModifyGold)~="function" or not goldInteger(receipt.goldReason)
+		or not goldInteger(receipt.goldRefund) or type(economy.AcquireGoldObservation)~="function" then
+		unsubmitted("native_gold_readiness_unavailable");return
+	end
+	local token={}
+	local slots=economy:AcquireGoldObservation(id,token)
+	if not slots then unsubmitted("native_gold_observer_busy");return end
+	pending.goldFlights,pending.goldObserver=slots,token
+	local function owns()
+		return ownsSale(self,id,pending,"crediting") and pending.receipt==receipt and pending.deletionConfirmed==true
+			and PlayerResource==players and economy.currencyInFlight==slots and slots[id]==token
+	end
+	local observed,before=pcall(players.GetGold,players,id)
+	if not observed or not goldInteger(before) or not goldInteger(before+receipt.goldRefund) then
+		unsubmitted(observed and "native_gold_balance_unavailable" or before);return
+	end
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) or not Validation.PlayerID(id) or not owns() then
+		unsubmitted("native_gold_context_unavailable");return
+	end
+	local credit=players.ModifyGold
+	if type(credit)~="function" then unsubmitted("native_gold_api_unavailable");return end
+	-- Reserve submission once; only this attempt's immediate balance observation
+	-- can acknowledge payment. A return value or later coincidence cannot do so.
+	receipt.goldAttempted=true
+	local ran,reason=pcall(credit,players,id,receipt.goldRefund,true,receipt.goldReason)
+	receipt.goldCallReturned=ran
+	local read,after=pcall(players.GetGold,players,id)
+	if owns() and read and goldInteger(after) and after==before+receipt.goldRefund then
+		receipt.goldConfirmed=true
+	else
+		pcall(self.RecordSaleCreditFailure,self,id,"gold",receipt.goldRefund,
+			ran and "native_gold_outcome_unconfirmed" or reason,"unconfirmed",receipt)
+	end
+end
+
 -- Only observation and idempotent/unsubmitted credit are retried. Native item
 -- removal is submitted once by Sellback; an attempted Gold call is never replayed.
 function AscendedShop:RecoverPendingSale(playerId,immediate)
@@ -219,6 +265,7 @@ function AscendedShop:RecoverPendingSale(playerId,immediate)
 			if pending.phase=="observing" then return false,"sale_observation_pending" end
 		end
 		if not ownsSale(self,playerId,pending,"crediting") or pending.deletionConfirmed~=true then return false,"sale_observation_pending" end
+		if not Validation.CanMutateMatch(Boons:StopIfFinished()) or not ownsSale(self,playerId,pending,"crediting") then return false,"sale_credit_pending" end
 		local newlyCredited=receipt.lumberCredited~=true
 		if newlyCredited then
 			local ok,err=pcall(receipt.economy.CreditAscendedRefund,receipt.economy,receipt)
@@ -229,30 +276,21 @@ function AscendedShop:RecoverPendingSale(playerId,immediate)
 		end
 		if not ownsSale(self,playerId,pending,"crediting") then return false,"sale_ownership_changed" end
 		if not receipt.goldAttempted then
-			local available=PlayerResource and type(PlayerResource.ModifyGold)=="function"
-			if available then
-				receipt.goldAttempted=true
-				local ok,err=pcall(PlayerResource.ModifyGold,PlayerResource,playerId,receipt.goldRefund,true,DOTA_ModifyGold_SellItem)
-				receipt.goldCallReturned=ok
-				if not ownsSale(self,playerId,pending,"crediting") then return false,"sale_ownership_changed" end
-				if not ok then pcall(self.RecordSaleCreditFailure,self,playerId,"gold",receipt.goldRefund,err,"unconfirmed",receipt) end
-			else
-				pcall(self.RecordSaleCreditFailure,self,playerId,"gold",receipt.goldRefund,"native_gold_api_unavailable","unsubmitted",receipt)
-			end
+			attemptSaleGold(self,playerId,pending)
 		end
 		if not ownsSale(self,playerId,pending,"crediting") then return false,"sale_ownership_changed" end
 		local noRetryWork=receipt.lumberCredited==true and receipt.goldAttempted==true
 		if noRetryWork then
-			pending.phase=receipt.goldCallReturned and "committed" or "uncertain"
+			pending.phase=receipt.goldConfirmed and "committed" or "uncertain"
 			self.pendingSales[playerId]=nil
 		end
 		if newlyCredited and receipt.lumberCredited==true then publishPayment(receipt.economy,playerId) end
 		if noRetryWork then
-			pcall(Log.Info,Log,"ascended_shop","SELLBACK: player=%d item=%s gold_requested=%d lumber=%d bonus=%d gold_call_returned=%s lumber_credited=true",
-				playerId,receipt.id,receipt.goldRefund,receipt.lumberRefund,receipt.bonusRefund,tostring(receipt.goldCallReturned==true))
+			pcall(Log.Info,Log,"ascended_shop","SELLBACK: player=%d item=%s gold_requested=%d lumber=%d bonus=%d gold_call_returned=%s gold_confirmed=%s lumber_credited=true",
+				playerId,receipt.id,receipt.goldRefund,receipt.lumberRefund,receipt.bonusRefund,tostring(receipt.goldCallReturned==true),tostring(receipt.goldConfirmed==true))
 		end
 		if not receipt.goldAttempted then return false,"gold_unavailable" end
-		if not receipt.goldCallReturned then return false,"gold_outcome_unknown" end
+		if not receipt.goldConfirmed then return false,"gold_outcome_unknown" end
 		if receipt.lumberCredited~=true then return false,"lumber_credit_pending" end
 		return true
 	end)
@@ -266,6 +304,8 @@ function AscendedShop:RecoverPendingSale(playerId,immediate)
 			end
 		end
 	end)
+	if pending.goldFlights and pending.goldFlights[playerId]==pending.goldObserver then pending.goldFlights[playerId]=nil end
+	pending.goldFlights,pending.goldObserver=nil,nil
 	pending.busy=false
 	if not finalized then error(finalError) end
 	if not ran then return false,pending.phase=="observing" and "sale_observation_pending" or "lumber_credit_pending" end
@@ -554,7 +594,7 @@ end
 --------------------------------------------------------------------------------
 -- Sellback with 90% Refund
 --------------------------------------------------------------------------------
-function AscendedShop:Sellback(playerId, item)
+local function prepareSale(self,playerId,item,attempt)
 	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false, 0, 0 end
 	if not Validation.PlayerID(playerId) then return false, 0, 0 end
 	if self.pendingSales and self.pendingSales[playerId] then return false,0,0,"sale_pending" end
@@ -573,7 +613,7 @@ function AscendedShop:Sellback(playerId, item)
 		if pending.item == item or pending.replacement == item then return false, 0, 0 end
 	end
 
-	local hero = PlayerResource:GetSelectedHeroEntity(playerId)
+	local hero = attempt.players:GetSelectedHeroEntity(playerId)
 	if not hero or hero:IsNull() then return false, 0, 0 end
 
 	local owned=false
@@ -586,10 +626,18 @@ function AscendedShop:Sellback(playerId, item)
 	local bonusSpent = math.min(entry.lumber, item.enfosAscendedBonusLumberSpent or 0)
 	local bonusRefund = math.min(lumberRefund, math.floor(bonusSpent * refundRate))
 	local economy=self.economyManager
+	if economy~=attempt.economy then return false,0,0 end
 	if not economy or not economy.PrepareAscendedRefund then return false,0,0 end
 	local receipt=economy:PrepareAscendedRefund(playerId,lumberRefund,bonusRefund)
 	if not receipt then return false,0,0 end
 	receipt.id,receipt.goldRefund=itemName,goldRefund
+	receipt.players,receipt.goldReason=attempt.players,attempt.goldReason
+	if not goldInteger(receipt.goldReason) or not goldInteger(goldRefund) then return false,0,0 end
+	if item:IsNull()~=false or hero:IsNull()~=false or item:GetAbilityName()~=itemName
+		or attempt.players:GetSelectedHeroEntity(playerId)~=hero or itemSlot(hero,item)<0 then return false,0,0 end
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) or PlayerResource~=attempt.players
+		or self.economyManager~=attempt.economy or self.preparingSales~=attempt.preparing
+		or attempt.preparing[playerId]~=attempt or self.pendingSales~=attempt.sales or self.pendingSales[playerId] then return false,0,0 end
 
 	-- Remove item
 	self.pendingSales=self.pendingSales or {}
@@ -597,6 +645,7 @@ function AscendedShop:Sellback(playerId, item)
 	self.pendingSales[playerId]=pending
 	item.enfosAscendedSaleResolved = true
 	item.enfosAscendedSaleReceipt=receipt
+	attempt.submitted=true
 	local removed, removeError = pcall(hero.RemoveItem, hero, item)
 	if not ownsSale(self,playerId,pending,"observing") then pending.busy=false;return false,goldRefund,lumberRefund,"sale_ownership_changed" end
 	if not removed then
@@ -608,6 +657,25 @@ function AscendedShop:Sellback(playerId, item)
 	local completed,status=self:RecoverPendingSale(playerId,true)
 	if pending.phase=="rejected" then return false,0,0,status end
 	return completed,goldRefund,lumberRefund,status
+end
+
+function AscendedShop:Sellback(playerId,item)
+	if type(playerId)~="number" or playerId<0 or playerId>=(DOTA_MAX_TEAM_PLAYERS or 24) or playerId%1~=0 then return false,0,0 end
+	self.preparingSales=self.preparingSales or {}
+	if self.preparingSales[playerId] or (self.pendingSales and self.pendingSales[playerId]) then return false,0,0,"sale_pending" end
+	for _,attempt in pairs(self.preparingSales) do if attempt.item==item then return false,0,0,"sale_pending" end end
+	self.pendingSales=self.pendingSales or {}
+	local attempt={item=item,players=PlayerResource,economy=self.economyManager,goldReason=DOTA_ModifyGold_SellItem,
+		preparing=self.preparingSales,sales=self.pendingSales}
+	attempt.preparing[playerId]=attempt
+	local ran,accepted,gold,lumber,status=pcall(prepareSale,self,playerId,item,attempt)
+	if attempt.preparing[playerId]==attempt then attempt.preparing[playerId]=nil end
+	if not ran then
+		if attempt.submitted then error(accepted) end -- Required post-submission errors stay visible after releasing preparation.
+		pcall(Log.Warn,Log,"ascended_shop","Sale preparation rejected: player=%d reason=%s",playerId,transactionReason(accepted))
+		return false,0,0,"sale_preparation_unavailable"
+	end
+	return accepted,gold,lumber,status
 end
 
 --------------------------------------------------------------------------------

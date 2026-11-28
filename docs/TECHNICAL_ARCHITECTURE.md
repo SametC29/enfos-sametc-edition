@@ -670,6 +670,8 @@ existing reliable SellItem reason and is protected independently. A thrown call
 may already have credited Gold: record it as unconfirmed and never replay it.
 A missing API is known-unsubmitted. Call return is not a physical payment receipt;
 its integer result/clamping/filter semantics still require owner engine proof.
+A098 below replaces the API-return completion decision with an immediate
+attempt-specific balance observation; a later balance never resolves uncertainty.
 
 Retain bounded match-local saleCreditFailures aggregates per24 slots/resource,
 with requested sums, counts, outcome and at-most512-character latest reason;
@@ -685,6 +687,39 @@ A084 alone closes post-observation credit interruption. Its reproduced earlier
 inventory-query/receipt gap is addressed by A085 below. Unknown Gold still cannot
 be reconstructed from a concurrent balance read or retried blindly. Native
 removal/credit/late-acceptance and real sale/refund acceptance remain open.
+
+Ascended Gold acknowledgement (A098,2026-11-28): reserve a bounded synchronous
+Shop preparingSales slot/exact item before native validation/identity/quote/
+refund preparation. Capture the player service, economy, named SellItem reason
+and preparation/journal maps. Revalidate selected hero, exact live item name and
+current owned slot after the quote; check lifecycle and captured context before
+submitting removal. Reject preparation failures without consuming the item;
+release the guard on all exits. Preserve required post-submission errors, such
+as retry-clock failure, after cleanup. Same-match Init retains an active guard.
+
+Capture receipt.players/goldReason before item deletion. For a deleted sale's
+unsubmitted Gold, use Economy.AcquireGoldObservation to join the existing
+currencyInFlight fence; this adds no currency transaction/persistent lock.
+Read finite integral native Gold/headroom, recheck lifecycle/player/context and
+the native function, then submit ModifyGold once. Only the exact immediately
+observed increase sets receipt.goldConfirmed. goldCallReturned remains API-call
+diagnostics, including accepted-then-thrown calls; it no longer decides success.
+Missing read/API/context/headroom stays known-unsubmitted and retryable under
+the existing1s sale recovery. Refused/partial/unknown submitted outcomes never
+replay or become confirmed from a later match. Once Lumber is credited and
+Gold was attempted, retire as committed/uncertain, preserving the existing
+bounded historical-diagnostics policy instead of permanently freezing sellers.
+
+Release only the matching captured observation map/token, even on required
+retry-clock errors. Currency/Tome/Lumber mutations cannot reenter this native
+Gold observer; an idle unknown receipt does not prevent an incoming refund.
+Pause/end reached during item removal blocks immediate refunds as well as
+background work; a newly ended pre-credit balance query cannot submit Gold.
+Retain original item/hero/economy/quote,90%/Merchant95% rates and protected Lumber
+provenance. Snapshot ascendedGoldSettlementVersion. Old receipts without captured
+native context are not silently upgraded to paid or resubmitted. These immediate
+observations are source checks, not causal native receipts; owner verification
+of caps, filters, timing, concurrent rewards and other item effects remains open.
 
 Ascended sale recovery (A085,2026-11-28): pendingSales retains at most one sale
 per native match slot in the existing Shop service, before native RemoveItem.

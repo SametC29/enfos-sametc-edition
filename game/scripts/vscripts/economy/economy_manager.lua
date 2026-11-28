@@ -304,6 +304,15 @@ local function takeCurrencyFlight(self,r)
 	r.busy=true
 	return true
 end
+-- Other existing economy services may observe one native Gold attempt under
+-- the same synchronous fence. The caller releases only its matching map/token
+-- on every exit; this never creates a currency transaction or persistent lock.
+function EconomyManager:AcquireGoldObservation(id,token)
+	if not matchSlot(id) or type(token)~="table" or not flightAvailable(self,id) then return nil end
+	self.currencyInFlight=self.currencyInFlight or {}
+	self.currencyInFlight[id]=token
+	return self.currencyInFlight
+end
 local function settleCurrency(self,r)
 	if not ownsCurrency(self,r) then return false end
 	if r.phase=="lumber_ready" and r.credit.lumberCredited==true then r.phase="committed";return true end

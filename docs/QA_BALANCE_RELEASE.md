@@ -324,6 +324,29 @@ not correct behavior or a passing settlement gate. Owner6997 must verify native
 Gold return/filter/clamping, deletion/ownership timing, exact restricted refunds,
 pause/death/reconnect, final HUD and VConsole. Source tests do not close those gates.
 
+Ascended Gold settlement (A098,tools/tests/ascended_gold_settlement.test.mjs)
+adds42 cases. Exactcc0762a Shop/economy preload gives three controls/38 failures
+and one explicitly skipped new-version snapshot case. Final17 related suites
+pass469 cases. Cover exact/partial/refused/throwing/after-effect native credit,
+missing/invalid/overflow/pre/post reads and readiness, no later-coincidence
+promotion/replay, captured service/reason, independent pure Lumber refund,
+currency/Tome/Lumber observation fences, preparation reentry/Init/exception,
+late item movement/context loss, both event/direct routes, clock cleanup,
+optional logging/publication and pause/end during removal or final read.
+
+Keep the existing sale suite's37 cases and numeric refund/provenance coverage.
+Split its after-effect exception into a confirmed immediate observation case;
+the two existing uncertain after-effect cases now explicitly fail the post-credit
+read, preserving their no-replay/diagnostic/Lumber assertions. A4762-case loop
+still covers every integer funding split of31 entries at90%/95%; the465-case
+owned-slot/deferred-deletion loop also remains. A review case first fails against
+the initial repair because a quote can move the item; require final ownership
+before removal. Fix a missing whitespace in one generated Lua pause fixture;
+do not count its syntax error as production evidence. No price/balance assertions
+are weakened. Native6997 caps/filter/causality/reconnect/deletion/late acceptance,
+VConsole and actual effects remain owner PENDING; no UI/resource change needs
+compilation. Reward Gold acknowledgement remains separate open A099.
+
 Ascended sale journal regressions (A085) expand the sale suite to37 cases. Exact
 6eb96e0 Shop/economy/root modules give19 controls/18 failures; current data-only
 snapshot controls are identified separately. Final related eleven suites give153

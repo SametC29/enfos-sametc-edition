@@ -69,7 +69,7 @@ assert(ok and g==2115 and l==49 and gold==12115 and E:GetLumber(0)==67 and E:Get
 assert(#goldCalls==1 and goldCalls[1].id==0 and goldCalls[1].amount==2115 and goldCalls[1].reliable and goldCalls[1].reason==6)
 assert(not sale(it)and #goldCalls==1 and E:GetLumber(0)==67)
 `));
-for(const mode of ['before','after','unprintable'])test(`native Gold ${mode} failure cannot lose or duplicate the known Lumber refund`,()=>lua(`
+for(const mode of ['before','unprintable'])test(`native Gold ${mode} failure cannot lose or duplicate the known Lumber refund`,()=>lua(`
 goldMode='${mode}';local it=item();local ran,ok,g,l,status=pcall(sale,it)
 assert(ran and not ok and g==2115 and l==49 and status=='gold_outcome_unknown')
 assert(E:GetLumber(0)==67 and E:GetBonusLumber(0)==34 and E:GetConvertibleLumber(0)==33)
@@ -78,6 +78,13 @@ local receipt=it.enfosAscendedSaleReceipt
 assert(receipt and receipt.lumberCredited and receipt.goldAttempted and not receipt.goldCallReturned)
 assert(not sale(it)and #goldCalls==1 and E:GetLumber(0)==67)
 local failure=S.saleCreditFailures[0];assert(failure.gold==2115 and failure.goldFailures==1)
+`));
+test('native Gold accepted-then-thrown credit is acknowledged by its immediate balance without replay',()=>lua(`
+goldMode='after';local it=item();local ran,ok,g,l,status=pcall(sale,it)
+assert(ran and ok and g==2115 and l==49 and gold==12115 and #goldCalls==1)
+assert(it.enfosAscendedSaleReceipt.goldConfirmed and not it.enfosAscendedSaleReceipt.goldCallReturned)
+assert(E:GetLumber(0)==67 and E:GetBonusLumber(0)==34 and not S.saleCreditFailures[0])
+assert(not sale(it)and #goldCalls==1)
 `));
 test('both Lumber components commit before native Gold callbacks observe or spend the refund',()=>lua(`
 local observed;goldHook=function()observed={total=E:GetLumber(0),bonus=E:GetBonusLumber(0),convertible=E:GetConvertibleLumber(0)}end
@@ -261,6 +268,7 @@ S:RetryPendingSales();assert(#goldCalls==1 and E:GetLumber(0)==67)
 
 test('an uncertain native Gold attempt is never replayed while a known-uncredited Lumber receipt later recovers',()=>lua(`
 local credit=E.CreditAscendedRefund;E.CreditAscendedRefund=function()error('credit not yet available')end
+PlayerResource.GetGold=function()if #goldCalls>0 then error('post-credit outcome unavailable')end;return gold end
 goldMode='after';local it=item();local ran,ok=pcall(sale,it)
 assert(ran and not ok and S.pendingSales[0]and gold==12115 and #goldCalls==1 and E:GetLumber(0)==18)
 E.CreditAscendedRefund=credit;now=102;S:RetryPendingSales()
@@ -270,6 +278,7 @@ assert(S.saleCreditFailures[0].goldFailures==1 and S.saleCreditFailures[0].lumbe
 
 test('missing API then uncertain native submission records one failed sale amount and never repeats it',()=>lua(`
 local native=PlayerResource.ModifyGold;PlayerResource.ModifyGold=nil;assert(not sale(item()))
+PlayerResource.GetGold=function()if #goldCalls>0 then error('post-credit outcome unavailable')end;return gold end
 PlayerResource.ModifyGold=native;goldMode='after';now=102;S:RetryPendingSales()
 assert(not S.pendingSales[0]and #goldCalls==1 and gold==12115 and E:GetLumber(0)==67)
 assert(S.saleCreditFailures[0].gold==2115 and S.saleCreditFailures[0].goldFailures==1 and S.saleCreditFailures[0].goldOutcome=='unconfirmed')
