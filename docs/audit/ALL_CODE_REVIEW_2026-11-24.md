@@ -42,7 +42,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
-| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value and owner engine acceptance remain open |
+| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed; A077 repairs shared Aghanim Init/context/parent-rebind lifetime without changing kits | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value, Aghanim transition/entity-index/transaction boundaries and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | A067 shares bounded validated owner resolution between rewards/stats; other helpers have baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A068 adds bounded final wave/Life delivery recovery; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
@@ -6005,3 +6005,93 @@ pass whitespace review. Native mutation/readback/spawn atomicity, real progressi
 UI/reconnect/cache/cleanup/performance and broader audit gates remain PENDING.
 This is source repair of A075's demonstrated switch defects, not engine or
 whole-code completion.
+
+## A077 — P1: early Aghanim initialization guard permanently loses its update and Blessing recovery after failure (2026-11-27)
+
+**Cause / scope.** At97b74c1, AghanimManager:Init clears both tracking maps,
+sets initialized=true, logs, then attempts context setup. A log/setter exception
+or missing mode leaves initialization poisoned; retry returns immediately. State
+observed earlier through Tools/item callbacks during partial bootstrap is erased.
+Retired/errored contexts have no rearm ownership, and A072's completed-service
+checkpoint hides later repair through Activate. The same1s callback drives
+pending Blessing rollback and existing hero upgrade reconciliation. Trace root
+ordering, Init/periodic body, transaction/item/shop callers, role/upgrade hooks,
+Tools preparation and snapshot metadata. Read the hero guideline; this unit is
+shared service lifetime, not an ability/kit/KV/modifier-content repair or a new
+hero rollout. Existing ability classifications/acceptance remain unchanged.
+
+**Before evidence.** ENFOS_AGHANIM_TEST_REVISION preloads exact git-show97b74c1
+manager source without swapping working files. Final12 cases:10 failures/two
+controls (cold healthy cadence/guards and current data-only version snapshot):
+%TEMP%/enfos-aghanim-initialization-before-final-2026-11-27.log. The initial11-case
+run has10 failures/one control. Native entity/context/failure/clock/upgrade fields
+are explicit adapters. An actual pending ConsumeBlessing rollback survives the
+failed manager setup and later resumes through its repaired context; this is
+source behavior, not actual native modifier/item acceptance.
+
+**Research / reference.** MCP and [current primary API](https://docs.moddota.com/lua_server/declaration)
+identify SetContextThink as void with interval/nil callback behavior; compare the
+[official thinker mirror](https://www.dota2.com.cn/wiki/Dota_2_Workshop_Tools/Scripting/ThinkerFunctions.htm).
+Neither establishes physical acceptance, slot replacement/disappearance or VM
+lifetime. Reference-only Workshop3591082091
+scripts/vscripts/ui/enfos_hero_selection.lua (full18041 characters) fences its
+named timeout with heroSelectionTimerGeneration and returns nil for old callbacks.
+That is a useful lifecycle comparison, not proof of partial setup failure safety.
+Implement with the project's existing session/latch patterns; no code/assets
+imported. Current6997/11278692 native data and existing Blessing tests remain the
+upgrade baseline. No ability ID, resource path or engine behavior is guessed.
+
+**Repair.** Retain existing tracking tables and fill only missing ones. Remove
+the early return on initialized; reserve one context session before setup, and
+clear only that ownership on setup error, callback error or nil retirement.
+Missing entity/setter now fails visibly instead of claiming a working service.
+Unknown accepted-then-thrown contexts and retired/errored callbacks cannot act or
+clear a newer latch. Init rejects reentry and releases its outer guard on success/
+error. Set initialized after mandatory setup; protect its info log. No production
+reset or new service/timer is introduced.
+
+Extract the existing periodic body unchanged into OnThink, with an exact source
+comparison against97b74c1 after removing two indentation levels. Keep POST_GAME,
+pause, alive-only,24-slot selected lookup, rollback-before-upgrade order and role
+dispatch exactly. Upgrade acquisition/loss/ownership/modifiers, Blessing mutation/
+rollback semantics, item/Lumber costs, abilities/ranks, VFX/SFX and all balance
+values are untouched. Activate forwards this verified rebind in the same last
+position; other service checkpoint behavior/order remains. Update the explicit
+root count contract and prove real manager failure/rearm through Activate while
+tracking/healthy wave/economy/root callbacks remain intact.
+
+Snapshot aghanimInitializationVersion from a data-only config constant. Do not
+import the runtime manager's class/modifier registration to read metadata; an
+offline snapshot test removes class and the loaded manager and still succeeds.
+This preserves source boundaries without claiming native gameplay certification.
+
+**Verification status.** All100 focused cases pass:
+%TEMP%/enfos-aghanim-initialization-focused-verified-2026-11-27.log. New12 service
+cases plus actual root integration and existing interrupted Ascended/Blessing/
+Tools/switch/root cases retain all cost, ownership, slot, rank/point, target and
+terminal expectations. Exact periodic-body comparison passes. Full-check/final
+evidence follows below; automated checks alone do not establish DONE.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Closes
+the Aghanim early-Init/context/parent checkpoint source concerns in A010/A072,
+not every upgrade or transaction path. Owner full-server restart6997 must verify
+actual init/rebind/void scheduling, live/dead/paused/terminal callbacks, preexisting
+Scepter/Shard state, pending native Blessing rollback, reconnect, VConsole and
+performance. Silent context disappearance, physical unknown callbacks, module/map
+VM lifetime, entity-index reuse/stale tracking, selected-primary eligibility,
+transition/modifier acknowledgement and other transaction/query/log failure
+boundaries remain open. No hero skill/KV/precache-content/asset/map/UI/locale
+change, compilation, native control, remote Git push or Workshop/live publication.
+The overall code/hero audit remains incomplete.
+
+**Final evidence (reviewed2026-11-28).** npm run check exits0 with zero failed
+checks and173 invoked Node files:
+%TEMP%/enfos-all-code-audit-2026-11-27-aghanim-initialization.log. All100 focused
+cases pass, alongside existing source/native-data/KV/localization/map/hero/setup/
+transaction/lifecycle checks, wave pressure and12 native Boss kit/toggle mocks.
+Read-only model/resource validation exits0:303 icons/318 literal paths, rendering
+pending:%TEMP%/enfos-model-check-2026-11-27-aghanim-initialization.log. Current
+worktree matches that validated source; seven contributor sentinels match with
+A019 normalization and five real release artifacts retain exact bytes. Owned
+diffs pass whitespace review. Actual native callback/upgrade/rollback/VM/reconnect/
+VConsole/performance and broader hero/code acceptance remain PENDING.

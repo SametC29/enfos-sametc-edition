@@ -17,7 +17,8 @@ Root startup lifetime (A072): Activate reuses GameRules.EnfosSametC in the same
 VM. InitGameMode retains selected-hero and starting-point ledgers. Checkpoint
 completed settings, filter, respawn, retired-trigger and ambient calls;
 Activate checkpoints other dependent services in the original order; A074/A075
-forward verified state-preserving setup/Tools rebinds to recover missing work.
+forward verified state-preserving setup/Tools/upgrade rebinds to recover missing
+work (A077 covers upgrades).
 An explicit false dependent Init stops later work without checkpointing that step;
 errors remain visible and retryable. Both entry points reject synchronous reentry
 and release their guards after success/error. Completed destructive services,
@@ -421,6 +422,32 @@ reinitialization preserves outstanding records. A full inventory retains the
 item until capacity returns. Stash auto-delivery can subsequently move a restored
 item under its existing policy. Permanent original-handle loss/hero replacement
 requires diagnosis; it is not disguised as a fabricated refund or duplicate item.
+
+Aghanim initialization lifetime (A077): retain activeScepters/activeShards tables,
+including upgrades observed before this service's first Init during partial
+bootstrap. A prior initialized flag cannot suppress binding/recovery. One session
+owns AghanimManagerPeriodicThink. Missing/errored context setup stays visible and
+retryable; accepted-then-thrown callbacks lose logical authorization. Callback
+error/nil retirement releases only that session's latch for explicit rearm;
+stale callbacks cannot run or clear replacement ownership. Reject synchronous
+Init reentry and release its guard after success/error. Mark completion only
+after context setup and protect initialization diagnostics. The native setter's
+void result remains an attempt, not a scheduling receipt.
+
+Extract the existing periodic body unchanged into OnThink: same1s cadence,
+POST_GAME/pause/alive guards,24 selected slots, Blessing recovery then upgrade
+reconciliation/role dispatch. No skill/modifier/KV/value/transition behavior is
+rewritten. Activate forwards this verified rebind while preserving existing
+order and other checkpoints. Snapshot aghanimInitializationVersion from data-only
+balance config; do not import the runtime's modifier/class registrations merely
+to obtain version metadata. No new context, scan, transaction reset or profile.
+
+Whole-addon/module/map VM lifetime, silent native context loss/replacement,
+entity-index reuse/stale registry entries, selected-primary eligibility,
+acquisition/removal/modifier acknowledgement, other transaction/query/log failure
+boundaries and all hero/native upgrade acceptance remain separate audit gates.
+Owner full restart6997 must verify actual periodic callback/selection/upgrade/
+Blessing rollback, reconnect, VConsole and cost; mocks do not certify those.
 
 Blessing consumption (2026-11-24): both Shop conversion and item use call
 `AghanimManager:ConsumeBlessing`. It reserves the hero, grants the existing

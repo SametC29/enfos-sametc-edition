@@ -16,7 +16,7 @@ Maintain a top-level command/script that runs applicable:
 
 The Node suite invocation gate (A053) compares every current
 `tools/tests/**/*.test.mjs` file with explicit arguments submitted to completed
-Node test processes by `tools/checks.mjs`. All172 current files are registered;
+Node test processes by `tools/checks.mjs`. All173 current files are registered;
 new or omitted files must be wired into a group or the command fails. Groups
 retain default process isolation and run at most three test files concurrently.
 An interrupted/unstarted process cannot satisfy this inventory; a nonzero test
@@ -99,6 +99,19 @@ repair A075's two known source paths but do not certify C++ exception atomicity,
 late spawn after readback/restoration, callback/cache GC, native cosmetics/items,
 post-game cleanup, reconnect, UI or performance. Owner full restart6997 remains
 required; no native exactly-once/cancellation claim follows from the mocks.
+
+Aghanim initialization regressions (A077) add12 cases for healthy pause/dead/post
+behavior, retained preexisting tracking, missing mode/setter, before/after native
+setup error, protected diagnostics, reentry, retired/failed/stale callbacks,
+actual pending Blessing rollback continuity and data-only snapshot metadata.
+An actual Aghanim-through-Activate setup/callback failure case proves parent
+recovery preserves healthy peers. Related recovery/Blessing/root/Tools/switch
+cases give100 focused passes. The optional ENFOS_AGHANIM_TEST_REVISION preloads
+exact historical manager source without swapping working files. Compare the
+extracted original periodic body exactly after indentation normalization. No
+generic/hero upgrade value, native ownership rule, transition or modifier body
+changes. Verify real6997 startup, callbacks/void acceptance, native hero/upgrade/
+rollback state, reconnect, VM/context loss and dense-event cost in owner Dota.
 
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/

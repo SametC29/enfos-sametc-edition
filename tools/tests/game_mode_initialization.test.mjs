@@ -123,11 +123,11 @@ test('root synchronous reentry cannot reset ledgers or recursively install servi
 local reentries=0;serviceHook=function(id)if id=='heroes/respawn'then reentries=reentries+1;if reentries<3 then assert(game:InitGameMode()==false)end end end
 game:InitGameMode();assert(reentries==1 and calls.timer==1 and particles==1)
 `));
-test('Activate reuses the root, checkpoints other services and forwards verified Tools/setup rebinding',()=>lua(`
+test('Activate reuses the root, checkpoints other services and forwards verified Tools/setup/upgrade rebinding',()=>lua(`
 GameRules.EnfosSametC=game;require('addon_game_mode');Activate();local heroes=game.playerHeroes;heroes[0]={}
 Activate();assert(GameRules.EnfosSametC==game and game.playerHeroes==heroes)
 for _,id in ipairs({'waves/wave_manager','stats/match_report','tools/hero_test_room','setup/enfos_setup_manager','map/portals',
- 'spellbringer/spellbringer_service','economy/economy_manager','economy/ascended_shop','boons/boon_manager','heroes/aghanim_manager'})do assert(calls[id]==((id=='setup/enfos_setup_manager'or id=='tools/hero_test_room')and 2 or 1),id..' repeated')end
+ 'spellbringer/spellbringer_service','economy/economy_manager','economy/ascended_shop','boons/boon_manager','heroes/aghanim_manager'})do assert(calls[id]==((id=='setup/enfos_setup_manager'or id=='tools/hero_test_room'or id=='heroes/aghanim_manager')and 2 or 1),id..' repeated')end
 `));
 test('Activate resumes at a failed dependent service and blocks reentry',()=>lua(`
 GameRules.EnfosSametC=game;require('addon_game_mode');local reentries=0
@@ -207,4 +207,17 @@ local S=require('setup/enfos_setup_manager');R.rooms[0]={units={},ready=true};S.
 local rooms,gate=R.rooms,R.resources;assert(Activate()==true and R.rooms==rooms and R.resources==gate and gates==1)
 assert(S.setupRemainingTime==17 and S.selectedDifficulty=='hard'and calls.setupTimer==1 and calls.enfos_test_room_action==1 and calls.enfos_lock_in_hero==1)
 assert(next(R.pendingPublications));outage=false;assert(R:RetryPublications())
+`));
+test('Activate forwards actual Aghanim setup/callback recovery while retaining tracked upgrades and healthy peers',()=>lua(`
+package.loaded['heroes/aghanim_manager']=nil
+local A=require('heroes/aghanim_manager');A.activeScepters[901]=true;local tracked=A.activeScepters
+local reject=true;local upgradeFrames={}
+mode.SetContextThink=function(_,name,fn)
+ assert(name=='AghanimManagerPeriodicThink');if reject then error('upgrade timer rejected')end;upgradeFrames[#upgradeFrames+1]=fn
+end
+GameRules.EnfosSametC=game;require('addon_game_mode');assert(not pcall(Activate));assert(A.activeScepters==tracked and tracked[901])
+reject=false;assert(Activate()==true and #upgradeFrames==1 and A.activeScepters==tracked)
+local think=A.OnThink;A.OnThink=function()error('upgrade update failed')end;assert(not pcall(upgradeFrames[1]));A.OnThink=think
+assert(Activate()==true and #upgradeFrames==2 and upgradeFrames[1]()==nil and upgradeFrames[2]()==1)
+assert(A.activeScepters==tracked and tracked[901]and calls.timer==1 and calls['waves/wave_manager']==1 and calls['economy/economy_manager']==1)
 `));

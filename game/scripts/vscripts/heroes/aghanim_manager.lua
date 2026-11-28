@@ -123,33 +123,57 @@ function AghanimManager:DetectHeroRole(heroName)
 	return self.HERO_ROLES[heroName] or "Tank"
 end
 
-function AghanimManager:Init()
-	if self.initialized then return end
-	self.activeScepters = {}
-	self.activeShards = {}
-	self.initialized = true
-
-	Log:Info("aghanim_manager", "AghanimManager initialized successfully.")
-
-	if GameRules and GameRules.GetGameModeEntity and GameRules:GetGameModeEntity() then
-		GameRules:GetGameModeEntity():SetContextThink("AghanimManagerPeriodicThink", function()
-			if GameRules.State_Get and DOTA_GAMERULES_STATE_POST_GAME
-				and GameRules:State_Get()>=DOTA_GAMERULES_STATE_POST_GAME then return nil end
-			if GameRules.IsGamePaused and GameRules:IsGamePaused() then return 1.0 end
-			if PlayerResource then
-				for playerId = 0, (DOTA_MAX_TEAM_PLAYERS or 24)-1 do
-					local hero = PlayerResource:GetSelectedHeroEntity(playerId)
-					if hero and not hero:IsNull() and hero:IsAlive() then
-						self:RecoverBlessingTransaction(hero)
-						local heroName = hero.GetUnitName and hero:GetUnitName() or ""
-						local role = hero.heroRole or self:DetectHeroRole(heroName)
-						self:UpdateHeroAghanimState(hero, role)
-					end
+local function initialize(self)
+	self.activeScepters = self.activeScepters or {}
+	self.activeShards = self.activeShards or {}
+	if not self.thinkerRunning then
+		local session = {}
+		self.thinkerSession, self.thinkerRunning = session, true
+		local ok, err = pcall(function()
+			GameRules:GetGameModeEntity():SetContextThink("AghanimManagerPeriodicThink", function()
+				if self.thinkerSession ~= session then return nil end
+				local ran, interval = pcall(self.OnThink, self)
+				if not ran or interval == nil then
+					if self.thinkerSession == session then self.thinkerSession, self.thinkerRunning = nil, nil end
 				end
-			end
-			return 1.0
-		end, 1.0)
+				if not ran then error(interval) end
+				return interval
+			end, 1.0)
+		end)
+		if not ok then
+			if self.thinkerSession == session then self.thinkerSession, self.thinkerRunning = nil, nil end
+			error(err)
+		end
 	end
+	self.initialized = true
+	pcall(Log.Info, Log, "aghanim_manager", "AghanimManager initialized successfully.")
+end
+
+function AghanimManager:Init()
+	if self.initializing then return false end
+	self.initializing = true
+	local ok, err = pcall(initialize, self)
+	self.initializing = nil
+	if not ok then error(err) end
+	return true
+end
+
+function AghanimManager:OnThink()
+	if GameRules.State_Get and DOTA_GAMERULES_STATE_POST_GAME
+		and GameRules:State_Get()>=DOTA_GAMERULES_STATE_POST_GAME then return nil end
+	if GameRules.IsGamePaused and GameRules:IsGamePaused() then return 1.0 end
+	if PlayerResource then
+		for playerId = 0, (DOTA_MAX_TEAM_PLAYERS or 24)-1 do
+			local hero = PlayerResource:GetSelectedHeroEntity(playerId)
+			if hero and not hero:IsNull() and hero:IsAlive() then
+				self:RecoverBlessingTransaction(hero)
+				local heroName = hero.GetUnitName and hero:GetUnitName() or ""
+				local role = hero.heroRole or self:DetectHeroRole(heroName)
+				self:UpdateHeroAghanimState(hero, role)
+			end
+		end
+	end
+	return 1.0
 end
 
 -- Both Blessing entry points must install the permanent state before consuming anything.

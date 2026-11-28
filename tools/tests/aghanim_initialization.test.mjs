@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+let override='';
+if(process.env.ENFOS_AGHANIM_TEST_REVISION){
+  const r=spawnSync('git',['show',process.env.ENFOS_AGHANIM_TEST_REVISION+':game/scripts/vscripts/heroes/aghanim_manager.lua'],{encoding:'utf8'});
+  assert.equal(r.status,0,r.stderr);override="package.preload['heroes/aghanim_manager']=function(...)\n"+r.stdout+'\nend\n';
+}
+function lua(body){
+  const setup=`
+package.path='game/scripts/vscripts/?.lua;'..package.path
+function class(t)t.__index=t;return t end
+DOTA_MAX_TEAM_PLAYERS=24;DOTA_GAMERULES_STATE_POST_GAME=11
+local A;local phase,paused=10,false;local modeAvailable=true;local timerMode='ok';local timerHook
+local frames={};local sets,updates,queries,grants,removed=0,0,0,0,0;local infoThrows=false
+local mode={SetContextThink=function(_,name,fn,delay)
+ assert(name=='AghanimManagerPeriodicThink'and delay==1);sets=sets+1;if timerHook then timerHook()end
+ if timerMode=='throw'then error('timer rejected')end;frames[#frames+1]=fn
+ if timerMode=='accept_throw'then error('accepted timer failure')end
+end}
+GameRules={State_Get=function()return phase end,IsGamePaused=function()return paused end,
+ GetGameModeEntity=function()return modeAvailable and mode or nil end}
+local hero={mods={},items={},scepter=false,shard=false,
+ IsNull=function()return false end,IsAlive=function(self)return not self.dead end,
+ GetUnitName=function()return 'fixture_hero'end,GetEntityIndex=function()return 901 end,
+ HasScepter=function(self)return self.scepter end,HasItemInInventory=function(self,name)return name=='item_aghanims_shard'and self.shard end,
+ HasModifier=function(self,name)return self.mods[name]or false end,
+ AddNewModifier=function(self,_,_,name)grants=grants+1;self.mods[name]=true;return {}end,
+ RemoveModifierByName=function(self,name)removed=removed+1;if not self.rejectCleanup then self.mods[name]=nil end end,
+ GetItemInSlot=function(self,slot)return self.items[slot]end,RemoveItem=function()end}
+PlayerResource={GetSelectedHeroEntity=function(_,id)queries=queries+1;return id==0 and hero or nil end}
+require('lib/log');Log.Info=function()if infoThrows then error('diagnostic failed')end end;Log.Warn=function()end;Log.Error=function()end
+A=require('heroes/aghanim_manager');local productionUpdate=A.UpdateHeroAghanimState
+A.UpdateHeroAghanimState=function()updates=updates+1 end
+`;
+  const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','-'],{input:override+setup+body+"\nprint('AGHANIM_INITIALIZATION_PASS')\n",encoding:'utf8',timeout:30000});
+  assert.equal(r.status,0,r.stdout+r.stderr);assert.equal(r.stderr,'',r.stdout+r.stderr);assert.match(r.stdout,/AGHANIM_INITIALIZATION_PASS/);
+}
+test('cold healthy initialization keeps one second update and original pause/dead/post-game behavior',()=>lua(`
+A:Init();A:Init();assert(sets==1 and frames[1]()==1 and updates==1 and queries==24)
+paused=true;assert(frames[1]()==1 and updates==1 and queries==24)
+paused=false;hero.dead=true;assert(frames[1]()==1 and updates==1 and queries==48)
+phase=11;assert(frames[1]()==nil and updates==1 and queries==48)
+`));
+test('first Init preserves upgrades applied earlier in partial bootstrap without repeating acquisition',()=>lua(`
+hero.scepter=true;hero.shard=true;A.activeScepters[901]=true;A.activeShards[901]=true
+local scepters,shards=A.activeScepters,A.activeShards;A:Init();productionUpdate(A,hero,'Tank')
+assert(A.activeScepters==scepters and A.activeShards==shards and scepters[901]and shards[901]and grants==0)
+`));
+for(const failure of ['throw','accept_throw'])test(`timer ${failure} remains retryable without losing tracking or authorizing the stale callback`,()=>lua(`
+timerMode='${failure}';local scepters,shards=A.activeScepters,A.activeShards;A.activeScepters[901]=true
+assert(not pcall(function()A:Init()end));local old=frames[1];timerMode='ok';assert(A:Init()==true)
+assert(A.activeScepters==scepters and A.activeShards==shards and scepters[901]and sets==2)
+if old then assert(old()==nil and queries==0)end;assert(frames[#frames]()==1 and updates==1 and queries==24)
+`));
+test('a missing mode entity is visible and a later Init can install the required update',()=>lua(`
+modeAvailable=false;assert(not pcall(function()A:Init()end));modeAvailable=true
+assert(A:Init()==true and sets==1 and frames[1]()==1 and updates==1)
+`));
+test('a missing context setter cannot poison future initialization',()=>lua(`
+local set=mode.SetContextThink;mode.SetContextThink=nil;assert(not pcall(function()A:Init()end));mode.SetContextThink=set
+assert(A:Init()==true and sets==1 and frames[1]()==1)
+`));
+test('initialization diagnostics cannot prevent context setup or later tracking',()=>lua(`
+infoThrows=true;assert(A:Init()==true);assert(sets==1 and frames[1]()==1 and updates==1)
+`));
+test('synchronous Init reentry cannot duplicate the context or replace ledgers',()=>lua(`
+local entries=0;timerHook=function()entries=entries+1;if entries<3 then assert(A:Init()==false)end end
+assert(A:Init()==true and entries==1 and sets==1)
+`));
+test('retired and failed contexts explicitly rearm while stale callbacks cannot clear newer ownership',()=>lua(`
+A:Init();local originalThink=A.OnThink;A.OnThink=function()return nil end
+assert(frames[1]()==nil);A.OnThink=originalThink;A:Init();assert(#frames==2 and frames[1]()==nil and frames[2]()==1)
+A.OnThink=function()error('update failed')end;assert(not pcall(frames[2]));A.OnThink=originalThink;A:Init()
+assert(#frames==3 and frames[2]()==nil and frames[3]()==1)
+`));
+test('actual pending Blessing rollback survives failed Init and recovers through the rearmed original loop',()=>lua(`
+timerMode='throw';assert(not pcall(function()A:Init()end))
+local item={IsNull=function()return false end,GetAbilityName=function()return 'item_ultimate_scepter'end};hero.items[0]=item;hero.rejectCleanup=true
+assert(not A:ConsumeBlessing(hero,item));local transaction=hero.enfosBlessingTransaction;assert(transaction and transaction.phase=='rollback')
+local count=grants;timerMode='ok';A:Init();assert(hero.enfosBlessingTransaction==transaction and hero.items[0]==item)
+paused=true;frames[1]();assert(hero.enfosBlessingTransaction==transaction)
+paused=false;hero.rejectCleanup=false;frames[1]();assert(not hero.enfosBlessingTransaction and hero.items[0]==item and grants==count and updates==1)
+assert(not hero:HasModifier('modifier_item_ultimate_scepter_consumed')and not hero:HasModifier('modifier_item_ascended_aghanims_blessing_consumed'))
+`));
+test('unexpected native read error remains visible and releases only that callback ownership for explicit repair',()=>lua(`
+A:Init();local read=PlayerResource.GetSelectedHeroEntity;PlayerResource.GetSelectedHeroEntity=function()error('read failed')end
+assert(not pcall(frames[1]));PlayerResource.GetSelectedHeroEntity=read;A:Init();assert(frames[1]()==nil and frames[2]()==1 and updates==1)
+`));
+test('snapshot version stays data-only without loading the Aghanim runtime or requiring native class registration',()=>lua(`
+package.loaded['heroes/aghanim_manager']=nil;class=nil
+local config=require('waves/balance_config');assert(config.Snapshot('normal',1,1).aghanimInitializationVersion=='aghanim-initialization-2026-11-27-1')
+assert(not package.loaded['heroes/aghanim_manager']and sets==0)
+`));

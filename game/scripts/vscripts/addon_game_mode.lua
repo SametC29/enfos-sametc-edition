@@ -369,10 +369,10 @@ local function activate(game)
 		{"economy", function() return economyManager:Init(WaveManager) end},
 		{"ascended", function() return require("economy/ascended_shop"):Init(economyManager) end},
 		{"boons", function() return require("boons/boon_manager"):Init(WaveManager, economyManager, require("spellbringer/spellbringer_service")) end},
-		{"aghanim", function() return require("heroes/aghanim_manager"):Init() end},
+		{"aghanim", function() return require("heroes/aghanim_manager"):Init() end, true},
 	}
 	for _, service in ipairs(services) do
-		-- Verified Tools/setup rebinding preserves live state and repairs missing work.
+		-- Verified Tools/setup/upgrade rebinding preserves state and repairs missing work.
 		if service[3] or not game.activatedServices[service[1]] then
 			if service[2]() == false then return false end
 			game.activatedServices[service[1]] = true
