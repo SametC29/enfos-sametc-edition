@@ -689,6 +689,16 @@ not certified by this WD repair. Current native Shard detection, actual slot
 replication, cooldown/cast/model/audio cleanup and native atomicity are separate
 acceptance areas; owner Dota6997 verification remains pending.
 
+WD native Shard entitlement (A093,2026-11-28): add Witch Doctor only to the
+existing reviewed-hero guard for modifier_item_aghanims_shard_permanent_buff.
+This permits the A092 normal-map path to reconcile consumed native ownership
+after the inventory item is gone. Preserve the legacy aliases, held-item policy,
+invalid-owner rejection, other reviewed kits, unreviewed exclusions and separate
+Tools compatibility. Snapshot shardDetectionVersion from data-only config.
+Current installed localization/hero metadata and normal-map mock pilots establish
+identifier/source behavior; actual native purchase, death/reconnect and whole
+hero upgrade acceptance remain pending. Other per-hero detectors are not changed.
+
 Blessing consumption (2026-11-24): both Shop conversion and item use call
 `AghanimManager:ConsumeBlessing`. It reserves the hero, grants the existing
 permanent state, and observes native item removal before committing payment or

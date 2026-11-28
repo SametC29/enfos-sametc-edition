@@ -445,7 +445,26 @@ Unknown/foreign/deleted handles defer work, selected identity and all preparatio
 properties are observed before acknowledgement, and reentry/terminal/actor/
 ownership boundaries stop stale mutations. Existing direct-hook regression is
 preserved. Details, research and logs: [A092](../../audit/ALL_CODE_REVIEW_2026-11-24.md).
-Actual engine behavior, native Shard detection (source gap A093 OPEN), slot placement/cooldown/mana and
+Actual engine behavior, native Shard detection (A093 source follow-up below), slot placement/cooldown/mana and
 point preservation, death/reconnect, active transformation loss, visuals/audio,
 cleanup and VConsole/performance remain PENDING. This is not ENGINE_PASS or a
 unique Scepter implementation.
+
+### Native consumed Shard entitlement — A093,2026-11-28
+
+PVE-CONVERT classification and the authored Switcheroo behavior remain unchanged.
+Shared acquisition now includes WD in the reviewed native-permanent-marker
+guard, using modifier_item_aghanims_shard_permanent_buff from installed6997
+English localization (line17591, full byte hash in the central A093 record).
+No native HasShard API is guessed. Preserve legacy aliases/held-item behavior,
+all five ordinary slots/points and other heroes' reviewed/unreviewed policies.
+
+Source/mock evidence: six additional cases,53 total in the auxiliary suite;
+exact4586035 manager48 controls/five failures, final23 related suites262 passes.
+The normal-map pilot grants one generic effect and one rank1 auxiliary, retains
+them after inventory/legacy-alias loss while the native marker remains, cleans
+up on loss and reacquires without repeated setters or creation. Existing Lich/
+Lion pilots pass unchanged. Actual6997 purchase/consumption, two-client slot
+replication, death/reconnect, active loss, cooldown/mana/point preservation,
+visual/audio/VConsole and performance remain owner PENDING. This source repair
+does not certify the whole kit, unique Scepter or other heroes' Shard policies.

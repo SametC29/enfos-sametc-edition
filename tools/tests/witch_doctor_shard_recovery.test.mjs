@@ -188,3 +188,49 @@ hero.onAdd=function(_,a)a.onSet=function(self,k)if k=='active'then self.rank=0 e
 update();assert(extra and extra.rank==0 and hero.enfosUpgradeFailures.wd_shard)
 extra.onSet=nil;update();ready();assert(adds==1 and extra.writes.rank==2 and not hero.enfosUpgradeFailures.wd_shard)
 `));
+
+test('normal-map consumed native WD Shard grants the existing generic effect and exact auxiliary once',()=>lua(`
+hero.shard=false;hero.mods.modifier_item_aghanims_shard_permanent_buff=true
+assert(not require('tools/hero_test_room'):IsEnabled()and A:HasShard(hero))
+update();ready();local a=extra;for n=1,20 do update()end
+assert(extra==a and adds==1 and writes==3 and A.activeShards[902])
+hero.mods.modifier_item_aghanims_shard_permanent_buff=nil;update()
+assert(extra==nil and removes==1 and not A.activeShards[902])
+hero.mods.modifier_item_aghanims_shard_permanent_buff=true;update();ready();assert(adds==2 and writes==6)
+`));
+test('native permanent WD ownership survives legacy-alias and inventory loss until the native marker is gone',()=>lua(`
+hero.mods.modifier_item_aghanims_shard_permanent_buff=true;hero.mods.modifier_aghanims_shard_consumed=true
+update();ready();hero.shard=false;hero.mods.modifier_aghanims_shard_consumed=nil
+update();ready();assert(A:HasShard(hero)and adds==1 and removes==0 and writes==3)
+hero.mods.modifier_item_aghanims_shard_permanent_buff=nil;update();assert(not A:HasShard(hero)and extra==nil and removes==1)
+`));
+test('current and legacy WD entitlements preserve missing/invalid-owner rejection',()=>lua(`
+hero.shard=false
+for _,marker in ipairs({'modifier_item_aghanims_shard_permanent_buff','modifier_item_aghanims_shard_consumed','modifier_aghanims_shard_consumed'})do
+ hero.mods={[marker]=true};assert(A:HasShard(hero));hero.deleted=true;assert(not A:HasShard(hero));hero.deleted=false
+end
+hero.mods={};assert(not A:HasShard(hero));hero.shard=true;assert(A:HasShard(hero));assert(not A:HasShard(nil))
+`));
+test('reviewed native marker recognition stays hero-scoped and Tools compatibility remains separate',()=>lua(`
+hero.shard=false;hero.mods.modifier_item_aghanims_shard_permanent_buff=true
+local named=hero.GetUnitName
+for _,id in ipairs({'npc_dota_hero_witch_doctor','npc_dota_hero_lich','npc_dota_hero_vengefulspirit','npc_dota_hero_jakiro','npc_dota_hero_lion','npc_dota_hero_dragon_knight'})do
+ hero.GetUnitName=function()return id end;assert(A:HasShard(hero))
+end
+for _,id in ipairs({'npc_dota_hero_lina','npc_dota_hero_sven','npc_dota_hero_puck'})do
+ hero.GetUnitName=function()return id end;assert(not A:HasShard(hero))
+end
+local tools=require('tools/hero_test_room');tools.IsEnabled=function()return true end;assert(A:HasShard(hero))
+hero.GetUnitName=named
+`));
+test('normal-map native WD entitlement recovers a refused auxiliary through the existing periodic loop',()=>lua(`
+hero.shard=false;hero.mods.modifier_item_aghanims_shard_permanent_buff=true;addMode='refuse';A:Init()
+assert(frames[1]()==1 and A.activeShards[902]and not extra and adds==1)
+addMode=nil;assert(frames[1]()==1);ready();assert(adds==2 and frames[1]()==1 and writes==3)
+`));
+test('native marker detection policy is snapshotted without runtime dependencies',()=>lua(`
+package.loaded['heroes/aghanim_manager']=nil;class=nil
+local config=require('waves/balance_config')
+assert(config.Snapshot('normal',1,1).shardDetectionVersion=='shard-detection-2026-11-28-1')
+assert(not package.loaded['heroes/aghanim_manager'])
+`));

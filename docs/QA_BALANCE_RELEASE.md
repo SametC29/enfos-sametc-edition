@@ -178,7 +178,20 @@ the central ledger. Actual6997 slot replication, reconnect/death/loss during
 Switcheroo, cooldown/mana/paid-point preservation, VFX/SFX/VConsole and performance
 remain owner PENDING; Lich physical cleanup and all56 kits are not accepted here.
 A separate normal-map native-permanent-marker detection gap for WD is reproduced
-as A093 OPEN; A092's recovery cases do not close entitlement detection.
+as A093 below; A092's recovery cases do not close entitlement detection.
+
+WD native entitlement (A093) adds six cases to the existing47-case auxiliary
+suite:53 total. Exact4586035 manager gives48 controls/five failures; the five
+focused new behavioral cases each fail before repair. Final23 related suites
+pass262 cases, including Lich/Lion normal-map pilots, previous reviewed kits,
+native/legacy/held entitlement and invalid-owner rejection, unreviewed exclusions,
+Tools compatibility, idempotent grant/loss/reacquisition, late auxiliary readiness
+and data-only snapshot. The patch changes only WD's reviewed-marker gate and
+snapshot metadata; it does not globally change native-upgrade policies. Positive
+before/fixed probes require empty stderr and completion markers. Actual purchase/
+consumed marker, client replication, reconnect/death and slot/resource behavior
+remain owner6997 PENDING; current installed token presence alone is not runtime
+proof. Full-check/preservation evidence is in the central ledger.
 
 Blessing rollback boundaries (A078) add13 cases to the existing12-case suite:
 pre/post-removal query errors, non-Boolean observations, independent peer cleanup,
