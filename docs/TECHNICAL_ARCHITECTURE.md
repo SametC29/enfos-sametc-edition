@@ -354,9 +354,49 @@ cannot starve another player's snapshot. A warning failure cannot prevent
 marking the row pending. ModifyLumber's optional Info logging cannot interrupt a
 committed ledger mutation. Recovery is still data-only in the existing thinker,
 including POST_GAME; there is no financial replay or new timer. Native Gold
-conversion/transfer outcome settlement is separate open A097, not certified by
+conversion/transfer outcome settlement is separate A097, not certified by
 the pure-Lua Lumber-pair repair. Direct external SyncNetTable callers and other
 service integrations still need their own semantic review.
+
+Native currency settlement (A097,2026-11-28): Economy retains one
+pendingCurrencyOperations receipt per initiating native player slot across Init.
+Capture player service, total/protected ledger maps, request/rounded cost,
+credit/bonus quote, team and named native reasons before submission. Reserve
+synchronous currencyInFlight slots for the payer and optional gift recipient
+before native permission/price/balance queries. Recheck context after the final
+lifecycle query. A gift's sender must remain connected until debit submission;
+an already paid gift may finish after that sender disconnects. Preserve the
+original team context and offline-recipient policy.
+
+Gold-to-Lumber and gifts submit SpendGold once and observe the exact immediate
+GetGold decrement. Only that observation admits the paired step. Gold credit
+submits ModifyGold once and observes the exact immediate increment; its integer
+return is not an acknowledgement. Missing, partial, mismatched or exceptional
+outcomes remain debit_unknown/credit_unknown, with no replay, late matching-
+balance inference or speculative refund. These are synchronous source checks,
+not causal engine receipts or a guarantee against unrelated native balance
+changes. Actual native caps/timing/filter behavior require owner evidence.
+
+Gold-to-Lumber credits its captured ordinary/restricted portions together using
+the existing idempotent Lumber receipt. Reverse conversion reserves only ordinary
+Lumber in a callback-free assignment before native credit. Known paid
+lumber_ready/credit_ready records can resume their unsubmitted step in the
+existing root0.25s update, after its POST_GAME gate, and only during authorized
+unpaused play. Recheck the native function immediately before marking it
+submitted; a function lost during the last balance query is still unsubmitted.
+Integer/cost/Gold headroom checks precede reservation/payment. Preserve100/90
+rates, request-funds rounding behavior, Boon magnitudes and bonus provenance.
+
+Retain ownership through optional final publication/logging, then release all
+synchronous slots. An unknown gift leaves its recipient free to act. A pending
+initiator cannot start another native currency operation or Tome; incoming gifts
+to an idle unknown receipt and later ordinary Lumber transfers remain allowed.
+Synchronous observers cannot spend either currency participant through a Lumber
+transfer. Snapshot currencySettlementVersion and sync currency_pending to both
+HUD roots; conversions, Gold controls and Tome requests are disabled with a
+four-language explanation. No backend, timer, reset endpoint or completed-network-
+request deduplication is introduced. Other native item/reward integrations and
+whole-addon VM lifetime remain separate review work.
 
 Tome purchase authority (A094,2026-11-28): the existing Economy UI/listener and
 PurchaseTome service own the per-player/type quote, stat and count. The three

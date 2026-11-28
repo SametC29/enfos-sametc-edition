@@ -285,6 +285,7 @@ function EnfosSametC:OnThink()
 	end
 
 	require("economy/ascended_shop"):RetryPendingSales()
+	require("economy/economy_manager"):RetryPendingCurrencyOperations()
 	require("economy/economy_manager"):RetryPendingTomePurchases()
 
 	-- Permanent 100% full map vision

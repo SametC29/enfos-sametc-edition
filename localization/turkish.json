@@ -2169,6 +2169,7 @@
     "enfos_boon_economy": "Ekonomi",
     "enfos_boon_spellbringer": "Spellbringer",
     "enfos_boon_pact": "Anlaşma",
+    "enfos_economy_currency_pending": "Bir ekonomi işlemi doğrulama bekliyor. Dönüşümler, Altın transferleri ve Kitap alımları bekletiliyor.",
     "enfos_economy_tome_pending": "Tome alımı beklemede."
   }
 }

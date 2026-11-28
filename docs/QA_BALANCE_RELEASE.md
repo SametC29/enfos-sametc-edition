@@ -624,8 +624,40 @@ snapshot version. Do not reset Boons after a terminal state to emulate unpause:
 terminal closure is intentionally irreversible; pause recovery is a separate
 case. No test is native Gold settlement, network request deduplication, or actual
 two-client acceptance. Owner6997 reconnect, UI convergence, VConsole and dense-
-wave overhead remain PENDING. A097 separately reproduces unacknowledged native
-currency outcomes; healthy mocks and the overall check do not close that risk.
+wave overhead remain PENDING. A097 below separately repairs source handling of
+unacknowledged native currency outcomes; native causality remains unproven.
+
+Native currency settlement (A097,tools/tests/currency_settlement.test.mjs)
+adds97 cases; both HUD copies gain a pending-currency case. Exactf803a7f Economy
+loaded in memory gives13 controls/83 failures and one skipped new-metadata case.
+Final16 related suites pass394 cases. Cover all3 normal rates/return contracts;
+refused/throwing/partial debit and credit; immediate read outages, accepted-then-
+thrown effects and no late-coincidence promotion/replay/refund; captured bonus
+and ordinary-Lumber restrictions; idempotent pure-credit recovery; known paid
+unsubmitted credit readiness; team/connection policy; reentry at query/effect/
+publication boundaries; no persistent gift-recipient guard; context/Init/native
+integer/headroom/malformed balance/permission/lifecycle gates; actual root
+recovery/retirement and mirrored HUD transitions/roster rebuild/localization.
+
+Four review cases fail against the first repair, exposing API loss in final
+reads, late sender disconnect and context replacement in the final lifecycle
+query. Keep unsubmitted work retryable, recheck connection before initial debit,
+and check ownership after external validation. Existing listener and Lua fixtures
+gain the missing documented AbilityCost7/SharedGold18 symbols; preserve every
+numeric, registration, protected-fund and price assertion. The separate audit Lua
+fixture also gains missing PurchaseConsumable3; its23 cases pass while preserving
+the reliable50/unreliable950 payment/10-Lumber assertion. Four root adapters
+gain the new recovery hook. Fresh independent Lua scenarios clear test-only
+receipt maps; production Init retains them.
+
+Compile only changed economy.js/economy.xml through the verified existing Steam
+addon junctions with installed resourcecompiler: each exits0,1 compiled/0failed.
+No recursive/map/package operation. The existing shutdown diagnostic
+Leaked KeyValues blocks164 remains visible; this is not a gameplay VConsole pass.
+Actual native cap/timing/GoldFilter attribution, dedicated server, two clients,
+real pending UI/focus/reconnect, terminal callbacks and dense-wave retry overhead
+remain owner PENDING. Synchronous balance observations are not causal receipts
+or exactly-once proof. Comprehensive coverage and other native credits stay open.
 
 Tome feedback regressions (A087,tools/tests/tome_feedback.test.mjs) exercise the
 actual three inventory item classes and custom UI purchase service/listener.

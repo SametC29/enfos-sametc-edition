@@ -8,7 +8,7 @@ package.path='game/scripts/vscripts/?.lua;'..package.path
 function Time() return 0 end
 DOTA_MAX_TEAM_PLAYERS=24;DOTA_CONNECTION_STATE_CONNECTED=2
 DOTA_GAMERULES_STATE_POST_GAME=11
-DOTA_ModifyGold_PurchaseConsumable=3;DOTA_ModifyGold_SellItem=6;DOTA_ModifyGold_SharedGold=18
+DOTA_ModifyGold_PurchaseConsumable=3;DOTA_ModifyGold_SellItem=6;DOTA_ModifyGold_AbilityCost=7;DOTA_ModifyGold_SharedGold=18
 GameRules={State_Get=function() return 10 end,IsGamePaused=function() return false end}
 local warnings=0
 require('lib/log');Log.Info=function() end;Log.Warn=function(_,scope) if scope=='economy' then warnings=warnings+1 end end

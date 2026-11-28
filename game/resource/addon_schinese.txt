@@ -3403,6 +3403,7 @@
 		"enfos_economy_bonus_lumber" "* 奖励木材（仅限升华物品）：{bonus}"
 		"enfos_economy_convert_header" "金币 ↔ 木材兑换（手续费10%）"
 		"enfos_economy_convertible_lumber" "可兑换／转移木材：{normal}"
+		"enfos_economy_currency_pending" "一笔经济交易正在等待确认。兑换、金币转账和属性书购买已暂停。"
 		"enfos_economy_custom_amount" "数量"
 		"enfos_economy_custom_gold" "金币"
 		"enfos_economy_custom_hint" "输入数量，然后选择要赠送的金币或可转让木材。"

@@ -991,9 +991,11 @@ local function freshEconomyFixture()
     EconomyManager.playerLumber,EconomyManager.playerBonusLumber = {},{}
     EconomyManager.tomePurchases,EconomyManager.pendingPublications = {},{}
     EconomyManager.pendingTomePurchases = {}
+    EconomyManager.pendingCurrencyOperations,EconomyManager.currencyInFlight = {},{}
     EconomyManager:Init()
 end
 DOTA_ModifyGold_SellItem=6;DOTA_ModifyGold_PurchaseConsumable=3
+DOTA_ModifyGold_AbilityCost=7;DOTA_ModifyGold_SharedGold=18
 -- Earlier Life tests ended their match; economy scenarios start a fresh one.
 freshBoonFixture(require("boons/boon_manager"),nil, EconomyManager, nil)
 local BalanceConfig = require("waves/balance_config")

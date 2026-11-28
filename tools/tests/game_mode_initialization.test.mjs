@@ -53,6 +53,7 @@ end
 for _,id in ipairs({'heroes/respawn','map/hero_spawns','map/retired_triggers','economy/native_shop','stats/scoreboard_manager',
  'waves/wave_manager','stats/match_report','tools/hero_test_room','setup/enfos_setup_manager','map/portals',
  'spellbringer/spellbringer_service','economy/economy_manager','economy/ascended_shop','boons/boon_manager','heroes/aghanim_manager'})do service(id)end
+package.loaded['economy/economy_manager'].RetryPendingCurrencyOperations=function()end
 package.loaded['economy/economy_manager'].RetryPendingTomePurchases=function()count('tome-recovery')end
 package.loaded['heroes/match_levels']={Configure=function()count('levels')end}
 package.loaded['abilities/pve_kits']=true

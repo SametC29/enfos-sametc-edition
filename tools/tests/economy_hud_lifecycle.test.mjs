@@ -59,6 +59,32 @@ for(const dir of ['content','game'])test(`${dir}: authoritative pending Tome sta
   r.ctx.BuyTome('str');assert.equal(r.sent.length,1);
 });
 
+for(const dir of ['content','game'])test(`${dir}: currency pending gates conversions, Gold and Tomes while ordinary Lumber and recipient controls remain available`,()=>{
+  const r=runtime(`${dir}/panorama/scripts/custom_game/economy.js`);
+  r.open();
+  r.state.economy['0'].currency_pending=1;r.ctx.RefreshEconomyState();
+  for(const id of ['ConvertGoldBtn','ConvertLumberBtn','BuyStrTomeBtn'])assert.equal(r.nodes.get(id).enabled,false);
+  assert.equal(r.nodes.get('CurrencyPendingLabel').classes.has('Hidden'),false);
+  assert.equal(r.nodes.get('TomePendingLabel').classes.has('Hidden'),true);
+  r.ctx.ConvertGoldToLumber(1000);r.ctx.ConvertLumberToGold(10);r.ctx.TransferGold(1,100);r.ctx.BuyTome('str');
+  assert.equal(r.sent.length,0);
+  assert.equal(r.buttons(r.rows()[0])[0].enabled,false);
+  assert.equal(r.nodes.get('CustomGold_1').enabled,false);
+  r.ctx.TransferLumber(1,10);assert.equal(r.sent.length,1);
+  r.state.players.push(3);r.state.teams[3]=2;r.tick();
+  assert.equal(r.nodes.get('CustomGold_3').enabled,false,'new roster row must inherit pending state');
+  r.state.economy['0'].currency_pending=0;r.ctx.RefreshEconomyState();
+  assert.equal(r.nodes.get('CurrencyPendingLabel').classes.has('Hidden'),true);
+  for(const id of ['ConvertGoldBtn','ConvertLumberBtn','BuyStrTomeBtn','CustomGold_1','CustomGold_3'])assert.equal(r.nodes.get(id).enabled,true);
+  r.ctx.TransferGold(1,100);assert.equal(r.sent.length,2);
+  const xml=fs.readFileSync(`${dir}/panorama/layout/custom_game/economy.xml`,'utf8');
+  for(const id of ['CurrencyPendingLabel','ConvertGoldBtn','ConvertLumberBtn'])assert.match(xml,new RegExp(`id="${id}"`));
+  for(const lang of ['english','turkish','russian','schinese']){
+    const data=JSON.parse(fs.readFileSync(`localization/${lang}.json`,'utf8'));
+    assert.ok(data.Tokens.enfos_economy_currency_pending);
+  }
+});
+
 for (const dir of ['content', 'game']) {
   const file = `${dir}/panorama/scripts/custom_game/economy.js`;
   test(`${dir}: opening after the initial callback uses the latest team and recipient`, () => {

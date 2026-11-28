@@ -4,6 +4,12 @@ var g_EconomyPanelOpen = false;
 var g_EconomyTeammateSignature = null;
 var g_EconomyDraftOwner = null;
 var g_EconomyTransferDrafts = {};
+var g_EconomyGoldButtons = [];
+
+function EconomyNativePaymentPending() {
+	var data = CustomNetTables.GetTableValue("economy_state", String(Players.GetLocalPlayer()));
+	return data && (data.currency_pending === 1 || data.tome_pending === 1);
+}
 
 function EconomyText(token, values) {
 	var text = $.Localize("#" + token);
@@ -29,12 +35,14 @@ function RefreshEconomyState() {
 }
 
 function ConvertGoldToLumber(amount) {
+	if (EconomyNativePaymentPending()) return;
 	GameEvents.SendCustomGameEventToServer("enfos_convert_gold_to_lumber", {
 		amount: amount || 1000
 	});
 }
 
 function ConvertLumberToGold(amount) {
+	if (EconomyNativePaymentPending()) return;
 	GameEvents.SendCustomGameEventToServer("enfos_convert_lumber_to_gold", {
 		amount: amount || 10
 	});
@@ -42,13 +50,14 @@ function ConvertLumberToGold(amount) {
 
 function BuyTome(tomeType) {
 	var data = CustomNetTables.GetTableValue("economy_state", String(Players.GetLocalPlayer()));
-	if (data && data.tome_pending === 1) return;
+	if (data && (data.tome_pending === 1 || data.currency_pending === 1)) return;
 	GameEvents.SendCustomGameEventToServer("enfos_buy_tome", {
 		tome_type: tomeType
 	});
 }
 
 function TransferGold(recipientId, amount) {
+	if (EconomyNativePaymentPending()) return;
 	GameEvents.SendCustomGameEventToServer("enfos_transfer_gold", {
 		recipient_id: recipientId,
 		amount: amount
@@ -92,6 +101,10 @@ function AddCustomTransferControls(row, recipientId) {
 		button.AddClass("TransferBtn");
 		button.AddClass(currency === "gold" ? "Gold" : "Lumber");
 		button.AddClass("CustomTransferBtn");
+		if (currency === "gold") {
+			g_EconomyGoldButtons.push(button);
+			button.enabled = !EconomyNativePaymentPending();
+		}
 		var title = $.CreatePanel("Label", button, "");
 		title.text = $.Localize("#enfos_economy_custom_" + currency);
 		button.SetPanelEvent("onactivate", function() { TransferCustomResource(recipientId, currency, entry); });
@@ -130,9 +143,18 @@ function OnEconomyStateChanged(table_name, key, data) {
 
 	// Update Tome Labels with dynamic escalating costs
 	var pendingTome = data.tome_pending === 1;
+	var pendingCurrency = data.currency_pending === 1;
+	var pendingNative = pendingTome || pendingCurrency;
+	["#ConvertGoldBtn", "#ConvertLumberBtn"].forEach(function(id) {
+		var button = $(id);
+		if (button) button.enabled = !pendingNative;
+	});
+	g_EconomyGoldButtons.forEach(function(button) { button.enabled = !pendingNative; });
+	var currencyLabel = $("#CurrencyPendingLabel");
+	if (currencyLabel) currencyLabel.SetHasClass("Hidden", !pendingCurrency);
 	["#BuyStrTomeBtn", "#BuyAgiTomeBtn", "#BuyIntTomeBtn"].forEach(function(id) {
 		var button = $(id);
-		if (button) button.enabled = !pendingTome;
+		if (button) button.enabled = !pendingNative;
 	});
 	var pendingLabel = $("#TomePendingLabel");
 	if (pendingLabel) pendingLabel.SetHasClass("Hidden", !pendingTome);
@@ -177,6 +199,7 @@ function UpdateTeammateList() {
 	for (var k = 0; k < teammates.length; k++) drafts[teammates[k].id] = g_EconomyTransferDrafts[teammates[k].id] || "";
 	g_EconomyTransferDrafts = drafts;
 	container.RemoveAndDeleteChildren();
+	g_EconomyGoldButtons = [];
 
 	for (var j = 0; j < teammates.length; ++j) {
 		var pid = teammates[j].id;
@@ -193,6 +216,8 @@ function UpdateTeammateList() {
 		// Gold send buttons
 		var goldBtn500 = $.CreatePanel("Button", header, "");
 		goldBtn500.AddClass("TransferBtn Gold");
+		g_EconomyGoldButtons.push(goldBtn500);
+		goldBtn500.enabled = !EconomyNativePaymentPending();
 		var g500Lbl = $.CreatePanel("Label", goldBtn500, "");
 		g500Lbl.text = EconomyText("enfos_economy_transfer_gold", {amount: 500});
 		(function(targetId) {

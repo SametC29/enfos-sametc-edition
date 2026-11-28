@@ -2172,6 +2172,7 @@
     "enfos_boon_economy": "经济",
     "enfos_boon_spellbringer": "唤法者",
     "enfos_boon_pact": "契约",
+    "enfos_economy_currency_pending": "一笔经济交易正在等待确认。兑换、金币转账和属性书购买已暂停。",
     "enfos_economy_tome_pending": "典籍购买尚未完成。"
   }
 }

@@ -3399,6 +3399,7 @@
 		"enfos_economy_bonus_lumber" "* Bonus Odun (yalnızca Ascended): {bonus}"
 		"enfos_economy_convert_header" "Altın ↔ Kereste Dönüşümü (%10 ücret)"
 		"enfos_economy_convertible_lumber" "Takas / aktarım için kullanılabilir Odun: {normal}"
+		"enfos_economy_currency_pending" "Bir ekonomi işlemi doğrulama bekliyor. Dönüşümler, Altın transferleri ve Kitap alımları bekletiliyor."
 		"enfos_economy_custom_amount" "Miktar"
 		"enfos_economy_custom_gold" "Altın"
 		"enfos_economy_custom_hint" "Miktarı girip göndermek için Altın veya aktarılabilir Odun seçin."

@@ -16,6 +16,7 @@ EconomyManager.__index = EconomyManager
 EconomyManager.PUBLICATION_VERSION = "economy-publication-2026-11-26-1"
 EconomyManager.INITIALIZATION_VERSION = "economy-initialization-2026-11-26-1"
 EconomyManager.LUMBER_TRANSFER_VERSION = "lumber-transfer-settlement-2026-11-28-1"
+EconomyManager.CURRENCY_SETTLEMENT_VERSION = "currency-settlement-2026-11-28-1"
 
 local function matchSlot(id)
 	return type(id)=="number" and id>=0 and id<(DOTA_MAX_TEAM_PLAYERS or 24) and id==math.floor(id)
@@ -59,6 +60,8 @@ function EconomyManager:Init(waveManager)
 	self.playerBonusLumber = self.playerBonusLumber or {}
 	self.tomePurchases = self.tomePurchases or {}
 	self.pendingTomePurchases = self.pendingTomePurchases or {}
+	self.pendingCurrencyOperations = self.pendingCurrencyOperations or {}
+	self.currencyInFlight = self.currencyInFlight or {}
 	self.tomeItemReceipts = self.tomeItemReceipts or {}
 	self.pendingPublications = self.pendingPublications or {}
 
@@ -91,6 +94,8 @@ function EconomyManager:SyncNetTable(playerId)
 		lumber = lumber,
 		lumber_bonus = self:GetBonusLumber(playerId),
 		lumber_convertible = self:GetConvertibleLumber(playerId),
+		currency_pending = self.pendingCurrencyOperations and self.pendingCurrencyOperations[playerId]
+			and self.pendingCurrencyOperations[playerId].phase~="committed" and self.pendingCurrencyOperations[playerId].phase~="rejected" and 1 or 0,
 		tome_pending = self.pendingTomePurchases and self.pendingTomePurchases[playerId]
 			and self.pendingTomePurchases[playerId].phase~="committed" and self.pendingTomePurchases[playerId].phase~="rejected" and 1 or 0,
 		gold_to_lumber_gold = exchangeBase * self.GOLD_TO_LUMBER_RATE,
@@ -252,93 +257,198 @@ end
 --------------------------------------------------------------------------------
 -- Gold <-> Lumber Conversions (docs/GAME_DESIGN_MASTER.md § 21)
 --------------------------------------------------------------------------------
-function EconomyManager:ConvertGoldToLumber(playerId, goldAmount)
-	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false, 0, 0 end
-	if not Validation.PlayerID(playerId) then return false, 0, 0 end
-	goldAmount = Validation.Amount(goldAmount)
-	if not goldAmount then return false, 0 end
-	if goldAmount < self.GOLD_TO_LUMBER_RATE then
-		Log:Warn("economy", "Player %d attempted conversion below minimum 100 gold: %d", playerId, goldAmount)
-		return false, 0, 0
-	end
-
-	local currentGold = PlayerResource:GetGold(playerId)
-	if currentGold < goldAmount then
-		Log:Warn("economy", "Player %d insufficient gold for conversion: has %d, requested %d", playerId, currentGold, goldAmount)
-		return false, 0, 0
-	end
-
-	local baseLumber, bonusLumber = self:GetExchangeLumberAmounts(playerId, goldAmount)
-	local lumberGained = baseLumber + bonusLumber
-	local actualGoldSpent = baseLumber * self.GOLD_TO_LUMBER_RATE
-
-	-- Deduct Gold and grant Lumber
-	PlayerResource:SpendGold(playerId, actualGoldSpent, DOTA_ModifyGold_PurchaseConsumable)
-	self:ModifyLumber(playerId, baseLumber, "gold_to_lumber_conversion")
-	if bonusLumber > 0 then self:GrantBonusLumber(playerId, bonusLumber, "exchange_bonus_ascended_only") end
-
-	Log:Info("economy", "CONVERSION: Player %d converted %d Gold -> %d Lumber", playerId, actualGoldSpent, lumberGained)
-	return true, lumberGained, actualGoldSpent, bonusLumber
+local function currencyInteger(value)
+	return type(value)=="number" and value>=0 and value<=2147483647 and value%1==0
 end
-
-function EconomyManager:ConvertLumberToGold(playerId, lumberAmount)
-	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false, 0 end
-	if not Validation.PlayerID(playerId) then return false, 0 end
-	lumberAmount = Validation.Amount(lumberAmount)
-	if not lumberAmount then return false, 0 end
-	if lumberAmount < 1 then return false, 0 end
-
-	local currentLumber = self:GetConvertibleLumber(playerId)
-	if currentLumber < lumberAmount then
-		Log:Warn("economy", "Player %d insufficient lumber for conversion: has %d, requested %d", playerId, currentLumber, lumberAmount)
-		return false, 0
-	end
-
-	local goldGained = lumberAmount * self.LUMBER_TO_GOLD_RATE
-
-	-- Deduct Lumber and grant Gold
-	self:ModifyLumber(playerId, -lumberAmount, "lumber_to_gold_conversion")
-	PlayerResource:ModifyGold(playerId, goldGained, true, DOTA_ModifyGold_SellItem)
-
-	Log:Info("economy", "CONVERSION: Player %d converted %d Lumber -> %d Gold (10%% loss applied)", playerId, lumberAmount, goldGained)
-	return true, goldGained
+local function lumberBalances(self,id)
+	local total,bonus=self.playerLumber[id],self.playerBonusLumber[id]
+	if total==nil then total=0 end
+	if bonus==nil then bonus=0 end
+	if type(total)~="number" or total<0 or total>=math.huge or total%1~=0
+		or type(bonus)~="number" or bonus<0 or bonus>total or bonus%1~=0 then return nil end
+	return total,bonus
 end
-
---------------------------------------------------------------------------------
--- Teammate Transfers (docs/GAME_DESIGN_MASTER.md § 20)
---------------------------------------------------------------------------------
-function EconomyManager:TransferGold(senderId, recipientId, amount)
-	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
-	if senderId == nil or recipientId == nil or senderId == recipientId then return false end
-	if not Validation.PlayerID(senderId) or not Validation.PlayerID(recipientId) then return false end
-
-	-- Must be on the same team
-	if PlayerResource:GetTeam(senderId) ~= PlayerResource:GetTeam(recipientId) then
-		Log:Warn("economy", "REJECTED: Player %d attempted cross-team gold transfer to Player %d", senderId, recipientId)
-		return false
+local function ownsCurrency(self,r)
+	return self.pendingCurrencyOperations==r.pending and r.pending[r.id]==r
+		and self.currencyInFlight==r.flights and PlayerResource==r.players
+		and self.playerLumber==r.totals and self.playerBonusLumber==r.bonuses
+end
+local function currencyAllowed(self,r)
+	if not ownsCurrency(self,r) or not Validation.CanMutateMatch(Boons:StopIfFinished())
+		or not Validation.PlayerID(r.id) then return false end
+	if r.kind=="gift" then
+		if not Validation.PlayerID(r.recipient) then return false end
+		if r.phase=="preparing" and r.players:GetConnectionState(r.id)~=DOTA_CONNECTION_STATE_CONNECTED then return false end
+		if r.team~=nil and (r.players:GetTeam(r.id)~=r.team
+			or r.players:GetTeam(r.recipient)~=r.team) then return false end
 	end
-
-	-- Sender must be active and connected (cannot transfer from abandoned players)
-	if PlayerResource:GetConnectionState(senderId) ~= DOTA_CONNECTION_STATE_CONNECTED then
-		return false
-	end
-
-	amount = Validation.Amount(amount)
-	if not amount then return false end
-	if amount <= 0 then return false end
-
-	local senderGold = PlayerResource:GetGold(senderId)
-	if senderGold < amount then
-		Log:Warn("economy", "REJECTED: Player %d insufficient gold to transfer %d (has %d)", senderId, amount, senderGold)
-		return false
-	end
-
-	-- Execute transfer
-	PlayerResource:SpendGold(senderId, amount, DOTA_ModifyGold_AbilityCost)
-	PlayerResource:ModifyGold(recipientId, amount, true, DOTA_ModifyGold_SharedGold)
-
-	Log:Info("economy", "TRANSFER: Player %d sent %d Gold to teammate Player %d", senderId, amount, recipientId)
+	return Validation.CanMutateMatch(Boons:StopIfFinished()) and ownsCurrency(self,r)
+end
+local function warnCurrency(r,reason)
+	local ok,value=pcall(tostring,reason)
+	r.reason=ok and value:sub(1,512) or "diagnostic_unavailable"
+	if r.warnedPhase==r.phase then return end
+	r.warnedPhase=r.phase
+	pcall(function()Log:Warn("economy","Currency settlement pending: player=%d kind=%s phase=%s reason=%s",r.id,r.kind,r.phase,r.reason)end)
+end
+local function flightAvailable(self,id)
+	local tome=self.pendingTomePurchases and self.pendingTomePurchases[id]
+	return not (self.currencyInFlight and self.currencyInFlight[id])
+		and not (self.activeLumberTransfers and self.activeLumberTransfers[id]) and not (tome and tome.busy)
+end
+local function takeCurrencyFlight(self,r)
+	if not ownsCurrency(self,r) or not flightAvailable(self,r.id)
+		or (r.kind=="gift" and not flightAvailable(self,r.recipient)) then return false end
+	r.flights[r.id]=r
+	if r.kind=="gift" then r.flights[r.recipient]=r end
+	r.busy=true
 	return true
+end
+local function settleCurrency(self,r)
+	if not ownsCurrency(self,r) then return false end
+	if r.phase=="lumber_ready" and r.credit.lumberCredited==true then r.phase="committed";return true end
+	if not currencyAllowed(self,r) then return false end
+	if r.phase=="lumber_ready" then
+		local total,bonus=lumberBalances(self,r.id)
+		if not total or total+r.gain-total~=r.gain or bonus+r.bonus-bonus~=r.bonus then return false end
+		self:CreditAscendedRefund(r.credit)
+		if ownsCurrency(self,r) and r.credit.lumberCredited==true then r.phase="committed";return true end
+	elseif r.phase=="credit_ready" then
+		local target=r.recipient or r.id
+		if type(r.players.ModifyGold)~="function" then return false end
+		local before=r.players:GetGold(target)
+		if not currencyInteger(before) or not currencyInteger(before+r.gain) or not currencyAllowed(self,r) then return false end
+		local credit=r.players.ModifyGold
+		if type(credit)~="function" then return false end
+		-- This additive native effect is submitted once. An API return (including
+		-- its integer value) is not a causal receipt; observe this attempt now.
+		r.phase="credit_unknown"
+		local ran,reason=pcall(credit,r.players,target,r.gain,true,r.creditReason)
+		if not ownsCurrency(self,r) then return false end
+		local observed,after=pcall(r.players.GetGold,r.players,target)
+		if not ownsCurrency(self,r) then return false end
+		if observed and currencyInteger(after) and after==before+r.gain then r.phase="committed";return true end
+		warnCurrency(r,ran and "credit_outcome_unconfirmed" or reason)
+	end
+	return false
+end
+local function prepareCurrency(self,r)
+	if not currencyAllowed(self,r) then return false end
+	if r.kind=="gift" then
+		r.team=r.players:GetTeam(r.id)
+		if not currencyInteger(r.team) or r.players:GetTeam(r.recipient)~=r.team
+			or r.players:GetConnectionState(r.id)~=DOTA_CONNECTION_STATE_CONNECTED then return false end
+	end
+	if r.kind=="exchange" then
+		local base,bonus=self:GetExchangeLumberAmounts(r.id,r.request)
+		if not currencyInteger(base) or base<1 or not currencyInteger(bonus) then return false end
+		r.cost,r.bonus,r.gain=base*self.GOLD_TO_LUMBER_RATE,bonus,base+bonus
+		r.debitReason=DOTA_ModifyGold_PurchaseConsumable
+		local total,protected=lumberBalances(self,r.id)
+		if not total or total+r.gain-total~=r.gain or protected+bonus-protected~=bonus then return false end
+		r.credit=self:PrepareAscendedRefund(r.id,r.gain,bonus)
+		if not r.credit then return false end
+	else
+		r.gain=r.kind=="gift" and r.request or r.request*self.LUMBER_TO_GOLD_RATE
+		r.cost=r.request
+		r.debitReason=DOTA_ModifyGold_AbilityCost
+		r.creditReason=r.kind=="gift" and DOTA_ModifyGold_SharedGold or DOTA_ModifyGold_SellItem
+		if not currencyInteger(r.gain) or r.gain<1 or type(r.players.ModifyGold)~="function"
+			or not currencyInteger(r.creditReason) then return false end
+		local targetGold=r.players:GetGold(r.recipient or r.id)
+		if not currencyInteger(targetGold) or not currencyInteger(targetGold+r.gain) then return false end
+	end
+	if not currencyAllowed(self,r) then return false end
+	if r.kind=="redeem" then
+		local total,bonus=lumberBalances(self,r.id)
+		if not total or total-bonus<r.cost or total-(total-r.cost)~=r.cost then return false end
+		-- Pure ordinary-Lumber reservation. Publish only after the native attempt.
+		r.totals[r.id],r.phase=total-r.cost,"credit_ready"
+	else
+		if not currencyInteger(r.cost) or r.cost<1 or not currencyInteger(r.debitReason)
+			or type(r.players.SpendGold)~="function" then return false end
+		local before=r.players:GetGold(r.id)
+		if not currencyInteger(before) or before<r.request or not currencyAllowed(self,r) then return false end
+		local debit=r.players.SpendGold
+		if type(debit)~="function" then return false end
+		r.phase="debit_unknown"
+		local ran,reason=pcall(debit,r.players,r.id,r.cost,r.debitReason)
+		if not ownsCurrency(self,r) then return false end
+		local observed,after=pcall(r.players.GetGold,r.players,r.id)
+		if not ownsCurrency(self,r) then return false end
+		if observed and currencyInteger(after) and after==before-r.cost then
+			r.phase=r.kind=="exchange" and "lumber_ready" or "credit_ready"
+		else warnCurrency(r,ran and "debit_outcome_unconfirmed" or reason) end
+	end
+	return settleCurrency(self,r)
+end
+local function finishCurrency(self,r,ran,reason)
+	if not ran then warnCurrency(r,reason) end
+	if r.phase=="preparing" then r.phase="rejected" end
+	if self.pendingCurrencyOperations==r.pending and r.pending[r.id]==r then
+		if r.phase~="rejected" then
+			if r.phase~="committed" then warnCurrency(r,r.reason or "unsubmitted_step_not_ready") end
+			publishEconomy(self,r.id)
+		end
+		if r.phase=="committed" or r.phase=="rejected" then r.pending[r.id]=nil end
+	end
+	if r.phase=="committed" then
+		pcall(function()Log:Info("economy","CURRENCY: player=%d recipient=%s kind=%s cost=%d gain=%d bonus=%d",r.id,tostring(r.recipient),r.kind,r.cost,r.gain,r.bonus or 0)end)
+	end
+	if r.flights[r.id]==r then r.flights[r.id]=nil end
+	if r.recipient and r.flights[r.recipient]==r then r.flights[r.recipient]=nil end
+	r.busy=false
+	return ran and r.phase=="committed"
+end
+local function startCurrency(self,kind,id,recipient,amount)
+	if not matchSlot(id) or (kind=="gift" and (not matchSlot(recipient) or id==recipient)) then return false end
+	amount=Validation.Amount(amount)
+	if not amount or amount<1 or (kind=="exchange" and amount<self.GOLD_TO_LUMBER_RATE) then return false end
+	self.pendingCurrencyOperations=self.pendingCurrencyOperations or {}
+	self.currencyInFlight=self.currencyInFlight or {}
+	if self.pendingCurrencyOperations[id] or (self.pendingTomePurchases and self.pendingTomePurchases[id]) then return false end
+	local r={id=id,kind=kind,recipient=recipient,request=amount,phase="preparing",pending=self.pendingCurrencyOperations,
+		players=PlayerResource,totals=self.playerLumber,bonuses=self.playerBonusLumber,flights=self.currencyInFlight}
+	-- For a gift, capture the team inside the protected preparation after taking
+	-- both synchronous slots; permission queries must not run before reservation.
+	r.pending[id]=r
+	if not takeCurrencyFlight(self,r) then r.pending[id]=nil;return false end
+	local ran,result=pcall(prepareCurrency,self,r)
+	local success=finishCurrency(self,r,ran,result)
+	return success,r
+end
+function EconomyManager:ConvertGoldToLumber(id,amount)
+	local ok,r=startCurrency(self,"exchange",id,nil,amount)
+	if not ok then return false,0,0 end
+	return true,r.gain,r.cost,r.bonus
+end
+function EconomyManager:ConvertLumberToGold(id,amount)
+	local ok,r=startCurrency(self,"redeem",id,nil,amount)
+	return ok,ok and r.gain or 0
+end
+function EconomyManager:TransferGold(id,recipient,amount)
+	local ok=startCurrency(self,"gift",id,recipient,amount)
+	return ok
+end
+function EconomyManager:HasPendingCurrencyOperation(id)
+	return (self.pendingCurrencyOperations and self.pendingCurrencyOperations[id]~=nil)
+		or (self.currencyInFlight and self.currencyInFlight[id]~=nil) or false
+end
+function EconomyManager:RecoverCurrencyOperation(id)
+	local r=self.pendingCurrencyOperations and self.pendingCurrencyOperations[id]
+	if not r or r.busy or (r.phase~="lumber_ready" and r.phase~="credit_ready") or not takeCurrencyFlight(self,r) then return false end
+	local ran,result=pcall(settleCurrency,self,r)
+	return finishCurrency(self,r,ran,result)
+end
+function EconomyManager:RetryPendingCurrencyOperations()
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return end
+	for id=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
+		local r=self.pendingCurrencyOperations and self.pendingCurrencyOperations[id]
+		if r and not r.busy and (r.phase=="lumber_ready" or r.phase=="credit_ready") then
+			local ran,reason=pcall(self.RecoverCurrencyOperation,self,id)
+			if not ran then warnCurrency(r,reason) end
+		end
+	end
 end
 
 function EconomyManager:TransferLumber(senderId, recipientId, amount)
@@ -350,6 +460,7 @@ function EconomyManager:TransferLumber(senderId, recipientId, amount)
 	self.activeLumberTransfers=self.activeLumberTransfers or {}
 	local active=self.activeLumberTransfers
 	if active[senderId] or active[recipientId] then return false end
+	if self.currencyInFlight and (self.currencyInFlight[senderId] or self.currencyInFlight[recipientId]) then return false end
 	local token={}
 	active[senderId],active[recipientId]=token,token
 	local players,total,bonus=PlayerResource,self.playerLumber,self.playerBonusLumber
@@ -525,6 +636,7 @@ local function settleTome(self,id,receipt)
 end
 
 function EconomyManager:RecoverTomePurchase(playerId)
+	if self.currencyInFlight and self.currencyInFlight[playerId] then return false end
 	if not Validation.PlayerID(playerId) then return false end
 	local receipt=self.pendingTomePurchases and self.pendingTomePurchases[playerId]
 	if not receipt or receipt.busy or (receipt.phase~="stat_ready" and receipt.phase~="cleanup_ready") then return false end
@@ -592,6 +704,7 @@ local function prepareTome(self,id,receipt)
 end
 
 function EconomyManager:PurchaseTome(playerId,tomeType)
+	if self:HasPendingCurrencyOperation(playerId) then return false end
 	if not Validation.CanMutateMatch(Boons:StopIfFinished()) or not Validation.PlayerID(playerId) then return false end
 	local stat=TOME_STATS[tomeType]
 	if not stat then return false end
@@ -613,6 +726,7 @@ local function consumeTomeItem(self,item,statKey,context)
 	local hero=item:GetCaster()
 	if not hero or hero:IsNull()~=false or hero:IsRealHero()~=true or hero:IsIllusion()~=false or hero:IsAlive()~=true then return false end
 	local id=hero:GetPlayerOwnerID()
+	if self:HasPendingCurrencyOperation(id) then return false end
 	if not Validation.PlayerID(id) or PlayerResource:GetSelectedHeroEntity(id)~=hero then return false end
 	self.pendingTomePurchases=self.pendingTomePurchases or {}
 	self.tomeItemReceipts=self.tomeItemReceipts or {}

@@ -2172,6 +2172,7 @@
     "enfos_boon_economy": "Economy",
     "enfos_boon_spellbringer": "Spellbringer",
     "enfos_boon_pact": "Pact",
+    "enfos_economy_currency_pending": "An economy transaction is awaiting verification. Conversions, Gold transfers and Tome purchases are paused.",
     "enfos_economy_tome_pending": "Tome purchase pending."
   }
 }

@@ -30,11 +30,12 @@
 				<Label id="BonusLumberLabel" class="BonusLumberLabel Hidden" text="" />
 				<Label id="ConvertibleLumberLabel" class="BonusLumberLabel Hidden" text="" />
 				<Label class="SectionHeader" text="#enfos_economy_convert_header" />
+				<Label id="CurrencyPendingLabel" class="TransferHint Hidden" text="#enfos_economy_currency_pending" />
 				<Panel class="ConvertRow">
-					<Button class="ConvertBtn" onactivate="ConvertGoldToLumber(1000)">
+					<Button id="ConvertGoldBtn" class="ConvertBtn" onactivate="ConvertGoldToLumber(1000)">
 						<Label id="GoldToLumberLabel" text="" />
 					</Button>
-					<Button class="ConvertBtn" onactivate="ConvertLumberToGold(10)">
+					<Button id="ConvertLumberBtn" class="ConvertBtn" onactivate="ConvertLumberToGold(10)">
 						<Label id="LumberToGoldLabel" text="" />
 					</Button>
 				</Panel>

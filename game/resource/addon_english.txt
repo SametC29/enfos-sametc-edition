@@ -3403,6 +3403,7 @@
 		"enfos_economy_bonus_lumber" "* Bonus Lumber (Ascended only): {bonus}"
 		"enfos_economy_convert_header" "Gold ↔ Lumber Exchange (10% fee)"
 		"enfos_economy_convertible_lumber" "Exchangeable / transferable Lumber: {normal}"
+		"enfos_economy_currency_pending" "An economy transaction is awaiting verification. Conversions, Gold transfers and Tome purchases are paused."
 		"enfos_economy_custom_amount" "Amount"
 		"enfos_economy_custom_gold" "Gold"
 		"enfos_economy_custom_hint" "Enter an amount, then choose Gold or transferable Lumber to send."

@@ -3403,6 +3403,7 @@
 		"enfos_economy_bonus_lumber" "* Бонусная древесина (только Ascended): {bonus}"
 		"enfos_economy_convert_header" "Обмен золота ↔ древесины (комиссия 10%)"
 		"enfos_economy_convertible_lumber" "Древесина для обмена / передачи: {normal}"
+		"enfos_economy_currency_pending" "Экономическая операция ожидает проверки. Обмен, передача золота и покупка книг приостановлены."
 		"enfos_economy_custom_amount" "Сумма"
 		"enfos_economy_custom_gold" "Золото"
 		"enfos_economy_custom_hint" "Введите сумму и выберите золото или передаваемую древесину для отправки."
