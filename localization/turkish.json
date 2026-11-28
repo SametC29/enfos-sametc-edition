@@ -2168,6 +2168,7 @@
     "enfos_boon_utility": "Destek",
     "enfos_boon_economy": "Ekonomi",
     "enfos_boon_spellbringer": "Spellbringer",
-    "enfos_boon_pact": "Anlaşma"
+    "enfos_boon_pact": "Anlaşma",
+    "enfos_economy_tome_pending": "Tome alımı beklemede."
   }
 }

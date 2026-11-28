@@ -24,7 +24,7 @@ end,GetTeam=function(_,id) return id==1 and 3 or 2 end}
 CustomNetTables={SetTableValue=function() return true end}
 LoadKeyValues=function() return {} end
 local recovered,health,followed={},{},{}
-package.loaded['economy/economy_manager']={RetryPublications=function() return true end}
+package.loaded['economy/economy_manager']={RetryPublications=function() return true end,RetryPendingTomePurchases=function()end}
 package.loaded['economy/ascended_shop']={RetryPendingSales=function()end,RecoverPendingItem=function(_,id,hero)
  recovered[#recovered+1]={id=id,hero=hero}
 end}

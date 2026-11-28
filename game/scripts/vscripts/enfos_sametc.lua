@@ -285,6 +285,7 @@ function EnfosSametC:OnThink()
 	end
 
 	require("economy/ascended_shop"):RetryPendingSales()
+	require("economy/economy_manager"):RetryPendingTomePurchases()
 
 	-- Permanent 100% full map vision
 	AddFOWViewer(DOTA_TEAM_GOODGUYS, Vector(0, 0, 0), 20000, 1.5, false)

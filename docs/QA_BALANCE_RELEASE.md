@@ -575,6 +575,23 @@ two-client reconnect and VConsole remain owner PENDING. Source full-check and
 preservation evidence is in the central ledger. A095 separately reproduces
 unsettled required Gold/charge outcomes; green route tests do not close it.
 
+UI Tome settlement (A095 component,tools/tests/tome_purchase_settlement.test.mjs)
+adds36 cases; two pending-UI tests are added to the HUD suite. Historical exact
+ab0f40c loader covers the Economy module only; the config metadata control is
+current, not old source. Final13 related suites pass213 cases. New coverage:
+all3 types, pregame healthy payment/count/price/49point preservation, refused/
+accepted-then-thrown/unknown native debit and additive stat observations,
+unsubmitted-step recovery, context/reentry/Init/optional logging/publication,
+float rounding, actual root recovery and POST_GAME retirement. Baseline healthy
+cases additionally require the new pending0 field, so their old-source failures
+do not mean normal purchases previously failed. Native base-stat getters are
+added to old normal fixtures with their numeric/price/transfer assertions intact;
+root adapters gain only the new recovery hook. Source-positive refused-debit
+probe closes the demonstrated unpaid UI stat grant; physical charge consumption
+stays open. Actual native causal timing, concurrent Gold/stat changes, client
+layout/pending text and four-language render/reconnect/audio/VConsole remain
+owner6997 PENDING. No late value coincidence can resolve an unknown receipt.
+
 Tome feedback regressions (A087,tools/tests/tome_feedback.test.mjs) exercise the
 actual three inventory item classes and custom UI purchase service/listener.
 Exact88b51eb production modules give one healthy control/25 failures; final26

@@ -41,6 +41,8 @@ function ConvertLumberToGold(amount) {
 }
 
 function BuyTome(tomeType) {
+	var data = CustomNetTables.GetTableValue("economy_state", String(Players.GetLocalPlayer()));
+	if (data && data.tome_pending === 1) return;
 	GameEvents.SendCustomGameEventToServer("enfos_buy_tome", {
 		tome_type: tomeType
 	});
@@ -127,6 +129,13 @@ function OnEconomyStateChanged(table_name, key, data) {
 		{lumber: data.lumber_to_gold_lumber || 10, gold: data.lumber_to_gold_gold || 900});
 
 	// Update Tome Labels with dynamic escalating costs
+	var pendingTome = data.tome_pending === 1;
+	["#BuyStrTomeBtn", "#BuyAgiTomeBtn", "#BuyIntTomeBtn"].forEach(function(id) {
+		var button = $(id);
+		if (button) button.enabled = !pendingTome;
+	});
+	var pendingLabel = $("#TomePendingLabel");
+	if (pendingLabel) pendingLabel.SetHasClass("Hidden", !pendingTome);
 	var strLabel = $("#StrTomeLabel");
 	if (strLabel && data.tome_str_cost) {
 		strLabel.text = $.Localize("#enfos_economy_str") + " +2 (" + data.tome_str_cost + "g) [" + (data.tome_str_count || 0) + "]";

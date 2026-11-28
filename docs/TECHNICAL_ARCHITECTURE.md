@@ -348,7 +348,39 @@ generator preserves these input Tome entries. Four locales explain immediate
 Economy-panel purchase and per-type price; data-only config snapshots
 tomePurchaseRouteVersion. Native shop visibility/order-field delivery still
 requires owner6997 full-restart/dedicated verification. Required Gold/stat/charge
-outcome settlement is a separate open A095, not certified by this route repair.
+outcome settlement is separate A095 below; physical inventory consumption still
+remains open and is not certified by the route/UI repair.
+
+UI Tome settlement (A095 component,2026-11-28): retain one receipt per bounded
+player slot in Economy.pendingTomePurchases, across same-match Init. Reserve
+before quote/native reads; capture selected hero, player service, count-table/
+row identity, type, amount, count and price. Observe an exact balance decrement
+immediately after the one SpendGold submission, including throwing calls; a
+missing/mismatched observation becomes debit_unknown and is never inferred from
+later balances or resubmitted. A known paid stat_ready receipt may resume only
+its unsubmitted stat step for the original valid/live selected hero during
+authorized play. The existing root tick retries those bounded ready receipts;
+RetryPublications remains data-only and POST_GAME retires gameplay first.
+
+Read base STR/AGI/INT before submitting its additive Modify operation once;
+observe the immediate increase with bounded float tolerance. An uncertain stat
+outcome becomes stat_unknown, never retried or promoted from later changes.
+Commit its captured purchase count only after that observation. Retain ownership
+through optional feedback/final publication to prevent reentry. Unknown records
+remain held; no speculative refund, reset endpoint, new manager/timer, profile or
+automatic native replay. Pause/end/death/selection and replaced service/count-map
+contexts cannot redirect a grant. Same-match Init retains the receipt; warn once
+per phase with a bounded reason. Sync tome_pending to both UI roots, disable
+new Tome requests and show the localized pending label. Snapshot
+tomeSettlementVersion from config data. Ordinary healthy500/550/600 purchases,
+Knowledge5% growth, +2match-only stat and49ordinary points remain unchanged.
+
+Immediate value observations are not causal native receipts or an engine
+atomicity guarantee: unrelated synchronous currency/base-stat changes could
+make them inconclusive or ambiguous. Verify real6997 SpendGold/GetGold and base-
+stat timing/callbacks, concurrent gains, reconnect and renderer/audio/VConsole
+before accepting this protocol in-engine. Physical item charge/eligibility and
+other Gold operations remain outside this UI component and open under A095.
 
 Tome feedback boundary (A087,2026-11-28): inventory STR/AGI/INT Tome callbacks
 finish their existing stat/charge/removal sequence before optional sound/particle

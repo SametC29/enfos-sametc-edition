@@ -990,6 +990,7 @@ local EconomyManager = require("economy/economy_manager")
 local function freshEconomyFixture()
     EconomyManager.playerLumber,EconomyManager.playerBonusLumber = {},{}
     EconomyManager.tomePurchases,EconomyManager.pendingPublications = {},{}
+    EconomyManager.pendingTomePurchases = {}
     EconomyManager:Init()
 end
 DOTA_ModifyGold_SellItem=6;DOTA_ModifyGold_PurchaseConsumable=3
@@ -1135,6 +1136,9 @@ test("tome purchase escalates cost by 10% and increases hero attributes permanen
         ModifyStrength = function(self, amt) self.strength = self.strength + amt end,
         ModifyAgility = function(self, amt) self.agility = self.agility + amt end,
         ModifyIntellect = function(self, amt) self.intellect = self.intellect + amt end,
+        GetBaseStrength = function(self) return self.strength end,
+        GetBaseAgility = function(self) return self.agility end,
+        GetBaseIntellect = function(self) return self.intellect end,
         EmitSound = function() end,
     }
     PlayerResource.heroes[0] = heroMock

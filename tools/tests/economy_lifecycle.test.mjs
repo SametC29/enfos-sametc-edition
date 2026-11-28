@@ -25,6 +25,7 @@ for id=0,2 do
   AddItem=function(self,it) nativeCalls=nativeCalls+1;self.items[0]=it;return it end,
   RemoveItem=function(self,it) nativeCalls=nativeCalls+1;self:TakeItem(it);it.removed=true end,
   SwapItems=function(self,a,b) self.items[a],self.items[b]=self.items[b],self.items[a] end,
+  GetBaseStrength=function(self)return self.stats end,
   ModifyStrength=function(self,n) nativeCalls=nativeCalls+1;self.stats=self.stats+n end}
 end
 PlayerResource={IsValidPlayerID=function(_,id) return heroes[id]~=nil end,

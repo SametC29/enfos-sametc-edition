@@ -2171,6 +2171,7 @@
     "enfos_boon_utility": "辅助",
     "enfos_boon_economy": "经济",
     "enfos_boon_spellbringer": "唤法者",
-    "enfos_boon_pact": "契约"
+    "enfos_boon_pact": "契约",
+    "enfos_economy_tome_pending": "典籍购买尚未完成。"
   }
 }

@@ -39,7 +39,7 @@ CustomNetTables={SetTableValue=transport}
 function AddFOWViewer() views=views+1 end
 function EmitGlobalSound() end
 function ScreenShake() end
-package.loaded['economy/economy_manager']={RetryPublications=function() return true end}
+package.loaded['economy/economy_manager']={RetryPublications=function() return true end,RetryPendingTomePurchases=function()end}
 local B=require('boons/boon_manager');B:Init()
 local Report=require('stats/match_report');Report:Init()
 require('enfos_sametc')

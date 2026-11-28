@@ -3416,6 +3416,7 @@
 		"enfos_economy_str" "СИЛА"
 		"enfos_economy_str_tome_initial" "СИЛА +2 (500 з.)"
 		"enfos_economy_title" "Экономика и рынок древесины"
+		"enfos_economy_tome_pending" "Покупка книги ожидает завершения."
 		"enfos_economy_tomes_header" "Книги атрибутов (цена растёт на 10%)"
 		"enfos_economy_transfer_gold" "+{amount} золота"
 		"enfos_economy_transfer_header" "Передать союзнику"

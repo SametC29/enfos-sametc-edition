@@ -37,6 +37,7 @@ for id=0,1 do
  function h:SwapItems(a,b) self.items[a],self.items[b]=self.items[b],self.items[a] end
  function h:RemoveItem(it) self:TakeItem(it);it.removed=true end
  function h:ModifyStrength(n) self.strength=self.strength+n end
+ function h:GetBaseStrength()return self.strength end
  heroes[id]=h
 end
 PlayerResource={IsValidPlayerID=function(_,id) return heroes[id]~=nil end,GetTeam=function() return 2 end,

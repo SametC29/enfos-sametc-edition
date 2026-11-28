@@ -47,6 +47,18 @@ function runtime(file, localId = 0, tokens = null) {
     open: () => ctx.ToggleEconomyPanel(), rows: () => $('#TeammateList').children};
 }
 
+for(const dir of ['content','game'])test(`${dir}: authoritative pending Tome state disables requests until the final row clears it`,()=>{
+  const r=runtime(`${dir}/panorama/scripts/custom_game/economy.js`);
+  r.state.economy['0'].tome_pending=1;r.ctx.RefreshEconomyState();
+  for(const id of ['BuyStrTomeBtn','BuyAgiTomeBtn','BuyIntTomeBtn'])assert.equal(r.nodes.get(id).enabled,false);
+  assert.equal(r.nodes.get('TomePendingLabel').classes.has('Hidden'),false);
+  r.ctx.BuyTome('str');assert.equal(r.sent.length,0);
+  r.state.economy['0'].tome_pending=0;r.ctx.RefreshEconomyState();
+  for(const id of ['BuyStrTomeBtn','BuyAgiTomeBtn','BuyIntTomeBtn'])assert.equal(r.nodes.get(id).enabled,true);
+  assert.equal(r.nodes.get('TomePendingLabel').classes.has('Hidden'),true);
+  r.ctx.BuyTome('str');assert.equal(r.sent.length,1);
+});
+
 for (const dir of ['content', 'game']) {
   const file = `${dir}/panorama/scripts/custom_game/economy.js`;
   test(`${dir}: opening after the initial callback uses the latest team and recipient`, () => {

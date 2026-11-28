@@ -29,6 +29,9 @@ function hero:IsAlive()return true end
 function hero:ModifyStrength(n)stats.str=stats.str+n end
 function hero:ModifyAgility(n)stats.agi=stats.agi+n end
 function hero:ModifyIntellect(n)stats.int=stats.int+n end
+function hero:GetBaseStrength()return stats.str end
+function hero:GetBaseAgility()return stats.agi end
+function hero:GetBaseIntellect()return stats.int end
 function hero:EmitSound(name)
  assert(name=='Item.TomeOfKnowledge');sounds=sounds+1
  if modes.sound then error('sound unavailable')end

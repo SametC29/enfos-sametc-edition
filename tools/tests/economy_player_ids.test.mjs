@@ -27,6 +27,7 @@ for id=0,63 do
  heroes[id]={items={},stats=0,IsNull=function() return false end,IsAlive=function() return true end,
   GetItemInSlot=function(self,slot) return self.items[slot] end,
   ModifyStrength=function(self,n) mutations=mutations+1;self.stats=self.stats+n end,
+  GetBaseStrength=function(self)return self.stats end,
   RemoveItem=function(self,it) mutations=mutations+1;it.removed=true;for slot,value in pairs(self.items) do if value==it then self.items[slot]=nil end end end}
 end
 PlayerResource={IsValidPlayerID=function(_,id) nativeInt(id);return valid(id) end,

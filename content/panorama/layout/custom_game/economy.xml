@@ -43,6 +43,7 @@
 			<!-- Section 2: Tomes Store -->
 			<Panel class="EconomySection">
 				<Label class="SectionHeader" text="#enfos_economy_tomes_header" />
+				<Label id="TomePendingLabel" class="TransferHint Hidden" text="#enfos_economy_tome_pending" />
 				<Panel class="TomesRow">
 					<Button id="BuyStrTomeBtn" class="TomeBtn StrTome" onactivate="BuyTome('str')">
 						<Label id="StrTomeLabel" text="#enfos_economy_str_tome_initial" />

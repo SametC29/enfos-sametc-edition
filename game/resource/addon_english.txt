@@ -3416,6 +3416,7 @@
 		"enfos_economy_str" "STR"
 		"enfos_economy_str_tome_initial" "STR +2 (500g)"
 		"enfos_economy_title" "Economy & Lumber Market"
+		"enfos_economy_tome_pending" "Tome purchase pending."
 		"enfos_economy_tomes_header" "Attribute Tomes (price rises by 10%)"
 		"enfos_economy_transfer_gold" "+{amount} Gold"
 		"enfos_economy_transfer_header" "Send to a Teammate"

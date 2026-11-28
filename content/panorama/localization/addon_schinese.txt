@@ -3416,6 +3416,7 @@
 		"enfos_economy_str" "力量"
 		"enfos_economy_str_tome_initial" "力量 +2（500金币）"
 		"enfos_economy_title" "经济与木材市场"
+		"enfos_economy_tome_pending" "典籍购买尚未完成。"
 		"enfos_economy_tomes_header" "属性之书（价格递增10%）"
 		"enfos_economy_transfer_gold" "+{amount} 金币"
 		"enfos_economy_transfer_header" "转给队友"

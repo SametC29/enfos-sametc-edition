@@ -36,6 +36,7 @@ function EconomyManager:Init(waveManager)
 	self.playerLumber = self.playerLumber or {}
 	self.playerBonusLumber = self.playerBonusLumber or {}
 	self.tomePurchases = self.tomePurchases or {}
+	self.pendingTomePurchases = self.pendingTomePurchases or {}
 	self.pendingPublications = self.pendingPublications or {}
 
 	for id = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
@@ -67,6 +68,8 @@ function EconomyManager:SyncNetTable(playerId)
 		lumber = lumber,
 		lumber_bonus = self:GetBonusLumber(playerId),
 		lumber_convertible = self:GetConvertibleLumber(playerId),
+		tome_pending = self.pendingTomePurchases and self.pendingTomePurchases[playerId]
+			and self.pendingTomePurchases[playerId].phase~="committed" and self.pendingTomePurchases[playerId].phase~="rejected" and 1 or 0,
 		gold_to_lumber_gold = exchangeBase * self.GOLD_TO_LUMBER_RATE,
 		gold_to_lumber_base = exchangeBase,
 		gold_to_lumber_bonus = exchangeBonus,
@@ -385,53 +388,147 @@ function EconomyManager:GetTomeCost(playerId, tomeType)
 	return math.floor(self.TOME_BASE_COST * (1 + growth * count))
 end
 
-function EconomyManager:PurchaseTome(playerId, tomeType)
-	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
-	if not Validation.PlayerID(playerId) then return false end
-	if tomeType ~= "str" and tomeType ~= "agi" and tomeType ~= "int" then return false end
+local TOME_STATS={str={"GetBaseStrength","ModifyStrength"},agi={"GetBaseAgility","ModifyAgility"},int={"GetBaseIntellect","ModifyIntellect"}}
+local function tomeNumber(value)
+	return type(value)=="number" and value==value and value>-math.huge and value<math.huge
+end
+local function ownsTome(self,id,receipt)
+	return self.pendingTomePurchases==receipt.pending and receipt.pending[id]==receipt
+		and self.tomePurchases==receipt.counters and self.tomePurchases[id]==receipt.row
+		and PlayerResource==receipt.players and (receipt.row[receipt.stat]or 0)==receipt.count
+end
+local function canApplyTome(self,id,receipt)
+	if not ownsTome(self,id,receipt) or not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
+	local selected=receipt.players:GetSelectedHeroEntity(id)
+	return selected==receipt.hero and selected and selected:IsNull()==false and selected:IsAlive()==true
+		and ownsTome(self,id,receipt) and Validation.CanMutateMatch(Boons:StopIfFinished())
+end
+local function pendingTome(receipt,reason)
+	local ok,text=pcall(tostring,reason)
+	receipt.reason=ok and text:sub(1,512) or "diagnostic_unavailable"
+	if receipt.warnedPhase==receipt.phase then return end
+	receipt.warnedPhase=receipt.phase
+	pcall(function()Log:Warn("economy","Tome purchase pending: player=%d phase=%s reason=%s",receipt.id,receipt.phase,receipt.reason)end)
+end
+local function publishTome(self,id)
+	local ok=pcall(self.SyncNetTable,self,id)
+	if not ok then
+		self.pendingPublications=self.pendingPublications or {}
+		self.pendingPublications[id]=true
+	end
+end
 
-	local hero = PlayerResource:GetSelectedHeroEntity(playerId)
-	if not hero or hero:IsNull() or not hero:IsAlive() then
-		Log:Warn("economy", "Player %d cannot purchase tome: hero not alive/valid", playerId)
+local function settleTome(self,id,receipt)
+	if receipt.phase~="stat_ready" or not canApplyTome(self,id,receipt) then return false end
+	local hero=receipt.hero
+	local before=hero[receipt.getter](hero)
+	if not canApplyTome(self,id,receipt) then return false end
+	if not tomeNumber(before) or type(hero[receipt.modifier])~="function" then error("stat_readiness_unavailable") end
+	-- This additive call is submitted once. Later observations cannot attribute
+	-- unrelated base-stat changes to an uncertain native operation.
+	receipt.phase="stat_unknown"
+	local ran,reason=pcall(hero[receipt.modifier],hero,receipt.amount)
+	if not ownsTome(self,id,receipt) then return false end
+	local valid,deleted=pcall(hero.IsNull,hero)
+	if not valid or deleted~=false then pendingTome(receipt,"stat_actor_unavailable");return false end
+	local observed,after=pcall(hero[receipt.getter],hero)
+	if not ownsTome(self,id,receipt) then return false end
+	local tolerance=math.min(receipt.amount/4,math.max(0.00001,math.abs(before+receipt.amount)*0.0000001))
+	if not observed or not tomeNumber(after) or after<=before or math.abs(after-before-receipt.amount)>tolerance then
+		pendingTome(receipt,ran and "stat_outcome_unconfirmed" or reason)
 		return false
 	end
-
-	local cost = self:GetTomeCost(playerId, tomeType)
-	local currentGold = PlayerResource:GetGold(playerId)
-	if currentGold < cost then
-		Log:Warn("economy", "Player %d insufficient gold for tome %s: cost %d, has %d", playerId, tomeType, cost, currentGold)
-		return false
-	end
-
-	-- Deduct Gold
-	PlayerResource:SpendGold(playerId, cost, DOTA_ModifyGold_PurchaseConsumable)
-
-	-- Apply permanent stat to hero
-	if tomeType == "str" then
-		hero:ModifyStrength(self.TOME_STAT_BONUS)
-	elseif tomeType == "agi" then
-		hero:ModifyAgility(self.TOME_STAT_BONUS)
-	elseif tomeType == "int" then
-		hero:ModifyIntellect(self.TOME_STAT_BONUS)
-	end
-
-	-- Increment purchase count
-	self.tomePurchases[playerId][tomeType] = (self.tomePurchases[playerId][tomeType] or 0) + 1
-
-	-- Visual and sound effects
-	if hero.EmitSound then
-		pcall(hero.EmitSound,hero,"Item.TomeOfKnowledge")
-	end
+	-- Required bookkeeping follows the observed grant, even if its native
+	-- callback changed selection/life/end state. No further native grant occurs.
+	receipt.row[receipt.stat]=receipt.count+1
+	receipt.phase="committed"
+	if hero.EmitSound then pcall(hero.EmitSound,hero,"Item.TomeOfKnowledge") end
 	if ParticleManager then pcall(function()
-		local fx = ParticleManager:CreateParticle("particles/generic_hero_status/hero_levelup.vpcf", PATTACH_ABSORIGIN_FOLLOW, hero)
+		local fx=ParticleManager:CreateParticle("particles/generic_hero_status/hero_levelup.vpcf",PATTACH_ABSORIGIN_FOLLOW,hero)
 		ParticleManager:ReleaseParticleIndex(fx)
-	end) end
-
-	pcall(Log.Info,Log,"economy", "TOME: Player %d purchased %s Tome (+%d stat) for %d Gold. Total %s tomes: %d",
-		playerId, tomeType:upper(), self.TOME_STAT_BONUS, cost, tomeType, self.tomePurchases[playerId][tomeType])
-
-	self:SyncNetTable(playerId)
+	end)end
+	pcall(Log.Info,Log,"economy","TOME: player=%d type=%s amount=%s gold=%d count=%d",id,receipt.stat,tostring(receipt.amount),receipt.cost,receipt.count+1)
 	return true
+end
+
+function EconomyManager:RecoverTomePurchase(playerId)
+	if not Validation.PlayerID(playerId) then return false end
+	local receipt=self.pendingTomePurchases and self.pendingTomePurchases[playerId]
+	if not receipt or receipt.busy or receipt.phase~="stat_ready" then return false end
+	receipt.busy=true
+	local ran,result=pcall(settleTome,self,playerId,receipt)
+	if not ran then pendingTome(receipt,result) end
+	if self.pendingTomePurchases==receipt.pending and receipt.pending[playerId]==receipt then
+		publishTome(self,playerId)
+		if self.pendingTomePurchases==receipt.pending and receipt.pending[playerId]==receipt and receipt.phase=="committed" then receipt.pending[playerId]=nil end
+	end
+	receipt.busy=false
+	return ran and result==true
+end
+
+function EconomyManager:RetryPendingTomePurchases()
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return end
+	for id=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
+		local receipt=self.pendingTomePurchases and self.pendingTomePurchases[id]
+		if receipt and receipt.phase=="stat_ready" and not receipt.busy then
+			local ran,reason=pcall(self.RecoverTomePurchase,self,id)
+			if not ran and self.pendingTomePurchases[id]==receipt then pendingTome(receipt,reason) end
+		end
+	end
+end
+
+local function prepareTome(self,id,receipt)
+	local hero=receipt.players:GetSelectedHeroEntity(id)
+	receipt.hero=hero
+	if not hero or not canApplyTome(self,id,receipt) then return false end
+	receipt.cost=self:GetTomeCost(id,receipt.stat)
+	if not canApplyTome(self,id,receipt) then return false end
+	local gold=receipt.players:GetGold(id)
+	if not canApplyTome(self,id,receipt) then return false end
+	if not tomeNumber(receipt.cost) or receipt.cost<=0 or receipt.cost%1~=0
+		or not tomeNumber(gold) or gold<receipt.cost or gold%1~=0
+		or not tomeNumber(receipt.amount) or receipt.amount<=0 then return false end
+	local before=hero[receipt.getter](hero)
+	if not canApplyTome(self,id,receipt) then return false end
+	if not tomeNumber(before) or type(hero[receipt.modifier])~="function" or type(receipt.players.SpendGold)~="function"
+		or type(DOTA_ModifyGold_PurchaseConsumable)~="number" then return false end
+	-- Keep the reservation before the quote/read/native call: reentry cannot buy
+	-- another type at an old count. Never resubmit an uncertain native debit.
+	receipt.phase="debit_unknown"
+	local ran,reason=pcall(receipt.players.SpendGold,receipt.players,id,receipt.cost,DOTA_ModifyGold_PurchaseConsumable)
+	if not ownsTome(self,id,receipt) then return false end
+	local observed,after=pcall(receipt.players.GetGold,receipt.players,id)
+	if not ownsTome(self,id,receipt) then return false end
+	if observed and tomeNumber(after) and after==gold-receipt.cost then
+		receipt.phase="stat_ready"
+	else pendingTome(receipt,ran and "debit_outcome_unconfirmed" or reason) end
+	return false
+end
+
+function EconomyManager:PurchaseTome(playerId,tomeType)
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) or not Validation.PlayerID(playerId) then return false end
+	local stat=TOME_STATS[tomeType]
+	if not stat then return false end
+	self.pendingTomePurchases=self.pendingTomePurchases or {}
+	if self.pendingTomePurchases[playerId] then return false end
+	local row=self.tomePurchases and self.tomePurchases[playerId]
+	if not row then return false end
+	local count=row[tomeType]or 0
+	if not tomeNumber(count) or count<0 or count%1~=0 then return false end
+	local receipt={id=playerId,stat=tomeType,getter=stat[1],modifier=stat[2],amount=self.TOME_STAT_BONUS,
+		count=count,row=row,counters=self.tomePurchases,players=PlayerResource,pending=self.pendingTomePurchases,phase="preparing",busy=true}
+	self.pendingTomePurchases[playerId]=receipt
+	local ran,reason=pcall(prepareTome,self,playerId,receipt)
+	receipt.busy=false
+	if not ran then pendingTome(receipt,reason) end
+	if self.pendingTomePurchases~=receipt.pending or receipt.pending[playerId]~=receipt then return false end
+	if receipt.phase=="preparing" then receipt.phase="rejected"
+	elseif receipt.phase=="stat_ready" then return self:RecoverTomePurchase(playerId) end
+	receipt.busy=true
+	publishTome(self,playerId)
+	if self.pendingTomePurchases==receipt.pending and receipt.pending[playerId]==receipt and receipt.phase=="rejected" then receipt.pending[playerId]=nil end
+	receipt.busy=false
+	return false
 end
 
 --------------------------------------------------------------------------------

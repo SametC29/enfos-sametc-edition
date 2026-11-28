@@ -2171,6 +2171,7 @@
     "enfos_boon_utility": "Utility",
     "enfos_boon_economy": "Economy",
     "enfos_boon_spellbringer": "Spellbringer",
-    "enfos_boon_pact": "Pact"
+    "enfos_boon_pact": "Pact",
+    "enfos_economy_tome_pending": "Tome purchase pending."
   }
 }

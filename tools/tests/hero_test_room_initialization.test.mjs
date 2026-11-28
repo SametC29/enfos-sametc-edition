@@ -117,6 +117,7 @@ R:PublishSelection(0);transport='ok';R:RetryPublications();assert(rows['hero_tes
 test('root final publication recovery retries Tools rows without scanning heroes or replaying gameplay',()=>lua(`
 transport='false';R:Init();phase=11
 for _,name in ipairs({'economy/economy_manager','boons/boon_manager','stats/match_report','waves/life_core','waves/wave_manager'})do package.loaded[name]={RetryPublications=function()return true end}end
+package.loaded['economy/economy_manager'].RetryPendingTomePurchases=function()end
 require('enfos_sametc');local main=setmetatable({},EnfosSametC);local before=calls.selected or 0
 assert(main:OnThink()==0.25 and gates==1 and replacements==0 and (calls.selected or 0)==before)
 transport='ok';assert(main:OnThink()==nil and pendingCount()==0 and gates==1 and replacements==0)

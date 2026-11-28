@@ -26,6 +26,9 @@ local hero={IsNull=function()return false end,IsAlive=function()return true end}
 function hero:ModifyStrength(n)stats.str=stats.str+n end
 function hero:ModifyAgility(n)stats.agi=stats.agi+n end
 function hero:ModifyIntellect(n)stats.int=stats.int+n end
+function hero:GetBaseStrength()return stats.str end
+function hero:GetBaseAgility()return stats.agi end
+function hero:GetBaseIntellect()return stats.int end
 PlayerResource={IsValidPlayerID=function(_,id)return id==0 end,GetSelectedHeroEntity=function()return hero end,
  GetTeam=function()return 2 end,GetGold=function()return gold end,
  SpendGold=function(_,id,n,reason)assert(id==0 and reason==3);gold=gold-n end}

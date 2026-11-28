@@ -2171,6 +2171,7 @@
     "enfos_boon_utility": "Поддержка",
     "enfos_boon_economy": "Экономика",
     "enfos_boon_spellbringer": "Заклинатель",
-    "enfos_boon_pact": "Пакт"
+    "enfos_boon_pact": "Пакт",
+    "enfos_economy_tome_pending": "Покупка книги ожидает завершения."
   }
 }

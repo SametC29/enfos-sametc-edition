@@ -20,6 +20,7 @@ for id=0,2 do
     heroes[id]={xp=0,stats=0,items={},IsNull=function() return false end,IsAlive=function() return true end,
         AddExperience=function(self,n) self.xp=self.xp+n end,
         ModifyStrength=function(self,n) self.stats=self.stats+n end,
+        GetBaseStrength=function(self)return self.stats end,
         GetItemInSlot=function(self,slot) return self.items[slot] end,
         RemoveItem=function(self,item) for slot,value in pairs(self.items) do if value==item then self.items[slot]=nil end end;item.removed=true end}
 end

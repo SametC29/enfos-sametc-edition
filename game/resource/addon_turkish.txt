@@ -3412,6 +3412,7 @@
 		"enfos_economy_str" "GÜÇ"
 		"enfos_economy_str_tome_initial" "GÜÇ +2 (500g)"
 		"enfos_economy_title" "Ekonomi ve Kereste Pazarı"
+		"enfos_economy_tome_pending" "Tome alımı beklemede."
 		"enfos_economy_tomes_header" "Nitelik Kitapları (fiyat %10 artar)"
 		"enfos_economy_transfer_gold" "+{amount} Altın"
 		"enfos_economy_transfer_header" "Takım Arkadaşına Gönder"

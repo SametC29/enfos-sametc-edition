@@ -32,6 +32,13 @@ delivery and real purchase/reconnect acceptance remain owner PENDING. Required
 Gold/stat/charge outcome failures remain independently open as A095; do not
 infer complete transaction safety from A094's checks.
 
+A095 UI follow-up: known paid, unsubmitted stat work may resume for the captured
+actor; already-submitted uncertain Gold/stat calls are held and never replayed
+or automatically refunded. Show the pending state in all four languages. This
+is match-local technical recovery, not a new progression/price decision. Native
+timing/causal attribution remains owner acceptance work, and physical Tome
+charge consumption/eligibility is still OPEN under the same finding.
+
 ### Pending owner choice — Reinforcement Mastery count
 
 The actual Future Reinforcements service and main constraint specify5allies.
