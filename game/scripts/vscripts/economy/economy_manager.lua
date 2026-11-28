@@ -154,6 +154,35 @@ function EconomyManager:SettleAscendedLumber(receipt, consumed)
 	return true
 end
 
+local function refundQuote(self,id,total,bonus)
+	if type(self.playerLumber)~="table" or type(self.playerBonusLumber)~="table"
+		or type(id)~="number" or id<0 or id>=(DOTA_MAX_TEAM_PLAYERS or 24) or id~=math.floor(id) then return nil end
+	total,bonus=Validation.Finite(total),Validation.Finite(bonus)
+	if not total or not bonus or total<0 or total>100000000 or total~=math.floor(total)
+		or bonus<0 or bonus>total or bonus~=math.floor(bonus) then return nil end
+	return total,bonus
+end
+
+-- Validate required ledger readiness before the caller deletes a paid item.
+function EconomyManager:PrepareAscendedRefund(playerId,total,bonus)
+	total,bonus=refundQuote(self,playerId,total,bonus)
+	if total==nil then return nil end
+	return {economy=self,playerId=playerId,lumberRefund=total,bonusRefund=bonus}
+end
+
+-- Refund both ledger components without external callbacks, then acknowledge
+-- this exact receipt. A duplicate acknowledgement cannot mint currency.
+function EconomyManager:CreditAscendedRefund(receipt)
+	if type(receipt)~="table" or receipt.economy~=self then return false end
+	if receipt.lumberCredited==true then return true end
+	local id=receipt.playerId
+	local total,bonus=refundQuote(self,id,receipt.lumberRefund,receipt.bonusRefund)
+	if total==nil then return false end
+	local current,protected=self:GetLumber(id),self:GetBonusLumber(id)
+	self.playerLumber[id],self.playerBonusLumber[id],receipt.lumberCredited=current+total,protected+bonus,true
+	return true
+end
+
 function EconomyManager:GrantBonusLumber(playerId, amount, reason)
 	amount = Validation.Amount(amount)
 	if playerId == nil or not amount or amount < 1 then return 0 end

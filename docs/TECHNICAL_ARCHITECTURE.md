@@ -501,6 +501,41 @@ gates and same-object Init behavior. Snapshot ascendedRestorationVersion from
 data-only config. Native deletion/slot/reentry/auto-combination timing and owner
 gameplay acceptance remain separate gates; no item recreation or guessed refund.
 
+Ascended sale credit boundary (A084,2026-11-28): prepare a captured refund receipt
+through EconomyManager before deleting the item. Validate ledger readiness,
+match-slot shape and finite whole total/restricted amounts; no native/UI/log call
+occurs inside preparation or credit. Retain original economy/player/quote and
+restricted split even if a native removal callback rebinds the Shop. A retained
+item clears its attempted receipt/flag without any credit, preserving explicit
+player retry. Existing sale admission, prices and90%/Merchant95% rates remain.
+
+After confirmed ownership loss, CreditAscendedRefund adds total and restricted
+subset together before any external callback, then acknowledges that receipt.
+Repeated acknowledgement is harmless. Both components exist before native Gold
+can observe/spend them. The Gold call is reserved before submission, uses the
+existing reliable SellItem reason and is protected independently. A thrown call
+may already have credited Gold: record it as unconfirmed and never replay it.
+A missing API is known-unsubmitted. Call return is not a physical payment receipt;
+its integer result/clamping/filter semantics still require owner engine proof.
+
+Retain bounded match-local saleCreditFailures aggregates per24 slots/resource,
+with requested sums, counts, outcome and at-most512-character latest reason;
+diagnose only the first failure per slot/resource. These are not payout queues,
+account profiles or backend state. Protect optional removal warning, credit logs
+and final balance publication; preserve the existing latest-row retry channel.
+Sale returns its unchanged quoted Gold/Lumber fields; an incomplete credit adds
+a failure status and false result rather than claiming all refunds completed.
+Healthy three-value callers retain their result contract. Snapshot
+ascendedSaleCreditVersion from data-only balance config.
+
+This closes post-observation credit interruption only. A reproduced inventory
+query exception after item consumption still strands the sale before either
+credit, despite the captured item receipt; an authoritative recovery journal is
+still required. Unknown Gold cannot be reconstructed from a concurrent balance
+read or retried blindly. Other native removal/ownership/credit failures, missing
+API recovery and real sale/refund acceptance remain open. No item recreation,
+fabricated compensation, rate/value/KV/asset/UI/locale or progression change.
+
 Aghanim initialization lifetime (A077): retain activeScepters/activeShards tables,
 including upgrades observed before this service's first Init during partial
 bootstrap. A prior initialized flag cannot suppress binding/recovery. One session

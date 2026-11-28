@@ -81,6 +81,7 @@ function AscendedShop:Init(economyManager)
 	-- One in-flight original/replacement pair per player, match-local only.
 	-- Reinitializing this service must not forget a detached original item.
 	self.pendingRestorations = self.pendingRestorations or {}
+	self.saleCreditFailures = self.saleCreditFailures or {}
 	self:RegisterEventHandlers()
 	self:SyncCatalogNetTable()
 	Log:Info("ascended_shop", "AscendedShop service initialized with %d items.", #self.ITEMS)
@@ -150,6 +151,27 @@ end
 local function transactionReason(value)
 	local ok,text=pcall(tostring,value)
 	return ok and text:sub(1,512) or "unprintable_error"
+end
+
+-- Match-local aggregate diagnostics, never a native Gold retry queue.
+function AscendedShop:RecordSaleCreditFailure(playerId,resource,amount,reason,outcome)
+	if type(playerId)~="number" or playerId<0 or playerId>=(DOTA_MAX_TEAM_PLAYERS or 24)
+		or playerId~=math.floor(playerId) or (resource~="gold" and resource~="lumber") then return false end
+	amount=Validation.Finite(amount)
+	if not amount or amount<0 or amount>100000000 then return false end
+	self.saleCreditFailures=self.saleCreditFailures or {}
+	local row=self.saleCreditFailures[playerId] or {}
+	self.saleCreditFailures[playerId]=row
+	row[resource]=(row[resource] or 0)+amount
+	local key=resource.."Failures"
+	row[key]=(row[key] or 0)+1
+	row[resource.."Outcome"]=outcome
+	row.lastError=transactionReason(reason)
+	if row[key]==1 then
+		pcall(Log.Error,Log,"ascended_shop","Sale credit incomplete: player=%d resource=%s requested=%d outcome=%s reason=%s",
+			playerId,resource,amount,outcome,row.lastError)
+	end
+	return true
 end
 
 -- Native deletion is submitted once by PurchaseUpgrade. Recovery observes that
@@ -452,31 +474,49 @@ function AscendedShop:Sellback(playerId, item)
 	local lumberRefund = math.floor(entry.lumber * refundRate)
 	local bonusSpent = math.min(entry.lumber, item.enfosAscendedBonusLumberSpent or 0)
 	local bonusRefund = math.min(lumberRefund, math.floor(bonusSpent * refundRate))
+	local economy=self.economyManager
+	if not economy or not economy.PrepareAscendedRefund then return false,0,0 end
+	local receipt=economy:PrepareAscendedRefund(playerId,lumberRefund,bonusRefund)
+	if not receipt then return false,0,0 end
+	receipt.id,receipt.goldRefund=itemName,goldRefund
 
 	-- Remove item
 	item.enfosAscendedSaleResolved = true
+	item.enfosAscendedSaleReceipt=receipt
 	local removed, removeError = pcall(hero.RemoveItem, hero, item)
 	local retained = itemSlot(hero, item) >= 0
 	if not removed then
-		Log:Warn("ascended_shop", "Sale removal raised: player=%d item=%s retained=%s reason=%s",
-			playerId, itemName, tostring(retained), tostring(removeError))
+		pcall(Log.Warn,Log,"ascended_shop", "Sale removal raised: player=%d item=%s retained=%s reason=%s",
+			playerId, itemName, tostring(retained), transactionReason(removeError))
 	end
 	if retained then
 		item.enfosAscendedSaleResolved = nil
+		item.enfosAscendedSaleReceipt=nil
 		return false, 0, 0
 	end
 
-	-- Credit refunds
-	PlayerResource:ModifyGold(playerId, goldRefund, true, DOTA_ModifyGold_SellItem)
-	self.economyManager:ModifyLumber(playerId, lumberRefund - bonusRefund, "ascended_sellback_" .. itemName)
-	if bonusRefund > 0 then
-		self.economyManager:GrantBonusLumber(playerId, bonusRefund, "ascended_sellback_bonus_" .. itemName)
+	-- Complete both Lumber components before native Gold or optional delivery can
+	-- observe a partial refund. An uncertain native Gold call is never replayed.
+	local lumberOK,lumberError=pcall(receipt.economy.CreditAscendedRefund,receipt.economy,receipt)
+	if receipt.lumberCredited~=true then
+		self:RecordSaleCreditFailure(playerId,"lumber",lumberRefund,lumberOK and "not_credited" or lumberError,"unconfirmed")
 	end
-
-	Log:Info("ascended_shop", "SELLBACK: Player %d sold %s for %d Gold and %d Lumber (%.0f%% refund)",
-		playerId, itemName, goldRefund, lumberRefund, refundRate * 100)
-
-	return true, goldRefund, lumberRefund
+	local available=PlayerResource and type(PlayerResource.ModifyGold)=="function"
+	local goldOK,goldError=false,"native_gold_api_unavailable"
+	if available then
+		receipt.goldAttempted=true
+		goldOK,goldError=pcall(PlayerResource.ModifyGold,PlayerResource,playerId,goldRefund,true,DOTA_ModifyGold_SellItem)
+		receipt.goldCallReturned=goldOK
+	end
+	if not goldOK then
+		self:RecordSaleCreditFailure(playerId,"gold",goldRefund,goldError,available and "unconfirmed" or "unsubmitted")
+	end
+	publishPayment(receipt.economy,playerId)
+	pcall(Log.Info,Log,"ascended_shop","SELLBACK: player=%d item=%s gold_requested=%d lumber=%d bonus=%d gold_call_returned=%s lumber_credited=%s",
+		playerId,itemName,goldRefund,lumberRefund,bonusRefund,tostring(goldOK),tostring(receipt.lumberCredited==true))
+	if not goldOK then return false,goldRefund,lumberRefund,available and "gold_outcome_unknown" or "gold_unavailable" end
+	if receipt.lumberCredited~=true then return false,goldRefund,lumberRefund,"lumber_credit_pending" end
+	return true,goldRefund,lumberRefund
 end
 
 --------------------------------------------------------------------------------

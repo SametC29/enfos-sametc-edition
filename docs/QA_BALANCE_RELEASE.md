@@ -210,6 +210,25 @@ original-validity read. Require live original acknowledgement as well as exact
 slot; failed/deferred observations retain the deadline. Full checks are rerun
 after this correction; the earlier green run does not validate the final source.
 
+Ascended sale credit regressions (A084) add18 cases using actual Shop/economy
+receipts and real ledgers. Exact55e67b5 modules give five controls/13 failures;
+the data-only metadata control uses current config. Related eight suites give141
+passes, preserving native reason6/scoreboard exclusions and earlier cost/refund
+assertions. Cover before/after/unprintable native Gold errors, atomic restricted
+split visibility before native callbacks, repeat acknowledgement, required ledger
+readiness before deletion, original-economy capture, reentry, retained-item retry,
+optional logs/publication, post-removal warning failure, bounded diagnostics and
+missing API versus uncertain submission. A4762-case matrix covers every integer
+funding split for all31 catalog entries at both refund rates during Gold failure.
+No failed native Gold call is retried or silently counted as confirmed payment.
+
+Separately reproduce the still-open post-consumption inventory-query failure with
+the same actual fixture: item gone, resolved flag retained, both refunds absent
+and a fresh sale attempt rejected. Its positive marker is diagnostic evidence,
+not correct behavior or a passing settlement gate. Owner6997 must verify native
+Gold return/filter/clamping, deletion/ownership timing, exact restricted refunds,
+pause/death/reconnect, final HUD and VConsole. Source tests do not close those gates.
+
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/
 future profiles, talent removal and four wave content/curve/rework/audit suites.
