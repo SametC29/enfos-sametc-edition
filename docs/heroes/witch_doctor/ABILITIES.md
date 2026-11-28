@@ -296,7 +296,7 @@ Change/test record: 2026-09-29 fifth slot moved from Switcheroo to Gris-Gris; Sh
 
 Classification: PVE-CONVERT
 Valve's Mistwoods Shard note identifies Voodoo Switcheroo as Witch Doctor's Shard ability; use that as identity/provenance reference ([Valve Mistwoods](https://www.dota2.com/mistwoods)). This project grants the custom active only while Shard is owned; its Enfos behavior is 2 seconds of invulnerability/disarm with bounded random ward attacks. The active modifier now supplies the verified native ward model through MODEL_CHANGE (2026-10-02). Actual model restoration/cosmetics, native transition particles, hidden state and attack-speed penalty remain runtime/design gaps.
-Implementation: `AghanimManager:OnShardAcquired` adds/levels/unhides/activates once; `OnShardLost` removes the ability. Custom effect remains bounded to a 2-second modifier.
+Implementation: the existing Aghanim selected-hero update independently reconciles the exact auxiliary ability to rank1/visible/active while Shard is owned, and removes it after ownership loss (A092). Scoped acquisition/loss hooks defer to that single auxiliary pass; legacy direct-hook behavior remains compatible. Custom effect remains bounded to a 2-second modifier.
 Engine verification: PENDING; verify ability slot placement, reconnect, icon, transformation model/particle/audio and interruption in Dota/VConsole.
 
 ### Presentation and toggle lifecycle repair — 2026-10-01
@@ -425,7 +425,27 @@ pilot verifies no duplicate extra ability or repeated rank/presentation resets;
 this is source/mock evidence only. The earlier SOURCE REVIEW COMPLETE statement
 does not cover a newly reproduced shared acquisition gap: AddAbility returning
 nil leaves Switcheroo missing even after readiness returns because generic
-tracking is already active. This separate A092 source defect remains OPEN.
+tracking is already active. A092 subsequently repairs this source defect below.
 See [whole-code findings A091/A092](../../audit/ALL_CODE_REVIEW_2026-11-24.md).
 Generic presence does not certify the upgrade or physical cleanup. Actual6997
 creation/loss/reconnect, VFX/SFX and VConsole acceptance remain owner PENDING.
+
+### Auxiliary slot recovery — A092,2026-11-28
+
+Classification remains PVE-CONVERT. Native installed6997/11278692 hero file
+scripts/npc/heroes/npc_dota_hero_witch_doctor.txt explicitly identifies
+witch_doctor_voodoo_switcheroo as Shard-granted with MaxLevel1. This repair
+preserves the authored two-second conversion, project ID, all Q/W/E/R/D ranks,
+resources and tooltip claims; it changes shared acquisition/readiness only.
+
+Source/mock evidence:47 new cases, historicalac33a66 four controls/43 failures;
+23 related suites256 passes. Refused creation, property setters and removal retry
+through the existing loop; observed accepted outcomes avoid duplicate actions.
+Unknown/foreign/deleted handles defer work, selected identity and all preparation
+properties are observed before acknowledgement, and reentry/terminal/actor/
+ownership boundaries stop stale mutations. Existing direct-hook regression is
+preserved. Details, research and logs: [A092](../../audit/ALL_CODE_REVIEW_2026-11-24.md).
+Actual engine behavior, native Shard detection (source gap A093 OPEN), slot placement/cooldown/mana and
+point preservation, death/reconnect, active transformation loss, visuals/audio,
+cleanup and VConsole/performance remain PENDING. This is not ENGINE_PASS or a
+unique Scepter implementation.

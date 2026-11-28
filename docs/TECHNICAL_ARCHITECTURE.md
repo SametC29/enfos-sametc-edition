@@ -668,7 +668,26 @@ WD does not resubmit removal for an already-missing extra ability. Native kit
 dispatch, modifier bodies, identifiers, values, paid ranks and profile policy
 remain unchanged. This certifies source observation/dispatch, not actual buff
 strength, native atomicity, auxiliary-slot readiness or physical ward cleanup.
-Refused WD extra-ability creation still lacks independent recovery (A092 OPEN).
+WD auxiliary readiness is reconciled separately by A092 below.
+
+Witch Doctor auxiliary Shard recovery (A092,2026-11-28): the existing selected-
+hero update checks the exact Switcheroo slot independently of generic modifier
+tracking. Scoped transition hooks defer WD auxiliary work to this one pass;
+legacy direct-hook behavior is retained. Observe FindAbilityByName before and
+after creation/removal, including throwing calls; unknown/foreign/deleted handles
+do not authorize another creation or removal. Validate exact name/caster and
+re-read the selected identity after native identity getters. Set only observed
+incomplete rank1/visible/active properties, confirm each outcome, and verify the
+whole preparation after later setters may disturb earlier properties. Stable
+polling neither regrants points nor refreshes a correct slot. Use A091's existing
+actor/map/index/terminal/Blessing/reentry fence and fresh Shard ownership around
+native observations/actions. At most one extra bounded wd_shard diagnostic is
+retained per hero, cleared on observed recovery; no timer or retained retry queue
+is added. Snapshot wdShardRecoveryVersion from data-only config. Lich's existing
+acquisition/presentation and physical ward retirement remain unchanged and are
+not certified by this WD repair. Current native Shard detection, actual slot
+replication, cooldown/cast/model/audio cleanup and native atomicity are separate
+acceptance areas; owner Dota6997 verification remains pending.
 
 Blessing consumption (2026-11-24): both Shop conversion and item use call
 `AghanimManager:ConsumeBlessing`. It reserves the hero, grants the existing

@@ -200,6 +200,7 @@ hero.scepter=false;hero.GetUnitName=function()return 'npc_dota_hero_witch_doctor
 local extra,created,writes,deleted=nil,0,0,0
 hero.FindAbilityByName=function(_,name)if name=='enfos_wd_voodoo_switcheroo'then return extra end end
 hero.AddAbility=function()created=created+1;extra={rank=0,hidden=true,active=false,
+ GetAbilityName=function()return 'enfos_wd_voodoo_switcheroo'end,GetCaster=function()return hero end,
  IsNull=function()return false end,GetLevel=function(self)return self.rank end,IsHidden=function(self)return self.hidden end,IsActivated=function(self)return self.active end,
  SetLevel=function(self,n)writes=writes+1;self.rank=n end,SetHidden=function(self,v)writes=writes+1;self.hidden=v end,SetActivated=function(self,v)writes=writes+1;self.active=v end};return extra end
 hero.RemoveAbility=function()deleted=deleted+1;extra=nil end

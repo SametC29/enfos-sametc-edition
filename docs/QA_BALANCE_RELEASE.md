@@ -156,9 +156,29 @@ preserving all original numeric/native-ID/transition assertions. Review catches
 three wrong-dispatch cases in the first repair's Lua and/or callback selection;
 explicit branches fix them before final full checks. Positive probes close A090's
 native modifier-refusal finding; a distinct missing WD auxiliary-ability probe
-remains OPEN as A092. Owner6997 must verify actual stats, modifiers, slots/wards,
+is tracked separately as A092 below. Owner6997 must verify actual stats, modifiers, slots/wards,
 native late acceptance, reconnect and VConsole/performance. Presence is not full
 ability/VFX/SFX/56-hero acceptance.
+
+Witch Doctor auxiliary Shard recovery (A092,
+tools/tests/witch_doctor_shard_recovery.test.mjs) adds47 cases. Exactac33a66 gives
+four controls/43 failures; final23 related suites pass256 cases. Cover native
+creation/removal refusal and accepted-then-thrown or nil returns, independent
+generic acknowledgement, slot loss/presentation drift, individual setter refusal,
+unknown/foreign/deleted handle and state queries, missing native APIs, identity
+replacement, partial preparation, callback reentry and actor/index/map/terminal/
+Blessing/ownership fences. First source repair fails three added review cases:
+identity getters may replace the selected handle, and a final setter can disturb
+an earlier property. Re-read selected identity and whole preparation before
+acknowledgement. Both historical/current positive probes require empty stderr
+and their completion marker. Retain direct-hook regression compatibility; the
+existing A091 WD fixture gains native identity getters without changing its
+numeric/idempotency assertions. Resource and final full checks are recorded in
+the central ledger. Actual6997 slot replication, reconnect/death/loss during
+Switcheroo, cooldown/mana/paid-point preservation, VFX/SFX/VConsole and performance
+remain owner PENDING; Lich physical cleanup and all56 kits are not accepted here.
+A separate normal-map native-permanent-marker detection gap for WD is reproduced
+as A093 OPEN; A092's recovery cases do not close entitlement detection.
 
 Blessing rollback boundaries (A078) add13 cases to the existing12-case suite:
 pre/post-removal query errors, non-Boolean observations, independent peer cleanup,

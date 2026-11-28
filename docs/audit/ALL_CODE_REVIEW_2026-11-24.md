@@ -42,7 +42,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
-| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed; A077 repairs shared Aghanim Init/context/parent-rebind lifetime; A078–A080 retain rollback/consumption/payment ownership; A089 fences terminal work; A090 isolates transition diagnostics; A091 reconciles actual generic modifier presence and legacy disagreement with scope/reentry fences | A092 rejected WD auxiliary creation remains un-retried; each ability's native/resource/lifetime review, actual buff/passive value, auxiliary/ward cleanup, broader actor/index/VM boundaries, Tools readiness and owner engine acceptance remain open; this is not full kit coverage |
+| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed; A077 repairs shared Aghanim Init/context/parent-rebind lifetime; A078–A080 retain rollback/consumption/payment ownership; A089 fences terminal work; A090 isolates transition diagnostics; A091 reconciles actual generic modifier presence and legacy disagreement with scope/reentry fences; A092 independently recovers the WD auxiliary slot | Each ability's native/resource/lifetime review, current native ownership detection, actual buff/passive value, auxiliary/ward cleanup, broader actor/index/VM boundaries, Tools readiness and owner engine acceptance remain open; this is not full kit coverage |
 | Shared helpers, modifiers, particles, sounds and temporary units | A067 shares bounded validated owner resolution between rewards/stats; other helpers have baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve; A081 repairs portal context lifetime/parent rebind and isolates optional audio | Native portal timing/movement/selection/terminal/VM boundaries, NPC/TP/VFX acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A068 adds bounded final wave/Life delivery recovery; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
@@ -7339,7 +7339,7 @@ atomicity or complete-upgrade claim. A092/physical auxiliary cleanup remain open
 No Dota control, compilation, real release rebuild, remote push or Workshop/live
 publication. Overall comprehensive goal stays active.
 
-## A092 — P2 OPEN: rejected auxiliary Shard ability creation is not retried independently
+## A092 — P2: rejected auxiliary Shard ability creation is not retried independently
 
 **Evidence / impact.** With native WD Shard owned, actual generic modifier
 creation succeeds but AddAbility returns nil. Generic tracking correctly records
@@ -7356,5 +7356,123 @@ paths separately from generic buff presence, including Lich, actual ability
 identity, reentry/actor changes and native refusal/unknown outcomes. Reuse the
 existing loop; no duplicate ability, free points, new manager or native kit
 replacement. Add failure-before/failure-after/late-read regressions and preserve
-physical Spire ownership/retirement. Source repair and actual6997 runtime
-acceptance are pending; the all-code goal is not complete.
+physical Spire ownership/retirement. The source repair below is WD-specific;
+actual6997 runtime acceptance is pending and the all-code goal is not complete.
+
+**Research / boundaries.** Installed steam.inf remains6997/11278692, Nov25
+2026 17:52:45. Fresh MCP vpk_read of
+scripts/npc/heroes/npc_dota_hero_witch_doctor.txt returns the complete23118-character
+hero source: witch_doctor_voodoo_switcheroo explicitly has IsGrantedByShard1,
+MaxLevel1 and native cast activity3. Preserve the existing project PVE-CONVERT
+classification, two-second adaptation and stable authored ID; do not silently
+adopt native2.5-second duration/45 attack-speed reduction during readiness repair.
+Current MCP AddAbility returns CDOTABaseAbility; FindAbilityByName returns that
+handle or nil; RemoveAbility is void; GetCaster/GetAbilityName identify ownership.
+The [Valve AddAbility page](https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Scripting/API/CDOTA_BaseNPC.AddAbility)
+returns403 on2026-11-28; fresh [ModDota server API](https://docs.moddota.com/lua_server/)
+agrees with the add/find/remove signatures but does not prove native refusal or
+exception atomicity. Reference-only CUSTOM HERO CLASH2141071809,
+scripts/vscripts/heroes/innates/lotus.lua, complete3679-character read, uses a
+stored spell list to choose FindAbilityByName vs AddAbility and then sets
+presentation/rank. This is a reuse/identity lead, not recovery or actual6997
+certification. Permission for reuse is unestablished; import no code/assets.
+
+Trace production and direct-test callers, WD KV/hero slots/pve_kits modifier,
+projectile/precache/localization and Lich Spire acquisition/retirement/controller.
+Only manager transition code calls OnShardAcquired/Lost in production; preserve
+the preexisting direct-hook Lua regression. Lich already retries acquisition/
+presentation while owned; physical Spire retirement has its own owner/controller
+lifetime and remains unchanged. The WD repair does not certify other auxiliary
+cleanup, native Shard detection or56 kits. Protect contributor Lich sources,
+contracts/dossier and shared regression additions byte-for-byte.
+
+**Repair.** Pass the existing synchronous scope through generic callbacks.
+Scoped WD hooks defer auxiliary work to one independent pass after the generic
+observation attempt, even if the generic modifier is already acknowledged or its
+presence query fails. Existing direct-hook compatibility remains. Read the exact
+authored slot, live handle/name/caster and selected identity. Only a confirmed nil
+lookup authorizes AddAbility; failed/foreign/deleted/unknown observations defer.
+Ignore void/error/native return values as outcome evidence: reread after add/
+removal and each needed setter. A later setter may disturb an earlier property,
+so re-observe the whole rank1/visible/active preparation before clearing pending
+diagnostics. Stable state issues no setter/creation/removal commands. Native
+ownership, actor/index/map, terminal, pending Blessing and in-flight reentry are
+fenced by the existing scope; one additional bounded wd_shard reason per hero,
+cleared on recovery, never retires the periodic loop. No new timer, manager,
+tracking queue, paid point or gameplay/resource change. Data-only config records
+wdShardRecoveryVersion=wd-shard-recovery-2026-11-28-1.
+
+**Before / review evidence.** New47-case suite preloads exactac33a66 manager
+without swapping working source: four passes/43 failures, including a current
+data-only-config control. Log:
+%TEMP%/enfos-wd-shard-recovery-before-final-2026-11-28.log. Earlier36 cases give
+three/33 and44 cases four/40. The first repair passes65 tests (initial36 plus29
+generic cases), then197 across ten related suites after expansion. Three further
+review cases fail that repair: identity getters can replace the selected handle
+before removal, and a final presentation setter can disturb rank while readiness
+is incorrectly acknowledged. Evidence:
+%TEMP%/enfos-wd-shard-recovery-review-before-2026-11-28.log. Re-read exact selected
+identity after native identity getters and the full prepared property set.
+The existing A091 WD adapter adds GetAbilityName/GetCaster to model native
+identity; retain its original count/rank/idempotency assertions and every
+protected contributor hunk.
+
+**After evidence.** Final23 related suites pass256 tests:
+%TEMP%/enfos-wd-shard-recovery-all-related-2026-11-28.log. New47 cover add/remove
+refusal and accepted-then-thrown/nil outcomes; missing APIs; unknown queries and
+invalid handles; partial setters/identity replacement; drift/lost slot; independent
+generic state; reentry, actor/index/map/terminal/Blessing/ownership fences; bounded
+optional diagnostics and snapshot. Historical and fixed positive probes both
+require empty stderr and their explicit markers:
+%TEMP%/enfos-wd-shard-recovery-positive-before-2026-11-28.log
+(CONFIRMED_MISSING_AUXILIARY_SHARD_AFTER_REFUSED_ABILITY_CREATION),
+%TEMP%/enfos-wd-shard-recovery-positive-fixed-2026-11-28.log
+(MOCK_FIXED_AUXILIARY_SHARD_AFTER_REFUSED_ABILITY_CREATION).
+Read-only resource check exits0:303 icons/318 literal paths, actual rendering
+pending; %TEMP%/enfos-model-check-2026-11-28-wd-shard-recovery.log.
+Final full check exits0 with zero failed checks and all179 Node test files
+invoked (not engine/line coverage):
+%TEMP%/enfos-all-code-audit-2026-11-28-wd-shard-recovery.log. Owned diff whitespace
+check passes. All7 protected contributor-work and all5 actual-release hashes
+match their retained sentinels. No source/test changes follow the final full run.
+
+**Acceptance.** IMPLEMENTED BUT NOT ENGINE-VERIFIED for the WD auxiliary slot
+recovery path. Owner full restart6997: acquire/lose/reacquire Shard, reconnect/
+respawn with generic modifier already present and a missing/hidden extra slot;
+check exact slot/icon and no duplicated/free paid points, rank1 only, cooldown/
+mana preservation, loss during the active transformation, actual projectile/
+model/sound cleanup and VConsole/performance. Direct-hook compatibility does not
+certify native outcome semantics; whole WD kit/native ownership/unique Scepter,
+Lich physical ward cleanup and all56 hero runtime gates remain open. No Dota
+control, build/release rebuild, remote push or Workshop/live publication.
+
+## A093 — P2 OPEN: WD native permanent Shard marker is excluded from ownership detection
+
+**Source reproduction / limit.** In the normal-map fixture, set only
+modifier_item_aghanims_shard_permanent_buff on WD, with no inventory Shard or
+legacy alias. HasModifier confirms it; AghanimManager:HasShard returns false and
+the existing update leaves the auxiliary absent. Empty stderr plus marker
+CONFIRMED_WD_NATIVE_PERMANENT_SHARD_MARKER_NOT_RECOGNIZED in
+%TEMP%/enfos-wd-native-shard-marker-open-2026-11-28.log. The shared manager accepts
+that marker for individually reviewed kits/Tools, but WD is absent from those
+guards. This demonstrates the conditional source gap, not a claim that the owner
+has observed this exact acquisition event in6997. A092 correctly recovers known
+entitlement; it does not change the underlying native entitlement predicate.
+
+Fresh read of installed6997 resource/localization/abilities_english.txt confirms
+the exact permanent marker token at line17591;1898199 bytes, SHA256
+eb0f8e8951f9ca9ec1c18d854e64504c00ab6e276a3c7c2b7e0d81a4e00023b6.
+Resource evidence: %TEMP%/enfos-native-shard-marker-resource-2026-11-28.json.
+Prior Lich/Lion ledgers already document reviewed-only introduction; the existing
+Lion regression explicitly preserves unreviewed exclusions. Identifier presence
+does not certify actual native consumption/replication or authorize guessing a
+native HasShard API.
+
+**Required follow-up.** Trace current native acquisition and every manager/
+per-hero detector, preserve intentionally distinct consumed-vs-held policies,
+and distinguish global plumbing from hero-specific effects. Read relevant hero
+contracts/classification, reproduce representative normal-map pilots, repair
+only evidence-backed detection and retain aliases/invalid-owner/Tools behavior.
+Record actual owner Dota modifier/ability evidence separately. Source repair,
+other unreviewed heroes and engine acceptance remain pending; no blanket kit
+rewrite or full Shard acceptance follows from A092's green tests.

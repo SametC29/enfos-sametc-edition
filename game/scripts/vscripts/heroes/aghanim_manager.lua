@@ -434,7 +434,7 @@ local function reconcileUpgrade(self,hero,key,kind,desired,role,scope)
 			if desired then callback=self.OnShardAcquired else callback=self.OnShardLost end
 		end
 		if type(callback)~="function" then error("upgrade callback unavailable") end
-		ran,reason=pcall(callback,self,hero,role)
+		ran,reason=pcall(callback,self,hero,role,scope)
 		if not scope.owns() then return true end
 		present=hero:HasModifier(name)
 		if not scope.owns() then return true end
@@ -454,6 +454,82 @@ local function attemptUpgrade(self,hero,key,kind,desired,role,scope)
 	local ran,attempted=pcall(reconcileUpgrade,self,hero,key,kind,desired,role,scope)
 	if not ran then upgradeFailure(hero,kind,attempted);return false end
 	return attempted
+end
+
+local WD_SHARD_ABILITY="enfos_wd_voodoo_switcheroo"
+local function reconcileWitchDoctorShard(self,hero,desired,scope)
+	if not hero.GetUnitName or hero:GetUnitName()~="npc_dota_hero_witch_doctor" then return end
+	local function owns()
+		if not scope.owns() then return false end
+		local current=self:HasShard(hero)
+		return current==desired and scope.owns() and hero:GetUnitName()=="npc_dota_hero_witch_doctor" and scope.owns()
+	end
+	local function read()
+		if not owns() then return false end
+		local ability=hero:FindAbilityByName(WD_SHARD_ABILITY)
+		if not owns() then return false end
+		-- A failed/foreign/deleted observation is not proof of an empty slot.
+		if ability~=nil then
+			if ability:IsNull()~=false or ability:GetAbilityName()~=WD_SHARD_ABILITY or ability:GetCaster()~=hero then
+				error("wd_shard_identity_unavailable")
+			end
+			if not owns() then return false end
+			if hero:FindAbilityByName(WD_SHARD_ABILITY)~=ability then error("wd_shard_identity_changed") end
+			if not owns() then return false end
+		end
+		return true,ability
+	end
+	local known,ability=read()
+	if not known then return end
+	if not desired then
+		if ability then
+			pcall(hero.RemoveAbility,hero,WD_SHARD_ABILITY)
+			local remaining
+			known,remaining=read()
+			if not known then return end
+			if remaining~=nil then error("wd_shard_removal_pending") end
+		end
+		return true
+	end
+	if not ability then
+		-- Ignore the native return: even a throwing call may have created the slot.
+		pcall(hero.AddAbility,hero,WD_SHARD_ABILITY)
+		known,ability=read()
+		if not known then return end
+		if not ability then error("wd_shard_creation_pending") end
+	end
+	local function ensure(getter,setter,target,valueType)
+		local value=ability[getter](ability)
+		if not owns() then return false end
+		if type(value)~=valueType or (valueType=="number" and (value~=value or value<0 or value==math.huge or value%1~=0)) then
+			error("wd_shard_state_unavailable:"..getter)
+		end
+		local selected
+		known,selected=read()
+		if not known then return false end
+		if selected~=ability then error("wd_shard_identity_changed") end
+		if value~=target then
+			pcall(ability[setter],ability,target)
+			known,selected=read()
+			if not known then return false end
+			if selected~=ability then error("wd_shard_identity_changed") end
+			value=ability[getter](ability)
+			if not owns() then return false end
+			if value~=target then error("wd_shard_state_pending:"..getter) end
+		end
+		return true
+	end
+	if not ensure("GetLevel","SetLevel",1,"number") then return end
+	if not ensure("IsHidden","SetHidden",false,"boolean") then return end
+	if not ensure("IsActivated","SetActivated",true,"boolean") then return end
+	-- A later native setter may disturb an earlier property; acknowledge the set.
+	known,ability=read()
+	if not known then return end
+	if not ability or ability:GetLevel()~=1 or ability:IsHidden()~=false or ability:IsActivated()~=true then
+		error("wd_shard_preparation_pending")
+	end
+	if not owns() then return end
+	return true
 end
 
 local function updateHero(self,hero,role,entIndex,scope)
@@ -493,6 +569,11 @@ local function updateHero(self,hero,role,entIndex,scope)
 	if not scope.owns() then return end
 	local shardAttempted=attemptUpgrade(self,hero,entIndex,"shard",hasShard,assignedRole,scope)
 	if not scope.owns() then return end
+	-- Auxiliary readiness is independent of the generic modifier acknowledgement.
+	local ran,ready=pcall(reconcileWitchDoctorShard,self,hero,hasShard,scope)
+	if not scope.owns() then return end
+	if not ran then upgradeFailure(hero,"wd_shard",ready)
+	elseif ready then upgradeFailure(hero,"wd_shard",nil) end
 	if not shardAttempted and hasShard and hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_lich" then
 		-- Existing periodic reconciliation also restores a missing/hidden extra slot
 		-- after reload/reconnect without duplicating the ability or restarting casts.
@@ -555,7 +636,7 @@ function AghanimManager:OnScepterLost(hero)
 	end
 end
 
-function AghanimManager:OnShardAcquired(hero, role)
+function AghanimManager:OnShardAcquired(hero, role, scope)
 	local roleData = self.SHARD_ROLE_BUFFS[role] or self.SHARD_ROLE_BUFFS.Tank
 	pcall(function() Log:Info("aghanim_manager", "Aghanim's Shard activated on hero (Role: %s - %s)", tostring(role), roleData.name) end)
 
@@ -566,7 +647,9 @@ function AghanimManager:OnShardAcquired(hero, role)
 			})
 		end)
 	end
-	if hero.GetUnitName and hero:GetUnitName() == "npc_dota_hero_witch_doctor" then
+	-- Periodic scoped updates reconcile WD once, independently, after the hook.
+	-- Preserve direct hook compatibility for existing Tools/test callers.
+	if not scope and hero.GetUnitName and hero:GetUnitName() == "npc_dota_hero_witch_doctor" then
 		local ability = hero.FindAbilityByName and hero:FindAbilityByName("enfos_wd_voodoo_switcheroo")
 		if not ability and hero.AddAbility then ability = hero:AddAbility("enfos_wd_voodoo_switcheroo") end
 		if ability then
@@ -580,12 +663,12 @@ function AghanimManager:OnShardAcquired(hero, role)
 	end
 end
 
-function AghanimManager:OnShardLost(hero)
+function AghanimManager:OnShardLost(hero, role, scope)
 	pcall(function() Log:Info("aghanim_manager", "Aghanim's Shard removed from hero.") end)
 	if hero.RemoveModifierByName and hero.HasModifier and hero:HasModifier("modifier_enfos_shard_upgrade")==true then
 		hero:RemoveModifierByName("modifier_enfos_shard_upgrade")
 	end
-	if hero.GetUnitName and hero:GetUnitName() == "npc_dota_hero_witch_doctor" then
+	if not scope and hero.GetUnitName and hero:GetUnitName() == "npc_dota_hero_witch_doctor" then
 		local ability=hero.FindAbilityByName and hero:FindAbilityByName("enfos_wd_voodoo_switcheroo")
 		if ability and (not ability.IsNull or ability:IsNull()==false) and hero.RemoveAbility then hero:RemoveAbility("enfos_wd_voodoo_switcheroo") end
 	end
