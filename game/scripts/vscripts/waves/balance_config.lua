@@ -22,7 +22,8 @@ local Config = {VERSION="2026-10-04-opening-balance-6",SPAWN_DELIVERY_VERSION="w
     WD_SHARD_RECOVERY_VERSION="wd-shard-recovery-2026-11-28-1",
     SHARD_DETECTION_VERSION="shard-detection-2026-11-28-1",
     TOME_PURCHASE_ROUTE_VERSION="tome-purchase-route-2026-11-28-1",
-    TOME_SETTLEMENT_VERSION="tome-settlement-2026-11-28-1"}
+    TOME_SETTLEMENT_VERSION="tome-settlement-2026-11-28-1",
+    TOME_ITEM_SETTLEMENT_VERSION="tome-item-settlement-2026-11-28-1"}
 local DIFFICULTY = {
     casual={hp=0.75,damage=0.80}, normal={hp=1,damage=1},
     hard={hp=1.25,damage=1.10}, nightmare={hp=1.5,damage=1.20}, hell={hp=2,damage=1.35},
@@ -53,6 +54,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         shardDetectionVersion=Config.SHARD_DETECTION_VERSION,
         tomePurchaseRouteVersion=Config.TOME_PURCHASE_ROUTE_VERSION,
         tomeSettlementVersion=Config.TOME_SETTLEMENT_VERSION,
+        tomeItemSettlementVersion=Config.TOME_ITEM_SETTLEMENT_VERSION,
         blessingRollbackVersion=Config.BLESSING_ROLLBACK_VERSION,
         blessingConsumptionVersion=Config.BLESSING_CONSUMPTION_VERSION,
         portalInitializationVersion=Config.PORTAL_INITIALIZATION_VERSION,

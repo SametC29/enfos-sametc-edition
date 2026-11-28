@@ -36,8 +36,11 @@ A095 UI follow-up: known paid, unsubmitted stat work may resume for the captured
 actor; already-submitted uncertain Gold/stat calls are held and never replayed
 or automatically refunded. Show the pending state in all four languages. This
 is match-local technical recovery, not a new progression/price decision. Native
-timing/causal attribution remains owner acceptance work, and physical Tome
-charge consumption/eligibility is still OPEN under the same finding.
+timing/causal attribution remains owner acceptance work. The subsequent physical
+component uses the same receipt with charge-before-stat observation, exact item/
+actor eligibility and empty-shell cleanup. Physical Tools/legacy grants retain
+zero Gold cost/no paid-count increase; this creates no loot/share system or new
+purchase channel. Native charge/deletion/stack behavior remains ENGINE_PENDING.
 
 ### Pending owner choice — Reinforcement Mastery count
 

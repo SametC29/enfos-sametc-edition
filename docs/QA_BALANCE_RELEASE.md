@@ -588,9 +588,28 @@ do not mean normal purchases previously failed. Native base-stat getters are
 added to old normal fixtures with their numeric/price/transfer assertions intact;
 root adapters gain only the new recovery hook. Source-positive refused-debit
 probe closes the demonstrated unpaid UI stat grant; physical charge consumption
-stays open. Actual native causal timing, concurrent Gold/stat changes, client
+is handled in the separate source component below. Actual native causal timing, concurrent Gold/stat changes, client
 layout/pending text and four-language render/reconnect/audio/VConsole remain
 owner6997 PENDING. No late value coincidence can resolve an unknown receipt.
+
+Physical Tome settlement (A095 component,
+tools/tests/tome_inventory_settlement.test.mjs) adds42 cases. Exacta3ab175
+item/Economy loader gives five controls/37 failures; three healthy stacks,
+non-hero rejection and current config metadata are controls. Final14 related
+suites pass256 cases. Cover main-inventory/selected/real/non-illusion/live actor,
+name/type/owner/charge validity; refused/after-error/unknown consumption; last-
+charge deletion without stale reads; multi-charge deletion rejection; shared
+item/player reentry and UI exclusion; Init/map retention; stat uncertainty; empty
+cleanup refusal/after-error/retry, moved owners/new charges and terminal freeze.
+First review exposes over-restriction of a consumed item detached before deletion:
+the observed decrement belongs to the original captured actor, while deletion
+must still prove current ownership. Retain all original healthy count/effect
+assertions; normal feedback fixtures gain native identity/inventory fields.
+Replace the old unsafe stat-before-failed-charge expectation with two explicit
+held-receipt/no-replay assertions. Actual6997 charge/deletion/caster/stack/native
+callback timing, both clients, slot use/drop/transfer, reconnect/death/end,
+base-stat/price/points and VFX/SFX/VConsole/performance remain owner PENDING.
+Value/handle observations are not engine atomicity or causal-receipt proof.
 
 Tome feedback regressions (A087,tools/tests/tome_feedback.test.mjs) exercise the
 actual three inventory item classes and custom UI purchase service/listener.

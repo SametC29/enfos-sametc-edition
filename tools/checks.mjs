@@ -490,7 +490,7 @@ check('Ascended interrupted replacement and exact-item recovery', () => {
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('economy lifecycle, player IDs, native Gold reason and reconnect Boss rewards', () => {
- const result=nodeTests.run(['tools/tests/economy_lifecycle.test.mjs','tools/tests/economy_initialization.test.mjs','tools/tests/economy_publication.test.mjs','tools/tests/economy_player_ids.test.mjs','tools/tests/tome_feedback.test.mjs','tools/tests/tome_purchase_route.test.mjs','tools/tests/tome_purchase_settlement.test.mjs','tools/tests/gold_reason_contract.test.mjs','tools/tests/boss_reward_reconnect.test.mjs','tools/tests/match_participation.test.mjs','tools/tests/reward_delivery.test.mjs','tools/tests/reward_initialization.test.mjs'],{encoding:'utf8'});
+ const result=nodeTests.run(['tools/tests/economy_lifecycle.test.mjs','tools/tests/economy_initialization.test.mjs','tools/tests/economy_publication.test.mjs','tools/tests/economy_player_ids.test.mjs','tools/tests/tome_feedback.test.mjs','tools/tests/tome_purchase_route.test.mjs','tools/tests/tome_purchase_settlement.test.mjs','tools/tests/tome_inventory_settlement.test.mjs','tools/tests/gold_reason_contract.test.mjs','tools/tests/boss_reward_reconnect.test.mjs','tools/tests/match_participation.test.mjs','tools/tests/reward_delivery.test.mjs','tools/tests/reward_initialization.test.mjs'],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr||result.stdout);
 });
 check('match hero level progression',()=>{

@@ -25,6 +25,10 @@ local gold,stats,rows,listeners=10000,{str=0,agi=0,int=0},{},{}
 local hero={}
 function hero:IsNull()return false end
 function hero:IsRealHero()return true end
+function hero:IsIllusion()return false end
+function hero:GetPlayerOwnerID()return 0 end
+hero.items={}
+function hero:GetItemInSlot(slot)return self.items[slot]end
 function hero:IsAlive()return true end
 function hero:ModifyStrength(n)stats.str=stats.str+n end
 function hero:ModifyAgility(n)stats.agi=stats.agi+n end
@@ -36,7 +40,7 @@ function hero:EmitSound(name)
  assert(name=='Item.TomeOfKnowledge');sounds=sounds+1
  if modes.sound then error('sound unavailable')end
 end
-function hero:RemoveItem(it)removes=removes+1;it.removed=true end
+function hero:RemoveItem(it)removes=removes+1;it.removed=true;for slot,value in pairs(self.items)do if value==it then self.items[slot]=nil end end end
 ParticleManager={CreateParticle=function(_,path,attach,target)
  creates=creates+1;assert(path=='particles/generic_hero_status/hero_levelup.vpcf'and attach==1 and target==hero)
  if modes.create then error('particle creation unavailable')end
@@ -56,12 +60,14 @@ local function tome(stat,charges)
  local it=setmetatable({charges=charges or 1},{__index=_G['item_enfos_tome_'..stat]})
  function it:IsNull()return self.removed==true end
  function it:GetCaster()return hero end
+ function it:GetAbilityName()return 'item_enfos_tome_'..stat end
  function it:GetSpecialValueFor(key)assert(key=='stat_bonus');return 2 end
  function it:SpendCharge()
   spends=spends+1;self.charges=self.charges-1
   if self.autoDelete and self.charges==0 then self.removed=true end
  end
  function it:GetCurrentCharges()assert(not self.removed,'read of deleted native item');return self.charges end
+ hero.items[0]=it
  return it
 end
 `;
@@ -130,11 +136,15 @@ assert(ran and gold==9500 and stats.str==2 and E.tomePurchases[0].str==1 and row
 assert(spends==1 and sounds==1 and creates==1 and releases==0)
 `));
 
-test('required stat and charge errors remain visible and never trigger automatic mutation replay',()=>lua(`
+test('required physical stat failure holds the consumed charge receipt without additive replay',()=>lua(`
 hero.ModifyStrength=function()error('required native stat failed')end
-local it=tome('str');assert(not pcall(it.OnSpellStart,it)and spends==0 and sounds==0 and creates==0)
-local other=tome('agi');other.SpendCharge=function()error('required native charge failed')end
-assert(not pcall(other.OnSpellStart,other)and stats.agi==2 and spends==0 and sounds==0 and creates==0)
+local it=tome('str');assert(pcall(it.OnSpellStart,it)and spends==1 and stats.str==0 and it.charges==0 and sounds==0 and creates==0)
+it:OnSpellStart();E:RetryPendingTomePurchases();assert(spends==1 and stats.str==0 and E.pendingTomePurchases[0].phase=='stat_unknown')
+`));
+test('required physical charge failure never grants an unconsumed stat or replays consumption',()=>lua(`
+local it=tome('agi');local attempts=0;it.SpendCharge=function()attempts=attempts+1;error('required native charge failed')end
+assert(pcall(it.OnSpellStart,it)and stats.agi==0 and it.charges==1 and spends==0 and sounds==0 and creates==0)
+it:OnSpellStart();E:RetryPendingTomePurchases();assert(attempts==1 and stats.agi==0 and E.pendingTomePurchases[0].phase=='charge_unknown')
 `));
 
 test('a failing sound cannot leave the same single charge available for repeated native cast attempts',()=>lua(`

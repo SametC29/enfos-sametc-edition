@@ -37,6 +37,7 @@ function EconomyManager:Init(waveManager)
 	self.playerBonusLumber = self.playerBonusLumber or {}
 	self.tomePurchases = self.tomePurchases or {}
 	self.pendingTomePurchases = self.pendingTomePurchases or {}
+	self.tomeItemReceipts = self.tomeItemReceipts or {}
 	self.pendingPublications = self.pendingPublications or {}
 
 	for id = 0, (DOTA_MAX_TEAM_PLAYERS or 24) - 1 do
@@ -388,7 +389,7 @@ function EconomyManager:GetTomeCost(playerId, tomeType)
 	return math.floor(self.TOME_BASE_COST * (1 + growth * count))
 end
 
-local TOME_STATS={str={"GetBaseStrength","ModifyStrength"},agi={"GetBaseAgility","ModifyAgility"},int={"GetBaseIntellect","ModifyIntellect"}}
+local TOME_STATS={str={"GetBaseStrength","ModifyStrength","item_enfos_tome_str"},agi={"GetBaseAgility","ModifyAgility","item_enfos_tome_agi"},int={"GetBaseIntellect","ModifyIntellect","item_enfos_tome_int"}}
 local function tomeNumber(value)
 	return type(value)=="number" and value==value and value>-math.huge and value<math.huge
 end
@@ -396,6 +397,7 @@ local function ownsTome(self,id,receipt)
 	return self.pendingTomePurchases==receipt.pending and receipt.pending[id]==receipt
 		and self.tomePurchases==receipt.counters and self.tomePurchases[id]==receipt.row
 		and PlayerResource==receipt.players and (receipt.row[receipt.stat]or 0)==receipt.count
+		and (receipt.kind~="item" or (self.tomeItemReceipts==receipt.items and receipt.items[receipt.item]==receipt))
 end
 local function canApplyTome(self,id,receipt)
 	if not ownsTome(self,id,receipt) or not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
@@ -418,7 +420,36 @@ local function publishTome(self,id)
 	end
 end
 
+local function clearTome(self,id,receipt)
+	if self.pendingTomePurchases==receipt.pending and receipt.pending[id]==receipt then receipt.pending[id]=nil end
+	if receipt.kind=="item" and self.tomeItemReceipts==receipt.items and receipt.items[receipt.item]==receipt then receipt.items[receipt.item]=nil end
+end
+local function holdsTomeItem(hero,item,name)
+	if hero:IsNull()~=false or item:IsNull()~=false or item:GetCaster()~=hero or item:GetAbilityName()~=name then return false end
+	for slot=0,5 do if hero:GetItemInSlot(slot)==item then return true end end
+	return false
+end
+local function cleanupTome(self,id,receipt)
+	if not ownsTome(self,id,receipt) then return false end
+	local item=receipt.item
+	local deleted=item:IsNull()
+	if deleted==true then receipt.phase="committed";return true end
+	if deleted~=false then pendingTome(receipt,"item_cleanup_observation_unavailable");return false end
+	local count=item:GetCurrentCharges()
+	if not ownsTome(self,id,receipt) then return false end
+	if not tomeNumber(count) or count<0 or count%1~=0 then pendingTome(receipt,"item_cleanup_charges_unavailable");return false end
+	-- A remaining stack is usable content, not an empty shell to remove.
+	if count>0 then receipt.phase="committed";return true end
+	if not canApplyTome(self,id,receipt) or not holdsTomeItem(receipt.hero,item,receipt.name) then return false end
+	pcall(receipt.hero.RemoveItem,receipt.hero,item)
+	if not ownsTome(self,id,receipt) then return false end
+	if item:IsNull()==true then receipt.phase="committed";return true end
+	pendingTome(receipt,"empty_item_cleanup_pending")
+	return false
+end
+
 local function settleTome(self,id,receipt)
+	if receipt.phase=="cleanup_ready" then return cleanupTome(self,id,receipt) end
 	if receipt.phase~="stat_ready" or not canApplyTome(self,id,receipt) then return false end
 	local hero=receipt.hero
 	local before=hero[receipt.getter](hero)
@@ -440,27 +471,33 @@ local function settleTome(self,id,receipt)
 	end
 	-- Required bookkeeping follows the observed grant, even if its native
 	-- callback changed selection/life/end state. No further native grant occurs.
-	receipt.row[receipt.stat]=receipt.count+1
-	receipt.phase="committed"
+	if receipt.kind=="item" then
+		receipt.phase="cleanup_ready"
+		local ok,reason=pcall(cleanupTome,self,id,receipt)
+		if not ok then pendingTome(receipt,reason) end
+	else
+		receipt.row[receipt.stat]=receipt.count+1
+		receipt.phase="committed"
+	end
 	if hero.EmitSound then pcall(hero.EmitSound,hero,"Item.TomeOfKnowledge") end
 	if ParticleManager then pcall(function()
 		local fx=ParticleManager:CreateParticle("particles/generic_hero_status/hero_levelup.vpcf",PATTACH_ABSORIGIN_FOLLOW,hero)
 		ParticleManager:ReleaseParticleIndex(fx)
 	end)end
-	pcall(Log.Info,Log,"economy","TOME: player=%d type=%s amount=%s gold=%d count=%d",id,receipt.stat,tostring(receipt.amount),receipt.cost,receipt.count+1)
-	return true
+	pcall(Log.Info,Log,"economy","TOME: player=%d type=%s amount=%s gold=%d source=%s",id,receipt.stat,tostring(receipt.amount),receipt.cost,receipt.kind or "gold")
+	return receipt.phase=="committed"
 end
 
 function EconomyManager:RecoverTomePurchase(playerId)
 	if not Validation.PlayerID(playerId) then return false end
 	local receipt=self.pendingTomePurchases and self.pendingTomePurchases[playerId]
-	if not receipt or receipt.busy or receipt.phase~="stat_ready" then return false end
+	if not receipt or receipt.busy or (receipt.phase~="stat_ready" and receipt.phase~="cleanup_ready") then return false end
 	receipt.busy=true
 	local ran,result=pcall(settleTome,self,playerId,receipt)
 	if not ran then pendingTome(receipt,result) end
 	if self.pendingTomePurchases==receipt.pending and receipt.pending[playerId]==receipt then
 		publishTome(self,playerId)
-		if self.pendingTomePurchases==receipt.pending and receipt.pending[playerId]==receipt and receipt.phase=="committed" then receipt.pending[playerId]=nil end
+		if receipt.phase=="committed" then clearTome(self,playerId,receipt) end
 	end
 	receipt.busy=false
 	return ran and result==true
@@ -470,11 +507,24 @@ function EconomyManager:RetryPendingTomePurchases()
 	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return end
 	for id=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
 		local receipt=self.pendingTomePurchases and self.pendingTomePurchases[id]
-		if receipt and receipt.phase=="stat_ready" and not receipt.busy then
+		if receipt and (receipt.phase=="stat_ready" or receipt.phase=="cleanup_ready") and not receipt.busy then
 			local ran,reason=pcall(self.RecoverTomePurchase,self,id)
 			if not ran and self.pendingTomePurchases[id]==receipt then pendingTome(receipt,reason) end
 		end
 	end
+end
+
+local function finishTomeAttempt(self,id,receipt,ran,reason)
+	receipt.busy=false
+	if not ran then pendingTome(receipt,reason) end
+	if self.pendingTomePurchases~=receipt.pending or receipt.pending[id]~=receipt then return false end
+	if receipt.phase=="preparing" then receipt.phase="rejected"
+	elseif receipt.phase=="stat_ready" then return self:RecoverTomePurchase(id) end
+	receipt.busy=true
+	publishTome(self,id)
+	if receipt.phase=="rejected" then clearTome(self,id,receipt) end
+	receipt.busy=false
+	return false
 end
 
 local function prepareTome(self,id,receipt)
@@ -519,16 +569,63 @@ function EconomyManager:PurchaseTome(playerId,tomeType)
 		count=count,row=row,counters=self.tomePurchases,players=PlayerResource,pending=self.pendingTomePurchases,phase="preparing",busy=true}
 	self.pendingTomePurchases[playerId]=receipt
 	local ran,reason=pcall(prepareTome,self,playerId,receipt)
-	receipt.busy=false
-	if not ran then pendingTome(receipt,reason) end
-	if self.pendingTomePurchases~=receipt.pending or receipt.pending[playerId]~=receipt then return false end
-	if receipt.phase=="preparing" then receipt.phase="rejected"
-	elseif receipt.phase=="stat_ready" then return self:RecoverTomePurchase(playerId) end
-	receipt.busy=true
-	publishTome(self,playerId)
-	if self.pendingTomePurchases==receipt.pending and receipt.pending[playerId]==receipt and receipt.phase=="rejected" then receipt.pending[playerId]=nil end
-	receipt.busy=false
+	return finishTomeAttempt(self,playerId,receipt,ran,reason)
+end
+
+local function consumeTomeItem(self,item,statKey,context)
+	if not item or item:IsNull()~=false or (self.tomeItemReceipts and self.tomeItemReceipts[item]) then return false end
+	local hero=item:GetCaster()
+	if not hero or hero:IsNull()~=false or hero:IsRealHero()~=true or hero:IsIllusion()~=false or hero:IsAlive()~=true then return false end
+	local id=hero:GetPlayerOwnerID()
+	if not Validation.PlayerID(id) or PlayerResource:GetSelectedHeroEntity(id)~=hero then return false end
+	self.pendingTomePurchases=self.pendingTomePurchases or {}
+	self.tomeItemReceipts=self.tomeItemReceipts or {}
+	if self.pendingTomePurchases[id] then return false end
+	local row=self.tomePurchases and self.tomePurchases[id]
+	if not row then return false end
+	local stat=TOME_STATS[statKey]
+	local count=row[statKey]or 0
+	if not tomeNumber(count) or count<0 or count%1~=0 then return false end
+	local receipt={id=id,hero=hero,stat=statKey,getter=stat[1],modifier=stat[2],count=count,row=row,counters=self.tomePurchases,
+		players=PlayerResource,pending=self.pendingTomePurchases,kind="item",item=item,name=stat[3],items=self.tomeItemReceipts,cost=0,phase="preparing",busy=true}
+	context.receipt=receipt
+	receipt.pending[id]=receipt;receipt.items[item]=receipt
+	if not holdsTomeItem(hero,item,receipt.name) or not canApplyTome(self,id,receipt) then return false end
+	receipt.amount=item:GetSpecialValueFor("stat_bonus")
+	local before=hero[receipt.getter](hero)
+	if not canApplyTome(self,id,receipt) or not tomeNumber(before) or not tomeNumber(receipt.amount) or receipt.amount<=0
+		or type(hero[receipt.modifier])~="function" or type(item.SpendCharge)~="function" then return false end
+	if not holdsTomeItem(hero,item,receipt.name) then return false end
+	local initial=item:GetCurrentCharges()
+	if not canApplyTome(self,id,receipt) or not tomeNumber(initial) or initial<=0 or initial%1~=0 then return false end
+	receipt.phase="charge_unknown"
+	local ran,reason=pcall(item.SpendCharge,item)
+	if not ownsTome(self,id,receipt) then return false end
+	local deleted=item:IsNull()
+	if deleted==true and initial==1 then receipt.phase="stat_ready";return true end
+	if deleted==false then
+		local remaining=item:GetCurrentCharges()
+		if not ownsTome(self,id,receipt) then return false end
+		-- The resource belonged to the captured actor at submission. Detachment
+		-- after an observed decrement does not transfer that redeemed charge.
+		-- Cleanup independently requires current ownership before any deletion.
+		if tomeNumber(remaining) and remaining==initial-1 and item:IsNull()==false and item:GetAbilityName()==receipt.name then
+			receipt.phase="stat_ready";return true
+		end
+	end
+	pendingTome(receipt,ran and "charge_outcome_unconfirmed" or reason)
 	return false
+end
+
+function EconomyManager:ConsumeInventoryTome(item,statKey)
+	if not TOME_STATS[statKey] or self.preparingTomeItem or not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
+	local token={};self.preparingTomeItem=token
+	local context={}
+	local ran,result=pcall(consumeTomeItem,self,item,statKey,context)
+	if self.preparingTomeItem==token then self.preparingTomeItem=nil end
+	local receipt=context.receipt
+	if not receipt then return false end
+	return finishTomeAttempt(self,receipt.id,receipt,ran,result)
 end
 
 --------------------------------------------------------------------------------

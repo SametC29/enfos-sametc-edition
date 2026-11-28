@@ -348,8 +348,8 @@ generator preserves these input Tome entries. Four locales explain immediate
 Economy-panel purchase and per-type price; data-only config snapshots
 tomePurchaseRouteVersion. Native shop visibility/order-field delivery still
 requires owner6997 full-restart/dedicated verification. Required Gold/stat/charge
-outcome settlement is separate A095 below; physical inventory consumption still
-remains open and is not certified by the route/UI repair.
+outcome settlement is separate A095 below; the UI and inventory source protocols
+do not establish actual native transaction acceptance.
 
 UI Tome settlement (A095 component,2026-11-28): retain one receipt per bounded
 player slot in Economy.pendingTomePurchases, across same-match Init. Reserve
@@ -379,8 +379,38 @@ Immediate value observations are not causal native receipts or an engine
 atomicity guarantee: unrelated synchronous currency/base-stat changes could
 make them inconclusive or ambiguous. Verify real6997 SpendGold/GetGold and base-
 stat timing/callbacks, concurrent gains, reconnect and renderer/audio/VConsole
-before accepting this protocol in-engine. Physical item charge/eligibility and
-other Gold operations remain outside this UI component and open under A095.
+before accepting this protocol in-engine. The physical item component follows;
+other Gold operations remain outside these Tome protocols.
+
+Physical Tome settlement (A095 component,2026-11-28): all3 item callbacks delegate
+to Economy's existing receipt/stat/feedback path. Redeem only the exact live
+Tome/type held in main inventory0..5 by its real, non-illusion, living selected
+player hero. Validate positive integral charges and finite positive bonus/base
+stat before the one native SpendCharge submission. Observe an exact decrement,
+or deletion of a previously single-charge item, before its captured actor's stat
+step. Unknown charge outcomes stay charge_unknown; no replay or promotion from
+later coincidental counts. Unexpected deletion of a multi-charge stack is not
+proof of one consumed charge. A detached item with an observed decrement retains
+the original actor's redemption; current ownership separately controls cleanup.
+
+Use the same bounded per-player pending map plus an exact-item receipt index,
+one item per retained player record. An ephemeral synchronous preparation token
+closes reentry before actor lookup and always releases. Retain both maps across
+same-match Init and clear only matching records. Physical Tools/legacy grants
+cost0 and do not advance paid Tome-price counts. Unknown receipts block repeated
+physical casts/paid purchases through the existing pending state. Known stat
+outcomes use A095's shared one-shot additive observation and feedback.
+
+After a confirmed physical stat grant, cleanup_ready never reapplies the stat.
+Retire an observed deleted item; preserve a remaining positive stack. Remove
+only the captured live zero-charge item still held by the original actor, during
+authorized gameplay. Existing root recovery retries this idempotent empty-shell
+cleanup without another charge/stat submission or feedback. Never delete another
+holder's item, a replacement, or newly added charges. Terminal gameplay stays
+frozen; unknown states and actual native timing/causality remain owner PENDING.
+Snapshot tomeItemSettlementVersion; no new service/timer, item/KV/price/loot rule,
+normal-shop stock, talent/profile or49point change. A087's historic ordering
+below is superseded by this charge-before-stat protocol.
 
 Tome feedback boundary (A087,2026-11-28): inventory STR/AGI/INT Tome callbacks
 finish their existing stat/charge/removal sequence before optional sound/particle
