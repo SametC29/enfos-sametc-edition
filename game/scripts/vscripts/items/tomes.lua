@@ -5,7 +5,11 @@
 -- Reference: docs/GAME_DESIGN_MASTER.md § 22
 --------------------------------------------------------------------------------
 
+local Validation = require("lib/validation")
+local Boons = require("boons/boon_manager")
+
 local function ConsumeTome(ability, statKey, amount)
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return end
 	local caster = ability:GetCaster()
 	if not caster or caster:IsNull() or not caster:IsRealHero() then return end
 

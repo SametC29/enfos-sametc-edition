@@ -596,3 +596,52 @@ local config=require('waves/balance_config')
 assert(config.Snapshot('normal',1,1).blessingConsumptionVersion=='blessing-consumption-2026-11-28-2')
 assert(not package.loaded['heroes/aghanim_manager'])
 `));
+
+for(const [label,condition] of [['pause','paused=true'],['post-game','phase=8'],['disconnect','phase=9'],['authoritative end',"require('boons/boon_manager'):EndMatch()"]]){
+ test(`new Blessing consumption rejects ${label} through item cast and the shared entry`,()=>lua(`
+${condition}
+hero.rejectRemove=false;local reserved=0
+for _,route in ipairs({'cast','direct'})do
+ hero.items={};hero.modifiers={}
+ local it=item(route=='cast'and 'item_ascended_aghanims_blessing'or 'item_ultimate_scepter')
+ local ran,result=pcall(function()if route=='cast'then return it:OnSpellStart()else return A:ConsumeBlessing(hero,it,{reserve=function()reserved=reserved+1;return true end})end end)
+ assert(ran and not result and hero.items[0]==it and not it:IsNull()and not hero.enfosBlessingTransaction)
+ assert(not hero:HasModifier(custom)and not hero:HasModifier(native))
+end
+assert(reserved==0 and grants==0 and removals==0 and cleanup==0 and feedback==0 and updates==0 and E:GetLumber(0)==40 and E:GetBonusLumber(0)==20)
+`));
+}
+
+test('Blessing consumption preserves pregame availability and unpause without service reset',()=>lua(`
+phase=6;hero.rejectRemove=false;local it=item('item_ascended_aghanims_blessing')
+paused=true;it:OnSpellStart();assert(grants==0 and removals==0 and not it:IsNull()and not hero.enfosBlessingTransaction)
+paused=false;it:OnSpellStart();assert(grants==2 and removals==1 and it:IsNull()and hero:HasModifier(custom)and hero:HasModifier(native)and feedback==1)
+assert(E:GetLumber(0)==40 and E:GetBonusLumber(0)==20)
+`));
+
+test('new Blessing grants fail closed when required match APIs or terminal enum are unavailable',()=>lua(`
+hero.rejectRemove=false;local it=item('item_ultimate_scepter')
+local rule,state,pause,terminal=GameRules,GameRules.State_Get,GameRules.IsGamePaused,DOTA_GAMERULES_STATE_POST_GAME
+for _,missing in ipairs({'rules','state','pause','enum'})do
+ GameRules=rule;rule.State_Get=state;rule.IsGamePaused=pause;DOTA_GAMERULES_STATE_POST_GAME=terminal
+ if missing=='rules'then GameRules=nil elseif missing=='state'then rule.State_Get=nil elseif missing=='pause'then rule.IsGamePaused=nil else DOTA_GAMERULES_STATE_POST_GAME=nil end
+ local ran,result=pcall(A.ConsumeBlessing,A,hero,it)
+ assert(ran and not result and not hero.enfosBlessingTransaction and not it:IsNull()and hero.items[0]==it)
+end
+assert(grants==0 and removals==0 and cleanup==0 and feedback==0 and E:GetLumber(0)==40)
+`));
+
+test('a rejected late Blessing entry cannot erase or refund an existing pending transaction',()=>lua(`
+local pending={phase='consuming',item={},options={}};hero.enfosBlessingTransaction=pending
+paused=true;local it=item('item_ascended_aghanims_blessing');it:OnSpellStart()
+assert(hero.enfosBlessingTransaction==pending and grants==0 and removals==0 and cleanup==0 and feedback==0 and E:GetLumber(0)==40)
+`));
+
+test('actual Life elimination blocks a new Blessing grant before the native phase advances',()=>lua(`
+function Vector(x,y,z)return {x=x,y=y,z=z}end
+local winner;GameRules.SetGameWinner=function(_,team)winner=team end
+local life=require('waves/life_core');life:Init();life:SetLife(3,0)
+assert(life.isGameOver and winner==2 and phase==7)
+hero.rejectRemove=false;local it=item('item_ascended_aghanims_blessing');it:OnSpellStart()
+assert(not it:IsNull()and hero.items[0]==it and not hero.enfosBlessingTransaction and grants==0 and removals==0 and feedback==0 and E:GetLumber(0)==40)
+`));

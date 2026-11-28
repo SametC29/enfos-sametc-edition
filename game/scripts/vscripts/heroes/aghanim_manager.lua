@@ -6,6 +6,8 @@
 -- Aghanim's Blessing: consumes Scepter + Lumber, frees inventory slot while retaining Scepter.
 
 local Log = require("lib/log")
+local Validation = require("lib/validation")
+local Boons = require("boons/boon_manager")
 local HeroTrace = require("lib/hero_trace")
 local NecrophosShard = require("abilities/heroes/necrolyte/shard")
 
@@ -310,6 +312,7 @@ end
 -- Shared by the Shop's Scepter conversion and the consumable item callback.
 -- A void RemoveItem call is committed only after exact-item deletion is observed.
 function AghanimManager:ConsumeBlessing(hero,item,options)
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
 	if not hero or hero:IsNull() or not item or item:IsNull() or hero.enfosBlessingTransaction then return false end
 	local name=item:GetAbilityName()
 	if name~="item_ultimate_scepter" and name~="item_ascended_aghanims_blessing" then return false end

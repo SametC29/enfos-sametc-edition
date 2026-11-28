@@ -37,7 +37,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
-| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired; A087 isolates Tome feedback from charge consumption/final price delivery | Required native Gold/stat/charge transaction/reentrancy, inventory Tome eligibility and native purchase-price escalation, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
+| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired; A087 isolates Tome feedback from charge consumption/final price delivery; A088 applies existing pause/end policy to inventory consumable entry | Required native Gold/stat/charge transaction/reentrancy, remaining inventory Tome actor/charge eligibility and native purchase-price escalation, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation/delivery; A078–A080 retain Blessing ownership; A082 settles paid original deletion; A083 verifies cleanup/exact-slot restoration; A084 isolates sale credits; A085 retains/reconciles unknown sale deletion and retryable credits; A086 requires exact-item deletion for Blessing completion | Legacy records, permanently unresolved/lost ownership and frozen terminal sales, other normal-shop/creation/transport failures, native credit/deletion/slot/reentry/late acceptance and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
@@ -7002,3 +7002,73 @@ and all5 actual release artifact hashes match their sentinels. No source/test
 changes follow successful full checks; final documentation records the evidence.
 No Dota control, map/package build, remote push or Workshop/live publication.
 The comprehensive all-code audit goal remains active.
+
+## A088 — P2: native custom consumable entry bypasses the economy pause/end policy
+
+**Flow / cause.** A014 guards the custom UI purchase/conversion/transfer/Ascended
+services but not the three items/tomes.lua OnSpellStart paths or shared
+AghanimManager:ConsumeBlessing. Native custom-item callbacks therefore still
+grant stats or permanent upgrade state and consume inventory while paused, after
+POST_GAME or during Life elimination before the native phase advances. Shop
+conversion checks its caller's lifecycle, but direct/item-cast entry lacks it.
+Enumerate game/scripts/vscripts/items: these are the four authored custom
+consumable classes. Preserve upstream normal-item behavior and all item/KV paths.
+This is actual-Lua callback evidence, not proof Dota normally delivers a paused
+item order immediately or that an owner match was exploited.
+
+**Research.** Recheck installed6997/11278692 metadata and MCP IsGamePaused():bool
+and State_Get():DOTA_GameState, plus the current primary
+[server API](https://docs.moddota.com/lua_server/). Existing CanMutateMatch and
+BoonManager:StopIfFinished already implement the approved fail-closed request
+policy and terminal latch; actual LifeCore:SetLife → CheckGameOver → EndMatch
+establishes the pre-native-transition boundary. Reference-only AGHANIM'S
+PATHFINDERS2208582400 scripts/vscripts/traps/fire_trap_triggered.lua (1306
+characters, untruncated) delays a thinker while paused; it does not establish
+consumable/terminal policy. No code/assets imported, guessed native constants or
+additional product decisions. Hero kit/modifier bodies and progression unchanged.
+
+**Before evidence.** Exacta2ff27a historical item/economy/Aghanim/Shop/Blessing
+modules give78 passes/15 failures across93 cases:
+%TEMP%/enfos-consumable-lifecycle-before-final-2026-11-28.log. The earlier91-case
+run gives78 passes/13 failures; add two actual Life elimination integration
+cases before production edits. Baseline prior77 cases plus pending-record
+preservation pass. Pause/end, missing readiness, pregame→unpause ordering and
+authoritative Life-result gap fail without relying on a synthetic ended boolean
+alone. Each independent native terminal scenario uses a fresh fixture; no test
+revives a match by resetting its authoritative finished flag.
+
+**Repair.** Reuse Validation.CanMutateMatch(Boons:StopIfFinished()) at the start
+of shared Tome consumption and shared Blessing consumption, before stat grants,
+modifier changes, payment reservation or item removal. Existing Shop validation
+is retained. Reject paused/ended/unready entry, preserve normal pregame/active
+use and resume without reinitialization. Rejection never clears/refunds a pending
+record. No new manager, independent lifecycle flag, timer, native item override,
+price/stat/charge/provenance change, asset/localization change or hero rollout.
+The two newly imported modules have no cyclic load through their top-level
+dependencies; the retained terminal authority is shared with existing services.
+
+**After evidence.** Six related suites pass134 cases:
+%TEMP%/enfos-consumable-lifecycle-related-2026-11-28.log. Final Tome suite34 and
+Blessing suite59 include both actual Life elimination paths, all3 attributes,
+both Blessing entry routes, missing APIs/terminal enum, terminal latch,
+pause/pregame/unpause and pending-owner preservation. Diff review confirms no
+paid-point/progression source changes; those are not new test-coverage claims.
+All earlier feedback, deletion-proof, refund/provenance and initialization cases
+remain. Read-only resource checks exit0,303 icons/318 literal paths; rendering
+pending:%TEMP%/enfos-model-check-2026-11-28-consumable-lifecycle.log.
+Full check exits0 with zero failed checks; all177 registered Node files are
+invoked (not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-28-consumable-lifecycle.log.
+Final owned diff whitespace check passes. All7 contributor and all5 actual-release
+hash sentinels match. No source/test edits follow the successful full check;
+final documentation only records its evidence.
+
+**Acceptance / remaining scope.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. Owner
+6997 Dota must test queued/native item orders, all4 consumables, actual pregame/
+pause/unpause/result timing, stats/charges/modifiers/funding, HUD/reconnect and
+VConsole after full restart. The entry guard does not interrupt an already
+authorized native call, settle unknown native outcomes, or alter pending
+Blessing recovery and upgrade-reconciliation loops; audit those lifetimes
+separately. Actor/charge eligibility, direct native Tome price escalation and
+Gold/stat/charge atomicity remain open. No native control, compilation, package
+rebuild, remote Git push or Workshop/live publication. Whole-code goal stays active.

@@ -451,6 +451,18 @@ POST_GAME/DISCONNECT; Life elimination before native phase advancement; native
 Ascended sell-order interception. Source test: `tools/tests/economy_lifecycle.test.mjs`.
 Owner Dota timing/VConsole checks remain a separate gate.
 
+Native consumable lifecycle (A088) extends the actual inventory Tome and shared
+Blessing regression suites. Exacta2ff27a gives78 passes/15 failures across93
+cases. Test all3 Tome types, Blessing item cast and direct shared entry against
+pause, native post-game/disconnect, authoritative end before phase transition,
+missing required APIs/enum, pregame/unpause and actual Life elimination through
+LifeCore:SetLife. A rejected entry preserves an existing pending transaction.
+Tome terminal retirement cannot reopen on a lower native phase read. Final six
+related suites pass134 cases. Inspect real owner6997 item orders, queued casts,
+pre/post-pause and result timing, charges/funding/modifiers and VConsole; these
+source adapters do not establish engine order delivery or background settlement
+and upgrade-reconciliation retirement.
+
 Economy publication regressions (`tools/tests/economy_publication.test.mjs`,
 A054) inject thrown/false/missing transport and accepted-then-thrown delivery
 through real economy/Ascended functions, initialization, a registered transfer

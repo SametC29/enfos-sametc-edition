@@ -17,7 +17,8 @@ package.path='game/scripts/vscripts/?.lua;'..package.path
 function class(t)t.__index=t;return t end
 DOTA_MAX_TEAM_PLAYERS=24;DOTA_GAMERULES_STATE_POST_GAME=11
 DOTA_ModifyGold_PurchaseConsumable=3;PATTACH_ABSORIGIN_FOLLOW=1
-GameRules={State_Get=function()return 10 end,IsGamePaused=function()return false end}
+local phase,paused=10,false
+GameRules={State_Get=function()return phase end,IsGamePaused=function()return paused end}
 require('lib/log');Log.Info=function()end;Log.Warn=function()end
 local modes={};local sounds,creates,releases,spends,removes=0,0,0,0,0
 local gold,stats,rows,listeners=10000,{str=0,agi=0,int=0},{},{}
@@ -137,4 +138,43 @@ test('a failing sound cannot leave the same single charge available for repeated
 modes.sound=true;local it=tome('str')
 for n=1,3 do if not it:IsNull()and it.charges>0 then pcall(it.OnSpellStart,it)end end
 assert(stats.str==2 and it:IsNull()and spends==1 and removes==1 and sounds==1 and creates==1 and releases==1)
+`));
+
+for(const [label,condition] of [['pause','paused=true'],['post-game','phase=11'],['disconnect','phase=12'],['authoritative end',"require('boons/boon_manager'):EndMatch()"]]){
+  test(`all inventory Tome callbacks reject ${label} without granting stats or consuming charges`,()=>lua(`
+${condition}
+for _,stat in ipairs({'str','agi','int'})do local it=tome(stat);assert(pcall(it.OnSpellStart,it)and not it:IsNull()and it.charges==1 and stats[stat]==0)end
+assert(spends==0 and removes==0 and sounds==0 and creates==0 and releases==0 and gold==10000)
+`));
+}
+
+test('inventory Tomes preserve pregame availability and unpause without reinitialization',()=>lua(`
+phase=8;local it=tome('str',2)
+paused=true;it:OnSpellStart();assert(stats.str==0 and it.charges==2 and spends==0)
+paused=false;it:OnSpellStart();assert(stats.str==2 and it.charges==1 and spends==1)
+phase=10;it:OnSpellStart();assert(stats.str==4 and it:IsNull()and spends==2 and removes==1)
+`));
+
+test('inventory Tome callbacks fail closed when required match APIs or terminal enum are unavailable',()=>lua(`
+local rule,state,pause,terminal=GameRules,GameRules.State_Get,GameRules.IsGamePaused,DOTA_GAMERULES_STATE_POST_GAME
+for _,missing in ipairs({'rules','state','pause','enum'})do
+ GameRules=rule;rule.State_Get=state;rule.IsGamePaused=pause;DOTA_GAMERULES_STATE_POST_GAME=terminal
+ if missing=='rules'then GameRules=nil elseif missing=='state'then rule.State_Get=nil elseif missing=='pause'then rule.IsGamePaused=nil else DOTA_GAMERULES_STATE_POST_GAME=nil end
+ local it=tome('agi');assert(pcall(it.OnSpellStart,it)and stats.agi==0 and it.charges==1 and not it:IsNull())
+end
+assert(spends==0 and removes==0 and sounds==0 and creates==0)
+`));
+
+test('a lower native phase read cannot reopen Tome consumption after terminal retirement',()=>lua(`
+local it=tome('int');phase=11;it:OnSpellStart();phase=10;it:OnSpellStart()
+assert(stats.int==0 and it.charges==1 and not it:IsNull()and spends==0 and sounds==0 and creates==0)
+`));
+
+test('actual Life elimination blocks all inventory Tomes before the native phase advances',()=>lua(`
+function Vector(x,y,z)return {x=x,y=y,z=z}end
+local winner;GameRules.SetGameWinner=function(_,team)winner=team end
+local life=require('waves/life_core');life:Init();life:SetLife(3,0)
+assert(life.isGameOver and winner==2 and phase==10)
+for _,stat in ipairs({'str','agi','int'})do local it=tome(stat);it:OnSpellStart();assert(stats[stat]==0 and it.charges==1 and not it:IsNull())end
+assert(spends==0 and removes==0 and sounds==0 and creates==0)
 `));

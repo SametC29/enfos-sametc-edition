@@ -807,6 +807,18 @@ normal pregame availability and resume without service reset. Internal reward
 mutations and read-only quotes/catalog remain separate from player requests.
 See whole-code audit A014; native UI/order timing still needs owner Dota proof.
 
+Native consumable entry lifecycle (A088,2026-11-28): apply that same existing
+CanMutateMatch(Boons:StopIfFinished()) predicate to all3 inventory Tome callbacks
+and the shared ConsumeBlessing entry used by the item-cast and Shop routes.
+Reject pause, native POST_GAME/later and the authoritative ended flag before
+granting stats/modifiers, invoking a payment reservation or consuming an item.
+Missing required match APIs fail closed. Preserve pregame use and normal unpause
+without service reset. A rejected entry leaves any existing transaction, item,
+reserved funding and modifiers untouched. No independent end flag, new service,
+timer, price or UI protocol. This entry boundary does not alter already-pending
+Blessing recovery/reconciliation or establish native callback/mid-call atomicity;
+those lifetimes remain separate review/owner gates.
+
 Internal wave reward lifecycle (A046): reuse the authoritative Boon end flag and
 native POST_GAME/later gate for death payouts, direct Gold/XP credit, pending XP
 flush on hero restore and Boss Lumber. Terminal death callbacks still unregister
