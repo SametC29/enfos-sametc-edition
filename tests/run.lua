@@ -298,6 +298,7 @@ end)
 -- Rewards System Tests
 -- =========================================================================
 LoadKeyValues = LoadKeyValues or function() return {} end
+DOTA_ModifyXP_CreepKill = 2
 local Rewards = require("waves/rewards")
 -- This group models a fresh live match after the preceding Life defeat tests.
 -- Production Activate initializes Boons before any reward credit/restore.
@@ -327,7 +328,6 @@ test("rewards distribute shared gold and award killer bonus, leak gives zero", f
     PlayerResource.GetGold = function(_,id) return goldGiven[id] or 0 end
     local xpGiven = {}
     DOTA_ModifyGold_CreepKill = 13
-    DOTA_ModifyXP_CreepKill = 1
     DOTA_CONNECTION_STATE_CONNECTED = 2
     PlayerResource.ModifyGold = function(self, id, amt, isReliable, reason)
         goldGiven[id] = (goldGiven[id] or 0) + amt

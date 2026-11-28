@@ -14,19 +14,24 @@ function PrecacheUnitByNameAsync(_,callback) callback() end
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
 DOTA_MAX_TEAM_PLAYERS=24;DOTA_TEAM_GOODGUYS=2;DOTA_TEAM_BADGUYS=3
 DOTA_CONNECTION_STATE_CONNECTED=2;DOTA_GAMERULES_STATE_POST_GAME=11
-DOTA_ModifyGold_CreepKill=13;DOTA_ModifyXP_CreepKill=1
+DOTA_ModifyGold_CreepKill=13;DOTA_ModifyXP_CreepKill=2
 GameRules={State_Get=function() return 10 end,GetGameTime=function() return 100 end,
  GetGameModeEntity=function() return {SetContextThink=function() end} end}
 CustomGameEventManager={RegisterListener=function() return 0 end}
 CustomNetTables={SetTableValue=function() return true end}
 local units,gold,xp,checks={},{},{},{}
 local valid={[0]=true,[1]=true,[2]=true,[23]=true}
+local selectedHeroes={}
+for id in pairs(valid)do
+ local ownerId=id
+ selectedHeroes[id]={IsNull=function()return false end,
+  AddExperience=function(_,amount)xp[ownerId]=(xp[ownerId]or 0)+amount end}
+end
 PlayerResource={IsValidPlayerID=function(_,id)
  assert(type(id)=='number' and id>=0 and id<24 and id%1==0,'invalid ID reached native validity check')
  checks[#checks+1]=id;return valid[id] or false
 end,GetTeam=function(_,id) return id<2 and 2 or 3 end,GetConnectionState=function() return 2 end,
- GetSelectedHeroEntity=function(_,id) return {IsNull=function() return false end,
-  AddExperience=function(_,amount) xp[id]=(xp[id] or 0)+amount end} end,
+ GetSelectedHeroEntity=function(_,id)return selectedHeroes[id]end,
  GetGold=function(_,id)return gold[id]or 0 end,
  ModifyGold=function(_,id,amount,_,reason) assert(reason==13);gold[id]=(gold[id] or 0)+amount end}
 package.loaded['heroes/hero_power']={SetSnapshot=function() end}

@@ -7,7 +7,7 @@ function lua(body) {
 package.path='game/scripts/vscripts/?.lua;'..package.path
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
 local errors=0;Log.Error=function() errors=errors+1 end
-DOTA_GAMERULES_STATE_POST_GAME=11;DOTA_ModifyGold_CreepKill=13;DOTA_ModifyXP_CreepKill=1
+DOTA_GAMERULES_STATE_POST_GAME=11;DOTA_ModifyGold_CreepKill=13;DOTA_ModifyXP_CreepKill=2
 GameRules={State_Get=function() return 10 end}
 local loads,loadMode=0,'ok'
 local data={unit_fixture={BountyGoldMin='7',BountyGoldMax='11',BountyXP='20'}}
@@ -25,7 +25,7 @@ local goldHook,xpHook
 local badGold,unknownRead=false,false
 local h={xp=0,IsNull=function() return false end}
 function h:AddExperience(amount,reason,scaled,total)
- assert(reason==1 and not scaled and total);xpCalls=xpCalls+1;self.xp=self.xp+amount
+ assert(reason==2 and not scaled and total);xpCalls=xpCalls+1;self.xp=self.xp+amount
  if xpHook then xpHook() end
 end
 local selected=h

@@ -237,7 +237,34 @@ and its tiny negative rounding residual, disconnect membership and the existing
 live-paused reward-credit policy. Player-trade pause gates are different. Native
 Gold caps/filter/concurrent timing, latest/aggregate diagnostic acceptance and
 dense-wave cost still need owner evidence. XP acknowledgement remains separate;
-A100 records a missing final end/context gate during XP lookup.
+A100 below repairs the final end/context gate during XP lookup.
+
+Reward XP dispatch (A100,2026-11-28): take the existing XP latch before lifecycle/
+native readiness queries. Capture player service and XP carry/latch map identities.
+Require native player validity, authoritative selected hero, explicit live-handle
+IsNull=false, a native XP method and named CreepKill reason. Confirm the same
+selected hero again after initial validity queries, then recheck player validity,
+authoritative/native end and captured context before consuming carry. A lookup
+that ends the match, changes selection/service/maps, deletes the hero or loses
+the method cannot reserve or submit XP. Keep unsubmitted carry for a fresh
+eligible selection/retry; no permanent receipt binds that XP to an obsolete hero.
+
+Read latest carry after callbacks under the same latch; preserve newly earned
+XP and epsilon rounding. Reject malformed/non-finite or non-native-float amounts
+without passing Gold's integer bound onto the XP float API. Release only the
+captured latch on every path, including query/diagnostic errors; same-match Init
+does not reset it. Preserve independent Gold, live-paused/dead/offline policy,
+four explicit AddExperience arguments and existing no-replay handling after a
+submitted exception. A normal Boolean result is still not an XP/cap receipt;
+level50/49ordinary points and the cumulative XP curve are unchanged. Snapshot
+waveRewardXPDispatchVersion separately from Gold settlement and match progression.
+
+MCP's method schema exposes an extra cloneCount argument while the primary
+ModDota API and reference examples show the established four explicit arguments.
+Preserve the latter call without guessing a fifth literal/default; actual native
+ABI/cap/clone semantics and concurrent actor timing remain owner acceptance work.
+This is admission/dispatch repair, not full XP settlement certification. A101
+records a separate root/shop/stash authoritative-end gap outside Rewards.
 
 Reward same-match initialization (A066): preserve existing Gold/XP carry,
 in-flight maps and uncertain-attempt diagnostics by identity. Initializing during

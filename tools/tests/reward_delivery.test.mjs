@@ -17,7 +17,7 @@ require('lib/log');Log.Info=function() end;Log.Warn=function() end
 Log.Error=function(_,scope,format,...) errors[#errors+1]={scope=scope,message=string.format(format,...)} end
 DOTA_MAX_TEAM_PLAYERS=24;DOTA_TEAM_GOODGUYS=2;DOTA_TEAM_BADGUYS=3
 DOTA_CONNECTION_STATE_CONNECTED=2;DOTA_GAMERULES_STATE_GAME_IN_PROGRESS=10;DOTA_GAMERULES_STATE_POST_GAME=11
-DOTA_ModifyGold_CreepKill=13;DOTA_ModifyXP_CreepKill=1
+DOTA_ModifyGold_CreepKill=13;DOTA_ModifyXP_CreepKill=2
 local phase,paused=10,false
 GameRules={State_Get=function() return phase end,IsGamePaused=function() return paused end,
  GetGameTime=function() return 100 end,GetGameModeEntity=function() return {SetContextThink=function() end} end}
@@ -51,7 +51,7 @@ local function payGold(_,id,amount,reliable,reason)
  return 0 -- Native result semantics are not inferred as a credit receipt.
 end
 local function payXP(self,amount,reason,scaled,total)
- local id=self.id;assert(reason==1 and not scaled and total and amount==math.floor(amount))
+ local id=self.id;assert(reason==2 and not scaled and total and amount==math.floor(amount))
  xpCalls[id]=xpCalls[id]+1
  if xpMode[id]=='before' then error('injected XP error before mutation') end
  self.xp=self.xp+amount

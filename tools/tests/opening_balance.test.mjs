@@ -7,7 +7,7 @@ test('opening XP reaches the first skill during wave one for teams of 1..5',()=>
  const kv=parseKV(fs.readFileSync('game/scripts/npc/npc_units_custom.txt','utf8')).DOTAUnits.enfos_wave_01;
  const lua=`package.path='game/scripts/vscripts/?.lua;'..package.path
  local L=require('heroes/match_levels');local R=require('waves/rewards');local W=require('waves/wave_definitions')
- DOTA_ModifyXP_CreepKill=1;DOTA_ModifyGold_CreepKill=1
+ DOTA_ModifyXP_CreepKill=2;DOTA_ModifyGold_CreepKill=13
  for n=1,5 do
   local xp={};local heroes={}
   for id=0,n-1 do xp[id]=0;local pid=id;heroes[id]={IsNull=function()return false end,AddExperience=function(_,v)xp[pid]=xp[pid]+v end} end

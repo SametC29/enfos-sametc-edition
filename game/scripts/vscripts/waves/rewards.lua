@@ -3,6 +3,7 @@ local Rewards = {VERSION="wave-reward-lifecycle-2026-11-26-1",
     INITIALIZATION_VERSION="wave-reward-initialization-2026-11-27-1",
     DELIVERY_VERSION="wave-reward-delivery-2026-11-27-1",goldCarry={}, xpCarry={}}
 Rewards.GOLD_SETTLEMENT_VERSION="wave-reward-gold-settlement-2026-11-28-1"
+Rewards.XP_DISPATCH_VERSION="wave-reward-xp-dispatch-2026-11-28-1"
 local Boons = require("boons/boon_manager")
 local PlayerOwner = require("lib/player_owner")
 local function playerSlot(id)
@@ -101,7 +102,7 @@ end
 local function goldInteger(value)
     return type(value)=="number" and value>=0 and value<=2147483647 and value%1==0
 end
-local function goldCarryAmount(value)
+local function wholeRewardAmount(value)
     -- Preserve the existing epsilon rounding, including its tiny negative residue.
     if type(value)~="number" or value~=value or value< -0.000001 or value>=math.huge then return nil end
     return math.floor(value+0.000001)
@@ -124,7 +125,7 @@ function Rewards:FlushGold(id)
         if Boons:StopIfFinished() then return false end
         local pending=context.carry[id]
         if pending==nil then pending=0 end
-        context.amount=goldCarryAmount(pending)
+        context.amount=wholeRewardAmount(pending)
         if context.amount and context.amount<=0 then return true end
         context.actionable=true
         if not context.amount or not goldInteger(context.amount) then return false end
@@ -150,7 +151,7 @@ function Rewards:FlushGold(id)
         -- from its latest carry, never overwritten by a stale pre-query value.
         pending=context.carry[id]
         if pending==nil then pending=0 end
-        local amount=goldCarryAmount(pending)
+        local amount=wholeRewardAmount(pending)
         context.amount=amount
         if amount and amount<=0 then context.actionable=false;return true end
         if not amount or not goldInteger(amount) or not goldInteger(before+amount) then return false end
@@ -194,34 +195,56 @@ function Rewards:FlushGoldCredits()
 end
 
 function Rewards:FlushXP(id)
-    if not playerSlot(id) or Boons:StopIfFinished() then return false end
-    self.xpInFlight = self.xpInFlight or {}
+    if not playerSlot(id) then return false end
+    self.xpInFlight=self.xpInFlight or {}
     if self.xpInFlight[id] then return false end
-    local pending = self.xpCarry[id] or 0
-    local amount = math.floor(pending+0.000001)
-    if amount<=0 then return true end
-    if not PlayerResource or not PlayerResource.GetSelectedHeroEntity then return false end
-    self.xpInFlight[id] = true
-    local found, hero = pcall(function()
-        local selected = PlayerResource:GetSelectedHeroEntity(id)
-        if selected and selected.IsNull and not selected:IsNull() and selected.AddExperience then return selected end
-    end)
-    if not found then
-        self.xpInFlight[id] = nil
-        self:RecordCreditFailure(id,"xpLookup",0,hero)
-        return false
+    local context={players=PlayerResource,carry=self.xpCarry,latches=self.xpInFlight}
+    self.xpInFlight[id]=true
+    local function owns()
+        return self.xpCarry==context.carry and self.xpInFlight==context.latches
+            and context.latches[id]==true and PlayerResource==context.players
     end
-    if not hero then self.xpInFlight[id] = nil;return false end
-    -- Lookup/native callbacks can book new XP. Reserve the latest carry under
-    -- the same latch, not the amount read before those callbacks executed.
-    pending = self.xpCarry[id] or 0
-    amount = math.floor(pending+0.000001)
-    if amount <= 0 then self.xpInFlight[id] = nil;return true end
-    self.xpCarry[id] = pending-amount
-    local ok, err = pcall(hero.AddExperience, hero, amount, DOTA_ModifyXP_CreepKill, false, true)
-    self.xpInFlight[id] = nil
-    if not ok then self:RecordCreditFailure(id,"xp",amount,err) end
-    return ok
+    local ran,result=pcall(function()
+        if Boons:StopIfFinished() then return false end
+        local pending=context.carry[id]
+        if pending==nil then pending=0 end
+        local amount=wholeRewardAmount(pending)
+        if not amount then return false end
+        if amount<=0 then return true end
+        local players=context.players
+        local reason=DOTA_ModifyXP_CreepKill
+        if not players or type(players.GetSelectedHeroEntity)~="function"
+            or type(players.IsValidPlayerID)~="function" or not goldInteger(reason) then return false end
+        if not players:IsValidPlayerID(id) or not owns() then return false end
+        local hero=players:GetSelectedHeroEntity(id)
+        if not hero or type(hero.IsNull)~="function" or hero:IsNull()~=false
+            or type(hero.AddExperience)~="function" then return false end
+        -- Actor/validity queries can invalidate the result or finish the match.
+        -- Confirm authoritative selection again, then end/context, before the
+        -- callback-free carry reservation and one native submission.
+        if players:GetSelectedHeroEntity(id)~=hero or hero:IsNull()~=false then return false end
+        if not players:IsValidPlayerID(id) or Boons:StopIfFinished() or not owns() then return false end
+        local credit=hero.AddExperience
+        if type(credit)~="function" then return false end
+        pending=context.carry[id]
+        if pending==nil then pending=0 end
+        amount=wholeRewardAmount(pending)
+        if not amount or amount>3.4028234663852886e38 then return false end -- Native XP is a float, not Gold's int.
+        if amount<=0 then return true end
+        context.amount,context.attempted=amount,true
+        context.carry[id]=pending-amount
+        -- Preserve the established four explicit arguments. Neither the native
+        -- Boolean nor an assumed XP delta at level50 is a settlement receipt.
+        context.callReturned,context.error=pcall(credit,hero,amount,reason,false,true)
+        return context.callReturned
+    end)
+    if not ran then
+        pcall(self.RecordCreditFailure,self,id,context.attempted and "xp" or "xpLookup",context.amount or 0,result)
+    elseif context.attempted and not context.callReturned then
+        pcall(self.RecordCreditFailure,self,id,"xp",context.amount,context.error)
+    end
+    if context.latches[id]==true then context.latches[id]=nil end
+    return ran and result==true
 end
 
 function Rewards:OnKill(unit, killer)

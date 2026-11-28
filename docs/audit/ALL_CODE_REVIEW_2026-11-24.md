@@ -34,7 +34,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime; A071 retains same-object Wave/Life/Boss state and fences registration/context retry; A072 retains the root object/ledgers, checkpoints completed startup and fences root handlers/update | Failed child Init internals, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority, context/handler acceptance and module/map VM lifetime |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, A099 adds native reward Gold attempt observations and shared fencing; A100 XP lookup terminal/context remains OPEN, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, A099 adds native reward Gold attempt observations and shared fencing; A100 fences XP lookup/dispatch end and actor/map context; A101 root/shop/stash terminal boundary remains OPEN, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired; A087 isolates Tome feedback; A088 gates consumable entry; A094 closes fixed-price native Tome purchases; A095 shares UI debit/item-charge/stat observations, exact item/actor eligibility and phase-specific recovery; A096 commits pure Lumber transfers before optional observers and isolates whole snapshot-builder recovery | A097 adds native conversion/Gold-transfer attempt observations, retained ownership and safe unsubmitted recovery; actual native causal attribution, charge/deletion/stack/ownership timing, gate/visibility/filter delivery, other currency settlement/reentrancy, payload/rate-limit boundaries and native/reconnect behavior remain PENDING |
@@ -8310,7 +8310,7 @@ causal native receipts or exactly-once proof against unrelated native changes.
 XP/world-context/whole-addon lifetime and other systems remain separate review
 work. No Dota control, UI compile, real map/release rebuild, remote push or upload.
 
-## A100 — P2 OPEN: XP lookup can cross the authoritative result boundary
+## A100 — P2: XP lookup can cross the authoritative result boundary
 
 **Source-positive evidence.** Actual FlushXP starts with17.25 pending XP while
 the native phase remains10. A synthetic selected-hero lookup calls EndMatch,
@@ -8328,7 +8328,8 @@ before reserving/submitting XP. Preserve pending amounts if not submitted;
 never blindly replay an uncertain native mutation. Keep healthy fractional/new
 carry, independent Gold, selected/dead/offline policy, XP arguments and match-
 only level50/49ordinary points. Do not infer an exact native XP delta at the
-maximum level or redesign progression. OPEN; A099's Gold checks do not close it.
+maximum level or redesign progression. The source repair below addresses this
+admission boundary; A099 alone does not certify XP.
 
 **Initial API discovery for the follow-up.** Fresh MCP lists
 AddExperience(xp:float,reason,applyBotDifficultyScaling:bool,incrementTotal:bool,
@@ -8338,3 +8339,124 @@ primary docs and default-argument compatibility before changing that call;
 do not guess a cloneCount literal or treat a Boolean return as XP settlement
 proof. This discovery does not establish a runtime ABI failure or authorize a
 progression change.
+
+**Research / compatibility.** Fresh steam.inf remains6997/11278692. MCP freshly
+lists AddExperience(float,reason,bool,bool,cloneCount:int):bool,
+GetSelectedHeroEntity(PlayerID):hero|nil and EDOTA_ModifyXP_Reason:
+HeroKill1/CreepKill2. The current
+[primary server API](https://docs.moddota.com/lua_server/) line2272 lists the
+four explicit XP arguments used throughout the project and a Boolean return.
+Reference-only Roshan Defense Reborn2468947502 bounded AddExperience search
+finds four-argument calls at override/cdota_playerresource.lua280,
+libraries/utility.lua313 and libraries/quests.lua732. No external code/data/
+assets imported. Base VPK search hero_demo.lua finds no match, not a native ABI
+proof. Preserve the established call without inventing cloneCount/defaults;
+neither a bool nor GetCurrentXP at the maximum level certifies payment. Actual
+native ABI/default/clone/cap behavior remains owner PENDING.
+
+Trace actual Rewards Credit/FlushXP, selected/dead/offline membership, shared
+Gold independence, reentry/Init, root delayed recovery and native reasons. Inspect
+match_levels and Tools Prepare consumers: no XP curve/starting level/skill point
+code is changed. Read research/architecture/QA/reference policies contextually;
+no hero skill, modifier, precache, KV, VFX/SFX or dossier change is involved.
+
+**Repair.** Capture player service and XP carry/latch maps, taking the existing
+per-slot latch before external lifecycle/readiness queries. Require native player
+validity, a selected live native handle with explicit IsNull=false and callable
+AddExperience, and a valid captured named XP reason. Reconfirm authoritative
+selection after hero validity queries; recheck player validity and authoritative/
+native end/context before the callback-free carry reservation. Late end, actor/
+service/map replacement, deletion or lost method leaves whole XP unsubmitted.
+Fresh eligible selection may receive that player's still-pending carry; no debt
+or permanent old-hero lock is introduced.
+
+Read latest carry after callbacks under the same latch. Reuse the unchanged
+finite/epsilon helper for Gold and XP (rename to wholeRewardAmount), retaining
+small negative rounding residuals and new lookup-callback earnings. Validate the
+native XP float range separately from Gold's signed-int range. Capture the native
+method and submit once with the same four explicit arguments: captured amount,
+native CreepKill reason,false,true. Preserve normal call-return handling and
+uncertain-exception non-replay; this unit does not pretend a false bool proves
+failure at level50 or introduce XP delta settlement. Protect lookup/native
+diagnostics and release only matching original latches on all paths. No new
+manager/timer, resource scan, UI/string, backend/profile/progression, curve or
+normal level1/Tools6→10/level50/49ordinary-point change. Snapshot
+waveRewardXPDispatchVersion=wave-reward-xp-dispatch-2026-11-28-1.
+
+**Before / review / fixtures.** New42-case reward_xp_dispatch suite preloads
+exactc38dd83 Rewards in memory with no working-source swap. Final historical
+result:17 healthy/compatibility controls,24 failures and one intentionally
+skipped new-metadata check:
+%TEMP%/enfos-reward-xp-dispatch-before-final-2026-11-28.log. The first40-case
+baseline includes three generated native-end parse errors from missing whitespace
+before end; fix those fixtures, not production, and do not count their parse
+failures as bug evidence. The final-selection adapter must return the current
+authoritative actor after its change, not an obsolete sample; its no-mutation/
+carry-preservation assertion stays unchanged. Native atomicity is not inferred
+from adversarial getter adapters.
+
+First combined120 cases pass117; the three failures are the same fixture parse
+errors. The first wider related run fails eight cases whose selected-hero
+fixtures construct a different table on every query. Cache one actor per native
+slot, preserving original shared Gold/XP/20% killer bonus/Boss/death/ownership
+assertions. The wave-death adapter also lacked an XP reason. Fresh primary enum
+discovery corrects test CreepKill XP1→2, native assertions and the shared Lua
+fixture; opening XP's unused Gold reason is likewise corrected to Gold13. No
+production symbolic reason or authored award changes. A later invalid-player-
+after-lookup case fails against the first repair:
+%TEMP%/enfos-reward-xp-validity-review-before-2026-11-28.log. Revalidate native
+player eligibility at final dispatch. Keep pending values and all latches safe.
+
+Final13 related suites pass193 cases, including all42 new dispatch tests:
+%TEMP%/enfos-reward-xp-dispatch-related-final-2026-11-28.log. Cover entry/query/
+validity/final-selection end gates, invalid/deleted/missing actors, replaced
+player/ledger/latch context, method/reason loss, malformed/non-finite/out-of-float
+carry, latest reentrant XP, Init, native before/after exception non-replay, normal
+false-return compatibility, independent Gold, paused/dead/point/cap/rounding,
+actor absence and actual root delayed dispatch/retirement. Read-only resources
+exit0,303icons/318literal paths:
+%TEMP%/enfos-model-check-2026-11-28-reward-xp-dispatch.log; rendering pending.
+
+**Acceptance.** SOURCE_IMPLEMENTED / ENGINE_PENDING. Full-check/preservation
+results follow when complete. The first full run invokes all187 Node test files
+but fails the shared Lua test's earliest deferred-XP case: that fixture defines
+the required XP reason only in its following test. Move documented CreepKill2
+to the reward group's setup, preserving the6-XP/once-only assertion. The isolated
+46-case shared Lua suite passes with empty stderr and its explicit marker:
+%TEMP%/enfos-reward-xp-dispatch-shared-lua-2026-11-28.log. First full log:
+%TEMP%/enfos-all-code-audit-2026-11-28-reward-xp-dispatch.log; rerun full checks
+after this fixture correction. Final full run exits0, zero failed checks and
+all187 registered Node test files invoked (not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-28-reward-xp-dispatch-final.log. Owned diff/
+whitespace review passes; all7 contributor WIP and all5 actual-release artifact
+hashes match their retained sentinels after final verification. No source/test
+edit follows the final full run; only evidence records are finalized. Owner6997 actual actor/default-argument/cap/
+clone/selection/end timing, native XP return/delta behavior, dedicated/multiple-
+client/reconnect, VConsole and dense-wave overhead remain PENDING. No claim of
+native atomicity, XP settlement, actual rank-up/49point acceptance or whole-code
+completion. Separate root lifecycle issue A101 remains open. No Dota control,
+UI compile, real map/release rebuild, remote push or Workshop upload.
+
+## A101 — P2 OPEN: root world updates ignore authoritative end before native POST_GAME
+
+**Source-positive evidence.** Call actual EnfosSametC.OnThink after Boons.EndMatch
+while native State_Get still returns10. Its only root retirement gate checks
+native POST_GAME. Actual RefreshPlayerHeroes/native_shop.FollowHero and
+TransferStashToInventory still execute: two vision calls, one HOME shop-trigger
+spawn and one native stash→inventory swap. Child reward/economy gates do not
+protect these unrelated root paths. Positive probe uses the real root, native
+shop service and inventory routine; only read-only hero diagnostics is stubbed.
+Require empty stderr, exit0 and
+SOURCE_PROBE_AUTHORITATIVE_END_ROOT_MUTATES_SHOP_AND_STASH in
+%TEMP%/enfos-root-authoritative-end-open-2026-11-28.log. Native calls are explicit
+adapters, not owner Dota timing/visual evidence.
+
+**Required continuation.** Trace root/publication retirement, authoritative/native
+end, child recovery/lookup callbacks, direct shop/stash/spawn entrypoints and
+healthy paused behavior. Stop new world/Gold/XP/item/shop mutations after the
+authoritative result, including late closure inside an update, while allowing
+bounded final data-only publication/retry. Preserve reconnect hero authority,
+normal Dota shop/recipe/backpack behavior, existing transient retry ownership and
+match-local progression. Research native callbacks/APIs and reproduce relevant
+direct/integrated paths before repair. OPEN; A100's XP gate is not a root-wide
+terminal barrier or comprehensive completion proof.

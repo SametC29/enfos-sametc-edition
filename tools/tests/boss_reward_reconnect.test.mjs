@@ -9,7 +9,7 @@ local output=print;print=function()end;dofile('tests/runtime_regressions.lua');p
 local Log=require('lib/log');Log.Info=function()end;Log.Warn=function()end
 DOTA_CONNECTION_STATE_CONNECTED=2;DOTA_CONNECTION_STATE_DISCONNECTED=3
 DOTA_CONNECTION_STATE_ABANDONED=4;DOTA_CONNECTION_STATE_LOADING=5
-DOTA_ModifyGold_CreepKill=13;DOTA_ModifyXP_CreepKill=1
+DOTA_ModifyGold_CreepKill=13;DOTA_ModifyXP_CreepKill=2
 local W=require('waves/wave_manager');local R=require('waves/rewards')
 local E=require('economy/economy_manager');local B=require('boons/boon_manager')
 local states={[0]=2,[1]=2,[2]=2};local teams={[0]=2,[1]=2,[2]=3}

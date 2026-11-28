@@ -15,7 +15,7 @@ function Vector()return{}end
 function LoadKeyValues()return{}end
 DOTA_MAX_TEAM_PLAYERS=24;DOTA_GAMERULES_STATE_POST_GAME=11;DOTA_CONNECTION_STATE_CONNECTED=2
 DOTA_ModifyGold_CreepKill=13;DOTA_ModifyGold_PurchaseConsumable=3;DOTA_ModifyGold_SellItem=6
-DOTA_ModifyGold_AbilityCost=7;DOTA_ModifyGold_SharedGold=18;DOTA_ModifyXP_CreepKill=1
+DOTA_ModifyGold_AbilityCost=7;DOTA_ModifyGold_SharedGold=18;DOTA_ModifyXP_CreepKill=2
 local phase,paused=10,false
 GameRules={State_Get=function()return phase end,IsGamePaused=function()return paused end}
 require('lib/log');local errors=0;Log.Info=function()end;Log.Warn=function()end;Log.Error=function()errors=errors+1 end

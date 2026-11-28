@@ -69,6 +69,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         waveRewardVersion=require("waves/rewards").VERSION,
         waveRewardDeliveryVersion=require("waves/rewards").DELIVERY_VERSION,
         waveRewardGoldSettlementVersion=require("waves/rewards").GOLD_SETTLEMENT_VERSION,
+        waveRewardXPDispatchVersion=require("waves/rewards").XP_DISPATCH_VERSION,
         waveRewardInitializationVersion=require("waves/rewards").INITIALIZATION_VERSION,
         matchParticipationVersion=require("waves/rewards").PARTICIPATION_VERSION,
         hostileAIVersion=Config.HOSTILE_AI_VERSION,

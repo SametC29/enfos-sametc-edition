@@ -928,7 +928,36 @@ missing native readback in player_owner and wave_initialization, plus the latter
 missing CreepKill13 symbol. Add these fixture contracts; their original native
 Gold,20% bonus, membership and listener-count assertions remain intact. Runtime cap/filter/causality,
 two-client/reconnect/VConsole and dense-wave overhead remain owner PENDING.
-The separate XP lookup terminal gap is open A100; green Gold tests do not close it.
+The separate XP lookup terminal gap is repaired in source by A100 below; native
+XP acknowledgement and engine acceptance remain unproven.
+
+Reward XP dispatch (A100,tools/tests/reward_xp_dispatch.test.mjs) adds42 cases.
+Historical exactc38dd83 Rewards gives17 controls/24 failures and one skipped
+new-version metadata case. Final13 related suites pass193 cases. Cover
+authoritative/native end during initial/final selection and validity queries;
+actor/service/carry/latch replacement; deleted/unknown handles, missing method/
+reason, typed/finite/native-float range; query/read/effect reentry; latest new
+carry; Init; exceptions/diagnostic failure and no replay; paused/dead/cap/point/
+four-argument compatibility; rounding; selected-hero absence and actual root
+delayed dispatch/retirement. A further validity-loss review first fails against
+the initial repair; recheck native player validity after actor queries.
+
+Keep original wave/Boss/death/ownership assertions. Two fixtures returned a new
+hero table for every selected-hero query; reuse one authoritative actor per slot
+instead of relaxing source identity checks. Supply the missing XP reason in the
+wave-death fixture. Fresh native enum lookup confirms CreepKill XP2 (HeroKill1)
+and Gold13; correct test constants and their exact native-call assertions across
+the relevant suites/shared Lua. Production already uses native symbolic reasons;
+this is not a payout/balance change. The shared Lua reward group must define
+CreepKill2 before its first deferred-XP case, not in the following test; all46
+shared cases pass after moving setup, with the6-XP/once-only assertion intact.
+Correct a whitespace parse error in three
+generated native-end tests and a final-selection adapter that returned an
+obsolete value; retain no-mutation/carry-preservation assertions. Preserve the
+four explicit native XP arguments supported by primary docs/examples; MCP's
+extra cloneCount field does not authorize guessing a default. Native6997
+ABI/cap/delta/clone/selection timing, two-client/reconnect/VConsole and cost remain
+owner PENDING. The root-wide post-result mutation gap remains open A101.
 
 Reward initialization regressions (A066,
 `tools/tests/reward_initialization.test.mjs`) preserve whole/fractional Gold/XP

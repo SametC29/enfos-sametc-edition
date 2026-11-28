@@ -9,7 +9,7 @@ function class(t) t.__index=t;return t end
 function Vector(x,y,z) return {x=x,y=y,z=z} end
 require('lib/log');Log.Info=function() end;Log.Warn=function() end
 DOTA_TEAM_GOODGUYS=2;DOTA_TEAM_BADGUYS=3;DOTA_MAX_TEAM_PLAYERS=24
-DOTA_GAMERULES_STATE_POST_GAME=11;DOTA_ModifyXP_CreepKill=1
+DOTA_GAMERULES_STATE_POST_GAME=11;DOTA_ModifyXP_CreepKill=2
 local phase,paused,views,validQueries,selectedQueries,setupCalls=10,false,0,0,0,0
 GameRules={State_Get=function() return phase end,IsGamePaused=function() return paused end,
  GetGameTime=function() return 100 end}
