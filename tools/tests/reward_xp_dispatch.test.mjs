@@ -168,6 +168,9 @@ package.loaded['heroes/health']={OnSpawn=function()end}
 package.loaded['economy/native_shop']={FollowHero=function()end}
 local root=setmetatable({playerHeroes={[0]=first},RefreshPlayerHeroes=function()end,TransferStashToInventory=function()end},{__index=EnfosSametC})
 first.IsAlive=function()return true end
+first.IsRealHero=function()return true end;first.IsIllusion=function()return false end
+first.IsClone=function()return false end;first.IsTempestDouble=function()return false end
+first.GetPlayerID=function()return 0 end;first.GetTeamNumber=function()return 2 end
 assert(root:OnThink()==0.25 and first.xp==17 and calls==1 and R.xpCarry[0]==0.25)
 phase=11;assert(root:OnThink()==nil and calls==1)
 `));

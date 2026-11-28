@@ -164,7 +164,7 @@ assert(count('swap')<=${stage==='swap'?1:0});noLate()
 for(const stage of ['valid_id','origin','spawn_shop','shop_null','shop_type','shop_move']) {
  test(`direct personal shop observes a result inside ${stage} without later native setters`,()=>lua(`
 once('${stage}',ended);Shop:FollowHero(h)
-assert(count('${stage}')==1);noLate()
+assert(count('${stage}')>=1 and count('${stage}')<=${stage==='valid_id'?2:1});noLate()
 if count('spawn_shop')==1 then assert(Shop.playerTriggers[0]==triggers[1],'retain native handle created before result')end
 `));
 }

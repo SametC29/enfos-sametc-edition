@@ -980,7 +980,7 @@ Existing native shop, item-handle, active/paused, reward and report assertions
 remain intact. Owner6997 actual end/callback timing, trigger/recipe/backpack
 behavior, spawn setup, VConsole, multiple-client/reconnect and dense-wave cost
 remain PENDING. Root fences do not establish child-internal atomicity or whole-
-game acceptance. Separate A102 selected-actor continuity gap remains OPEN.
+game acceptance. A102 below repairs the separate selected-actor dispatch gap.
 
 First full run invokes188 Node files, failing two groups/three fixture cases.
 The Tools switch integration likewise replaces Boons with a RefreshHero-only stub;
@@ -1006,6 +1006,45 @@ Final full check exits0 with zero failed checks and188 invoked Node files, plus
 the existing wave-pressure/native-Boss source/mock gates. Read-only resource
 verification passes303 icons/318 paths; all17 map records and7 contributor/5
 release sentinels remain intact. Logs and separate owner-runtime gates are in A101.
+
+Selected-hero authority (A102,tools/tests/selected_hero_authority.test.mjs) adds53
+cases. Exactdacc8ec root/native-shop/validation modules yield11 controls/41
+failures/one skipped new-version case. Seven related suites pass227 cases before
+the last diagnostic integration case; five final focused suites pass150 cases.
+Cover live callback replacement/removal, old-cache retirement, direct stash/shop
+ownership and class/team/service exclusions, stash/backpack interruption, native
+factory/cached-trigger/origin handoff, peer-isolated lookup/diagnostic failure,
+malformed IDs, dead discovery/respawn and metadata. Source probe first reproduces
+old-actor delivery; require explicit Lua markers and empty stderr in all cases.
+
+First related run passes219/224. Two direct-shop fixtures never selected their
+otherwise real hero; select it in the fixture. The delayed-XP root test supplied
+only an XP actor, so give that integration actor its real-hero/class/player/team
+methods; preserve exact17XP/fractional-carry/once-only/four-argument assertions.
+Replace the old exact25-validity/3-selection query count with a documented bounded
+budget (256 of each for24 slots/one live actor), preserving cache/eligibility/no-
+invalid-native-query assertions. The valid-ID terminal test allows the shared
+helper's two validity reads while retaining no-late-write checks. Shared Lua
+inventory tests now select three explicit primary heroes; the personal-shop
+feedback fixture supplies the same native class/team/selection contract. No
+contributor hero-kit fixtures are changed. Owner6997 actual replacement/deletion/
+native-query timing, clone/Tempest identity, HOME access/recipes, multiplayer/
+reconnect/VConsole and repeated-check overhead remain PENDING. Child-internal
+Ascended recovery after a result remains A103, not certified by the root wrapper.
+
+First full run invokes189 Node files and fails one static source-layout assertion
+in hero_health.test.mjs: it requires the health call literally inside the former
+self.playerHeroes loop. Keep free-passive/point initialization ordering checks;
+replace that brittle loop-layout check with actual root + real Health delivery
+in the new suite. Verify absent selection emits nothing, later selection emits
+once, repeated ticks do not duplicate it and level6/five ordinary points remain
+unchanged. No production source change follows the first full run; rerun full
+checks after the test correction. Both full attempts are logged in A102.
+Final full check exits0 with zero failed checks/all189 Node files invoked, plus
+the existing wave-pressure/native-Boss source/mock checks. Resource verification
+passes303 icons/318 paths; all17 map records and7 contributor/5 release sentinels
+remain intact. Completion is local Nov29; work-start log/version dates stay28.
+Runtime and whole-goal acceptance remain separate.
 
 Reward initialization regressions (A066,
 `tools/tests/reward_initialization.test.mjs`) preserve whole/fractional Gold/XP

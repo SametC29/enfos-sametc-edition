@@ -169,16 +169,23 @@ end
 --------------------------------------------------------------------------------
 function EnfosSametC:TransferStashToInventory(hero)
 	if Boons:StopIfFinished() then return end
-	if not hero or hero:IsNull() or not hero:IsAlive() then return end
+	local players = PlayerResource
+	local current, playerId = Validation.SelectedHero(nil, hero, players, true)
+	if current ~= hero or not current then return end
+	local function ready()
+		return not Boons:StopIfFinished() and Validation.SelectedHero(playerId, hero, players, true) == hero
+			and not Boons:StopIfFinished()
+	end
 
 	-- 1. Check stash slots (9 to 14) and move items into inventory (0..5) or backpack (6..8)
 	for stashSlot = 9, 14 do
-		if Boons:StopIfFinished() then return end
+		if not ready() then return end
 		local item = hero:GetItemInSlot(stashSlot)
 		if item and not item:IsNull() then
 			-- Prefer main inventory slots 0 to 5 first so recipes auto-combine
 			local targetSlot = nil
 			for slot = 0, 5 do
+				if not ready() then return end
 				if hero:GetItemInSlot(slot) == nil then
 					targetSlot = slot
 					break
@@ -187,6 +194,7 @@ function EnfosSametC:TransferStashToInventory(hero)
 			-- If main inventory is full, fall back to backpack slots 6 to 8
 			if targetSlot == nil then
 				for slot = 6, 8 do
+					if not ready() then return end
 					if hero:GetItemInSlot(slot) == nil then
 						targetSlot = slot
 						break
@@ -195,7 +203,7 @@ function EnfosSametC:TransferStashToInventory(hero)
 			end
 
 			if targetSlot ~= nil then
-				if Boons:StopIfFinished() then return end
+				if not ready() then return end
 				hero:SwapItems(stashSlot, targetSlot)
 			end
 		end
@@ -204,12 +212,13 @@ function EnfosSametC:TransferStashToInventory(hero)
 	-- 2. If main inventory (0..5) has an empty slot and backpack (6..8) has items,
 	-- promote backpack items to main inventory so recipes auto-combine smoothly.
 	for mainSlot = 0, 5 do
-		if Boons:StopIfFinished() then return end
+		if not ready() then return end
 		if hero:GetItemInSlot(mainSlot) == nil then
 			for bpSlot = 6, 8 do
+				if not ready() then return end
 				local bpItem = hero:GetItemInSlot(bpSlot)
 				if bpItem and not bpItem:IsNull() then
-					if Boons:StopIfFinished() then return end
+					if not ready() then return end
 					hero:SwapItems(bpSlot, mainSlot)
 					break
 				end
@@ -256,17 +265,7 @@ end
 -- The native selected entity owns periodic player delivery, not the last NPC
 -- reporting that player's ID. Selection can become ready after npc_spawned.
 function EnfosSametC:GetSelectedPlayerHero(playerId)
-	if not PlayerResource or not PlayerResource.IsValidPlayerID or not PlayerResource.GetSelectedHeroEntity
-		or not PlayerResource.GetTeam or not Validation.PlayerID(playerId) then return nil end
-	local hero = PlayerResource:GetSelectedHeroEntity(playerId)
-	if not hero or hero:IsNull() or not hero.IsRealHero or not hero.IsIllusion or not hero.IsClone
-		or not hero.IsTempestDouble or not hero.GetPlayerID or not hero.GetTeamNumber then return nil end
-	if not hero:IsRealHero() or hero:IsIllusion() or hero:IsClone() or hero:IsTempestDouble()
-		or hero.isBoss or hero:GetPlayerID() ~= playerId then return nil end
-	local team = hero:GetTeamNumber()
-	if (team ~= DOTA_TEAM_GOODGUYS and team ~= DOTA_TEAM_BADGUYS)
-		or PlayerResource:GetTeam(playerId) ~= team then return nil end
-	return hero
+	return Validation.SelectedHero(playerId)
 end
 
 function EnfosSametC:RefreshPlayerHeroes()
@@ -301,6 +300,23 @@ local function finalPublicationInterval()
 	return 0.25
 end
 
+local function deliverHero(self, playerId, hero, players, cache, rewards)
+	local function ready()
+		return self.playerHeroes == cache and cache[playerId] == hero and not Boons:StopIfFinished()
+			and Validation.SelectedHero(playerId, hero, players, true) == hero and not Boons:StopIfFinished()
+	end
+	if not ready() then return end
+	require("economy/ascended_shop"):RecoverPendingItem(playerId, hero)
+	if not ready() then return end
+	rewards:FlushXP(playerId)
+	if not ready() then return end
+	require("heroes/health").OnSpawn(hero)
+	if not ready() then return end
+	require("economy/native_shop"):FollowHero(hero)
+	if not ready() then return end
+	self:TransferStashToInventory(hero)
+end
+
 function EnfosSametC:OnThink()
 	-- Native phase can lag LifeCore's authoritative result. Close before data
 	-- delivery, and never use a pre-result delivery receipt to retire a late end.
@@ -328,22 +344,12 @@ function EnfosSametC:OnThink()
 	local rewards = require("waves/rewards")
 	rewards:FlushGoldCredits()
 	if Boons:StopIfFinished() then return finalPublicationInterval() end
+	local players = PlayerResource
 	self:RefreshPlayerHeroes()
 	if Boons:StopIfFinished() then return finalPublicationInterval() end
-	for playerId, hero in pairs(self.playerHeroes) do
-		if hero and not hero:IsNull() and hero:IsAlive() then
-			if Boons:StopIfFinished() then return finalPublicationInterval() end
-			require("economy/ascended_shop"):RecoverPendingItem(playerId,hero)
-			if Boons:StopIfFinished() then return finalPublicationInterval() end
-			rewards:FlushXP(playerId)
-			if Boons:StopIfFinished() then return finalPublicationInterval() end
-			-- Selection can become authoritative after npc_spawned; report once when ready.
-			require("heroes/health").OnSpawn(hero)
-			if Boons:StopIfFinished() then return finalPublicationInterval() end
-			require("economy/native_shop"):FollowHero(hero)
-			if Boons:StopIfFinished() then return finalPublicationInterval() end
-			self:TransferStashToInventory(hero)
-		end
+	local cache = self.playerHeroes
+	for playerId, hero in pairs(cache) do
+		deliverHero(self, playerId, hero, players, cache, rewards)
 		if Boons:StopIfFinished() then return finalPublicationInterval() end
 	end
 	return 0.25

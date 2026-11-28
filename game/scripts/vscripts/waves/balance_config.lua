@@ -43,6 +43,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         boonInitializationVersion=require("boons/boon_manager").INITIALIZATION_VERSION,
         spellbringerPublicationVersion=Config.SPELLBRINGER_PUBLICATION_VERSION,
         spellbringerInitializationVersion=Config.SPELLBRINGER_INITIALIZATION_VERSION,
+        selectedHeroAuthorityVersion=require("lib/validation").SELECTED_HERO_VERSION,
         rootTerminalVersion=Config.ROOT_TERMINAL_VERSION,
         selectedHeroTrackingVersion=Config.SELECTED_HERO_TRACKING_VERSION,
         waveSpawnVersion=Config.SPAWN_DELIVERY_VERSION,

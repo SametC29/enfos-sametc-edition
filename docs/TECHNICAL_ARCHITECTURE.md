@@ -1764,9 +1764,33 @@ the existing0.25s callback; drained final delivery returnsnil. No new timer/mana
 financial replay, journal deletion or forced item/unit cleanup. Pause remains
 separate: normal vision/shop/stash keeps its prior policy; financial services
 retain their own pause gates. Snapshot independent rootTerminalVersion=
-root-terminal-boundary-2026-11-28-1. A102 records selected-hero replacement during
-a live root tick. Native6997 end/selection/trigger/recipe timing, reconnect,
+root-terminal-boundary-2026-11-28-1. A102 below repairs selected-hero replacement
+during a live root tick. Native6997 end/selection/trigger/recipe timing, reconnect,
 VConsole and performance remain owner acceptance work.
+
+Selected-hero authority (A102): reuse Validation.SelectedHero for discovery and
+direct root/shop/stash delivery. Capture PlayerResource, validate bounded native
+IDs, current selected handle, real/non-illusion/non-clone/non-Tempest/non-Boss
+identity, matching player and both playing-team authorities. Recheck selection
+and validity after classification callbacks. Optional alive eligibility applies
+to periodic delivery/stash; discovery keeps dead primary heroes. Native query
+failure rejects that actor, records a scalar counter/one protected diagnostic,
+and leaves peers/retry live. No stale-cache fallback or owner redirection.
+
+Root delivery captures its hero-cache map and player service. Revalidate before
+and between recovery, XP, read-only health, shop and inventory calls; a replaced
+cache retires older dispatch. A new actor begins on a later normal refresh,
+without replaying the prior actor's operation. Direct stash checks before native
+reads/swaps, retaining unsubmitted original handles after handoff/removal/death.
+Personal shop checks current authority around origin reads and before movement.
+A returned live factory handle completes actor-independent HOME setup, then
+remains reusable by the new selected actor; no outgoing-actor move follows a
+lost guard. A101 terminal checks still suppress new setters after match end.
+Native setter errors retain existing propagation/cache ordering. Snapshot
+selectedHeroAuthorityVersion=selected-hero-authority-2026-11-28-1 separately from
+earlier tracking/root/native-delivery versions. This is bounded dispatch safety,
+not native atomicity, engine performance or all child-internal acceptance.
+A103 records deferred Ascended recovery continuing after an inner result.
 
 Snapshot `nativeShopVersion` as `native-shop-delivery-2026-11-26-1`. Native purchase/
 combination/cooldown/access and unknown native exceptions remain owner pending.

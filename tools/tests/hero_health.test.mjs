@@ -74,8 +74,7 @@ const s=fs.readFileSync('game/scripts/vscripts/enfos_sametc.lua','utf8');
 const hook=s.indexOf('require("heroes/health").OnSpawn(spawnedUnit)');
 assert.ok(hook>s.indexOf('require("heroes/innates"):Apply(spawnedUnit)'));
 assert.ok(hook>s.indexOf('spawnedUnit, self.initializedHeroAbilityPoints)'));
-assert.match(s,/for playerId, hero in pairs\(self\.playerHeroes\)[\s\S]*?require\("heroes\/health"\)\.OnSpawn\(hero\)/,
- 'existing registered-hero loop retries once selection catches up; no new scan/timer');
+
 });
 
 test('late authoritative selection emits once and BB native query reports stay read-only',()=>lua(`

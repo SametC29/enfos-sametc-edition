@@ -58,6 +58,7 @@ local function hero()
  end
  function h:TakeItem() error('same-hero delivery must not detach an item') end
  function h:AddItem() error('same-hero delivery must not re-add/recreate an item') end
+ selectedHero=h
  return h
 end
 function CreateItem() error('delivery must not mint replacement items') end

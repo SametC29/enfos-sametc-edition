@@ -105,8 +105,20 @@ PlayerResource = {
 local function mode()
     return setmetatable({playerHeroes = {}}, {__index = EnfosSametC})
 end
+local function selectedInventoryHero()
+    local hero = unit(14)
+    function hero:IsRealHero() return true end
+    function hero:IsIllusion() return false end
+    function hero:IsClone() return false end
+    function hero:IsTempestDouble() return false end
+    function hero:GetPlayerID() return 0 end
+    function hero:GetTeamNumber() return 2 end
+    PlayerResource.heroes[0] = hero
+    return hero
+end
+
 test("TransferStashToInventory moves stash items into main inventory", function()
-    local m, hero = mode(), unit(14)
+    local m, hero = mode(), selectedInventoryHero()
     function hero:IsAlive() return true end
     local stashItem = item()
     hero.slots[9] = stashItem
@@ -115,7 +127,7 @@ test("TransferStashToInventory moves stash items into main inventory", function(
     assert(hero.slots[0] == stashItem)
 end)
 test("TransferStashToInventory falls back to backpack when main inventory is full", function()
-    local m, hero = mode(), unit(14)
+    local m, hero = mode(), selectedInventoryHero()
     function hero:IsAlive() return true end
     for slot = 0, 5 do hero.slots[slot] = item() end
     local stashItem = item()
@@ -125,7 +137,7 @@ test("TransferStashToInventory falls back to backpack when main inventory is ful
     assert(hero.slots[6] == stashItem)
 end)
 test("TransferStashToInventory promotes backpack items when main inventory space frees up", function()
-    local m, hero = mode(), unit(14)
+    local m, hero = mode(), selectedInventoryHero()
     function hero:IsAlive() return true end
     local bpItem = item()
     hero.slots[6] = bpItem

@@ -1,6 +1,7 @@
 -- Universal HOME shop covers both elevated arenas. Do not overlap a SECRET shop:
 -- recipes belong to HOME, and universal-shop mode already exposes secret items.
 local Boons = require("boons/boon_manager")
+local Validation = require("lib/validation")
 local Shop = {VERSION="native-shop-delivery-2026-11-26-1",playerTriggers={}}
 local CUSTOM_TOMES={item_enfos_tome_str=true,item_enfos_tome_agi=true,item_enfos_tome_int=true}
 
@@ -41,26 +42,33 @@ end
 -- Normal Dota purchase/recipe handling remains entirely engine-owned.
 function Shop:FollowHero(hero)
     if Boons:StopIfFinished() then return false end
-    if not hero or hero:IsNull() or not hero:IsRealHero() or hero:IsIllusion() then return false end
-    local id=hero:GetPlayerID()
-    if not id or id<0 or not PlayerResource:IsValidPlayerID(id) then return false end
-    if Boons:StopIfFinished() then return false end
+    local players=PlayerResource
+    local current,id=Validation.SelectedHero(nil,hero,players)
+    if not current or current~=hero then return false end
+    local function ready()
+        return not Boons:StopIfFinished() and Validation.SelectedHero(id,hero,players)==hero
+            and not Boons:StopIfFinished()
+    end
+    if not ready() then return false end
     local trigger=self.playerTriggers[id]
     if not trigger or trigger:IsNull() then
         self.playerTriggers[id]=nil
         if not SpawnDOTAShopTriggerRadiusApproximate then return false end
+        if not ready() then return false end
         local origin=hero:GetAbsOrigin()
-        if Boons:StopIfFinished() then return false end
+        if not ready() then return false end
         trigger=SpawnDOTAShopTriggerRadiusApproximate(origin,256)
         if not trigger or trigger:IsNull() then return false end
         if Boons:StopIfFinished() then self.playerTriggers[id]=trigger;return false end
+        -- Finish actor-independent HOME setup of the returned factory handle.
+        -- A live handoff reuses it; no outgoing-actor move follows a lost guard.
         trigger:SetShopType(DOTA_SHOP_HOME or 0)
         self.playerTriggers[id]=trigger
     end
-    if Boons:StopIfFinished() then return false end
+    if not ready() then return false end
     local origin=hero:GetAbsOrigin()
-    if Boons:StopIfFinished() then return false end
+    if not ready() then return false end
     trigger:SetAbsOrigin(origin)
-    return not Boons:StopIfFinished()
+    return ready()
 end
 return Shop

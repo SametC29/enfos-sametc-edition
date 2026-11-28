@@ -27,6 +27,10 @@ test('personal home trigger follows elevation and is reused across repeated upda
  local hero={IsNull=function() return false end,IsRealHero=function() return true end,
   IsIllusion=function() return false end,GetPlayerID=function() return 0 end,
   position=Vector(7500,-3500,726),GetAbsOrigin=function(self) return self.position end}
+ hero.IsClone=function()return false end;hero.IsTempestDouble=function()return false end
+ hero.GetTeamNumber=function()return 2 end
+ PlayerResource.GetTeam=function()return 2 end
+ PlayerResource.GetSelectedHeroEntity=function()return hero end
  local shop=require('economy/native_shop')
  assert(shop:FollowHero(hero));hero.position=Vector(4600,11000,128)
  for i=1,20 do assert(shop:FollowHero(hero)) end
