@@ -203,6 +203,42 @@ handling; an int/bool return is not claimed as an authoritative receipt. Snapsho
 waveRewardDeliveryVersion. Real native mutation/acknowledgement/reentry, uncertain
 outcome reconciliation and broader service initialization remain owner/review gates.
 
+Reward Gold acknowledgement (A099,2026-11-28): FlushGold takes its own latch
+before native readiness/lifecycle queries and joins Economy's existing
+AcquireGoldObservation fence. Capture player service, Gold carry/latch maps and
+the exact shared observer token/map. Require a valid native slot, GetGold/
+ModifyGold/readiness, named CreepKill reason and signed-int balance/headroom.
+Recheck authoritative end and captured context after the pre-credit balance
+query. Read the latest fractional carry after callbacks; new earnings booked by
+a reentrant Credit cannot be overwritten or replayed from an earlier amount.
+
+Reserve whole Gold immediately before one native submission. Only its exact
+immediate observed increase reports that attempt confirmed, including an
+accepted-then-thrown call. An int/API return, partial/missing/invalid observation
+or later balance coincidence cannot confirm it. Consume submitted uncertain
+amounts once, retain bounded aggregate failures, and never refund/replay them.
+Known-unsubmitted whole amounts stay in carry and the existing root update may
+retry them without a hero. Newly earned amounts remain independent. A no-whole-
+carry true return means no currently unsubmitted integer payout, not that all
+historical native attempts were paid.
+
+Keep one latest goldOutcomes row per bounded slot (amount, confirmed/unconfirmed/
+unsubmitted, call-return diagnostic, bounded reason) across same-match Init.
+It is observation evidence, not a debt/payout queue or causal native receipt.
+Protect its optional write independently from required aggregate uncertainty
+recording. Protect diagnostic string conversion inside the log call as well,
+so an unprintable native error cannot abort XP/teammates/Boss/death cleanup.
+Release only matching captured latches/observer tokens on every exit. Bound the
+existing whole-Gold retry walk to native match slots; no new manager/thinker,
+backend, visible string or profile. Snapshot waveRewardGoldSettlementVersion.
+
+Preserve authored shares/killer20%/Prosperity, XP arguments, fractional epsilon
+and its tiny negative rounding residual, disconnect membership and the existing
+live-paused reward-credit policy. Player-trade pause gates are different. Native
+Gold caps/filter/concurrent timing, latest/aggregate diagnostic acceptance and
+dense-wave cost still need owner evidence. XP acknowledgement remains separate;
+A100 records a missing final end/context gate during XP lookup.
+
 Reward same-match initialization (A066): preserve existing Gold/XP carry,
 in-flight maps and uncertain-attempt diagnostics by identity. Initializing during
 a native credit callback cannot release its latch or discard newly booked carry.

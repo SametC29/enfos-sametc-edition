@@ -27,6 +27,7 @@ PlayerResource={IsValidPlayerID=function(_,id)
 end,GetTeam=function(_,id) return id<2 and 2 or 3 end,GetConnectionState=function() return 2 end,
  GetSelectedHeroEntity=function(_,id) return {IsNull=function() return false end,
   AddExperience=function(_,amount) xp[id]=(xp[id] or 0)+amount end} end,
+ GetGold=function(_,id)return gold[id]or 0 end,
  ModifyGold=function(_,id,amount,_,reason) assert(reason==13);gold[id]=(gold[id] or 0)+amount end}
 package.loaded['heroes/hero_power']={SetSnapshot=function() end}
 local B=require('boons/boon_manager');B:Init()

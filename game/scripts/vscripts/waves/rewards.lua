@@ -2,6 +2,7 @@ local Rewards = {VERSION="wave-reward-lifecycle-2026-11-26-1",
     PARTICIPATION_VERSION="match-participation-2026-11-27-1",
     INITIALIZATION_VERSION="wave-reward-initialization-2026-11-27-1",
     DELIVERY_VERSION="wave-reward-delivery-2026-11-27-1",goldCarry={}, xpCarry={}}
+Rewards.GOLD_SETTLEMENT_VERSION="wave-reward-gold-settlement-2026-11-28-1"
 local Boons = require("boons/boon_manager")
 local PlayerOwner = require("lib/player_owner")
 local function playerSlot(id)
@@ -39,6 +40,7 @@ function Rewards:Init()
     self.goldInFlight = self.goldInFlight or {}
     self.xpInFlight = self.xpInFlight or {}
     self.creditFailures = self.creditFailures or {}
+    self.goldOutcomes = self.goldOutcomes or {}
     -- Keep already loaded authored rewards stable. A missing first read remains
     -- retryable; it must not latch an empty fallback as successfully loaded data.
     if not self.units or next(self.units) == nil then
@@ -89,27 +91,95 @@ function Rewards:RecordCreditFailure(id, resource, amount, err)
     local key = resource .. "Failures"
     record[key] = (record[key] or 0)+1
     if record[key] == 1 then
-        pcall(Log.Error, Log, "rewards",
+        pcall(function()Log:Error("rewards",
             "Reward delivery failed: player=%d resource=%s attempted=%d outcome=%s version=%s error=%s",
             id, resource, amount, resource == "xpLookup" and "deferred" or "unconfirmed",
-            self.DELIVERY_VERSION, tostring(err):sub(1,512))
+            resource=="gold" and self.GOLD_SETTLEMENT_VERSION or self.DELIVERY_VERSION, tostring(err):sub(1,512))end)
     end
 end
 
+local function goldInteger(value)
+    return type(value)=="number" and value>=0 and value<=2147483647 and value%1==0
+end
+local function goldCarryAmount(value)
+    -- Preserve the existing epsilon rounding, including its tiny negative residue.
+    if type(value)~="number" or value~=value or value< -0.000001 or value>=math.huge then return nil end
+    return math.floor(value+0.000001)
+end
+local function goldReason(value)
+    local ok,text=pcall(tostring,value)
+    return ok and text:sub(1,512) or "diagnostic_unavailable"
+end
+
 function Rewards:FlushGold(id)
-    if not playerSlot(id) or Boons:StopIfFinished() then return false end
+    if not playerSlot(id) then return false end
     self.goldInFlight = self.goldInFlight or {}
     if self.goldInFlight[id] then return false end
-    local pending = self.goldCarry[id] or 0
-    local amount = math.floor(pending+0.000001)
-    if amount <= 0 then return true end
-    if not PlayerResource or not PlayerResource.ModifyGold then return false end
-    self.goldCarry[id] = pending-amount
+    self.goldOutcomes=self.goldOutcomes or {}
+    local context={players=PlayerResource,carry=self.goldCarry,latches=self.goldInFlight,outcomes=self.goldOutcomes}
+    -- Fence even native readiness/lifecycle queries. Reentrant Credit may book
+    -- new earnings and XP, but cannot submit another Gold attempt for this slot.
     self.goldInFlight[id] = true
-    local ok, err = pcall(PlayerResource.ModifyGold, PlayerResource, id, amount, true, DOTA_ModifyGold_CreepKill)
-    self.goldInFlight[id] = nil
-    if not ok then self:RecordCreditFailure(id,"gold",amount,err) end
-    return ok
+    local ran,result=pcall(function()
+        if Boons:StopIfFinished() then return false end
+        local pending=context.carry[id]
+        if pending==nil then pending=0 end
+        context.amount=goldCarryAmount(pending)
+        if context.amount and context.amount<=0 then return true end
+        context.actionable=true
+        if not context.amount or not goldInteger(context.amount) then return false end
+        local players=context.players
+        local reason=DOTA_ModifyGold_CreepKill
+        if not players or type(players.GetGold)~="function" or type(players.ModifyGold)~="function"
+            or type(players.IsValidPlayerID)~="function" or not goldInteger(reason) then return false end
+        local economy=require("economy/economy_manager")
+        if type(economy.AcquireGoldObservation)~="function" then return false end
+        local token={}
+        local slots=economy:AcquireGoldObservation(id,token)
+        if not slots then return false end
+        context.economy,context.slots,context.token=economy,slots,token
+        local function owns()
+            return self.goldCarry==context.carry and self.goldInFlight==context.latches
+                and context.latches[id]==true and PlayerResource==players
+                and economy.currencyInFlight==slots and slots[id]==token
+        end
+        if not players:IsValidPlayerID(id) or not owns() then return false end
+        local before=players:GetGold(id)
+        if not goldInteger(before) or Boons:StopIfFinished() or not owns() then return false end
+        -- Read after callbacks under both fences: newly earned Gold is reserved
+        -- from its latest carry, never overwritten by a stale pre-query value.
+        pending=context.carry[id]
+        if pending==nil then pending=0 end
+        local amount=goldCarryAmount(pending)
+        context.amount=amount
+        if amount and amount<=0 then context.actionable=false;return true end
+        if not amount or not goldInteger(amount) or not goldInteger(before+amount) then return false end
+        local credit=players.ModifyGold
+        if type(credit)~="function" then return false end
+        context.carry[id],context.attempted=pending-amount,true
+        context.callReturned,context.error=pcall(credit,players,id,amount,true,reason)
+        local observed,after=pcall(players.GetGold,players,id)
+        context.confirmed=owns() and observed and goldInteger(after) and after==before+amount
+        if not context.confirmed and context.callReturned then context.error="native_gold_outcome_unconfirmed" end
+        return context.confirmed==true
+    end)
+    if context.actionable then
+        -- Latest evidence plus the existing aggregate failures: neither is debt,
+        -- a replay queue, nor proof of causal native atomicity.
+        pcall(function()
+            if self.goldOutcomes==context.outcomes then
+                context.outcomes[id]={amount=context.amount or 0,
+                    outcome=context.attempted and (context.confirmed and "confirmed" or "unconfirmed") or "unsubmitted",
+                    callReturned=context.callReturned,reason=goldReason(context.confirmed and "observed_native_gold_increase" or not ran and result or context.error or "not_ready")}
+            end
+        end)
+        if context.attempted and not context.confirmed then
+            pcall(self.RecordCreditFailure,self,id,"gold",context.amount,not ran and result or context.error)
+        end
+    end
+    if context.slots and context.slots[id]==context.token then context.slots[id]=nil end
+    if context.latches[id]==true then context.latches[id]=nil end
+    return ran and result==true
 end
 
 -- The existing main update also reaches connected slots without a hero. Only
@@ -117,8 +187,8 @@ end
 function Rewards:FlushGoldCredits()
     if Boons:StopIfFinished() then return false end
     local complete = true
-    for id in pairs(self.goldCarry or {}) do
-        if not self:FlushGold(id) then complete = false end
+    for id=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
+        if self.goldCarry and self.goldCarry[id]~=nil and not self:FlushGold(id) then complete = false end
     end
     return complete
 end

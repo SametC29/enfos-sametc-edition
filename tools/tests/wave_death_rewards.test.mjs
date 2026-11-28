@@ -11,6 +11,7 @@ dofile('tests/runtime_regressions.lua')
 print=output
 DOTA_GAMERULES_STATE_GAME_IN_PROGRESS=10
 DOTA_GAMERULES_STATE_POST_GAME=11
+DOTA_ModifyGold_CreepKill=13
 GameRules.state=DOTA_GAMERULES_STATE_GAME_IN_PROGRESS
 local W=require('waves/wave_manager')
 local R=require('stats/match_report')
@@ -24,6 +25,7 @@ GameRules.GetGameTime=function() return 100 end
 PlayerResource.IsValidPlayerID=function(_,id) return id==0 or id==1 end
 PlayerResource.GetTeam=function(_,id) return id+2 end
 PlayerResource.ModifyGold=function(_,id,amount) gold[id]=(gold[id] or 0)+amount end
+PlayerResource.GetGold=function(_,id)return gold[id]or 0 end
 PlayerResource.GetSelectedHeroEntity=function(_,id)
  return {IsNull=function() return false end,IsRealHero=function() return false end,
   AddExperience=function(_,amount) xp[id]=(xp[id] or 0)+amount end}

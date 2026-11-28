@@ -66,7 +66,7 @@ local function selected(_,id)
 end
 PlayerResource={IsValidPlayerID=function(_,id) return type(id)=='number' and id>=0 and id<=2 and id%1==0 end,
  GetTeam=function(_,id) return id==2 and 3 or 2 end,GetConnectionState=function() return 2 end,
- GetSelectedHeroEntity=selected,ModifyGold=payGold}
+ GetSelectedHeroEntity=selected,GetGold=function(_,id)return gold[id]end,ModifyGold=payGold}
 function EntIndexToHScript(index) return entities[index] end
 package.loaded['heroes/hero_power']={SetSnapshot=function() end}
 local B=require('boons/boon_manager');B:Init()
@@ -102,14 +102,14 @@ assert(ok,'one recipient aborted the actual Boss death handler')
 assert(gold[1]==100 and heroes[1].xp==50 and gold[2]==0 and heroes[2].xp==0)
 assert(E:GetLumber(0)==10 and E:GetLumber(1)==10 and B.activeVotes[2].wave==5)
 assert(next(W.activeCreeps[2])==nil and next(require('bosses/boss_framework').activeBosses)==nil)
-assert(R.creditFailures[0].${currency}==${currency === 'gold' ? 100 : 50})
+${currency==='gold'&&stage==='after'?"assert(not R.creditFailures[0]and R.goldOutcomes[0].outcome=='confirmed')":`assert(R.creditFailures[0].${currency}==${currency === 'gold' ? 100 : 50})`}
 local firstGold,firstXP=goldCalls[0],xpCalls[0]
 W:OnEntityKilled({entindex_killed=901});${currency === 'gold' ? 'goldMode' : 'xpMode'}[0]=nil
 assert(main:OnThink()==0.25)
 assert(goldCalls[0]==firstGold and xpCalls[0]==firstXP,'uncertain native attempt was automatically replayed')
 assert(gold[0]==${currency === 'gold' && stage === 'before' ? 0 : 100})
 assert(heroes[0].xp==${currency === 'xp' && stage === 'before' ? 0 : 50})
-assert(#errors==1 and errors[1].scope=='rewards')
+${currency==='gold'&&stage==='after'?"assert(#errors==0)":"assert(#errors==1 and errors[1].scope=='rewards')"}
 `));
 }
 

@@ -15,6 +15,7 @@ function Vector(x,y,z)return {x=x,y=y,z=z}end
 function Dynamic_Wrap(t,k)return function(...)return t[k](...)end end
 DOTA_TEAM_GOODGUYS=2;DOTA_TEAM_BADGUYS=3;DOTA_MAX_TEAM_PLAYERS=24
 DOTA_CONNECTION_STATE_CONNECTED=2;DOTA_GAMERULES_STATE_POST_GAME=11;DOTA_GAMERULES_STATE_GAME_IN_PROGRESS=10
+DOTA_ModifyGold_CreepKill=13
 local winnerCalls=0
 local phase,deathMode,nextMode,timerMode=10,'ok','ok','ok'
 local deathCalls,nextCalls,timerCalls,precacheCalls,gold=0,0,0,0,0
@@ -48,6 +49,7 @@ end}
 CustomNetTables={SetTableValue=function()return true end}
 PlayerResource={IsValidPlayerID=function(_,id)return id==0 end,GetTeam=function()return 2 end,
  GetConnectionState=function()return 2 end,GetSelectedHeroEntity=function()return nil end,
+ GetGold=function()return gold end,
  ModifyGold=function(_,_,amount)gold=gold+amount end}
 local loadMode='ok'
 function LoadKeyValues()if loadMode=='throw' then error('KV failure')end;return {unit_fixture={BountyXP='20'}}end

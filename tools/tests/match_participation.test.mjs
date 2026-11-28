@@ -37,6 +37,7 @@ PlayerResource={IsValidPlayerID=function(_,id)
  assert(id>=0 and id<24 and id%1==0,'unbounded native player query');return teams[id]~=nil
 end,GetTeam=function(_,id) return teams[id] end,GetConnectionState=function(_,id) return states[id] end,
  GetSelectedHeroEntity=function(_,id) selectedQueries=selectedQueries+1;return heroes[id] end,
+ GetGold=function(_,id)return gold[id]end,
  ModifyGold=function(_,id,amount,_,reason) assert(reason==13);gold[id]=(gold[id] or 0)+amount end}
 function EntIndexToHScript(index) return entities[index] end
 -- Hero combat setup is unrelated to membership; keep actual wave/reward/Boss paths.

@@ -22,7 +22,7 @@ function RandomInt(low) return low end
 function ListenToGameEvent() error('Rewards Init must not add a listener') end
 local gold,goldCalls,xpCalls=0,0,0
 local goldHook,xpHook
-local badGold=false
+local badGold,unknownRead=false,false
 local h={xp=0,IsNull=function() return false end}
 function h:AddExperience(amount,reason,scaled,total)
  assert(reason==1 and not scaled and total);xpCalls=xpCalls+1;self.xp=self.xp+amount
@@ -32,10 +32,11 @@ local selected=h
 local function payGold(_,id,amount,reliable,reason)
  assert(id==0 and reliable and reason==13);goldCalls=goldCalls+1;gold=gold+amount
  if goldHook then goldHook() end
- if badGold then error('injected error after Gold mutation') end
+ if badGold then unknownRead=true;error('injected error after Gold mutation') end
 end
 PlayerResource={IsValidPlayerID=function(_,id) return id==0 end,GetTeam=function() return 2 end,
- GetSelectedHeroEntity=function() return selected end,ModifyGold=payGold}
+ GetSelectedHeroEntity=function() return selected end,
+ GetGold=function()if unknownRead then unknownRead=false;error('post-credit read unavailable')end;return gold end,ModifyGold=payGold}
 local R=require('waves/rewards');R:Init()
 local function nativeUnit()
  local u={}

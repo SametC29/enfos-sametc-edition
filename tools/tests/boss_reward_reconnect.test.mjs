@@ -22,6 +22,7 @@ end
 PlayerResource={IsValidPlayerID=function(_,id)return teams[id]~=nil end,
  GetTeam=function(_,id)return teams[id]end,GetConnectionState=function(_,id)return states[id]end,
  GetSelectedHeroEntity=function(_,id)return heroes[id]end,
+ GetGold=function(_,id)return gold[id]end,
  ModifyGold=function(_,id,amount,reliable,reason)assert(reason==13);gold[id]=(gold[id]or 0)+amount end}
 CustomNetTables.SetTableValue=function(_,name,key,value)tables[name..'/'..key]=value end
 GameRules.GetGameTime=function()return 100 end

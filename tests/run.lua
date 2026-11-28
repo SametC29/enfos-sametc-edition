@@ -324,8 +324,9 @@ end)
 test("rewards distribute shared gold and award killer bonus, leak gives zero", function()
     Rewards:Init()
     local goldGiven = {}
+    PlayerResource.GetGold = function(_,id) return goldGiven[id] or 0 end
     local xpGiven = {}
-    DOTA_ModifyGold_CreepKill = 1
+    DOTA_ModifyGold_CreepKill = 13
     DOTA_ModifyXP_CreepKill = 1
     DOTA_CONNECTION_STATE_CONNECTED = 2
     PlayerResource.ModifyGold = function(self, id, amt, isReliable, reason)

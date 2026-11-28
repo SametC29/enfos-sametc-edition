@@ -34,7 +34,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | System | Current review state | Remaining semantic work |
 | --- | --- | --- |
 | Server bootstrap, spawn and update loops | A054 isolates optional economy delivery from startup/committed mutations and retains final row retries in the existing update; A055 preserves same-match economy ledgers and economy/Ascended listener registration; A063 reconciles authoritative selected-hero delivery/cache lifetime; A071 retains same-object Wave/Life/Boss state and fences registration/context retry; A072 retains the root object/ledgers, checkpoints completed startup and fences root handlers/update | Failed child Init internals, other spawn/setup eligibility, native selection/reconnect/partial-call identity, pause/post-game, authority, context/handler acceptance and module/map VM lifetime |
-| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, A099 native reward Gold acknowledgement remains OPEN, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
+| Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, A099 adds native reward Gold attempt observations and shared fencing; A100 XP lookup terminal/context remains OPEN, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired; A087 isolates Tome feedback; A088 gates consumable entry; A094 closes fixed-price native Tome purchases; A095 shares UI debit/item-charge/stat observations, exact item/actor eligibility and phase-specific recovery; A096 commits pure Lumber transfers before optional observers and isolates whole snapshot-builder recovery | A097 adds native conversion/Gold-transfer attempt observations, retained ownership and safe unsubmitted recovery; actual native causal attribution, charge/deletion/stack/ownership timing, gate/visibility/filter delivery, other currency settlement/reentrancy, payload/rate-limit boundaries and native/reconnect behavior remain PENDING |
@@ -8188,7 +8188,7 @@ proof against unrelated native changes. Reward credits, legacy records and other
 item/PvE acceptance stay open. No Dota control, compilation, real map/package
 rebuild, remote push or Workshop publication.
 
-## A099 — P2 OPEN: reward Gold consumes carry and reports success without acknowledgement
+## A099 — P2: reward Gold consumes carry and reports success without acknowledgement
 
 **Source-positive evidence.** Actual waves/rewards FlushGold with17.25 carry
 invokes a synthetic native ModifyGold that returns17 without changing1000 Gold.
@@ -8201,7 +8201,7 @@ SOURCE_PROBE_NO_RETAINED_REWARD_CREDIT_OR_UNCERTAINTY. This proves the source
 acknowledgement gap under explicit fault injection, not an observed native
 refusal/exploit. A065/A066 repair exceptions/lifetime, not this outcome boundary.
 
-**Required continuation.** Preserve fractional carry, current participant/killer/
+**Original required work.** Preserve fractional carry, current participant/killer/
 Prosperity policy, independent XP/Gold and all-recipient Boss/death cleanup. Keep
 known-unsubmitted Gold eligible for bounded existing recovery; reserve submitted
 attempts and never replay partial/unknown effects or infer success from a later
@@ -8209,5 +8209,132 @@ balance. Inspect existing shared observer fence, GoldFilter/native reason/cap
 semantics, reentrant carry updates and Init/service/map context before repair.
 Record truthful attempted/observed/unknown outcomes without inventing debt or
 backend/progression. XP acknowledgement/cap semantics need a separate evidence-
-led review, not an assumed exact-XP delta at level50. OPEN; A098's green sale tests
-do not certify wave reward settlement or close the whole-code goal.
+led review, not an assumed exact-XP delta at level50. The repair/evidence below
+addresses Gold; XP and whole-code acceptance remain separate.
+
+**Research / trace.** Fresh steam.inf still reports6997/11278692. MCP freshly
+confirms GetGold(PlayerID):int, ModifyGold(PlayerID,int,bool,reason):int and
+EDOTA_ModifyGold_Reason CreepKill13. Re-opened the
+[primary server API](https://docs.moddota.com/lua_server/)2026-11-28; its integer
+return is not specified as a causal receipt. Reference-only Roshan Defense
+Reborn2468947502 bounded ModifyGoldFiltered search again identifies Puck talent21
+and rune_bounty20 calls, not a guarded award/acknowledgement protocol. No external
+code/data/assets imported. Trace actual Wave OnEntityKilled/OnKill, cohort/killer
+membership, carry/Init, Economy observer fences, scoreboard observer filter,
+root recovery and all relevant tests. GoldFilter observes native events and
+does not prove a requested balance was committed. No hero/KV/modifier/precache/
+VFX/SFX change or guessed new native API is needed.
+
+**Repair.** Reserve the existing Gold latch before external lifecycle/readiness
+queries. Capture player service and carry/latch maps; acquire the existing shared
+Economy Gold observer token/map. Validate native ID, required query/mutation/
+reason readiness and finite signed-int balance/headroom. After the balance/
+authoritative-end/context queries, read the latest fractional carry under both
+fences, so new query-callback earnings are included once instead of overwritten.
+Reserve the whole amount immediately before one ModifyGold attempt. Only its
+exact immediate observed increase confirms that attempt, including an accepted-
+then-thrown call. A partial/refused/unknown/malformed outcome is recorded as
+unconfirmed, never replayed/refunded or inferred from a later matching balance.
+
+Unsubmitted whole carry remains eligible for the existing root retry without a
+selected hero. Subsequent new earnings remain separate from uncertain amounts;
+independent XP, all teammates and mandatory Boss vote/Lumber/death cleanup still
+proceed. Preserve old fractional epsilon, including its tiny negative residue,
+authored shares, killer20%, Prosperity, native reasons/XP arguments and live-
+paused reward policy. Direct player trades have different pause gates.
+
+Retain at most one latest goldOutcomes row per bounded match slot, across Init,
+with amount/outcome/call-return/at-most512-character reason. Historical aggregate
+creditFailures remains separate and is not debt or a payout queue. A true idle
+flush means no currently unsubmitted whole carry; it does not declare historical
+unknown attempts paid. Isolate the optional latest-row write from required
+aggregate uncertainty recording. Move diagnostic string conversion inside its
+protected log call, covering shared Gold/XP diagnostics without changing XP
+settlement. Release matching original latch/observer map slots on every exit.
+Bound root whole-Gold retries to0..23 rather than arbitrary carry keys. No new
+manager/timer/connection hook, UI/string, backend/profile or progression reward.
+Snapshot waveRewardGoldSettlementVersion=wave-reward-gold-settlement-2026-11-28-1;
+Gold failure logs use that version, while XP retains its existing delivery version.
+
+**Source before / review.** New53-case tools/tests/reward_gold_settlement.test.mjs
+loads exactf21a9f5 Rewards in memory, without swapping working source. Final
+historical run: six controls/46 failures/one skipped new-version metadata case:
+%TEMP%/enfos-reward-gold-before-final-2026-11-28.log. Initial49-case baseline:
+six/42/one skipped. The healthy case also requires the new outcome field; its
+historical failure alone does not imply normal Gold previously failed. The
+review optional-evidence failure exposes the first repair grouping its new
+row write and aggregate recording under one protection; the latter must survive
+the former's exception. Failing review log:
+%TEMP%/enfos-reward-gold-optional-evidence-review-before-2026-11-28.log.
+
+First related285-case run gives261 passes/24 failures: old Boss/reconnect/
+ownership/death/Init fixtures omitted the now-required native Gold readback.
+Provide GetGold from their actual tracked balances, preserving every original
+Gold/XP amount, membership, counter, fractional carry, reentry and cleanup
+assertion. Gold's accepted-then-thrown Boss case is confirmed only by its exact
+immediate observation and records no false uncertainty; XP's exception handling
+remains unchanged. The persistent unknown Gold Init fixture now explicitly fails
+its post-credit balance read. Shared Lua's reward spy gains matching Gold readback
+and the documented CreepKill13 instead of the old test-only1. No production
+fallback accepts missing APIs or fabricates a balance. Corrected related12 suites
+pass289 cases, including all53 new checks:
+%TEMP%/enfos-reward-gold-related-final-2026-11-28.log.
+
+Cover native refusal/partial/before/after/unprintable/read errors; no late
+promotion or replay; typed/headroom/preflight readiness; observer contention;
+new earnings/XP during query/effect; fresh/mid-call Init and map/player/context
+changes; authoritative end during prepare/effect; preserved pause/rounding policy;
+optional evidence failure, diagnostic failure, latest evidence bounded after1000
+fractional awards, and actual root retry without a hero. Existing integration
+tests retain Boss vote/Lumber/death cleanup, selected/deleted/offline membership
+and20% attribution. Read-only resources exit0:303icons/318literal paths:
+%TEMP%/enfos-model-check-2026-11-28-reward-gold-settlement.log; rendering pending.
+
+**Full / acceptance.** SOURCE_IMPLEMENTED / ENGINE_PENDING. First full run also
+finds missing healthy GetGold adapters in wave_initialization and player_owner;
+it invokes all186 Node files and exits with two failed groups:
+%TEMP%/enfos-all-code-audit-2026-11-28-reward-gold-settlement.log. Add matching
+balance getters to those fixtures, then the missing CreepKill13 native reason
+in wave_initialization. Their numeric/registration/ownership assertions remain
+intact. Final14 focused suites pass317 cases:
+%TEMP%/enfos-reward-gold-related-final-verified-2026-11-28.log. Final full
+run exits0, zero failed checks and all186 registered Node test files invoked:
+%TEMP%/enfos-all-code-audit-2026-11-28-reward-gold-settlement-final.log. This is
+invocation inventory, not line/engine coverage. Owned diff/whitespace review
+passes; all7 contributor WIP and all5 actual-release artifact hashes match their
+sentinels after final verification. No source/test edits follow the final full
+run; only evidence records are finalized. Owner6997 actual cap/filter/
+synchronous causality, dedicated/multiple-client/reconnect behavior, telemetry/
+Gold HUD/VConsole and dense-wave cost remain PENDING. Immediate values are not
+causal native receipts or exactly-once proof against unrelated native changes.
+XP/world-context/whole-addon lifetime and other systems remain separate review
+work. No Dota control, UI compile, real map/release rebuild, remote push or upload.
+
+## A100 — P2 OPEN: XP lookup can cross the authoritative result boundary
+
+**Source-positive evidence.** Actual FlushXP starts with17.25 pending XP while
+the native phase remains10. A synthetic selected-hero lookup calls EndMatch,
+then returns the original non-null hero. FlushXP still invokes AddExperience17
+after Boons.finished=true, reduces carry to0.25 and returns true. Require empty
+stderr, exit0 and SOURCE_PROBE_XP_LOOKUP_END_BYPASSES_TERMINAL_GATE in
+%TEMP%/enfos-reward-xp-terminal-lookup-open-2026-11-28.log. This is an injected
+lookup ordering proof, not an observed live engine sequence or a claim about
+XP acknowledgement at level50.
+
+**Required continuation.** Inspect actual AddExperience/selected-hero/current-XP
+contracts, call graph, actor/data/Init/reentry and authoritative/native end
+ordering. Capture/fence the required owner context and revalidate after lookup
+before reserving/submitting XP. Preserve pending amounts if not submitted;
+never blindly replay an uncertain native mutation. Keep healthy fractional/new
+carry, independent Gold, selected/dead/offline policy, XP arguments and match-
+only level50/49ordinary points. Do not infer an exact native XP delta at the
+maximum level or redesign progression. OPEN; A099's Gold checks do not close it.
+
+**Initial API discovery for the follow-up.** Fresh MCP lists
+AddExperience(xp:float,reason,applyBotDifficultyScaling:bool,incrementTotal:bool,
+cloneCount:int):bool and GetCurrentXP():int. The project currently calls the
+established four explicit arguments after self. Inspect current base/examples/
+primary docs and default-argument compatibility before changing that call;
+do not guess a cloneCount literal or treat a Boolean return as XP settlement
+proof. This discovery does not establish a runtime ABI failure or authorize a
+progression change.

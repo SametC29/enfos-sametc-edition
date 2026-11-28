@@ -904,6 +904,32 @@ pass offline. Owner6997 Dota must verify real ownership inheritance and native
 events/handles, bonus/XP/cohort outcomes, VConsole and dense-wave lookup cost.
 These mocks are not certification of native callback ordering or all entity APIs.
 
+Reward Gold settlement (A099,tools/tests/reward_gold_settlement.test.mjs)
+adds53 cases. Exactf21a9f5 Rewards preload gives six controls/46 failures and one
+intentionally skipped new-metadata case. Final14 related suites pass317 cases. Cover
+exact/refused/partial/throwing/after-effect payment; typed/missing/pre/post read
+and native-int/headroom gates; no late promotion/replay; fractional epsilon;
+known-unsubmitted recovery without a hero; latest carry under query/effect
+reentry; currency/Tome/Lumber fences and independent new earnings/XP; Init/
+context replacement/end/paused-policy; bounded latest evidence; and optional
+outcome/diagnostic failures independent of required uncertainty. The optional
+latest-evidence failure first fails against the initial repair; isolate that
+write from aggregate failure recording, then rerun. Keep the existing counters,
+amounts, membership, Boss vote/Lumber and cleanup assertions intact.
+
+Healthy legacy fixtures gain GetGold that reads the same balance their native
+credit updates. The Gold-after-error Boss case now confirms its exact immediate
+observation; XP-after-error keeps its earlier uncertain semantics. The persistent
+uncertain-Gold Init fixture explicitly fails that post-credit read. Shared Lua
+reward spying gains matching balance readback and documented CreepKill13.
+Do not replace healthy engine methods with an arbitrary success fallback or
+relax amount/registration/last-hit assertions. The first full run finds the same
+missing native readback in player_owner and wave_initialization, plus the latter's
+missing CreepKill13 symbol. Add these fixture contracts; their original native
+Gold,20% bonus, membership and listener-count assertions remain intact. Runtime cap/filter/causality,
+two-client/reconnect/VConsole and dense-wave overhead remain owner PENDING.
+The separate XP lookup terminal gap is open A100; green Gold tests do not close it.
+
 Reward initialization regressions (A066,
 `tools/tests/reward_initialization.test.mjs`) preserve whole/fractional Gold/XP
 and table identity, accepted fractional carry, once-only deferred delivery,
