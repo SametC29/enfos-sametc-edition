@@ -1,6 +1,16 @@
 -- Universal HOME shop covers both elevated arenas. Do not overlap a SECRET shop:
 -- recipes belong to HOME, and universal-shop mode already exposes secret items.
 local Shop = {VERSION="native-shop-delivery-2026-11-26-1",playerTriggers={}}
+local CUSTOM_TOMES={item_enfos_tome_str=true,item_enfos_tome_agi=true,item_enfos_tome_int=true}
+
+-- These instant stat purchases use EconomyManager's per-player escalating quote.
+-- A native fixed-price item order cannot perform that accounting.
+function Shop:BlocksTomePurchase(order)
+    return type(order)=="table" and type(DOTA_UNIT_ORDER_PURCHASE_ITEM)=="number"
+        and order.order_type==DOTA_UNIT_ORDER_PURCHASE_ITEM
+        and type(order.shop_item_name)=="string" and CUSTOM_TOMES[order.shop_item_name]==true
+end
+
 function Shop:Init()
     if self.trigger and not self.trigger:IsNull() then return true end
     self.trigger=nil

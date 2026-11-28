@@ -336,6 +336,20 @@ connection listener, currency ledger, timer or transaction manager. Warn once
 per row/outage. Snapshot economyPublicationVersion; native transport/reconnect
 timing and actual item/Gold behavior remain owner Dota acceptance gates.
 
+Tome purchase authority (A094,2026-11-28): the existing Economy UI/listener and
+PurchaseTome service own the per-player/type quote, stat and count. The three
+physical Tome definitions are ItemPurchasable0; NativeShop's bounded exact-name
+gate rejects matching PURCHASE_ITEM orders in the existing root OrderFilter
+before optional diagnostics/player/forwarding work. Other native items/orders
+continue unchanged. Do not guess item-definition IDs, dynamic native prices or
+charge a second surcharge when an item is cast. Physical callbacks remain for
+Tools/legacy content, not another paid purchase channel. The current Ascended
+generator preserves these input Tome entries. Four locales explain immediate
+Economy-panel purchase and per-type price; data-only config snapshots
+tomePurchaseRouteVersion. Native shop visibility/order-field delivery still
+requires owner6997 full-restart/dedicated verification. Required Gold/stat/charge
+outcome settlement is a separate open A095, not certified by this route repair.
+
 Tome feedback boundary (A087,2026-11-28): inventory STR/AGI/INT Tome callbacks
 finish their existing stat/charge/removal sequence before optional sound/particle
 delivery. If SpendCharge already invalidates the native item, do not query its

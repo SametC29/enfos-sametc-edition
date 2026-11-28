@@ -37,7 +37,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Wave scheduling, batching, hostile tracking and Life | A006 death-registration/reward ordering and A007 interrupted spawn delivery repaired; A024 missing post60 Endless reproduced; A042 adds mandatory overlap-aware team-wave resolution independent of optional reporting; A064 shares valid match membership; A065 isolates native credit failure; A066 preserves same-match reward carry/callback/data lifetime; A067 aligns bounded ownership attribution and isolates lookup failures; A068 isolates two-row wave/Life delivery and independent leak effects; A070 recovers errored active-plan submissions with a finite budget; A071 preserves same-object scheduler/Life/Boss state | Required Endless implementation/tuning, Recovery trigger/restoration, whole-Activate/VM lifetime and required-data readiness, native credit acknowledgement/uncertain outcomes, remaining removal/transition and native defender-count timing; actual fault/recovery performance |
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
-| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired; A087 isolates Tome feedback from charge consumption/final price delivery; A088 applies existing pause/end policy to inventory consumable entry | Required native Gold/stat/charge transaction/reentrancy, remaining inventory Tome actor/charge eligibility and native purchase-price escalation, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
+| Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired; A087 isolates Tome feedback; A088 gates consumable entry; A094 closes the fixed-price native Tome route in source in favor of the existing escalating Economy UI authority | A095 required native Gold/stat/charge settlement/reentrancy, inventory Tome actor/charge eligibility, actual native gate/visibility/filter delivery, payload/rate-limit boundaries and native/reconnect behavior |
 | Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation/delivery; A078–A080 retain Blessing ownership; A082 settles paid original deletion; A083 verifies cleanup/exact-slot restoration; A084 isolates sale credits; A085 retains/reconciles unknown sale deletion and retryable credits; A086 requires exact-item deletion for Blessing completion | Legacy records, permanently unresolved/lost ownership and frozen terminal sales, other normal-shop/creation/transport failures, native credit/deletion/slot/reentry/late acceptance and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
@@ -7535,3 +7535,117 @@ from localization or fixtures. Other unreviewed marker policies, native-kit
 upgrades/unique Scepter and Lich physical cleanup remain separate. Preserve all7
 contributor WIP and actual release artifacts; no Dota control, remote push or
 Workshop/live publication. The comprehensive goal remains active.
+
+## A094 — P2: fixed-price inventory Tomes bypass the escalating purchase authority
+
+**Cause / approved behavior.** Master design section22 requires immediate
+match-only stat purchase, same-type escalation and match-start availability.
+Economy UI/listener → PurchaseTome quotes500/550/600, grants2stat and increments
+a per-player/type count; Tome Knowledge reduces growth. Physical Tome KV instead
+sets ItemPurchasable1/ItemCost500. Cast scripts grant2stat and consume a charge
+without paid counts. The root filter has no Tome restriction. A synthetic native
+purchase/cast source path grants4stats for two500purchases while the authoritative
+count remains0 and next UI quote500. Actual6997 exploit/visibility is not asserted.
+
+Trace all3 KV/cast scripts, pricing/count/snapshot/listener, both Panorama economy
+roots/buttons, four locale sources/generated aliases, native HOME shop/root
+order filter/Gold observer and Ascended generator. That generator reads existing
+custom KV and replaces only Ascended derivatives; it preserves the Tome entries.
+No dynamic native-price service exists. Use the existing Economy authority to
+meet the approved immediate/per-type rules, not a native surcharge or new loot/
+share/progression policy. Physical definitions remain for Tools/legacy content.
+
+**Research.** Installed6997/11278692 remains current. Native
+item_tome_of_knowledge is ItemPurchasable0/ItemCost75/IsObsolete1 and XP-based,
+not an authored stat-Tome replacement. Use the existing native KV index: the
+simple custom-KV parser rejects upstream duplicate fields across items.txt.
+MCP confirms SetExecuteOrderFilter's false result cancels an order; fresh
+[server API](https://docs.moddota.com/lua_server/) agrees. MCP has no SetCost or
+GetAbilityNameByID entry; do not invent an API or item-definition IDs.
+[Item KV](https://moddota.com/abilities/item-keyvalues) documents purchase/charge
+fields. [Valve issue34007](https://github.com/ValveSoftware/Dota2-Gameplay/issues/34007),
+opened Jul31 2026, reports dedicated-server override/shop display discrepancies;
+it is not proof of the same behavior in our custom definitions/current build.
+KV hiding alone is not a server authorization guarantee.
+
+Reference-only DAWN OF WAR1733136384,
+scripts/vscripts/addon_game_mode.lua, first100000characters of327529 read,
+checks params.shop_item_name in its DOTA_UNIT_ORDER_PURCHASE_ITEM branch.
+Installed server.dll contains the exact shop_item_name token. These are source/
+identifier leads, not proof every native6997 variant supplies that field.
+Owner full-restart/quickbuy/courier/dedicated verification remains pending.
+Import no reference code/assets or unclear-license implementation.
+
+**Repair.** ItemPurchasable0 on exactly three physical Tome definitions. Existing
+NativeShop owns a bounded three-name purchase-order gate; the existing root
+filter rejects recognized native Tome purchases before optional diagnostics,
+player readiness and group forwarding. Rejection writes no Gold/stat/item/count.
+Malformed/unknown names, other orders and ordinary Dota items retain handling.
+No new manager, filter registration, listener, timer, broad shop block or guessed
+IDs. Canonical UI remains available from pregame with per-type price/Knowledge/
+count and row retry. Four locales explain Economy-panel instant match-only
+stats and increasing displayed same-type price, avoiding unconditional10% wording
+when Knowledge changes growth. Regenerate all three mirror roots/aliases. Record
+data-only tomePurchaseRouteVersion=tome-purchase-route-2026-11-28-1.
+
+**Before / after evidence.** New14-case suite preloads exact4259891 root/native-
+shop/KV without swapping production files. Final historical run seven passes/
+seven failures: %TEMP%/enfos-tome-purchase-route-before-final-2026-11-28.log.
+Initial new adapters selected DOTAAbilities instead of DOTAItems, used nonexistent/
+uninitialized Boon state and forbade an existing Snapshot native-shop VERSION
+import. Correct those adapters/overbroad assertions; their failures are not
+production-defect evidence. Eight corrected related suites pass112; final ten
+including native inventory/tool regressions pass135:
+%TEMP%/enfos-tome-purchase-route-related-final-2026-11-28.log. Cover all3 KV/native
+guards, actual root cancellation before optional errors/player readiness,
+normal/group/sell/malformed order preservation, independent pregame types/price/
+count/rows/Knowledge and snapshot. KV/source gates are not native certification.
+
+Source-positive probes require empty stderr and explicit markers:
+%TEMP%/enfos-tome-purchase-route-positive-before-2026-11-28.log
+(CONFIRMED_FIXED_PRICE_TOME_ROUTE_SKIPS_PURCHASE_ESCALATION),
+%TEMP%/enfos-tome-purchase-route-positive-fixed-2026-11-28.log
+(MOCK_FIXED_CANONICAL_TOME_PURCHASE_ROUTE). The synthetic native factory debits
+the known fixed cost only when the actual filter permits it; it is not an engine
+purchase test. Fixed probe: no mutation on canceled orders;4stats/1050Gold/two
+counted UI purchases, next quote600. Read-only resources exit0:303icons/318literal
+paths, rendering pending: %TEMP%/enfos-model-check-2026-11-28-tome-purchase-route.log.
+Final full check exits0 with zero failed checks and all180 registered Node test
+files invoked (not engine/line coverage):
+%TEMP%/enfos-all-code-audit-2026-11-28-tome-purchase-route.log. Owned whitespace
+check passes. All7 contributor-work and all5 actual-release artifact hashes match
+their retained sentinels after the full run. Locale-source diff contains only9
+Tome description aliases per language; all generated mirrors are synchronized.
+No source/test changes follow the final full run.
+
+**Acceptance.** IMPLEMENTED BUT NOT ENGINE-VERIFIED for source authority/gate.
+Owner full restart6997/dedicated: inspect native visibility/search/quickbuy/
+courier and real filter fields, all3 Tome rejection without debit/item creation,
+ordinary Dota shop/recipes, pregame Economy buttons,500/550/600 independent-type
+growth/Knowledge, two-client locale/row/reconnect and sound/VFX/VConsole. Native
+Gold/stat/charge settlement is separate A095; physical Tools/legacy eligibility
+is not certified. No Dota control, compiled map/release rebuild, remote push or
+Workshop/live publication. Overall audit remains active.
+
+## A095 — P2 OPEN: required Tome charge/Gold outcomes are not settled before stat grants
+
+**Source-positive evidence.** Against current source, refuse inventory
+SpendCharge silently and cast twice:4STR granted, original one charge remains.
+Separately refuse PlayerResource:SpendGold on the UI route: PurchaseTome returns
+success, grants2STR and advances count while Gold remains10000. Empty stderr
+plus two markers in %TEMP%/enfos-tome-required-outcomes-open-2026-11-28.log:
+CONFIRMED_REPEATED_STATS_AFTER_REFUSED_TOME_CHARGE and
+CONFIRMED_UNPAID_TOME_STATS_AFTER_REFUSED_GOLD_SPEND. These controlled native
+fault adapters do not show valid native calls routinely rejecting in6997. A087
+kept required errors visible without receipt recovery; A094 repairs a different
+purchase-route gap.
+
+**Required follow-up.** Trace native stat/charge/Gold observations, same-item/
+player/type reentry, ownership/stack/selected actor/terminal lifetime and partial
+acceptance. Preserve captured quote/actor/type, paid counts,49ordinary points and
+normal/Knowledge growth. Never replay uncertain native debit/stat work from a
+void/error result, infer success from return alone, grant again from an unspent
+charge or compensate a different owner's funds. Reuse existing match-local
+recovery/lifecycle where justified; hold uncertain outcomes with bounded pending
+diagnostics. Add failure-before/after, unknown-read/reentry regressions and owner
+native6997 gates. Source repair/eligibility/engine acceptance remain pending.

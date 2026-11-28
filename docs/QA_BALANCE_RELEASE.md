@@ -558,6 +558,23 @@ reconnect/latest HUD, final delivery and outage cost in owner Dota/VConsole.
 The fault injection is not an observed live network failure or exploit, and
 does not prove rollback of arbitrary native currency/item exceptions.
 
+Tome route regressions (A094,tools/tests/tome_purchase_route.test.mjs) add14
+cases. Exact4259891 root/native-shop/KV gives seven passes/seven failures after
+correcting new fixture metadata/stack/snapshot assumptions. Final ten related
+suites pass135 cases. Cover all3 nonpurchasable physical Tome definitions, actual
+root order cancellation before optional diagnostics/player readiness, unchanged
+ordinary item/group/sell orders and malformed names, pregame per-type escalating
+purchase/stats/count/row and Tome Knowledge, plus config metadata. Historical and
+fixed source-positive probes exercise the synthetic native item/cast route
+against the actual filter and canonical UI authority; these are not native
+purchase certification. Existing native inventory/tool and root Init regressions
+pass. Four locale descriptions and all generated aliases/mirrors match the new
+purchase route. Actual6997 native/quickbuy/courier purchase rejection, item
+visibility/dedicated behavior, real filter shape, pregame UI prices/Knowledge,
+two-client reconnect and VConsole remain owner PENDING. Source full-check and
+preservation evidence is in the central ledger. A095 separately reproduces
+unsettled required Gold/charge outcomes; green route tests do not close it.
+
 Tome feedback regressions (A087,tools/tests/tome_feedback.test.mjs) exercise the
 actual three inventory item classes and custom UI purchase service/listener.
 Exact88b51eb production modules give one healthy control/25 failures; final26

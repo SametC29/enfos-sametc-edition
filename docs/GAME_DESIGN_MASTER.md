@@ -626,6 +626,13 @@ Consumed immediately for match-only permanent stat.
 
 Same-type purchase price escalates; starting concept +10% per purchase.
 
+The Economy panel is the purchase authority: its displayed per-player/type quote
+buys the stat immediately. The three physical inventory Tome definitions are
+not native-shop purchases; their fixed metadata price must not bypass this
+counter. Retain them for existing Tools/legacy item handling, with no new loot or
+transfer policy implied. This implements immediate purchase and same-type
+escalation; it does not wave-lock Tomes or replace the ordinary Dota shop.
+
 Purpose:
 - alternative scaling,
 - tradeoff against item progression,

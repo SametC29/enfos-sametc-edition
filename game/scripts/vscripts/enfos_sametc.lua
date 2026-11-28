@@ -217,6 +217,7 @@ end
 --------------------------------------------------------------------------------
 function EnfosSametC:OrderFilter(filterTable)
 	if not filterTable then return true end
+	if require("economy/native_shop"):BlocksTomePurchase(filterTable) then return false end
 	-- Read-only diagnostics are armed explicitly by the owner in Tools mode.
 	if _G.EnfosSpellbringerOrderAudit then
 		local ok, err = pcall(_G.EnfosSpellbringerOrderAudit, filterTable)

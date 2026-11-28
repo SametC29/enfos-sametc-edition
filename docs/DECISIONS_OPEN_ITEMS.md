@@ -19,6 +19,19 @@ source, including item-refund provenance, restricted conversion/transfer and
 four-language presentation. Automated checks pass; owner Dota acceptance remains
 pending. The four other economy Boon integrations are recorded in A002.
 
+### Implementation reconciliation — Tome purchase authority (A094,2026-11-28)
+
+GAME_DESIGN_MASTER section22 already requires immediate stat purchase and
+same-type escalating price. Preserve the existing Economy panel as that
+authority; disable the uncounted fixed-price physical-item purchase route in KV
+and the existing server order filter. Tomes remain available from match start.
+This is a defect repair to those approved rules, not a new price/loot/share
+decision or a reduction of ordinary Dota shop stock. Physical definitions remain
+for Tools/legacy content; no new drops are introduced. Native visibility/filter
+delivery and real purchase/reconnect acceptance remain owner PENDING. Required
+Gold/stat/charge outcome failures remain independently open as A095; do not
+infer complete transaction safety from A094's checks.
+
 ### Pending owner choice — Reinforcement Mastery count
 
 The actual Future Reinforcements service and main constraint specify5allies.
