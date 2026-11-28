@@ -252,23 +252,44 @@ function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
 	-- Special handling for Aghanim's Blessing: immediately consume to free slot
 	if ascendedId == "item_ascended_aghanims_blessing" then
 		local AghanimManager = require("heroes/aghanim_manager")
-		if not AghanimManager:ConsumeBlessing(hero,baseItem) then
+		local economy,receipt=self.economyManager,nil
+		local function publishPayment()
+			economy.pendingPublications=economy.pendingPublications or {}
+			economy.pendingPublications[playerId]=true
+			pcall(economy.SyncNetTable,economy,playerId)
+		end
+		if not AghanimManager:ConsumeBlessing(hero,baseItem,{
+			reserve=function()
+				receipt=economy:ReserveAscendedLumber(playerId,entry.lumber)
+				if receipt then
+					publishPayment()
+					pcall(Log.Info,Log,"ascended_shop","Blessing payment reserved: player=%d lumber=%d bonus=%d",playerId,receipt.amount,receipt.bonus)
+				end
+				return receipt~=nil
+			end,
+			settle=function(consumed)
+				if not receipt then return not consumed end
+				local pending=receipt.phase=="reserved"
+				if not economy:SettleAscendedLumber(receipt,consumed) then return false end
+				publishPayment()
+				if pending then pcall(Log.Info,Log,"ascended_shop","Blessing payment settled: player=%d consumed=%s lumber=%d bonus=%d",playerId,tostring(consumed),receipt.amount,receipt.bonus) end
+				return true
+			end,
+			onConsumed=function()
+				if hero.EmitSound then pcall(hero.EmitSound,hero,"DOTA_Item.Refresher.Activate") end
+				if ParticleManager then pcall(function()
+					local fx=ParticleManager:CreateParticle("particles/items_fx/aegis_respawn_spotlight.vpcf",PATTACH_ABSORIGIN_FOLLOW,hero)
+					ParticleManager:ReleaseParticleIndex(fx)
+				end) end
+				pcall(Log.Info,Log,"ascended_shop","Player %d upgraded Scepter -> Aghanim's Blessing (slot freed).",playerId)
+				pcall(function()require("stats/match_report"):AscendedPurchased(playerId,ascendedId)end)
+			end,
+		}) then
 			return false, "item_creation_failed"
 		end
-		self.economyManager:ModifyLumber(playerId,-entry.lumber,"ascended_upgrade_"..ascendedId,true)
 		local heroName = hero.GetUnitName and hero:GetUnitName() or ""
 		local role = hero.heroRole or AghanimManager:DetectHeroRole(heroName)
 		AghanimManager:UpdateHeroAghanimState(hero, role)
-
-		if hero.EmitSound then
-			hero:EmitSound("DOTA_Item.Refresher.Activate")
-		end
-		if ParticleManager then
-			local fx = ParticleManager:CreateParticle("particles/items_fx/aegis_respawn_spotlight.vpcf", PATTACH_ABSORIGIN_FOLLOW, hero)
-			ParticleManager:ReleaseParticleIndex(fx)
-		end
-		Log:Info("ascended_shop", "Player %d upgraded Scepter -> Aghanim's Blessing (slot freed).", playerId)
-		require("stats/match_report"):AscendedPurchased(playerId, ascendedId)
 		return true, "ok", nil
 	end
 

@@ -7,6 +7,12 @@ if(process.env.ENFOS_BLESSING_TEST_REVISION){
   const r=spawnSync('git',['show',process.env.ENFOS_BLESSING_TEST_REVISION+':game/scripts/vscripts/heroes/aghanim_manager.lua'],{encoding:'utf8'});
   assert.equal(r.status,0,r.stderr);override="package.preload['heroes/aghanim_manager']=function(...)\n"+r.stdout+'\nend\n';
 }
+if(process.env.ENFOS_BLESSING_SETTLEMENT_TEST_REVISION){
+  for(const module of ['heroes/aghanim_manager','economy/economy_manager','economy/ascended_shop','items/aghanims_blessing']){
+    const r=spawnSync('git',['show',process.env.ENFOS_BLESSING_SETTLEMENT_TEST_REVISION+':game/scripts/vscripts/'+module+'.lua'],{encoding:'utf8'});
+    assert.equal(r.status,0,r.stderr);override+="package.preload['"+module+"']=function(...)\n"+r.stdout+'\nend\n';
+  }
+}
 
 function lua(body) {
   const setup = `
@@ -308,4 +314,145 @@ hero.HasModifier=function(self,name)if after and name==custom then return nil en
 hero.RemoveModifierByName=function(self,name)remove(self,name);if name==custom then after=true end end
 assert(not A:RecoverBlessingTransaction(hero)and hero.enfosBlessingTransaction==transaction and not transaction.busy)
 hero.HasModifier=has;assert(A:RecoverBlessingTransaction(hero)and not hero.enfosBlessingTransaction)
+`));
+
+test('unknown post-consumption ownership holds the shop payment and settles once through the existing thinker in both routes',()=>lua(`
+for _,route in ipairs({'shop','cast'})do
+ hero.items={};hero.modifiers={};hero.rejectRemove=false;E.playerLumber[0]=40;E.playerBonusLumber[0]=20
+ local base=item(route=='shop'and 'item_ultimate_scepter'or 'item_ascended_aghanims_blessing')
+ local read,remove=hero.GetItemInSlot,hero.RemoveItem
+ hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('post-consumption query failed')end end
+ local count=removals;local fx=feedback
+ local ok,result=pcall(function()if route=='shop'then return purchase()else return base:OnSpellStart()end end)
+ assert(ok and not result and base:IsNull()and hero.enfosBlessingTransaction.phase=='consuming')
+ assert(E:GetLumber(0)==(route=='shop'and 0 or 40)and E:GetBonusLumber(0)==(route=='shop'and 0 or 20)and feedback==fx)
+ assert(thinker()==1 and removals==count+1 and hero.enfosBlessingTransaction and not hero.enfosBlessingTransaction.busy)
+ hero.GetItemInSlot=read;assert(thinker()==1 and not hero.enfosBlessingTransaction and feedback==fx+1)
+ thinker();assert(removals==count+1 and feedback==fx+1 and hero:HasModifier(custom)and hero:HasModifier(native))
+ hero.RemoveItem=remove
+end
+`));
+
+test('unknown retained consumption refunds exact ordinary and restricted funding alongside intervening gains',()=>lua(`
+local base=item('item_ultimate_scepter');local read,remove=hero.GetItemInSlot,hero.RemoveItem
+hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('query unavailable')end end
+assert(pcall(purchase)and hero.enfosBlessingTransaction and E:GetLumber(0)==0)
+E:ModifyLumber(0,7,'during_pending');E:GrantBonusLumber(0,3,'during_pending_bonus')
+assert(E:GetLumber(0)==10 and E:GetBonusLumber(0)==3)
+hero.GetItemInSlot=read;thinker()
+assert(not hero.enfosBlessingTransaction and hero.items[0]==base and E:GetLumber(0)==50 and E:GetBonusLumber(0)==23)
+assert(not hero:HasModifier(custom)and not hero:HasModifier(native)and feedback==0 and removals==1)
+thinker();assert(E:GetLumber(0)==50 and E:GetBonusLumber(0)==23)
+`));
+
+test('funding is reserved before native grant callbacks can spend or reenter the conversion',()=>lua(`
+item('item_ultimate_scepter');hero.rejectRemove=false
+hero.onGrant=function()assert(E:GetLumber(0)==0 and E:GetBonusLumber(0)==0 and not E:ConvertLumberToGold(0,10)and not purchase())end
+assert(purchase()and E:GetLumber(0)==0 and removals==1)
+`));
+
+test('query recovery never replays native consumption in any of the fifteen slots or either route',()=>lua(`
+local cases=0
+for _,route in ipairs({'shop','cast'})do for slot=0,14 do
+ hero.items={};hero.modifiers={};hero.rejectRemove=false;E.playerLumber[0]=40;E.playerBonusLumber[0]=20
+ local base=item(route=='shop'and 'item_ultimate_scepter'or 'item_ascended_aghanims_blessing',slot)
+ local read,remove=hero.GetItemInSlot,hero.RemoveItem;local count=removals
+ hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('query unavailable')end end
+ assert(pcall(function()if route=='shop'then purchase()else base:OnSpellStart()end end))
+ thinker();thinker();assert(removals==count+1 and hero.enfosBlessingTransaction)
+ hero.GetItemInSlot=read;thinker();assert(not hero.enfosBlessingTransaction and removals==count+1 and base:IsNull())
+ assert(E:GetLumber(0)==(route=='shop'and 0 or 40)and E:GetBonusLumber(0)==(route=='shop'and 0 or 20))
+ hero.RemoveItem=remove;cases=cases+1
+end end
+assert(cases==30)
+`));
+
+test('pending consumption retains payment and item identity across service rebinding, pause and death',()=>lua(`
+local base=item('item_ultimate_scepter');hero.rejectRemove=false;local read,remove=hero.GetItemInSlot,hero.RemoveItem
+hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('query unavailable')end end
+assert(pcall(purchase));local transaction=hero.enfosBlessingTransaction;assert(transaction and transaction.item==base and E:GetLumber(0)==0)
+A:Init();E:Init();S:Init(E);assert(hero.enfosBlessingTransaction==transaction and E:GetLumber(0)==0)
+hero.GetItemInSlot=read;paused=true;thinker();assert(hero.enfosBlessingTransaction==transaction and feedback==0)
+paused=false;hero.dead=true;thinker();assert(hero.enfosBlessingTransaction==transaction and feedback==0)
+hero.dead=false;thinker();assert(not hero.enfosBlessingTransaction and feedback==1 and removals==1 and E:GetLumber(0)==0)
+`));
+
+test('an after-commit settlement error retries only the idempotent payment receipt, never item consumption',()=>lua(`
+item('item_ultimate_scepter');hero.rejectRemove=false;local settle=E.SettleAscendedLumber;local first=true
+E.SettleAscendedLumber=function(self,receipt,consumed)local result=settle(self,receipt,consumed);if first then first=false;error('after settlement')end;return result end
+local ok,result=pcall(purchase);assert(ok and not result and hero.enfosBlessingTransaction.phase=='settling'and E:GetLumber(0)==0 and feedback==0)
+thinker();assert(not hero.enfosBlessingTransaction and E:GetLumber(0)==0 and E:GetBonusLumber(0)==0 and feedback==1 and removals==1)
+thinker();assert(feedback==1 and removals==1)
+`));
+
+test('optional economy logs and success feedback cannot interrupt payment or independently attempted report delivery',()=>lua(`
+local reported=0;require('stats/match_report').AscendedPurchased=function()reported=reported+1 end
+Log.Info=function()error('info failed')end;hero.EmitSound=function()error('sound failed')end
+item('item_ultimate_scepter');hero.rejectRemove=false
+local ok,result=pcall(purchase);assert(ok and result and E:GetLumber(0)==0 and E:GetBonusLumber(0)==0 and not hero.enfosBlessingTransaction and reported==1 and updates==1)
+`));
+
+test('an old consuming callback cannot erase newer ownership or announce its success',()=>lua(`
+item('item_ultimate_scepter');hero.rejectRemove=false;local remove=hero.RemoveItem;local newer={phase='granting'}
+hero.RemoveItem=function(self,it)remove(self,it);self.enfosBlessingTransaction=newer end
+local ok,result=pcall(purchase);assert(ok and not result and hero.enfosBlessingTransaction==newer and feedback==0 and updates==0)
+assert(E:GetLumber(0)==0 and removals==1)
+`));
+
+test('Ascended payment receipts reserve bonus first and refund or commit exactly once without external callbacks',()=>lua(`
+local receipt=E:ReserveAscendedLumber(0,30);assert(receipt and E:GetLumber(0)==10 and E:GetBonusLumber(0)==0)
+E:ModifyLumber(0,5,'intervening');assert(E:SettleAscendedLumber(receipt,false))
+assert(E:GetLumber(0)==45 and E:GetBonusLumber(0)==20 and E:SettleAscendedLumber(receipt,false))
+assert(not E:SettleAscendedLumber(receipt,true)and E:GetLumber(0)==45)
+local second=E:ReserveAscendedLumber(0,40);assert(second and E:SettleAscendedLumber(second,true)and E:SettleAscendedLumber(second,true))
+assert(not E:SettleAscendedLumber(second,false)and E:GetLumber(0)==5 and E:GetBonusLumber(0)==0)
+assert(not E:ReserveAscendedLumber(0,6)and E:GetLumber(0)==5)
+`));
+
+test('refund settlement remains idempotent after a thrown acknowledgement and preserves exact provenance',()=>lua(`
+item('item_ultimate_scepter');local settle=E.SettleAscendedLumber;local first=true
+E.SettleAscendedLumber=function(self,receipt,consumed)local result=settle(self,receipt,consumed);if first then first=false;error('after refund')end;return result end
+local ok,result=pcall(purchase);assert(ok and not result and hero.enfosBlessingTransaction.phase=='settling'and E:GetLumber(0)==40 and E:GetBonusLumber(0)==20)
+thinker();assert(not hero.enfosBlessingTransaction and E:GetLumber(0)==40 and E:GetBonusLumber(0)==20 and removals==1 and feedback==0)
+assert(not hero:HasModifier(custom)and not hero:HasModifier(native))
+`));
+
+test('reentrant recovery during native removal cannot settle before its one submission returns',()=>lua(`
+item('item_ultimate_scepter');hero.rejectRemove=false;local remove=hero.RemoveItem
+hero.RemoveItem=function(self,it)
+ assert(self.enfosBlessingTransaction.busy and not A:RecoverBlessingTransaction(self)and E:GetLumber(0)==0 and feedback==0)
+ remove(self,it)
+ assert(not A:RecoverBlessingTransaction(self)and self.enfosBlessingTransaction and feedback==0)
+end
+assert(purchase()and E:GetLumber(0)==0 and not hero.enfosBlessingTransaction and feedback==1 and removals==1)
+`));
+
+test('failed economy publication during pending consumption preserves its retry row and exact payment ownership',()=>lua(`
+item('item_ultimate_scepter');hero.rejectRemove=false;local read,remove=hero.GetItemInSlot,hero.RemoveItem
+E.SyncNetTable=function()error('row construction failed')end
+hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('query unavailable')end end
+assert(pcall(purchase)and hero.enfosBlessingTransaction and E.pendingPublications[0]and E:GetLumber(0)==0 and E:GetBonusLumber(0)==0)
+hero.GetItemInSlot=read;thinker();assert(not hero.enfosBlessingTransaction and E.pendingPublications[0]and E:GetLumber(0)==0 and feedback==1)
+`));
+
+test('a quote that loses funding before reservation cannot grant, consume or refund money it never reserved',()=>lua(`
+local base=item('item_ultimate_scepter');hero.rejectRemove=false
+local reserve=E.ReserveAscendedLumber
+E.ReserveAscendedLumber=function(self,id,amount)self.playerLumber[id]=10;self.playerBonusLumber[id]=5;return reserve(self,id,amount)end
+local ok,result=pcall(purchase);assert(ok and not result and hero.items[0]==base and E:GetLumber(0)==10 and E:GetBonusLumber(0)==5)
+assert(grants==0 and removals==0 and not hero.enfosBlessingTransaction and feedback==0)
+`));
+
+test('consumption recovery respects post-game retirement and never consumes or settles while the callback is retired',()=>lua(`
+item('item_ultimate_scepter');hero.rejectRemove=false;local remove=hero.RemoveItem
+hero.RemoveItem=function(self,it)remove(self,it);self.GetItemInSlot=function()error('query unavailable')end end
+assert(pcall(purchase));local transaction=hero.enfosBlessingTransaction;assert(transaction and E:GetLumber(0)==0)
+phase=8;assert(thinker()==nil and hero.enfosBlessingTransaction==transaction and feedback==0 and removals==1)
+`));
+
+test('legacy interrupted consumption without item or payment identity remains visible without crashing healthy updates',()=>lua(`
+local legacy={phase='consuming',modifiers={custom,native}};hero.enfosBlessingTransaction=legacy
+local count=0;Log.Error=function()count=count+1;error('diagnostic failed')end
+assert(thinker()==1 and thinker()==1 and hero.enfosBlessingTransaction==legacy and not legacy.busy and count==1)
+assert(E:GetLumber(0)==40 and E:GetBonusLumber(0)==20 and grants==0 and removals==0 and feedback==0 and updates==0)
 `));

@@ -124,8 +124,25 @@ resource validation resolves303 icons/318 literal paths. Actual modifier/item
 deletion, payment, pause/death/reconnect, VFX/SFX and native upgrade acceptance
 remain owner Dota tests. A separate positive diagnostic reproduces a still-open
 post-consumption ownership-query exception: the item disappears but the consuming
-reservation and unpaid Shop conversion remain. Green rollback tests do not close
-that consumption/settlement defect or broader transaction boundaries.
+reservation and unpaid Shop conversion remain. A079 addresses that source defect;
+green rollback tests alone did not close it or broader transaction boundaries.
+
+Blessing consumption/settlement regressions (A079) expand that suite to40 cases.
+Preload all four exact bb28328 production modules without swapping working files:
+25 prior controls pass/15 new cases fail (including receipt and legacy diagnostic
+contracts). Final related seven suites give119 passes. Cover both routes, all15
+slots each, unknown ownership, single removal submission, pending payment/bonus
+provenance, rejected grant/retained-item refund, intervening gains, reentry and
+lost transaction ownership, service rebinding, pause/death/post-game, failures
+after commit/refund acknowledgement, optional economy/feedback failures and stale
+quotes. Legacy records missing identity stay pending visibly. The two receipt
+methods perform no native/UI/log calls during the ledger transaction; repeat
+same-outcome settlement is harmless and opposite-outcome settlement is rejected.
+Do not confuse these source adapters with actual deletion/settlement atomicity.
+Owner must verify real6997 inventory timing, both native failure outcomes, exact
+40-Lumber/restricted balance, native consumed effects and FX/audio, reconnect and
+dense-event/VConsole behavior after a full restart. No automatic native removal
+retry or full-code/native acceptance claim follows.
 
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/

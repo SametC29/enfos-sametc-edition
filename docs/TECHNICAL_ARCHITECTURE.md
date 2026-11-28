@@ -473,12 +473,48 @@ Defer this hero's upgrade reconciliation while its transaction remains pending;
 healthy peers still update. Snapshot blessingRollbackVersion from data-only
 balance config. No additional timer, item recreation, debit or balance change.
 
-This does not settle unknown item-consumption outcomes. A reproduced ownership
-query exception after actual RemoveItem consumption leaves the earlier consuming
-phase pending with no Shop debit. The item's absence, payment and final upgrade
-must be reconciled together; blindly rolling back or replaying removal would be
-unsafe. This distinct source defect remains open after A078. Native modifier/
+A078 alone does not settle unknown item-consumption outcomes. Its reproduced
+post-RemoveItem ownership-query failure is addressed by A079 below. Native
 inventory acknowledgement, reconnect and hero effects remain owner engine gates.
+
+Blessing consumption settlement (A079,2026-11-28): the same per-hero transaction
+retains the exact item handle, caller settlement and success feedback. Keep busy
+during native grant/removal and refuse reentrant recovery. Submit RemoveItem once;
+protect the15-slot ownership observation. A failed observation leaves consuming
+pending, with no deletion replay, guessed rollback, recreation or success effects.
+The existing1s alive/unpaused/pre-post-game loop retries only observation. Fence
+transaction identity/phase after native or caller callbacks.
+
+For the Shop route, reserve the quoted40 Lumber before native grant callbacks.
+After input/player validation, EconomyManager's ReserveAscendedLumber/
+SettleAscendedLumber use only match-local ledger operations: bonus first, exact
+captured provenance, no log/native/UI call
+between receipt ownership and ledger mutation. The unavailable balance cannot be
+converted, transferred or spent elsewhere while inventory is unknown. Observed
+consumption commits the receipt without another debit; observed retention or
+grant rejection refunds its exact ordinary/bonus split, adding to intervening
+earnings, then enters the existing modifier rollback. Settlement is idempotent in
+the same direction and refuses the opposite outcome. A failed acknowledgement
+retains settling and retries that receipt, never native item removal. No new
+ledger manager, periodic timer, price, refund percentage or progression storage.
+
+Reserve/publish/settle closures capture the originating economy instance and
+player/receipt. Publish separately after ownership exists; preserve the bounded
+economy retry row before optional delivery. Cost/provenance diagnostics and
+sound/particle/report delivery are independently protected. Success feedback is
+attempted once after payment acknowledgement and only after observed consumption.
+The pre-acquired item-cast route has no Lumber reservation/debit, including late
+completion. Immediate callers retain their existing upgrade update; late success
+uses the existing periodic reconciliation. Existing identifiers/assets/stats and
+hero/role rules remain intact. Snapshot blessingConsumptionVersion from data-only
+balance config.
+
+Legacy interrupted consuming records lack item/payment identity. Retain them
+with one protected diagnostic; never synthesize a receipt, reset the reservation,
+refund or charge from guesses. A full restart/owner investigation is still needed
+for such old state. Lost/replaced transaction owners or selected heroes, native
+late acceptance after a retained-item observation, physical atomicity, other
+Ascended transaction/feedback boundaries and actual gameplay remain open gates.
 
 `DotaCompatibilityAudit`
 - base item IDs,

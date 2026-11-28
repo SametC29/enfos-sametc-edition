@@ -206,10 +206,62 @@ local function blessingReason(value)
 	local ok,text=pcall(tostring,value)
 	return ok and text:sub(1,512) or "unprintable_error"
 end
+local function owns_blessing_item(hero,item)
+	for slot=0,14 do if hero:GetItemInSlot(slot)==item then return true end end
+	return false
+end
 function AghanimManager:RecoverBlessingTransaction(hero)
 	if not hero or hero:IsNull() then return false end
 	local transaction=hero.enfosBlessingTransaction
-	if not transaction or transaction.phase~="rollback" or transaction.busy then return false end
+	if not transaction or transaction.busy then return false end
+	if transaction.phase=="consuming" then
+		-- Older interrupted records contain no item/payment identity. Retain them
+		-- visibly rather than guessing a debit, deletion or refund after reload.
+		if not transaction.item or not transaction.options then
+			if not transaction.consumptionLogged then
+				transaction.consumptionLogged=true
+				pcall(Log.Error,Log,"aghanim_manager","Blessing consumption pending: transaction context unavailable")
+			end
+			return false
+		end
+		transaction.busy=true
+		local inspected,present=pcall(owns_blessing_item,hero,transaction.item)
+		transaction.busy=false
+		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="consuming" then return false end
+		if not inspected then
+			transaction.reason=blessingReason(present)
+			if not transaction.consumptionLogged then
+				transaction.consumptionLogged=true
+				pcall(Log.Warn,Log,"aghanim_manager","Blessing consumption observation pending: reason=%s",transaction.reason)
+			end
+			return false
+		end
+		transaction.consumed=not present
+		transaction.phase="settling"
+	end
+	if transaction.phase=="settling" then
+		transaction.busy=true
+		local settled,result=true,true
+		if transaction.options.settle then settled,result=pcall(transaction.options.settle,transaction.consumed) end
+		transaction.busy=false
+		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="settling" then return false end
+		if not settled or result~=true then
+			transaction.reason=settled and "payment_not_settled" or blessingReason(result)
+			if not transaction.settlementLogged then
+				transaction.settlementLogged=true
+				pcall(Log.Error,Log,"aghanim_manager","Blessing settlement pending: reason=%s",transaction.reason)
+			end
+			return false
+		end
+		if transaction.consumed then
+			transaction.phase="committed"
+			hero.enfosBlessingTransaction=nil
+			if transaction.options.onConsumed then pcall(transaction.options.onConsumed) end
+			return true
+		end
+		transaction.phase="rollback"
+	end
+	if transaction.phase~="rollback" then return false end
 	transaction.busy=true
 	local complete=true
 	local function owns()return hero.enfosBlessingTransaction==transaction and transaction.phase=="rollback"end
@@ -247,14 +299,9 @@ function AghanimManager:RecoverBlessingTransaction(hero)
 	return false
 end
 
-local function owns_blessing_item(hero,item)
-	for slot=0,14 do if hero:GetItemInSlot(slot)==item then return true end end
-	return false
-end
-
 -- Shared by the Shop's Scepter conversion and the consumable item callback.
 -- A void RemoveItem call is committed only after actual ownership disappears.
-function AghanimManager:ConsumeBlessing(hero,item)
+function AghanimManager:ConsumeBlessing(hero,item,options)
 	if not hero or hero:IsNull() or not item or item:IsNull() or hero.enfosBlessingTransaction then return false end
 	local name=item:GetAbilityName()
 	if name~="item_ultimate_scepter" and name~="item_ascended_aghanims_blessing" then return false end
@@ -262,21 +309,31 @@ function AghanimManager:ConsumeBlessing(hero,item)
 	for _, modifier in ipairs(BLESSING_MODIFIERS) do
 		if hero:HasModifier(modifier) then return false end
 	end
-	local transaction={phase="granting",modifiers=BLESSING_MODIFIERS}
+	local transaction={phase="granting",modifiers=BLESSING_MODIFIERS,item=item,options=options or {},busy=true}
 	hero.enfosBlessingTransaction=transaction
+	if transaction.options.reserve then
+		local ran,reserved=pcall(transaction.options.reserve)
+		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="granting" then transaction.busy=false;return false end
+		if not ran or reserved~=true then
+			transaction.phase,transaction.consumed,transaction.busy="settling",false,false
+			self:RecoverBlessingTransaction(hero)
+			return false
+		end
+	end
 	local ok,granted=pcall(self.ApplyBlessing,self,hero)
+	if hero.enfosBlessingTransaction~=transaction or transaction.phase~="granting" then transaction.busy=false;return false end
 	if ok and granted then
 		transaction.phase="consuming"
 		local removed,err=pcall(hero.RemoveItem,hero,item)
-		if not owns_blessing_item(hero,item) then
-			hero.enfosBlessingTransaction=nil
-			return true
-		end
+		transaction.busy=false
+		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="consuming" then return false end
 		transaction.reason=removed and "item_retained" or blessingReason(err)
+		self:RecoverBlessingTransaction(hero)
+		return transaction.phase=="committed"
 	else
 		transaction.reason=ok and "grant_rejected" or blessingReason(granted)
 	end
-	transaction.phase="rollback"
+	transaction.phase,transaction.consumed,transaction.busy="settling",false,false
 	pcall(Log.Warn,Log,"aghanim_manager","Blessing transaction rejected: item=%s reason=%s",name,transaction.reason)
 	self:RecoverBlessingTransaction(hero)
 	return false

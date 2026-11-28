@@ -38,7 +38,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Native Boss preparation, resource gates and AI | A047 closes post-result controller/late-registration work; A048 repairs deleted/reused Boss registration lifetime in waves and Tools arena; A070 adds callback-authorized bounded resource retry; A075 retains Tools ownership/UI; A076 protects Tools switch submission/outcome/point-marker handling | Remaining native/API/ability/target lifetime review, native switch timing/exception atomicity and other action/cleanup/terminal edges, other service initialization/recovery and actual owner Dota |
 | Boon/Pact voting | A001 overlap, A005 cleanup, A034 HUD, A056 delivery isolation/latest-row recovery, A057 actor-ID bounds and A060 same-match state/vote/listener lifetime repaired; A002–A004 selected effects integrated; A035–A040/A045 inventory all27 and implement thirteen missing stat/restoration/conditional wave/Pact effects | Three newly found definition-only effects still open, plus Mastery's earlier decision; Recovery needs its owner clear-trigger choice; Second Wind conflict pending; Greed Pact remains absent; broader tally/transport identity, native timer failures, whole-addon reload and owner runtime |
 | Gold/Lumber conversion, transfers and Tomes | A002/A003 effects, A014 lifecycle, A018 Gold reason, A023 disconnected Boss rewards, A033 player-ID boundary, A046 post-result reward/deferred-XP boundary, A054 optional publication interruption/recovery and A055 same-match ledger/registration lifetime repaired | Broader native transaction/reentrancy, remaining payload/rate-limit boundaries and actual native/reconnect behavior |
-| Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage; A078 protects rollback ownership/query/diagnostic failure boundaries | Reproduced post-consumption ownership-query failure still strands consuming state/payment; remaining normal-shop restrictions, later commit/transport failures, native deletion/rollback and all30 engine acceptance; distinct PvE extensions remain open |
+| Normal shop, Ascended catalog, Blessing and sellback | A009/A010 recovery/Blessing, A012/A021/A043 native data, A013/A014 sale/lifecycle and A003 provenance retained; A052 repairs failed native trigger creation and expands actual inventory-delivery coverage; A078 protects rollback ownership/query/diagnostic failures; A079 retains unknown consumption and reserves/settles exact caller payment | Legacy pending records without identity, lost/replaced ownership, other normal-shop/commit/transport failures, native deletion/late acceptance/rollback and all30 engine acceptance; distinct PvE extensions remain open |
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
@@ -6166,3 +6166,106 @@ verify both routes, native modifier query/removal/reentry, refused/pending clean
 slots/funding/provenance, final hero effects, pause/death/post/reconnect, VConsole
 and dense-event cost. No Dota control, compile, map/package rebuild, remote push
 or Workshop/live publication. All-code/hero acceptance and the goal remain open.
+
+## A079 — P1: unknown Blessing consumption strands its item/payment outcome (2026-11-28)
+
+**Cause / impact.** The A078 positive diagnostic proves bb28328 consumes the
+Scepter, then an ownership-query exception escapes PurchaseUpgrade before its
+40-Lumber debit. The retained consuming record lacks exact item/caller payment
+identity and the recovery service handles only rollback. Restored observations
+therefore cannot settle it. Blind rollback would risk losing a consumed Scepter;
+replaying RemoveItem risks a second mutation. Deferring the debit without reserving
+funding also allows the player to spend the quote elsewhere while waiting. Trace
+both Shop/item routes, eligibility/reentry, actual item removal and periodic
+recovery, ordinary/restricted ledgers, UI retry and success/report dispatch. This
+unit changes transaction ownership only, not a hero skill/modifier body, native
+identity, price, balance or asset. Existing hero dossier classifications remain.
+
+**Research / reference.** Installed6997/11278692 remains the current local build.
+MCP and the [primary API](https://docs.moddota.com/lua_server/declaration) document
+RemoveItem as void, removing and deleting the exact passed item; GetItemInSlot
+returns an item or nil. Those declarations do not prove atomicity after exceptions
+or acceptance timing. Reference-only Workshop3591082091
+scripts/vscripts/items/books.lua (full4601 chars) finds an exact handle in0..11,
+applies modifier stacks first, then schedules a delayed inventory check/removal
+or RemoveSelf. It has no payment reservation/readback acknowledgement protocol;
+do not transplant it. Existing Enfos15-slot policy and recovery ownership are the
+implementation basis. No reference code/assets imported, new resource identifiers
+guessed, Dota process launched or controlled.
+
+**Before evidence.** ENFOS_BLESSING_SETTLEMENT_TEST_REVISION preloads the four
+exact bb28328 production modules (manager, economy, Shop and item), without
+working-file swaps. Final40 cases give25 prior passes/15 new failures:
+%TEMP%/enfos-blessing-settlement-before-final-2026-11-28.log. New contracts include
+the payment receipt API and protected legacy-record diagnostic; the count is not
+15 independent native bugs. The earlier A078 positive marker remains the direct
+observed source reproduction. Injected native errors/ordering are explicit test
+adapters, not evidence that the engine currently throws those failures in a match.
+
+**Repair.** Extend the existing per-hero reservation with exact item identity,
+caller settlement/success callbacks and consuming/settling phases. Busy covers
+native grant/removal so reentrant recovery cannot settle before submission ends.
+Submit RemoveItem once. A protected ownership read either observes retention,
+observes absence, or retains unknown consuming state. Retry only observation in
+the existing1s live/unpaused/pre-post-game loop; never replay native deletion,
+recreate an item or infer success from an exception/void return. Check transaction
+identity/phase after callbacks; old work cannot clear newer ownership or announce
+its success. Existing rollback handles only newly granted flags on rejection.
+
+For Shop conversion, reserve the existing quote before native grant callbacks.
+After validation, the two EconomyManager receipt operations have no external
+callbacks between ownership/state and ledger mutation. Capture bonus-first
+provenance; unavailable funds cannot be spent elsewhere. Observed absence commits
+the receipt without another debit. Observed retention/rejected grant refunds the
+exact ordinary/bonus split relative to current balances, preserving intervening
+earnings, then rolls back modifiers. Same-direction settlement is idempotent;
+opposite-direction settlement is refused. Error/failed acknowledgement retains
+settling for a receipt-only retry, including an error after a committed debit or
+refund. The pre-acquired item-cast path never incurs this Shop Lumber charge.
+
+Capture the originating economy/player/receipt in the caller closures. Reserve
+the existing bounded UI retry row before optional publication; errors cannot
+interrupt core settlement. Protect payment/provenance diagnostics and independently
+attempt existing sound, particle and report after confirmed consumption/settlement.
+Success feedback is attempted once, not replayed by recovery. Immediate callers
+keep their existing upgrade update; late success uses periodic reconciliation.
+Snapshot blessingConsumptionVersion from data-only balance config. No additional
+service/ledger manager, timer, global scan, price/stat/rank/role/KV/asset/map/UI
+source/localization change or permanent progression.
+
+**Verification.** All119 focused cases pass across seven suites:
+%TEMP%/enfos-blessing-settlement-focused-verified-2026-11-28.log. The expanded40
+Blessing cases retain every earlier slot/funding/role/rollback expectation and add
+both unknown-outcome routes, another30 all-slot route cases, pending payment,
+intervening earnings/provenance, spend/reentry prevention, failed commit/refund
+acknowledgement, service rebind, pause/death/post-game, stale quote, protected
+optional feedback and newer-owner fences. Read-only resource validation exits0:
+303 icons/318 literal paths, rendering pending:
+%TEMP%/enfos-model-check-2026-11-28-blessing-settlement.log. Full checks running;
+final evidence follows after completion.
+
+**Remaining / acceptance.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. This repairs
+the reproduced unknown-query path for newly authored transactions. Legacy consuming
+records contain no item/payment identity: retain and diagnose once, without
+inventing a receipt, charge, refund, reset or native deletion. Their owner recovery
+requires investigation/full restart. Replaced/lost transaction owners, changes of
+selected hero, pre-reservation native queries, provisional state through other
+callers, acquisition/loss and other normal Ascended commit/sale/transport errors
+remain audit work. An observed retained item is not proof that a failed native
+operation could never commit later; real acceptance/atomicity remains PENDING.
+
+Owner full restart6997 must verify native deletion/query/timing/reentry, both
+routes,40-Lumber/bonus conservation, inventory slots, permanent hero effects,
+VFX/SFX, late completion/report, pause/death/post/reconnect, VConsole and event
+cost. No engine acceptance, full-code completion, real release rebuild, remote
+Git push or Workshop/live publication is claimed. The audit goal remains active.
+
+**Final evidence.** npm run check exits0 with zero failures and173 invoked Node
+test files:%TEMP%/enfos-all-code-audit-2026-11-28-blessing-settlement.log. Includes
+the119 focused cases and existing source/KV/native-data/localization/map/hero/
+economy/lifetime checks, wave pressure and12 native Boss kit/toggle mocks. Model
+validation exits0 as recorded above; no resource path changes follow it. Seven
+contributor sentinels match with A019 normalization, five real release artifacts
+retain exact bytes, and owned diffs pass whitespace review. Source repair of the
+newly reproduced consuming/payment defect is validated; native/legacy/remaining
+all-code acceptance stays explicitly PENDING.

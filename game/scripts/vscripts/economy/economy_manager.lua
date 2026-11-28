@@ -127,6 +127,33 @@ function EconomyManager:GetConvertibleLumber(playerId)
 	return self:GetLumber(playerId) - self:GetBonusLumber(playerId)
 end
 
+-- Pure match-ledger reservation: no native/log/UI callbacks may split payment
+-- ownership from the debit. The caller retains this receipt until inventory is
+-- observed, and publishes the resulting balance separately.
+function EconomyManager:ReserveAscendedLumber(playerId, amount)
+	amount=Validation.Amount(amount)
+	if not amount or amount<1 or not Validation.PlayerID(playerId) then return nil end
+	local current,bonus=self:GetLumber(playerId),self:GetBonusLumber(playerId)
+	if current<amount then return nil end
+	local receipt={economy=self,playerId=playerId,amount=amount,bonus=math.min(bonus,amount),phase="reserved"}
+	self.playerLumber[playerId]=current-amount
+	self.playerBonusLumber[playerId]=bonus-receipt.bonus
+	return receipt
+end
+
+function EconomyManager:SettleAscendedLumber(receipt, consumed)
+	if not receipt or receipt.economy~=self or type(consumed)~="boolean" then return false end
+	local phase=consumed and "committed" or "refunded"
+	if receipt.phase~="reserved" then return receipt.phase==phase end
+	receipt.phase=phase
+	if not consumed then
+		local id=receipt.playerId
+		self.playerLumber[id]=self:GetLumber(id)+receipt.amount
+		self.playerBonusLumber[id]=self:GetBonusLumber(id)+receipt.bonus
+	end
+	return true
+end
+
 function EconomyManager:GrantBonusLumber(playerId, amount, reason)
 	amount = Validation.Amount(amount)
 	if playerId == nil or not amount or amount < 1 then return 0 end
