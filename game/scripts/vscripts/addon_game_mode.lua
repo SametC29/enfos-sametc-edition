@@ -364,7 +364,7 @@ local function activate(game)
 		{"report", function() return require("stats/match_report"):Init() end},
 		{"tools", function() return require("tools/hero_test_room"):Init() end, true},
 		{"setup", function() return require("setup/enfos_setup_manager"):Init(WaveManager) end, true},
-		{"portals", function() return require("map/portals"):Init() end},
+		{"portals", function() return require("map/portals"):Init() end, true},
 		{"spellbringer", function() return require("spellbringer/spellbringer_service"):Init(WaveManager) end},
 		{"economy", function() return economyManager:Init(WaveManager) end},
 		{"ascended", function() return require("economy/ascended_shop"):Init(economyManager) end},
@@ -372,7 +372,7 @@ local function activate(game)
 		{"aghanim", function() return require("heroes/aghanim_manager"):Init() end, true},
 	}
 	for _, service in ipairs(services) do
-		-- Verified Tools/setup/upgrade rebinding preserves state and repairs missing work.
+		-- Verified Tools/setup/portal/upgrade rebinding preserves state and repairs missing work.
 		if service[3] or not game.activatedServices[service[1]] then
 			if service[2]() == false then return false end
 			game.activatedServices[service[1]] = true

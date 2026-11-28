@@ -1,4 +1,5 @@
 -- Project-owned portal behavior, using only the selected map's placement data.
+local Log=require("lib/log")
 local Portals = {}
 Portals.points = {
     {team=2, from=Vector(9243,-3200,683), to=Vector(11572,828,256)},
@@ -29,25 +30,58 @@ function Portals:TryTeleport(hero, now)
             hero.enfosPortalNeedsExit = true
             hero:Stop()
             FindClearSpaceForUnit(hero, portal.to, true)
-            EmitSoundOn("Portal.Hero_Appear", hero)
+            local sounded=pcall(EmitSoundOn,"Portal.Hero_Appear",hero)
+            if not sounded and not self.audioWarning then
+                self.audioWarning=true
+                pcall(Log.Warn,Log,"portals","Portal audio unavailable after movement request")
+            end
             return true
         end
     end
     return false
 end
 
-function Portals:Init()
-    if GetMapName and GetMapName()=='enfos_test' then return end
-    GameRules:GetGameModeEntity():SetContextThink("EnfosPortals", function()
-        if GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME then return nil end
-        if not GameRules:IsGamePaused() then
-            for id=0, DOTA_MAX_TEAM_PLAYERS-1 do
-                if PlayerResource:IsValidPlayerID(id) then
-                    self:TryTeleport(PlayerResource:GetSelectedHeroEntity(id), GameRules:GetGameTime())
-                end
+function Portals:OnThink()
+    if GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME then return nil end
+    if not GameRules:IsGamePaused() then
+        for id=0, DOTA_MAX_TEAM_PLAYERS-1 do
+            if PlayerResource:IsValidPlayerID(id) then
+                self:TryTeleport(PlayerResource:GetSelectedHeroEntity(id), GameRules:GetGameTime())
             end
         end
-        return 0.15
-    end, 0.15)
+    end
+    return 0.15
+end
+
+local function initialize(self)
+    if GetMapName and GetMapName()=='enfos_test' then return true end
+    if self.thinkerRunning then return true end
+    local session={}
+    self.thinkerSession,self.thinkerRunning=session,true
+    local ok,err=pcall(function()
+        GameRules:GetGameModeEntity():SetContextThink("EnfosPortals",function()
+            if self.thinkerSession~=session then return nil end
+            local ran,interval=pcall(self.OnThink,self)
+            if not ran or interval==nil then
+                if self.thinkerSession==session then self.thinkerSession,self.thinkerRunning=nil,false end
+            end
+            if not ran then error(interval) end
+            return interval
+        end,0.15)
+    end)
+    if not ok then
+        if self.thinkerSession==session then self.thinkerSession,self.thinkerRunning=nil,false end
+        error(err)
+    end
+    return true
+end
+
+function Portals:Init()
+    if self.initializing then return false end
+    self.initializing=true
+    local ok,result=pcall(initialize,self)
+    self.initializing=nil
+    if not ok then error(result) end
+    return result
 end
 return Portals

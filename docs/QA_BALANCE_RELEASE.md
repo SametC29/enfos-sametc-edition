@@ -153,6 +153,19 @@ release, normal acquisition/loss occurs once. Exact7b35e13 gives40 passes/three
 new failures. Final related six suites give127 passes. Direct Tools readiness,
 native hook reentry, real upgrade effects and owner Dota acceptance remain open.
 
+Portal lifetime regressions (A081) add13 cases and an actual-through-Activate
+integration case. Exact696765a portal source gives three controls/ten failures;
+the data-only metadata control uses current config. Old root modules give24
+passes/two failures with current portal internals, identifying the parent checkpoint
+boundary separately. Final related six suites give80 passes. Confirm original
+scan-body equality after indentation normalization, all eight destinations/teams/
+bounce suppression, retained cooldowns, one live logical context, skipped Tools
+arena, missing APIs, before/after setter errors, retired/failed/stale callbacks,
+Init reentry and independent optional audio/diagnostics. A native-movement
+accept-then-throw adapter retains cooldown/exit state and does not replay movement
+after explicit rearm. These are mock/source guarantees, not physical cancellation,
+actual movement acknowledgement or owner native sound/navigation acceptance.
+
 Twelve previously omitted suites now join the command: Elite retirement,
 respawn, native HUD controls, defensive Reveal, Spellbringer diagnostics/effects/
 future profiles, talent removal and four wave content/curve/rework/audit suites.

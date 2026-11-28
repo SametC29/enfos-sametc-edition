@@ -410,6 +410,27 @@ the earlier three-trigger confirmation does not certify it. See whole-code
 audit A015 and its hash-bound map dependency inventory, which also leaves four
 NPC IDs and seven custom particle paths unresolved for the next repair.
 
+Portal context lifetime (A081,2026-11-28): one session/latch owns the existing
+EnfosPortals0.15s context. Reserve before the native setter; clear only that
+session on failed setup, callback error or nil retirement. Stale accepted callbacks
+cannot scan or clear replacement ownership. Init rejects synchronous reentry and
+releases its guard on success/error; missing APIs stay visible and retryable.
+Repeated healthy Init preserves the context and per-hero cooldown/exit fields.
+Tools enfos_test explicitly skips setup. Activate now forwards this verified
+rebind while preserving service order/checkpoints for other children.
+
+Extract the scan body exactly into OnThink: same post-game/pause guards, selected
+player-slot loop and0.15s cadence. Keep all eight positions, team/eligibility,
+height/radius,3s cooldown, exit hysteresis, Stop and native movement behavior.
+Protect only optional Portal.Hero_Appear delivery and its single bounded warning;
+audio cannot abort healthy peer teleports. Native selection/movement errors remain
+visible, release the context latch and allow explicit rearm, without replay or
+compensating teleport. Snapshot portalInitializationVersion from data-only config
+without importing Vector-dependent map runtime. No new timer, geometry or asset.
+Native setter acceptance/late callbacks, physical movement/nav/height/sound,
+terminal-result timing before POST_GAME, selection/clone eligibility and module/
+map VM lifetime remain separate review/owner Dota gates.
+
 Ascended replacement rollback (2026-11-24): the existing shop retains one
 match-local original/replacement record per valid player before detaching the
 base item. A rejected/throwing delivery cleans the replacement before restoring

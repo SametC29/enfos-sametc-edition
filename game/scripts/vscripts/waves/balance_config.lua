@@ -12,7 +12,8 @@ local Config = {VERSION="2026-10-04-opening-balance-6",SPAWN_DELIVERY_VERSION="w
     GAME_INITIALIZATION_VERSION="game-initialization-2026-11-27-1",
     AGHANIM_INITIALIZATION_VERSION="aghanim-initialization-2026-11-27-1",
     BLESSING_ROLLBACK_VERSION="blessing-rollback-2026-11-28-2",
-    BLESSING_CONSUMPTION_VERSION="blessing-consumption-2026-11-28-1"}
+    BLESSING_CONSUMPTION_VERSION="blessing-consumption-2026-11-28-1",
+    PORTAL_INITIALIZATION_VERSION="portal-initialization-2026-11-28-1"}
 local DIFFICULTY = {
     casual={hp=0.75,damage=0.80}, normal={hp=1,damage=1},
     hard={hp=1.25,damage=1.10}, nightmare={hp=1.5,damage=1.20}, hell={hp=2,damage=1.35},
@@ -40,6 +41,7 @@ function Config.Snapshot(difficulty, radiant, dire)
         aghanimInitializationVersion=Config.AGHANIM_INITIALIZATION_VERSION,
         blessingRollbackVersion=Config.BLESSING_ROLLBACK_VERSION,
         blessingConsumptionVersion=Config.BLESSING_CONSUMPTION_VERSION,
+        portalInitializationVersion=Config.PORTAL_INITIALIZATION_VERSION,
         waveResolutionVersion=Config.WAVE_RESOLUTION_VERSION,
         reportTrackingVersion=Config.REPORT_TRACKING_VERSION,
         waveRewardVersion=require("waves/rewards").VERSION,

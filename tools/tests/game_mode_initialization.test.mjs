@@ -123,11 +123,11 @@ test('root synchronous reentry cannot reset ledgers or recursively install servi
 local reentries=0;serviceHook=function(id)if id=='heroes/respawn'then reentries=reentries+1;if reentries<3 then assert(game:InitGameMode()==false)end end end
 game:InitGameMode();assert(reentries==1 and calls.timer==1 and particles==1)
 `));
-test('Activate reuses the root, checkpoints other services and forwards verified Tools/setup/upgrade rebinding',()=>lua(`
+test('Activate reuses the root, checkpoints other services and forwards verified Tools/setup/portal/upgrade rebinding',()=>lua(`
 GameRules.EnfosSametC=game;require('addon_game_mode');Activate();local heroes=game.playerHeroes;heroes[0]={}
 Activate();assert(GameRules.EnfosSametC==game and game.playerHeroes==heroes)
 for _,id in ipairs({'waves/wave_manager','stats/match_report','tools/hero_test_room','setup/enfos_setup_manager','map/portals',
- 'spellbringer/spellbringer_service','economy/economy_manager','economy/ascended_shop','boons/boon_manager','heroes/aghanim_manager'})do assert(calls[id]==((id=='setup/enfos_setup_manager'or id=='tools/hero_test_room'or id=='heroes/aghanim_manager')and 2 or 1),id..' repeated')end
+ 'spellbringer/spellbringer_service','economy/economy_manager','economy/ascended_shop','boons/boon_manager','heroes/aghanim_manager'})do assert(calls[id]==((id=='setup/enfos_setup_manager'or id=='tools/hero_test_room'or id=='map/portals'or id=='heroes/aghanim_manager')and 2 or 1),id..' repeated')end
 `));
 test('Activate resumes at a failed dependent service and blocks reentry',()=>lua(`
 GameRules.EnfosSametC=game;require('addon_game_mode');local reentries=0
@@ -220,4 +220,19 @@ reject=false;assert(Activate()==true and #upgradeFrames==1 and A.activeScepters=
 local think=A.OnThink;A.OnThink=function()error('upgrade update failed')end;assert(not pcall(upgradeFrames[1]));A.OnThink=think
 assert(Activate()==true and #upgradeFrames==2 and upgradeFrames[1]()==nil and upgradeFrames[2]()==1)
 assert(A.activeScepters==tracked and tracked[901]and calls.timer==1 and calls['waves/wave_manager']==1 and calls['economy/economy_manager']==1)
+`));
+
+test('Activate forwards actual portal callback recovery without repeating healthy services',()=>lua(`
+package.loaded['map/portals']=nil;local P=require('map/portals')
+DOTA_MAX_TEAM_PLAYERS=24;GameRules.IsGamePaused=function()return false end
+local slots=0;PlayerResource={IsValidPlayerID=function()slots=slots+1;return false end}
+local reject=true;local portalFrames={};mode.SetContextThink=function(_,name,fn,delay)
+ assert(name=='EnfosPortals'and delay==0.15);if reject then error('portal setter rejected')end;portalFrames[#portalFrames+1]=fn
+end
+GameRules.EnfosSametC=game;require('addon_game_mode');assert(not pcall(Activate))
+reject=false;assert(Activate()==true and #portalFrames==1)
+local think=P.OnThink;P.OnThink=function()error('portal scan failed')end;assert(not pcall(portalFrames[1]));P.OnThink=think
+assert(Activate()==true and #portalFrames==2 and portalFrames[1]()==nil and portalFrames[2]()==0.15)
+assert(slots==24)
+assert(calls.timer==1 and calls['waves/wave_manager']==1 and calls['economy/economy_manager']==1)
 `));

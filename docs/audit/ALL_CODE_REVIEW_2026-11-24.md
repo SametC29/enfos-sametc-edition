@@ -44,7 +44,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
 | All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed; A077 repairs shared Aghanim Init/context/parent-rebind lifetime; A078–A080 retain rollback/consumption/payment ownership and defer direct upgrade reconciliation while pending, without changing kits | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value, Aghanim transition/entity-index/reentrant-callback boundaries, Tools readiness and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | A067 shares bounded validated owner resolution between rewards/stats; other helpers have baseline checks only | Global causes first, representative pilots, then each affected hero |
-| Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve | NPC/TP/VFX engine acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
+| Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve; A081 repairs portal context lifetime/parent rebind and isolates optional audio | Native portal timing/movement/selection/terminal/VM boundaries, NPC/TP/VFX acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A068 adds bounded final wave/Life delivery recovery; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
 | Match report, scoreboard and offline metrics | A006/A044 report death/lifetime/delivery, A051 scoreboard post-result counters/final publication, A061 respawned-unit kill latch, A062 optional report publication recovery, A067 validated shared owner attribution and A073 scoreboard partial-Init/context/root-rebind lifetime repaired | Remaining report/scoreboard participant and statistical interpretation boundaries, other query/logic failures and child lifetimes; actual native ordinary/reincarnation/replication ordering/lifetime and memory/performance |
 | Tooling, validators, compatibility and release packaging | A011/A012 native item tools/data and A017 map dependency generation/integrity plus particle package inclusion repaired; A053 connects twelve omitted Node suites and adds a runtime invocation inventory gate; A069 binds complete current release membership, both UI source roots, project identity and local paths, and refreshes the actual stale wave HUD build | Remaining tools, standalone Lua-file reachability, assertion/scenario coverage, roster assumptions, misleading gates and broader release correctness; engine acceptance remains open |
@@ -6324,3 +6324,92 @@ exits0 as recorded above. Seven contributor sentinels match with A019 normalizat
 five real release artifacts retain their bytes, and owned diffs pass whitespace
 review. No resource paths changed. This validates the shared entry repair only;
 native ownership/hooks/Tools readiness and full-code acceptance remain PENDING.
+
+## A081 — P1: portal context has no failure/retirement ownership or parent repair; optional audio aborts peers (2026-11-28)
+
+**Cause / scope.** At696765a, Portals:Init submits a fresh named context on every
+call. It has no logical session/latch, no retirement/error release, and old accepted
+callbacks remain authorized after a failed setter/retry. Activate checkpoints
+the first successful setup, so later explicit Activate cannot rearm a context
+that failed/retired. An unprotected EmitSoundOn follows native movement and can
+abort the loop before another player's portal is processed. Trace the only
+production implementation, root service order/checkpoints, retired trigger
+adapters and map bindings, eight point pairs, native Stop/movement/audio and
+per-hero cooldown/exit fields. Existing runtime_regressions.lua covers all eight
+TryTeleport destinations/team/bounce rules, but does not exercise Init/context
+recovery. Do not describe that as zero portal coverage. Respawn source was read
+alongside this scope; its remaining lifecycle/terminal review is not closed here.
+
+**Research / reference.** Current6997/11278692 and the MCP
+SetContextThink declaration identify a void setter with numeric/nil callbacks.
+The [official thinker mirror](https://www.dota2.com.cn/wiki/Dota_2_Workshop_Tools/Scripting/ThinkerFunctions.htm)
+states that nil retires a thinker; neither establishes physical acceptance,
+replacement/cancellation or exception atomicity. Reference-only3591082091
+scripts/vscripts/ui/enfos_hero_selection.lua (full18041 chars previously read for
+A077, generation section rechecked) fences its timeout with a captured generation.
+This supplies a useful stale-callback comparison, not proof of failed setup
+handling. Use existing project session/latch patterns independently; no source
+or assets imported. No new Dota resource/identifier or native behavior is guessed.
+
+**Before evidence.** New portal_initialization.test.mjs preloads exact696765a
+portal source through ENFOS_PORTAL_TEST_REVISION, without working-file swaps.
+Final13 cases give three controls/ten failures:
+%TEMP%/enfos-portal-initialization-before-final-2026-11-28.log. The metadata control
+uses current data-only config; source controls retain scan guards/cadence and all
+eight point rules. Separately preload exact old root modules with current portal
+internals:24 passes/two failures, identifying the missing parent forwarding:
+%TEMP%/enfos-portal-parent-before-2026-11-28.log. Native setters, selection, movement
+and audio faults are explicit adapters, not observed engine failures in a match.
+
+**Repair.** Reserve a context session/latch before native scheduling. Release
+only that owner after setter error, callback error or nil retirement. Old accepted
+callbacks return nil before scanning or touching replacement ownership. Healthy
+Init keeps one logical live context; reject synchronous Init reentry and release
+its guard on success/error. Missing mode/setter remains visible and retryable.
+Tools enfos_test explicitly succeeds without scheduling portals. Activate forwards
+this verified rebind at the original service position; other checkpoints remain.
+
+Extract the original scan body exactly into OnThink, comparing against696765a
+after indentation normalization. Keep post-game/pause/selected-slot behavior and
+0.15s cadence. The eight coordinates, teams, radius/height checks, eligibility,
+3s cooldown, exit hysteresis, Stop and native movement are unchanged. Protect
+optional audio and one bounded warning independently; an audio/diagnostic failure
+cannot stop peer teleports. Native selection/movement errors remain visible and
+release the context for explicit rearm; retain existing cooldown/exit state and
+never replay/compensate a possibly accepted movement. Snapshot
+portalInitializationVersion from data-only balance config, without importing the
+Vector-dependent map module. No new timer, geometry, map/asset/hero/KV/UI change.
+
+**Validation.** All80 focused cases pass across portal/root/wave/respawn/native
+inventory/publication suites:
+%TEMP%/enfos-portal-initialization-focused-verified-2026-11-28.log. New13 cases
+cover missing APIs, before/after setter errors, stale/retired/failed callbacks,
+reentry, retained hero cooldowns, Tools skip, healthy cadence/guards, all eight
+point rules, optional audio/diagnostics and data-only snapshot. An accepted-then-
+throwing movement adapter preserves per-hero state across rearm without another
+movement for that hero. Actual portal-through-Activate recovery verifies the
+rearmed production scan and retained healthy wave/economy/root work; no fake
+detached cooldown object substitutes for native path coverage. Register the new
+suite in the existing wave/portal check group. Read-only resources exit0:
+303 icons/318 literal paths, rendering pending:
+%TEMP%/enfos-model-check-2026-11-28-portal-initialization.log. Full checks running.
+
+**Acceptance / remaining work.** IMPLEMENTED BUT NOT ENGINE-VERIFIED. One live
+logical session is not proof of physical callback cancellation or setter receipt.
+Silent context loss, module/map VM lifetime, pre-POST_GAME authoritative result
+timing, selection/clone eligibility, native movement rejection/late acceptance,
+height/navigation/portal presentation, sound and actual event cost remain open.
+Owner full restart6997 must verify all eight routes, pause/death/terminal behavior,
+rebind/reconnect, native API ordering and VConsole. No map/package rebuild,
+engine control, remote Git push or Workshop/live publication. Whole-code goal
+and native acceptance remain active/PENDING.
+
+**Final evidence.** npm run check exits0, zero failures/174 invoked Node files:
+%TEMP%/enfos-all-code-audit-2026-11-28-portal-initialization.log. All80 focused cases
+and existing source/native-data/KV/localization/map/hero/economy/lifetime checks,
+wave pressure and12 native Boss kit/toggle mocks pass. Read-only model validation
+exits0 as above, with no resource-path edits afterward. Exact original scan-body
+comparison passes. Seven contributor sentinels match with A019 normalization and
+five real release artifacts retain exact bytes; owned diffs pass whitespace review.
+This closes the demonstrated portal source/parent/audio boundaries only; physical
+native behavior and the remaining whole-code/hero scope remain PENDING.
