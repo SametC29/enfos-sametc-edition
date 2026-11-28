@@ -113,6 +113,23 @@ generic/hero upgrade value, native ownership rule, transition or modifier body
 changes. Verify real6997 startup, callbacks/void acceptance, native hero/upgrade/
 rollback state, reconnect, VM/context loss and dense-event cost in owner Dota.
 
+Aghanim lifecycle regressions (A089) add nine cases to initialization/recovery
+and three to Blessing consumption:21 and62 cases respectively. The initial82
+historical-source cases against exacta7dc6b5 give71 passes/11 failures; the final
+inline-pause control is added afterward. Final eight related suites pass210
+cases, including actual-through-Activate recovery. The first full run exposes
+one stale parent adapter missing StopIfFinished; explicitly supply that required
+method and pause API in its fixture, preserving all rebind/tracking assertions.
+Cover authoritative end/actual Life elimination before native phase change,
+periodic retirement/rebind/lower-read latch, missing readiness without queries,
+direct acquisition/loss suppression, default recovery pause/end/readiness and
+exact-record preservation in all three phases. Real Shop unknown-consumption
+receipt remains frozen at terminal; already-authorized inline removal may finish
+its captured payment once if native callbacks pause/end the match. No automatic
+native replay or synthetic compensation. Existing DK/Gyro/Lich integrations are
+regressions, not56-hero runtime acceptance. Owner6997 checks real callbacks,
+upgrade effects, receipts, pause/result/reconnect and VConsole/performance.
+
 Blessing rollback boundaries (A078) add13 cases to the existing12-case suite:
 pre/post-removal query errors, non-Boolean observations, independent peer cleanup,
 busy release, transaction/phase replacement during native callbacks, protected

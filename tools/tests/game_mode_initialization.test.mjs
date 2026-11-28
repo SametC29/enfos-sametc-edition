@@ -209,6 +209,8 @@ assert(S.setupRemainingTime==17 and S.selectedDifficulty=='hard'and calls.setupT
 assert(next(R.pendingPublications));outage=false;assert(R:RetryPublications())
 `));
 test('Activate forwards actual Aghanim setup/callback recovery while retaining tracked upgrades and healthy peers',()=>lua(`
+package.loaded['boons/boon_manager'].StopIfFinished=function()return false end
+GameRules.IsGamePaused=function()return false end
 package.loaded['heroes/aghanim_manager']=nil
 local A=require('heroes/aghanim_manager');A.activeScepters[901]=true;local tracked=A.activeScepters
 local reject=true;local upgradeFrames={}

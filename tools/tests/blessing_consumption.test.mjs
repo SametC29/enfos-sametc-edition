@@ -645,3 +645,27 @@ assert(life.isGameOver and winner==2 and phase==7)
 hero.rejectRemove=false;local it=item('item_ascended_aghanims_blessing');it:OnSpellStart()
 assert(not it:IsNull()and hero.items[0]==it and not hero.enfosBlessingTransaction and grants==0 and removals==0 and feedback==0 and E:GetLumber(0)==40)
 `));
+
+test('authoritative end freezes an unknown consumed Shop receipt before native phase transition',()=>lua(`
+hero.rejectRemove=false;local it=item('item_ultimate_scepter');local remove=hero.RemoveItem
+hero.RemoveItem=function(self,handle)remove(self,handle);obscureDeletion(handle)end
+assert(not purchase());local t=hero.enfosBlessingTransaction;assert(t and E:GetLumber(0)==0 and E:GetBonusLumber(0)==0)
+restoreDeletion();require('boons/boon_manager'):EndMatch();assert(phase==7)
+assert(thinker()==nil and hero.enfosBlessingTransaction==t and t.phase=='consuming'and feedback==0 and updates==0 and removals==1)
+assert(not A:RecoverBlessingTransaction(hero)and hero.enfosBlessingTransaction==t and E:GetLumber(0)==0 and E:GetBonusLumber(0)==0)
+`));
+
+test('an already-authorized inline consumption finishes its captured payment once if native removal ends the match',()=>lua(`
+hero.rejectRemove=false;item('item_ultimate_scepter');local remove=hero.RemoveItem
+hero.RemoveItem=function(self,handle)remove(self,handle);require('boons/boon_manager'):EndMatch()end
+assert(purchase()and not hero.enfosBlessingTransaction and E:GetLumber(0)==0 and E:GetBonusLumber(0)==0 and removals==1 and feedback==1)
+assert(thinker()==nil and removals==1 and feedback==1)
+`));
+
+test('an already-authorized inline consumption may finish its captured payment when native removal pauses the match',()=>lua(`
+hero.rejectRemove=false;item('item_ultimate_scepter');local remove=hero.RemoveItem
+hero.RemoveItem=function(self,handle)remove(self,handle);paused=true end
+assert(purchase()and not hero.enfosBlessingTransaction and E:GetLumber(0)==0 and E:GetBonusLumber(0)==0 and removals==1 and feedback==1)
+local count=updates;assert(thinker()==1 and updates==count and removals==1 and feedback==1)
+paused=false;assert(thinker()==1 and removals==1 and feedback==1)
+`));

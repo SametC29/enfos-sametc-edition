@@ -42,7 +42,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
-| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed; A077 repairs shared Aghanim Init/context/parent-rebind lifetime; A078–A080 retain rollback/consumption/payment ownership and defer direct upgrade reconciliation while pending, without changing kits | This is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value, Aghanim transition/entity-index/reentrant-callback boundaries, Tools readiness and owner engine acceptance remain open |
+| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed; A077 repairs shared Aghanim Init/context/parent-rebind lifetime; A078–A080 retain rollback/consumption/payment ownership and defer direct upgrade reconciliation while pending; A089 fences periodic/default-recovery/direct upgrade terminal work without changing kits | Confirmed tracked-but-unapplied Scepter/Shard transition after optional log error remains open; this is not full kit coverage; each ability's native/resource/lifetime review, generic buff/passive value, transition/entity-index/reentrant-callback boundaries, Tools readiness and owner engine acceptance remain open |
 | Shared helpers, modifiers, particles, sounds and temporary units | A067 shares bounded validated owner resolution between rewards/stats; other helpers have baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve; A081 repairs portal context lifetime/parent rebind and isolates optional audio | Native portal timing/movement/selection/terminal/VM boundaries, NPC/TP/VFX acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A068 adds bounded final wave/Life delivery recovery; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
@@ -7072,3 +7072,94 @@ Blessing recovery and upgrade-reconciliation loops; audit those lifetimes
 separately. Actor/charge eligibility, direct native Tome price escalation and
 Gold/stat/charge atomicity remain open. No native control, compilation, package
 rebuild, remote Git push or Workshop/live publication. Whole-code goal stays active.
+
+## A089 — P2: Aghanim background and direct upgrade work ignores authoritative terminal state
+
+**Cause / impact.** Follow Init → retained1s context → OnThink → selected-hero
+Blessing recovery and UpdateHeroAghanimState, plus direct Shop/item/Tools
+reconciliation. The periodic loop only compares native POST_GAME and pause.
+LifeCore ends the match through Boons before native state advances, leaving a
+window where pending observation/payment/rollback and new upgrade transitions
+still run. Direct UpdateHeroAghanimState and default recovery have no terminal
+boundary. Periodic work also proceeds with missing required phase/pause/enum
+readiness; nil GameRules throws. Rebinding after native terminal retirement can
+restart work if a later phase read is lower. This is source/mock evidence, not
+an assertion of real native state rollback or an observed owner match failure.
+
+**Research / scope.** Current local build remains6997/11278692, Nov25 2026.
+Recheck MCP SetContextThink, State_Get and current primary
+[server API](https://docs.moddota.com/lua_server/) context/pause declarations.
+Existing Boons:StopIfFinished and Validation.CanMutateMatch own the approved
+terminal/request policy; do not introduce a second finished flag. Reference-only
+AGHANIM'S PATHFINDERS2208582400 addon_game_mode.lua: full102352-character read
+locates the actual OnThink native POST_GAME → nil branch around line1526.
+Its libraries/timers.lua match is commented out, not a working shutdown rule.
+The reference does not prove Enfos Life-result timing, so implement from the
+actual project call chain. No external code/assets imported. Read common hero
+guidelines; no individual skill/upgrade effect, modifier body, kit classification,
+KV, resource, price, progression, visible text or precache changes.
+
+**Before evidence.** Exacta7dc6b5 manager/economy/Shop/item modules loaded through
+the existing historical adapters give71 passes/11 failures across82 cases:
+%TEMP%/enfos-aghanim-lifecycle-before-2026-11-28.log. Reproduce actual LifeCore
+elimination while native phase remains active, direct acquisition/loss after
+end, native terminal/rebind/lower-read, missing readiness and default deferred
+payment during pause/end. The original71 cases still pass. A final inline-pause
+control is added afterward; no authoritative finished flag is reset to resume
+an ended fixture.
+
+**Repair.** OnThink retires on shared authoritative/native end before hero
+queries, or defers1s on pause/unready match without losing context/tracking.
+Direct UpdateHeroAghanimState refuses terminal transitions before registry/hook
+writes; preserve its existing nonterminal inline behavior rather than converting
+it into a player-request admission API. Default recovery rejects paused/ended/
+unready work before observation/payment/cleanup. Only the existing three inline
+ConsumeBlessing continuation sites pass immediate=true: preserve completion of
+an already-authorized captured operation if its native callback pauses/ends the
+match. They do not grant authorization to a new request or replay native removal.
+No new timer/manager, cleared ledgers, synthetic refund/reset or balance changes.
+Terminal-frozen transactions retain their receipt, exact item, modifiers and
+tracking; existing context ownership/rearm/error behavior is preserved.
+
+**After evidence.** Final eight related suites pass210 cases:
+%TEMP%/enfos-aghanim-lifecycle-related-verified-2026-11-28.log. The earlier seven
+suites pass184:%TEMP%/enfos-aghanim-lifecycle-related-2026-11-28.log. Initialization suite21,
+Blessing suite62; earlier five-suite run112 passes precedes the final pause
+control. Cover both authoritative result and actual Life integration, no actor
+queries during retirement/unready readiness, selected tracking preservation,
+direct acquisition and loss, all deferred phases, pause/resume, source receipt
+freezing and inline payment completion. Regress DK/Gyro/Lich, sale and Tome
+paths; no fixture/hero-kit changes are needed for the direct terminal guard.
+Read-only model/resources exit0,303 icons/318 literal paths, rendering pending:
+%TEMP%/enfos-model-check-2026-11-28-aghanim-lifecycle.log.
+The first full run exits1 with one failed group: the actual-through-Activate
+Aghanim test still provides an Init-only Boon stub without StopIfFinished.
+Add that mandatory method and explicit pause readiness to this parent adapter;
+preserve every context/rebind/tracking assertion. Do not weaken the production
+dependency. Initial failure log:
+%TEMP%/enfos-all-code-audit-2026-11-28-aghanim-lifecycle.log.
+Corrected full check exits0 with zero failed checks and all177 registered Node
+files invoked (not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-28-aghanim-lifecycle-verified.log.
+Final owned diff whitespace check passes. All7 protected contributor-work and
+all5 actual-release artifact hashes match the retained sentinels. No source/test
+edits follow the successful full run; final documentation records its evidence.
+
+**Follow-up source finding remains OPEN.** A separate read-only positive probe
+uses actual UpdateHeroAghanimState and native-style generic Scepter/Shard
+ownership. Inject an optional acquisition Info log error: the registry is marked
+owned before the hook throws, no upgrade modifier is applied, and restoring the
+log then reconciling does not repair it. Both markers
+CONFIRMED_TRACKED_BUT_UNAPPLIED_SCEPTER and
+CONFIRMED_TRACKED_BUT_UNAPPLIED_SHARD occur with empty stderr in
+%TEMP%/enfos-aghanim-transition-open-2026-11-28.log. This distinct transition/
+acknowledgement defect is not fixed by terminal fencing or green lifecycle tests;
+next repair must preserve native hero integration and validate actual outcomes.
+
+**Acceptance.** IMPLEMENTED BUT NOT ENGINE-VERIFIED for the lifecycle boundary.
+Owner full restart6997 must verify actual context/queued order timing, pause/
+result/reconnect, exact payment/provenance, actual modifier/upgrade effects,
+VFX/SFX and VConsole/event cost. Mid-call native atomicity, live actor changes,
+index reuse, acquisition/removal acknowledgement and all56 kit acceptance remain
+open. No Dota control, resource compilation, real package rebuild, remote Git
+push or Workshop/live publication. The full-code review goal remains active.

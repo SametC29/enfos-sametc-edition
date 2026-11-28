@@ -92,3 +92,76 @@ package.loaded['heroes/aghanim_manager']=nil;class=nil
 local config=require('waves/balance_config');assert(config.Snapshot('normal',1,1).aghanimInitializationVersion=='aghanim-initialization-2026-11-27-1')
 assert(not package.loaded['heroes/aghanim_manager']and sets==0)
 `));
+
+test('authoritative end retires the periodic callback before queries or pending settlement and retains tracking',()=>lua(`
+local settled=0;local transaction={phase='settling',consumed=true,options={settle=function()settled=settled+1;return true end}}
+hero.enfosBlessingTransaction=transaction;A.activeScepters[901]=true;A.activeShards[901]=true
+A:Init();require('boons/boon_manager'):EndMatch();assert(phase==10)
+assert(frames[1]()==nil and queries==0 and updates==0 and settled==0 and hero.enfosBlessingTransaction==transaction)
+assert(A.activeScepters[901]and A.activeShards[901]and not A.thinkerRunning and not A.thinkerSession)
+A:Init();assert(frames[1]()==nil and frames[2]()==nil and queries==0 and settled==0)
+`));
+
+test('actual Life elimination closes the periodic Aghanim loop before the native phase advances',()=>lua(`
+function Vector(x,y,z)return {x=x,y=y,z=z}end
+CustomNetTables={SetTableValue=function()end};local winner
+GameRules.SetGameWinner=function(_,team)winner=team end
+local life=require('waves/life_core');life:Init();A:Init();life:SetLife(3,0)
+assert(life.isGameOver and winner==2 and phase==10)
+assert(frames[1]()==nil and queries==0 and updates==0 and grants==0 and removed==0)
+`));
+
+test('native terminal retirement cannot resume upgrades on a lower phase read or explicit service rebind',()=>lua(`
+A:Init();phase=11;assert(frames[1]()==nil);phase=10;A:Init()
+assert(frames[2]()==nil and queries==0 and updates==0 and grants==0 and removed==0)
+`));
+
+test('missing lifecycle readiness defers the same periodic callback without querying heroes or losing tracking',()=>lua(`
+A:Init();A.activeScepters[901]=true;local rule=GameRules;local state,pause,terminal=rule.State_Get,rule.IsGamePaused,DOTA_GAMERULES_STATE_POST_GAME
+for _,missing in ipairs({'rules','state','pause','enum'})do
+ GameRules=rule;rule.State_Get=state;rule.IsGamePaused=pause;DOTA_GAMERULES_STATE_POST_GAME=terminal
+ if missing=='rules'then GameRules=nil elseif missing=='state'then rule.State_Get=nil elseif missing=='pause'then rule.IsGamePaused=nil else DOTA_GAMERULES_STATE_POST_GAME=nil end
+ local ran,interval=pcall(frames[1]);assert(ran and interval==1 and queries==0 and updates==0 and A.thinkerRunning and A.activeScepters[901])
+end
+GameRules=rule;rule.State_Get=state;rule.IsGamePaused=pause;DOTA_GAMERULES_STATE_POST_GAME=terminal
+assert(frames[1]()==1 and queries==24 and updates==1 and sets==1)
+`));
+
+test('direct upgrade reconciliation cannot acquire or erase tracking after authoritative end',()=>lua(`
+local B=require('boons/boon_manager');B:EndMatch()
+hero.scepter=true;hero.shard=true;productionUpdate(A,hero,'Tank')
+assert(not A.activeScepters[901]and not A.activeShards[901]and grants==0 and removed==0)
+A.activeScepters[901]=true;A.activeShards[901]=true;hero.scepter=false;hero.shard=false
+productionUpdate(A,hero,'Tank');assert(A.activeScepters[901]and A.activeShards[901]and grants==0 and removed==0)
+`));
+
+test('direct upgrade reconciliation respects native terminal state and retains that retirement on a lower read',()=>lua(`
+hero.scepter=true;hero.shard=true;phase=11;productionUpdate(A,hero,'Tank');phase=10;productionUpdate(A,hero,'Tank')
+assert(not A.activeScepters[901]and not A.activeShards[901]and grants==0 and removed==0)
+`));
+
+test('deferred Blessing recovery holds payment while paused and resumes the exact receipt without replay',()=>lua(`
+local settled,feedback=0,0
+local t={phase='settling',consumed=true,options={settle=function()settled=settled+1;return true end,onConsumed=function()feedback=feedback+1 end}}
+hero.enfosBlessingTransaction=t;paused=true
+assert(not A:RecoverBlessingTransaction(hero)and hero.enfosBlessingTransaction==t and not t.busy and settled==0 and feedback==0)
+paused=false;assert(A:RecoverBlessingTransaction(hero)and not hero.enfosBlessingTransaction and settled==1 and feedback==1)
+assert(not A:RecoverBlessingTransaction(hero)and settled==1 and feedback==1)
+`));
+
+test('default recovery preserves every pending phase and its modifiers after authoritative end',()=>lua(`
+require('boons/boon_manager'):EndMatch();local settled,observed=0,0
+for _,phase in ipairs({'consuming','settling','rollback'})do
+ local t={phase=phase,consumed=true,item={IsNull=function()observed=observed+1;return true end},modifiers={'old'},options={settle=function()settled=settled+1;return true end}}
+ hero.mods.old=true;hero.enfosBlessingTransaction=t
+ assert(not A:RecoverBlessingTransaction(hero)and hero.enfosBlessingTransaction==t and not t.busy and hero.mods.old)
+end
+assert(settled==0 and observed==0 and removed==0 and grants==0)
+`));
+
+test('default recovery fails closed during missing match readiness and resumes the same transaction afterward',()=>lua(`
+local settled=0;local t={phase='settling',consumed=true,options={settle=function()settled=settled+1;return true end}}
+hero.enfosBlessingTransaction=t;local pause=GameRules.IsGamePaused;GameRules.IsGamePaused=nil
+assert(not A:RecoverBlessingTransaction(hero)and hero.enfosBlessingTransaction==t and settled==0 and not t.busy)
+GameRules.IsGamePaused=pause;assert(A:RecoverBlessingTransaction(hero)and settled==1 and not hero.enfosBlessingTransaction)
+`));

@@ -161,9 +161,8 @@ function AghanimManager:Init()
 end
 
 function AghanimManager:OnThink()
-	if GameRules.State_Get and DOTA_GAMERULES_STATE_POST_GAME
-		and GameRules:State_Get()>=DOTA_GAMERULES_STATE_POST_GAME then return nil end
-	if GameRules.IsGamePaused and GameRules:IsGamePaused() then return 1.0 end
+	if Boons:StopIfFinished() then return nil end
+	if not Validation.CanMutateMatch(false) then return 1.0 end
 	if PlayerResource then
 		for playerId = 0, (DOTA_MAX_TEAM_PLAYERS or 24)-1 do
 			local hero = PlayerResource:GetSelectedHeroEntity(playerId)
@@ -212,7 +211,10 @@ local function owns_blessing_item(hero,item)
 	for slot=0,14 do if hero:GetItemInSlot(slot)==item then return true end end
 	return false
 end
-function AghanimManager:RecoverBlessingTransaction(hero)
+function AghanimManager:RecoverBlessingTransaction(hero,immediate)
+	-- Only the already-authorized ConsumeBlessing call completes inline. Deferred
+	-- observation/payment/rollback cannot revive paused or ended match work.
+	if not immediate and not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
 	if not hero or hero:IsNull() then return false end
 	local transaction=hero.enfosBlessingTransaction
 	if not transaction or transaction.busy then return false end
@@ -327,7 +329,7 @@ function AghanimManager:ConsumeBlessing(hero,item,options)
 		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="granting" then transaction.busy=false;return false end
 		if not ran or reserved~=true then
 			transaction.phase,transaction.consumed,transaction.busy="settling",false,false
-			self:RecoverBlessingTransaction(hero)
+			self:RecoverBlessingTransaction(hero,true)
 			return false
 		end
 	end
@@ -339,14 +341,14 @@ function AghanimManager:ConsumeBlessing(hero,item,options)
 		transaction.busy=false
 		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="consuming" then return false end
 		transaction.reason=removed and "item_retained" or blessingReason(err)
-		self:RecoverBlessingTransaction(hero)
+		self:RecoverBlessingTransaction(hero,true)
 		return transaction.phase=="committed"
 	else
 		transaction.reason=ok and "grant_rejected" or blessingReason(granted)
 	end
 	transaction.phase,transaction.consumed,transaction.busy="settling",false,false
 	pcall(Log.Warn,Log,"aghanim_manager","Blessing transaction rejected: item=%s reason=%s",name,transaction.reason)
-	self:RecoverBlessingTransaction(hero)
+	self:RecoverBlessingTransaction(hero,true)
 	return false
 end
 
@@ -403,6 +405,7 @@ function AghanimManager:HasShard(hero)
 end
 
 function AghanimManager:UpdateHeroAghanimState(hero, role)
+	if Boons:StopIfFinished() then return end
 	if not hero or (hero.IsNull and hero:IsNull()) then return end
 	-- Tools/item callers share the periodic loop's pending-ownership boundary.
 	if hero.enfosBlessingTransaction then return end

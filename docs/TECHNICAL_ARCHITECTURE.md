@@ -616,6 +616,25 @@ boundaries and all hero/native upgrade acceptance remain separate audit gates.
 Owner full restart6997 must verify actual periodic callback/selection/upgrade/
 Blessing rollback, reconnect, VConsole and cost; mocks do not certify those.
 
+Aghanim terminal/recovery lifecycle (A089,2026-11-28): the existing1s callback
+consults the shared authoritative Boon end latch, including Life elimination
+before native POST_GAME, and retires with nil before selected-hero queries or
+pending settlement. Missing required match readiness or pause defers the same
+callback by1s without querying heroes or clearing tracking; readiness restoration
+resumes normally. A native terminal observation latches end and cannot be undone
+by a lower later phase read or same-match Init. Direct UpdateHeroAghanimState
+also refuses terminal work before acquisition/loss hooks and registry changes.
+Its existing nonterminal inline behavior is preserved; it is not a player-request
+pause/readiness gate. Default RecoverBlessingTransaction rejects pause/end/
+missing readiness before observing, settling or rolling back. Only the three
+already-authorized ConsumeBlessing continuation calls request immediate recovery;
+they finish the captured outcome without replaying native deletion or creating
+a new grant. An uncertain deferred record freezes at terminal state without
+guessed refund/reset; pending state and existing modifiers/tracking remain.
+No new timer, manager, stat/native-ownership/hero-kit/modifier-body change.
+Entry fences do not prove native mid-call atomicity, transition acknowledgement,
+index reuse or actual runtime effects; those remain separate gates.
+
 Blessing consumption (2026-11-24): both Shop conversion and item use call
 `AghanimManager:ConsumeBlessing`. It reserves the hero, grants the existing
 permanent state, and observes native item removal before committing payment or
