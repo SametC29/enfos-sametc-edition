@@ -642,8 +642,33 @@ the existing modifier/hero-hook work after tracking has changed or retire the
 periodic callback. Preserve effect identifiers, parameters, hook order and native
 error handling. This prevents new optional-log interruption; it does not repair
 old tracked-but-unapplied state or establish native modifier acknowledgement.
-Rejected native add/removal still leaves registry/effect disagreement (A091 OPEN);
-do not reset match tracking, replay upgrade grants or claim engine acceptance.
+Rejected native add/removal is addressed by A091 below; do not reset match
+tracking or claim complete upgrade/engine acceptance from diagnostic isolation.
+
+Generic upgrade modifier reconciliation (A091,2026-11-28): native Scepter/Shard
+ownership and acknowledged generic modifier presence are separate observations.
+Read Boolean HasModifier before/after a required transition and refresh ownership
+before committing activeScepters/activeShards. Unknown presence never authorizes
+add/removal or a guessed acknowledgement. Known refused work retries through
+the existing1s selected-hero loop; accepted-then-thrown work is acknowledged from
+actual presence, without reapplying/removing an already-correct effect. Observe
+and repair old tracked-but-unapplied or untracked-but-retained states as well.
+Generic hooks skip native add/removal when the observed target already exists.
+
+One synchronous upgradeInFlight record per entity key fences reentry, actor/null/
+index changes, replacement tracking maps, a new Blessing owner and match end.
+Release only the same record on success/error; no retained retry manager or new
+timer. Independent effect faults retain at most two bounded diagnostic reasons
+per hero and cannot block the other known effect or spam warnings. Unexpected
+required ownership/integration errors remain visible after releasing the latch.
+Explicit callback selection fails closed when a method is absent. Snapshot
+aghanimReconciliationVersion from data-only config. Existing WD acquisition and
+Lich loss setters are conditional to avoid presentation/rank resets on retries;
+WD does not resubmit removal for an already-missing extra ability. Native kit
+dispatch, modifier bodies, identifiers, values, paid ranks and profile policy
+remain unchanged. This certifies source observation/dispatch, not actual buff
+strength, native atomicity, auxiliary-slot readiness or physical ward cleanup.
+Refused WD extra-ability creation still lacks independent recovery (A092 OPEN).
 
 Blessing consumption (2026-11-24): both Shop conversion and item use call
 `AghanimManager:ConsumeBlessing`. It reserves the hero, grants the existing

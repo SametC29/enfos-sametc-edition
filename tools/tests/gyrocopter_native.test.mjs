@@ -78,7 +78,7 @@ function helper:SetHidden(value) self.hidden=value;self.writes=self.writes+1 end
 function helper:IsActivated() return self.active end
 function helper:SetActivated(value) self.active=value;self.writes=self.writes+1 end
 local flak={IsNull=function() return false end}
-local hero={abilities={enfos_gyro_flak_cannon=flak,gyrocopter_side_gunner_spawn_ability=helper}}
+local hero={mods={},abilities={enfos_gyro_flak_cannon=flak,gyrocopter_side_gunner_spawn_ability=helper}}
 function hero:GetUnitName() return 'npc_dota_hero_gyrocopter' end
 function hero:FindAbilityByName(name) return self.abilities[name] end
 function hero:IsRealHero() return true end
@@ -87,13 +87,13 @@ function hero:HasScepter() return self.scepter==true end
 function hero:HasItemInInventory() return self.stored==true end
 function hero:HasModifier(name)
     return self.shard and name=='modifier_item_aghanims_shard_permanent_buff'
-        or self.blessing and name=='modifier_item_ultimate_scepter_consumed' or false
+        or self.blessing and name=='modifier_item_ultimate_scepter_consumed' or self.mods[name]==true
 end
 local acquired,lost=0,0
-manager.OnScepterAcquired=function() acquired=acquired+1 end
-manager.OnScepterLost=function() lost=lost+1 end
-manager.OnShardAcquired=function() end
-manager.OnShardLost=function() end
+manager.OnScepterAcquired=function() hero.mods.modifier_enfos_scepter_upgrade=true;acquired=acquired+1 end
+manager.OnScepterLost=function() hero.mods.modifier_enfos_scepter_upgrade=nil;lost=lost+1 end
+manager.OnShardAcquired=function() hero.mods.modifier_enfos_shard_upgrade=true end
+manager.OnShardLost=function() hero.mods.modifier_enfos_shard_upgrade=nil end
 local function update() manager:UpdateHeroAghanimState(hero,'Carry') end
 hero.stored=true
 update()

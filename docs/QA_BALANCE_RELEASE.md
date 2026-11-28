@@ -142,6 +142,24 @@ with registry disagreement (A091); these are pending fixes, not passing acceptan
 tests. Owner6997 checks effects, callback timing, existing stale tracking,
 reconnect and VConsole; generic mocks do not certify56 hero kits or native APIs.
 
+Aghanim modifier reconciliation (A091,tools/tests/aghanim_reconciliation.test.mjs)
+adds29 cases. Exacte130ada source gives two controls/27 failures. Final22 related
+suites pass209 cases. Cover refused/missing and accepted-then-thrown native add/
+removal, pre/post observation outages and non-Boolean reads, legacy state repair,
+independent resources, scope/reentry/actor/index/map/terminal/Blessing fences,
+bounded optional diagnostics, explicit absent-callback dispatch and data-only
+snapshot. Lich and WD pilot cases verify conditional auxiliary setters during
+generic retries without changing skill classification. The first related run
+exposes five old adapter failures: tracking-only seeds and hook counters did not
+model actual effects. Correct only normal native bool/presence/deletion fixtures,
+preserving all original numeric/native-ID/transition assertions. Review catches
+three wrong-dispatch cases in the first repair's Lua and/or callback selection;
+explicit branches fix them before final full checks. Positive probes close A090's
+native modifier-refusal finding; a distinct missing WD auxiliary-ability probe
+remains OPEN as A092. Owner6997 must verify actual stats, modifiers, slots/wards,
+native late acceptance, reconnect and VConsole/performance. Presence is not full
+ability/VFX/SFX/56-hero acceptance.
+
 Blessing rollback boundaries (A078) add13 cases to the existing12-case suite:
 pre/post-removal query errors, non-Boolean observations, independent peer cleanup,
 busy release, transaction/phase replacement during native callbacks, protected

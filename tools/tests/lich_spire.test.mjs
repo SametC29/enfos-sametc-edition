@@ -39,14 +39,14 @@ DOTA_ABILITY_BEHAVIOR_HIDDEN=1;DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING=134217728;
 local manager=require('heroes/aghanim_manager');local Spire=require('abilities/heroes/lich/spire')
 local held,consumed=false,false;local source='modifier_item_aghanims_shard_consumed'
 local scepter=false;local gaze={IsNull=function() return false end}
-local adds,updates,removals,spawns=0,0,0,0;local ability;local failAdd=false
+local adds,updates,removals,spawns=0,0,0,0;local ability;local failAdd=false;local genericMods={}
 local caster={IsNull=function() return false end,GetUnitName=function() return 'npc_dota_hero_lich' end,
  GetEntityIndex=function() return 501 end,GetTeamNumber=function() return 2 end,IsAlive=function() return true end,
- HasModifier=function(_,id) return consumed and id==source end,
+ HasModifier=function(_,id) return consumed and id==source or genericMods[id]==true end,
  HasItemInInventory=function(_,id) return held and id=='item_aghanims_shard' end,
  HasScepter=function() return scepter end,
  FindAbilityByName=function(_,id) return id=='enfos_lich_ice_spire' and ability or id=='enfos_lich_sinister_gaze' and gaze end,
- AddNewModifier=function() updates=updates+1 end,RemoveModifierByName=function() removals=removals+1 end,
+ AddNewModifier=function(_,_,_,id) genericMods[id]=true;updates=updates+1 end,RemoveModifierByName=function(_,id) genericMods[id]=nil;removals=removals+1 end,
  RemoveAbility=function() error('Do not remove static slot and shift core skills') end}
 local function extra()
  local a=setmetatable({rank=0,hidden=true,active=false,IsNull=function() return false end,

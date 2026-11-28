@@ -11,12 +11,12 @@ package.path='game/scripts/vscripts/?.lua;'..package.path
 function class(t)t.__index=t;return t end;function LinkLuaModifier()end
 local server=true;function IsServer()return server end;Convars={GetBool=function()return false end};ABILITY_TYPE_ULTIMATE=1
 local manager=${baseline?`assert(load([==[${baseline}]==]))()`:`require('heroes/aghanim_manager')`}
-local c={name='npc_dota_hero_lion',mods={},items={},adds=0,removes=0}
+local c={name='npc_dota_hero_lion',removed=false,mods={},items={},adds=0,removes=0}
 function c:IsNull()return self.removed end;function c:GetUnitName()return self.name end
-function c:GetEntityIndex()return 943 end;function c:HasScepter()return self.native end
-function c:HasModifier(n)return self.mods[n]end;function c:HasItemInInventory(n)return self.items[n]end
-function c:AddNewModifier(_,_,n)assert(n=='modifier_enfos_scepter_upgrade');self.adds=self.adds+1 end
-function c:RemoveModifierByName(n)assert(n=='modifier_enfos_scepter_upgrade');self.removes=self.removes+1 end
+function c:GetEntityIndex()return 943 end;function c:HasScepter()return self.native==true end
+function c:HasModifier(n)return self.mods[n]==true end;function c:HasItemInInventory(n)return self.items[n]==true end
+function c:AddNewModifier(_,_,n)assert(n=='modifier_enfos_scepter_upgrade');self.mods[n]=true;self.adds=self.adds+1 end
+function c:RemoveModifierByName(n)assert(n=='modifier_enfos_scepter_upgrade');self.mods[n]=nil;self.removes=self.removes+1 end
 local m=setmetatable({GetParent=function()return c end},modifier_enfos_scepter_upgrade)
 local ult={GetAbilityType=function()return 1 end};local basic={GetAbilityType=function()return 0 end}
 for _,mode in ipairs({true,false})do

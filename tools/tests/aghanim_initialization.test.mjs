@@ -44,6 +44,7 @@ phase=11;assert(frames[1]()==nil and updates==1 and queries==48)
 `));
 test('first Init preserves upgrades applied earlier in partial bootstrap without repeating acquisition',()=>lua(`
 hero.scepter=true;hero.shard=true;A.activeScepters[901]=true;A.activeShards[901]=true
+hero.mods.modifier_enfos_scepter_upgrade=true;hero.mods.modifier_enfos_shard_upgrade=true
 local scepters,shards=A.activeScepters,A.activeShards;A:Init();productionUpdate(A,hero,'Tank')
 assert(A.activeScepters==scepters and A.activeShards==shards and scepters[901]and shards[901]and grants==0)
 `));

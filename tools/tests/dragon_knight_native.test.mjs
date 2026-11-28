@@ -101,9 +101,9 @@ test('R source retains native tier data and has no copied form/proc/cleanup or m
 
 test('Existing Aghanim reconciliation detects native DK Shard, restores Fireball and suppresses only owned DK generic bonuses',()=>lua(formSetup+`
 LinkLuaModifier=function()end;package.loaded['lib/log']={Info=function()end}
-local manager=require('heroes/aghanim_manager');local has=false
-hero.HasModifier=function()return has end;hero.HasScepter=function()return false end
-manager.OnShardAcquired=function()end;manager.OnShardLost=function()end
+local manager=require('heroes/aghanim_manager');local has=false;local genericMods={}
+hero.HasModifier=function(_,name)return has and name=='modifier_item_aghanims_shard_permanent_buff'or genericMods[name]==true end;hero.HasScepter=function()return false end
+manager.OnShardAcquired=function()genericMods.modifier_enfos_shard_upgrade=true end;manager.OnShardLost=function()genericMods.modifier_enfos_shard_upgrade=nil end
 assert(not manager:HasShard(hero));has=true;assert(manager:HasShard(hero))
 manager:UpdateHeroAghanimState(hero,'Tank');assert(fireball and fireball.active and grants==1)
 manager:UpdateHeroAghanimState(hero,'Tank');assert(grants==1 and writes==1)

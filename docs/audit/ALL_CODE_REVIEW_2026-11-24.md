@@ -42,7 +42,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
-| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed; A077 repairs shared Aghanim Init/context/parent-rebind lifetime; A078–A080 retain rollback/consumption/payment ownership and defer direct upgrade reconciliation while pending; A089 fences periodic/default-recovery/direct upgrade terminal work; A090 isolates transition diagnostics without changing kits | A091 rejected native modifier add/removal leaves confirmed registry/effect disagreement; old stale tracking, each ability's native/resource/lifetime review, generic buff/passive value, transition/entity-index/reentrant-callback boundaries, Tools readiness and owner engine acceptance remain open; this is not full kit coverage |
+| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed; A077 repairs shared Aghanim Init/context/parent-rebind lifetime; A078–A080 retain rollback/consumption/payment ownership; A089 fences terminal work; A090 isolates transition diagnostics; A091 reconciles actual generic modifier presence and legacy disagreement with scope/reentry fences | A092 rejected WD auxiliary creation remains un-retried; each ability's native/resource/lifetime review, actual buff/passive value, auxiliary/ward cleanup, broader actor/index/VM boundaries, Tools readiness and owner engine acceptance remain open; this is not full kit coverage |
 | Shared helpers, modifiers, particles, sounds and temporary units | A067 shares bounded validated owner resolution between rewards/stats; other helpers have baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve; A081 repairs portal context lifetime/parent rebind and isolates optional audio | Native portal timing/movement/selection/terminal/VM boundaries, NPC/TP/VFX acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A068 adds bounded final wave/Life delivery recovery; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
@@ -7228,7 +7228,7 @@ all56-hero acceptance remain open; A091 is not fixed by these green tests.
 No Dota control, compilation, real package rebuild, remote push or Workshop/live
 publication. Comprehensive review remains active.
 
-## A091 — P2 OPEN: rejected native upgrade effects disagree permanently with tracking
+## A091 — P2: rejected native generic upgrade modifiers disagree permanently with tracking
 
 **Evidence / impact.** After A090, inject AddNewModifier returning nil without
 applying the modifier. Actual UpdateHeroAghanimState marks both upgrade owners
@@ -7240,13 +7240,121 @@ CONFIRMED_UNAPPLIED_AFTER_REJECTED_NATIVE_MODIFIER and
 CONFIRMED_RETAINED_AFTER_REJECTED_NATIVE_MODIFIER_REMOVAL in
 %TEMP%/enfos-aghanim-transition-ackOpen-2026-11-28.log.
 
-**Cause / required repair.** Transition flags precede native effects; acquisition
+**Cause / required repair (discovery).** Transition flags precede native effects; acquisition
 swallows AddNewModifier errors without checking actual presence, while loss
 clears tracking before unacknowledged void removal. Reconcile observed outcomes
 and retain retry ownership without duplicate effects or stale native identity;
 inspect reentry, actor/index lifetime and existing hero-specific cleanup before
 editing. Preserve native-first kits/values and existing pause/end boundaries.
 Do not infer a native error means no effect or silently reset all tracking.
-Repair/regressions pending; actual6997 engine reproduction and acceptance pending.
-These are source fault probes, not claims that normal native calls are failing
-in an owner match or that the comprehensive goal is complete.
+The source repair and regressions follow; actual6997 engine reproduction and
+acceptance remain pending. These are source fault probes, not claims that normal
+native calls fail in an owner match or that the comprehensive goal is complete.
+
+**Context / research.** Re-read shared guidelines, hero index/common contract,
+Lich and Witch Doctor AGENTS/ABILITIES and technical modifier/rank/cleanup
+reference. Preserve contributor Lich evidence byte-for-byte; this section supplies
+the shared pilot evidence, not a rewritten dossier. WD Switcheroo PVE-CONVERT
+and Lich Spire TUNE remain unchanged. Current local6997/11278692 metadata and
+MCP AddNewModifier/HasModifier/RemoveModifierByName are rechecked; current primary
+[server API](https://docs.moddota.com/lua_server/) confirms the presence/add
+interfaces. A return/error alone is not an effect receipt. A090's full9551-character
+reference-only CUSTOM HERO CLASH2141071809 scepter.lua inspection remains a
+contrast: owner registration precedes effects and loss unregisters before cleanup.
+No source/assets imported, guessed modifier IDs, new balance/product decisions,
+hero kit/stat/modifier-body, KV, locale or resource changes.
+
+**Repair.** Reconcile each generic effect independently from Boolean presence,
+before and after native work, while refreshing native upgrade ownership. Flags
+acknowledge actual generic modifier presence, not native item ownership or a
+successful function return. Unknown/missing/non-Boolean observation holds state
+without speculative mutation. Known absence/presence drives the existing1s retry;
+accepted-then-thrown or lost post-read work recovers without replaying a native
+effect already observed at target. Heal both legacy disagreement directions.
+Hooks skip adding an existing generic modifier or removing an absent one.
+
+Update owns one ephemeral in-flight record per entity key. Reject nested/same-key
+updates before further queries, fence actor/null/index, unchanged map identities,
+Blessing ownership and terminal state after callbacks, and always release only
+the same record. An old callback cannot overwrite replacement tracking. No new
+manager/timer or wholesale tracking reset. Two fixed per-hero diagnostic reasons
+are limited512 characters and warn once until recovery; diagnostics cannot strand
+the update. Preserve unexpected required ownership/native-integration errors
+after releasing the latch. Callback/resource selection uses explicit branches;
+missing methods cannot select another resource or the opposite transition.
+Snapshot aghanimReconciliationVersion. Native-specific integration order remains.
+WD acquisition/Lich loss setters become conditional; WD removes an extra ability
+only when it is actually present, avoiding repeated presentation/rank/removal
+commands while generic work remains pending. This is idempotency during retries,
+not certification of auxiliary creation/removal or physical Spire retirement.
+
+**Before / review evidence.** New29-case suite against exacte130ada yields two
+passes/27 failures, including a current-config metadata control:
+%TEMP%/enfos-aghanim-reconciliation-before-verified-2026-11-28.log. Earlier18 and24
+case runs give one pass/17 and23 failures. First related run158 passes/five
+failures exposes incomplete normal-effect adapters: preexisting tracking was
+seeded without its effect, or mocked hooks counted but did not apply/remove the
+generic marker. Correct only those adapter states, plus Boolean API returns and
+native-Shard-only loss instead of deleting every modifier. Preserve all original
+numeric, rank, native-ID, scope, point and idempotency assertions; no protected
+Lich fixture edits. Inspect and similarly model existing Kunkka/Magnus/Disruptor,
+Lion and Vengeful native adapters. The first repair later fails three of four
+absent-callback cases because Lua and/or falls through when a callback is nil:
+%TEMP%/enfos-aghanim-reconciliation-dispatch-before-2026-11-28.log. Fix explicit
+dispatch and required selector/table readiness before final checks. Initial
+full run passes before these final review cases; it is not final acceptance.
+
+**After evidence.** All209 cases across22 related suites pass:
+%TEMP%/enfos-aghanim-reconciliation-all-related-verified-2026-11-28.log. New suite29
+includes pre/post read failure, native API/callback absence, accepted/refused
+outcomes, old corrupt flags, independent peer effects, reentry, same-index actor,
+index/map changes, terminal/Blessing fences, busy release, bounded diagnostics,
+Init reentry and metadata. WD/Lich pilots ensure one auxiliary creation and no
+repeated slot resets/removal during generic retries. Other integration assertions
+are regressions, not generic modifier or56-kit runtime certification. Re-run the
+original positive native-refusal probe against fixed source:
+MOCK_FIXED_NATIVE_MODIFIER_RECONCILIATION in
+%TEMP%/enfos-aghanim-reconciliation-fixed-2026-11-28.log (empty stderr plus marker).
+Read-only resource checks exit0,303 icons/318 literal paths, rendering pending:
+%TEMP%/enfos-model-check-2026-11-28-aghanim-reconciliation-verified.log.
+Final full check exits0 with zero failed checks; all178 registered Node files
+are invoked (not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-28-aghanim-reconciliation-verified.log.
+Final owned diff whitespace check passes. All7 protected contributor-work and
+all5 actual-release artifact hashes match their retained sentinels. No source or
+test edits follow the final full run; the final documentation records evidence.
+
+| Shared/pilot evidence | Source/automatic | Actual Dota |
+| --- | --- | --- |
+| Generic Scepter/Shard presence, both refusal directions and legacy recovery |29 focused cases plus prior five-role control | PENDING |
+| WD auxiliary setter/removal idempotency during generic retry; classification unchanged | Pilot case and original regressions retained | PENDING; failed auxiliary creation is A092 |
+| Lich slot idempotency, existing Spire/rank/cleanup contract; classification TUNE unchanged | Pilot plus existing Spire regressions, no protected dossier/test edits | PENDING; physical ward cleanup not certified |
+
+**Acceptance.** IMPLEMENTED BUT NOT ENGINE-VERIFIED for generic modifier
+observation/recovery. Presence does not prove actual buff strength or successful
+OnCreated internals. Owner full restart6997 must verify actual modifier values,
+auxiliary/native slots, native late acceptance/refresh/removal, death/reconnect,
+callback/VM lifetime, VFX/SFX and VConsole/performance. No native exactly-once,
+atomicity or complete-upgrade claim. A092/physical auxiliary cleanup remain open.
+No Dota control, compilation, real release rebuild, remote push or Workshop/live
+publication. Overall comprehensive goal stays active.
+
+## A092 — P2 OPEN: rejected auxiliary Shard ability creation is not retried independently
+
+**Evidence / impact.** With native WD Shard owned, actual generic modifier
+creation succeeds but AddAbility returns nil. Generic tracking correctly records
+the applied marker; restoring ability creation and reconciling five times never
+creates Switcheroo because OnShardAcquired is only called on generic transition.
+Positive probe with empty stderr and marker
+CONFIRMED_MISSING_AUXILIARY_SHARD_AFTER_REFUSED_ABILITY_CREATION:
+%TEMP%/enfos-aghanim-reconciliation-auxOpen-2026-11-28.log. Native call rejection
+in a real owner match is not asserted. A091's conditional setters prevent repeats
+when generic retries occur; they do not supply this missing auxiliary retry.
+
+**Required follow-up.** Inspect all auxiliary acquisition/presentation/cleanup
+paths separately from generic buff presence, including Lich, actual ability
+identity, reentry/actor changes and native refusal/unknown outcomes. Reuse the
+existing loop; no duplicate ability, free points, new manager or native kit
+replacement. Add failure-before/failure-after/late-read regressions and preserve
+physical Spire ownership/retirement. Source repair and actual6997 runtime
+acceptance are pending; the all-code goal is not complete.

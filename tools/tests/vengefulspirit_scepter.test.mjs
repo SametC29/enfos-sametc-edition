@@ -24,16 +24,16 @@ function bridge:GetLevel()return self.rank end
 function bridge:SetLevel(rank)self.rank=rank;self.sets=self.sets+1;if self.callback then self.callback()end end
 function bridge:IsHidden()assert(not self.removed,'stale bridge access');return self.hidden end
 function bridge:SetHidden(hidden)self.hidden=hidden end
-local hero={removed=false,scepter=true,consumed=false,adds=0,mods=0,broken=false,illusion=false,strong=false}
+local hero={removed=false,scepter=true,consumed=false,adds=0,mods=0,broken=false,illusion=false,strong=false};local genericMods={}
 function hero:IsNull()return self.removed end
 function hero:GetUnitName()return 'npc_dota_hero_vengefulspirit' end
 function hero:GetEntityIndex()return 8 end
 function hero:FindAbilityByName(name)if name=='enfos_vs_vengeance_aura' then return aura end;return self.bridge end
 function hero:AddAbility(name)assert(name==U.bridge);self.adds=self.adds+1;if self.fail then return nil end;self.bridge=bridge;return bridge end
 function hero:HasScepter()return self.scepter end
-function hero:HasModifier(name)return self.consumed and name=='modifier_item_ultimate_scepter_consumed' end
-function hero:AddNewModifier()self.mods=self.mods+1 end
-function hero:RemoveModifierByName()end
+function hero:HasModifier(name)return self.consumed and name=='modifier_item_ultimate_scepter_consumed'or genericMods[name]==true end
+function hero:AddNewModifier(_,_,name)genericMods[name]=true;self.mods=self.mods+1 end
+function hero:RemoveModifierByName(name)genericMods[name]=nil end
 function hero:PassivesDisabled()return self.broken end
 function hero:IsIllusion()return self.illusion end
 function hero:IsStrongIllusion()return self.strong end

@@ -62,15 +62,16 @@ function hero:IsRealHero() return true end
 function hero:IsIllusion() return self.illusion==true end
 function hero:HasScepter() return self.scepter==true end
 function hero:HasItemInInventory() return self.stored end
+local genericMods={}
 function hero:HasModifier(name)
     return self.shard and name=='modifier_item_aghanims_shard_permanent_buff'
-        or self.blessing and name=='modifier_item_ultimate_scepter_consumed' or false
+        or self.blessing and name=='modifier_item_ultimate_scepter_consumed' or genericMods[name]==true
 end
 local shardAdds=0
-manager.OnScepterAcquired=function() end
-manager.OnScepterLost=function() end
-manager.OnShardAcquired=function() shardAdds=shardAdds+1 end
-manager.OnShardLost=function() end
+manager.OnScepterAcquired=function() genericMods.modifier_enfos_scepter_upgrade=true end
+manager.OnScepterLost=function() genericMods.modifier_enfos_scepter_upgrade=nil end
+manager.OnShardAcquired=function() genericMods.modifier_enfos_shard_upgrade=true;shardAdds=shardAdds+1 end
+manager.OnShardLost=function() genericMods.modifier_enfos_shard_upgrade=nil end
 local function update() manager:UpdateHeroAghanimState(hero,'Support') end
 update();assert(helper.level==0 and helper.hidden and not helper.active and not manager:HasShard(hero))
 hero.scepter=true;update();assert(helper.level==0,'Scepter does not grant the Shard fence')

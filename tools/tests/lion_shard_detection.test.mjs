@@ -9,18 +9,18 @@ package.path='game/scripts/vscripts/?.lua;'..package.path
 function class(t)t.__index=t;return t end;function LinkLuaModifier()end
 function IsServer()return true end;Convars={GetBool=function()return false end}
 local manager=${baseline?`assert(load([==[${baseline}]==]))()`:`require('heroes/aghanim_manager')`}
-local c={name='npc_dota_hero_lion',mods={},items={},adds=0,removes=0}
+local c={name='npc_dota_hero_lion',removed=false,mods={},items={},adds=0,removes=0}
 function c:IsNull()return self.removed end;function c:GetUnitName()return self.name end
 function c:GetEntityIndex()return 456 end
 function c:HasModifier(n)assert(not self.removed);return self.mods[n]==true end
 function c:HasItemInInventory(n)assert(not self.removed);return self.items[n]==true end
-function c:AddNewModifier(_,_,name,params)assert(name=='modifier_enfos_shard_upgrade' and params.role=='Support');self.adds=self.adds+1 end
-function c:RemoveModifierByName(name)assert(name=='modifier_enfos_shard_upgrade');self.removes=self.removes+1 end
+function c:AddNewModifier(_,_,name,params)assert(name=='modifier_enfos_shard_upgrade' and params.role=='Support');self.mods[name]=true;self.adds=self.adds+1 end
+function c:RemoveModifierByName(name)assert(name=='modifier_enfos_shard_upgrade');self.mods[name]=nil;self.removes=self.removes+1 end
 c.mods.modifier_item_aghanims_shard_permanent_buff=true
 assert(manager:HasShard(c),'Consumed native Lion Shard must remain detectable without inventory item')
 manager:UpdateHeroAghanimState(c,'Support');assert(c.adds==1 and manager.activeShards[456])
 for i=1,100 do manager:UpdateHeroAghanimState(c,'Support')end;assert(c.adds==1 and c.removes==0,'Polling cannot duplicate acquisition')
-c.mods={};manager:UpdateHeroAghanimState(c,'Support');assert(c.removes==1 and not manager.activeShards[456])
+c.mods.modifier_item_aghanims_shard_permanent_buff=nil;manager:UpdateHeroAghanimState(c,'Support');assert(c.removes==1 and not manager.activeShards[456])
 for i=1,100 do manager:UpdateHeroAghanimState(c,'Support')end;assert(c.removes==1)
 for _,id in ipairs({'modifier_item_aghanims_shard_permanent_buff','modifier_item_aghanims_shard_consumed','modifier_aghanims_shard_consumed'})do
  c.mods[id]=true;assert(manager:HasShard(c));c.mods={};assert(not manager:HasShard(c))

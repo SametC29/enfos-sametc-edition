@@ -69,8 +69,8 @@ end
 
 local AghanimManager = {
 	initialized = false,
-	activeScepters = {}, -- [heroEntIndex] = true
-	activeShards = {},   -- [heroEntIndex] = true
+	activeScepters = {}, -- Last acknowledged generic modifier presence, [heroEntIndex] = true.
+	activeShards = {},   -- Native ownership is queried separately for each reconciliation.
 }
 local BLESSING_MODIFIERS = {
 	"modifier_item_ascended_aghanims_blessing_consumed",
@@ -404,15 +404,62 @@ function AghanimManager:HasShard(hero)
 	return false
 end
 
-function AghanimManager:UpdateHeroAghanimState(hero, role)
-	if Boons:StopIfFinished() then return end
-	if not hero or (hero.IsNull and hero:IsNull()) then return end
-	-- Tools/item callers share the periodic loop's pending-ownership boundary.
-	if hero.enfosBlessingTransaction then return end
+local UPGRADE_MODIFIERS={scepter="modifier_enfos_scepter_upgrade",shard="modifier_enfos_shard_upgrade"}
+local function upgradeFailure(hero,kind,reason)
+	hero.enfosUpgradeFailures=hero.enfosUpgradeFailures or {}
+	if reason==nil then hero.enfosUpgradeFailures[kind]=nil;return end
+	if hero.enfosUpgradeFailures[kind] then return end
+	hero.enfosUpgradeFailures[kind]=blessingReason(reason)
+	pcall(function()Log:Warn("aghanim_manager","Upgrade reconciliation pending: kind=%s reason=%s",kind,hero.enfosUpgradeFailures[kind])end)
+end
 
-	local entIndex = hero.GetEntityIndex and hero:GetEntityIndex() or tostring(hero)
+local function reconcileUpgrade(self,hero,key,kind,desired,role,scope)
+	local ownership,tracking
+	if kind=="scepter" then ownership,tracking=self.HasScepter,self.activeScepters
+	else ownership,tracking=self.HasShard,self.activeShards end
+	if type(ownership)~="function" or type(tracking)~="table" then error("upgrade tracking unavailable") end
+	local current=ownership(self,hero)
+	if not scope.owns() or type(current)~="boolean" or current~=desired then return false end
+	local name=UPGRADE_MODIFIERS[kind]
+	local present=hero:HasModifier(name)
+	if not scope.owns() then return false end
+	if type(present)~="boolean" then error("modifier presence unavailable") end
+	local attempted=present~=desired or (tracking[key]==true)~=desired
+	local ran,reason=true,nil
+	if attempted then
+		local callback
+		if kind=="scepter" then
+			if desired then callback=self.OnScepterAcquired else callback=self.OnScepterLost end
+		else
+			if desired then callback=self.OnShardAcquired else callback=self.OnShardLost end
+		end
+		if type(callback)~="function" then error("upgrade callback unavailable") end
+		ran,reason=pcall(callback,self,hero,role)
+		if not scope.owns() then return true end
+		present=hero:HasModifier(name)
+		if not scope.owns() then return true end
+		if type(present)~="boolean" then error("modifier outcome unavailable") end
+	end
+	current=ownership(self,hero)
+	if not scope.owns() or type(current)~="boolean" or current~=desired then return attempted end
+	-- The flags acknowledge actual modifier presence, never a void/error return.
+	tracking[key]=present and true or nil
+	if not ran then upgradeFailure(hero,kind,reason)
+	elseif present~=desired then upgradeFailure(hero,kind,"modifier_outcome_pending")
+	else upgradeFailure(hero,kind,nil) end
+	return attempted
+end
+
+local function attemptUpgrade(self,hero,key,kind,desired,role,scope)
+	local ran,attempted=pcall(reconcileUpgrade,self,hero,key,kind,desired,role,scope)
+	if not ran then upgradeFailure(hero,kind,attempted);return false end
+	return attempted
+end
+
+local function updateHero(self,hero,role,entIndex,scope)
 	local hasScepter = self:HasScepter(hero)
 	local hasShard = self:HasShard(hero)
+	if not scope.owns() or type(hasScepter)~="boolean" or type(hasShard)~="boolean" then return end
 	local assignedRole = role or (hero.GetUnitName and self:DetectHeroRole(hero:GetUnitName())) or "Tank"
 	if NecrophosShard.OwnsKit(hero) then NecrophosShard.Reconcile(hero, hasShard) end
 	if owns_oracle_kit(hero) and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
@@ -441,27 +488,34 @@ function AghanimManager:UpdateHeroAghanimState(hero, role)
 		require('abilities/heroes/vengefulspirit/upgrades').Reconcile(hero, hasScepter)
 	end
 
-	-- Check Scepter activation
-	if hasScepter and not self.activeScepters[entIndex] then
-		self.activeScepters[entIndex] = true
-		self:OnScepterAcquired(hero, assignedRole)
-	elseif not hasScepter and self.activeScepters[entIndex] then
-		self.activeScepters[entIndex] = nil
-		self:OnScepterLost(hero)
-	end
-
-	-- Check Shard activation
-	if hasShard and not self.activeShards[entIndex] then
-		self.activeShards[entIndex] = true
-		self:OnShardAcquired(hero, assignedRole)
-	elseif not hasShard and self.activeShards[entIndex] then
-		self.activeShards[entIndex] = nil
-		self:OnShardLost(hero)
-	elseif hasShard and hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_lich" then
+	if not scope.owns() then return end
+	attemptUpgrade(self,hero,entIndex,"scepter",hasScepter,assignedRole,scope)
+	if not scope.owns() then return end
+	local shardAttempted=attemptUpgrade(self,hero,entIndex,"shard",hasShard,assignedRole,scope)
+	if not scope.owns() then return end
+	if not shardAttempted and hasShard and hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_lich" then
 		-- Existing periodic reconciliation also restores a missing/hidden extra slot
 		-- after reload/reconnect without duplicating the ability or restarting casts.
 		self:EnsureLichShardAbility(hero)
 	end
+end
+
+function AghanimManager:UpdateHeroAghanimState(hero,role)
+	if Boons:StopIfFinished() then return end
+	if not hero or (hero.IsNull and hero:IsNull()) or hero.enfosBlessingTransaction then return end
+	local key=hero.GetEntityIndex and hero:GetEntityIndex() or tostring(hero)
+	self.upgradeInFlight=self.upgradeInFlight or {}
+	if self.upgradeInFlight[key] then return end
+	local scope={scepters=self.activeScepters,shards=self.activeShards}
+	self.upgradeInFlight[key]=scope
+	scope.owns=function()
+		return self.upgradeInFlight[key]==scope and self.activeScepters==scope.scepters and self.activeShards==scope.shards
+			and (not hero.IsNull or hero:IsNull()==false) and not hero.enfosBlessingTransaction
+			and (hero.GetEntityIndex and hero:GetEntityIndex() or tostring(hero))==key and not Boons:StopIfFinished()
+	end
+	local ran,reason=pcall(updateHero,self,hero,role,key,scope)
+	if self.upgradeInFlight[key]==scope then self.upgradeInFlight[key]=nil end
+	if not ran then error(reason) end
 end
 
 function AghanimManager:EnsureLichShardAbility(hero)
@@ -484,7 +538,7 @@ end
 function AghanimManager:OnScepterAcquired(hero, role)
 	pcall(function() Log:Info("aghanim_manager", "Aghanim's Scepter activated on hero (Role: %s)", tostring(role)) end)
 
-	if hero.AddNewModifier then
+	if hero.AddNewModifier and hero.HasModifier and hero:HasModifier("modifier_enfos_scepter_upgrade")==false then
 		pcall(function()
 			hero:AddNewModifier(hero, nil, "modifier_enfos_scepter_upgrade", {
 				ult_amp = self.SCEPTER_BONUSES.ult_damage_amp_pct,
@@ -496,7 +550,7 @@ end
 
 function AghanimManager:OnScepterLost(hero)
 	pcall(function() Log:Info("aghanim_manager", "Aghanim's Scepter removed from hero.") end)
-	if hero.RemoveModifierByName then
+	if hero.RemoveModifierByName and hero.HasModifier and hero:HasModifier("modifier_enfos_scepter_upgrade")==true then
 		hero:RemoveModifierByName("modifier_enfos_scepter_upgrade")
 	end
 end
@@ -505,7 +559,7 @@ function AghanimManager:OnShardAcquired(hero, role)
 	local roleData = self.SHARD_ROLE_BUFFS[role] or self.SHARD_ROLE_BUFFS.Tank
 	pcall(function() Log:Info("aghanim_manager", "Aghanim's Shard activated on hero (Role: %s - %s)", tostring(role), roleData.name) end)
 
-	if hero.AddNewModifier then
+	if hero.AddNewModifier and hero.HasModifier and hero:HasModifier("modifier_enfos_shard_upgrade")==false then
 		pcall(function()
 			hero:AddNewModifier(hero, nil, "modifier_enfos_shard_upgrade", {
 				role = role,
@@ -516,9 +570,9 @@ function AghanimManager:OnShardAcquired(hero, role)
 		local ability = hero.FindAbilityByName and hero:FindAbilityByName("enfos_wd_voodoo_switcheroo")
 		if not ability and hero.AddAbility then ability = hero:AddAbility("enfos_wd_voodoo_switcheroo") end
 		if ability then
-			if ability.SetLevel then ability:SetLevel(1) end
-			if ability.SetHidden then ability:SetHidden(false) end
-			if ability.SetActivated then ability:SetActivated(true) end
+			if ability.SetLevel and (not ability.GetLevel or ability:GetLevel()~=1) then ability:SetLevel(1) end
+			if ability.SetHidden and (not ability.IsHidden or ability:IsHidden()~=false) then ability:SetHidden(false) end
+			if ability.SetActivated and (not ability.IsActivated or ability:IsActivated()~=true) then ability:SetActivated(true) end
 		end
 	end
 	if hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_lich" then
@@ -528,17 +582,20 @@ end
 
 function AghanimManager:OnShardLost(hero)
 	pcall(function() Log:Info("aghanim_manager", "Aghanim's Shard removed from hero.") end)
-	if hero.RemoveModifierByName then
+	if hero.RemoveModifierByName and hero.HasModifier and hero:HasModifier("modifier_enfos_shard_upgrade")==true then
 		hero:RemoveModifierByName("modifier_enfos_shard_upgrade")
 	end
 	if hero.GetUnitName and hero:GetUnitName() == "npc_dota_hero_witch_doctor" then
-		if hero.RemoveAbility then hero:RemoveAbility("enfos_wd_voodoo_switcheroo") end
+		local ability=hero.FindAbilityByName and hero:FindAbilityByName("enfos_wd_voodoo_switcheroo")
+		if ability and (not ability.IsNull or ability:IsNull()==false) and hero.RemoveAbility then hero:RemoveAbility("enfos_wd_voodoo_switcheroo") end
 	end
 	if hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_lich" then
 		require('abilities/heroes/lich/spire').Retire(hero, 'shard_lost')
 		local ability=hero:FindAbilityByName("enfos_lich_ice_spire")
 		if ability and not ability:IsNull() then
-			ability:SetActivated(false);ability:SetHidden(true);ability:SetLevel(0)
+			if ability:IsActivated()~=false then ability:SetActivated(false) end
+			if ability:IsHidden()~=true then ability:SetHidden(true) end
+			if ability:GetLevel()~=0 then ability:SetLevel(0) end
 		end
 	end
 end

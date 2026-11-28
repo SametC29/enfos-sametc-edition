@@ -415,3 +415,17 @@ assets, tooltips and special-upgrade exclusions are unchanged. Actual engine
 classification, damage attribution, cooldown stacking, Scepter/Blessing lifecycle,
 VFX/SFX and VConsole remain owner PENDING. See
 [API evidence](../../audit/SCEPTER_ULTIMATE_API_CONTRACT_2026-11-24.json).
+
+## Shared upgrade reconciliation follow-up — 2026-11-28
+
+Switcheroo classification PVE-CONVERT and its gameplay/resources remain unchanged.
+A091 reconciles actual generic modifier presence after native refusal and makes
+the existing auxiliary setters/removal conditional during those retries. The WD
+pilot verifies no duplicate extra ability or repeated rank/presentation resets;
+this is source/mock evidence only. The earlier SOURCE REVIEW COMPLETE statement
+does not cover a newly reproduced shared acquisition gap: AddAbility returning
+nil leaves Switcheroo missing even after readiness returns because generic
+tracking is already active. This separate A092 source defect remains OPEN.
+See [whole-code findings A091/A092](../../audit/ALL_CODE_REVIEW_2026-11-24.md).
+Generic presence does not certify the upgrade or physical cleanup. Actual6997
+creation/loss/reconnect, VFX/SFX and VConsole acceptance remain owner PENDING.

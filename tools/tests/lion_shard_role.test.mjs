@@ -13,7 +13,7 @@ local server=true;function IsServer()return server end;Convars={GetBool=function
 local manager=${baseline?`assert(load([==[${baseline}]==]))()`:`require('heroes/aghanim_manager')`}
 local c={name='npc_dota_hero_lion',alive=true,mods={},adds=0,removes=0}
 function c:IsNull()return false end;function c:IsAlive()return self.alive end;function c:GetUnitName()return self.name end
-function c:GetEntityIndex()return 876 end;function c:HasModifier(n)return self.mods[n]end
+function c:GetEntityIndex()return 876 end;function c:HasModifier(n)return self.mods[n]==true end
 function c:HasItemInInventory()return false end
 function c:AddNewModifier(_,_,n,kv)assert(n=='modifier_enfos_shard_upgrade');self.adds=self.adds+1;self.mods[n]=true end
 function c:RemoveModifierByName(n)assert(n=='modifier_enfos_shard_upgrade');self.removes=self.removes+1;self.mods[n]=nil end
