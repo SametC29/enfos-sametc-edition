@@ -51,13 +51,28 @@ local function owns_native_expansion_kit(hero)
     return ability and (not ability.IsNull or not ability:IsNull())
 end
 
-local function reconcile_native_upgrade(hero, name, enabled)
-	local ability = hero:FindAbilityByName(name)
-	if not ability or ability:IsNull() then return end
-	local level = enabled and 1 or 0
-	if ability:GetLevel() ~= level then ability:SetLevel(level) end
-	if ability:IsHidden() == enabled then ability:SetHidden(not enabled) end
-	if ability:IsActivated() ~= enabled then ability:SetActivated(enabled) end
+local function requireUpgradeProperty(getter,value)
+	local valid
+	if getter=="GetLevel" then
+		valid=type(value)=="number" and value>=0 and value~=math.huge and value==value and value%1==0
+	else valid=type(value)=="boolean" end
+	if not valid then error("upgrade_property_unavailable:"..getter) end
+end
+
+local function reconcile_native_upgrade(hero,name,enabled,admit)
+	if not admit() then return end
+	local ability=hero:FindAbilityByName(name)
+	if not admit() or not ability or ability:IsNull()~=false or not admit() then return end
+	for _,property in ipairs({{"GetLevel","SetLevel",enabled and 1 or 0},
+		{"IsHidden","SetHidden",not enabled},{"IsActivated","SetActivated",enabled}}) do
+		local value=ability[property[1]](ability)
+		if not admit() then return end
+		requireUpgradeProperty(property[1],value)
+		if value~=property[3] then
+			ability[property[2]](ability,property[3])
+			if not admit() then return end
+		end
+	end
 end
 
 if LinkLuaModifier then
@@ -637,33 +652,35 @@ end
 
 local function updateHero(self,hero,role,entIndex,scope)
 	local hasScepter = self:HasScepter(hero)
+	if not scope.owns() then return end
 	local hasShard = self:HasShard(hero)
 	if not scope.owns() or type(hasScepter)~="boolean" or type(hasShard)~="boolean" then return end
 	local assignedRole = role or (hero.GetUnitName and self:DetectHeroRole(hero:GetUnitName())) or "Tank"
-	if NecrophosShard.OwnsKit(hero) then NecrophosShard.Reconcile(hero, hasShard) end
+	if not scope.owns() then return end
+	if NecrophosShard.OwnsKit(hero) and scope.owns() then NecrophosShard.Reconcile(hero, hasShard) end
 	if owns_oracle_kit(hero) and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
-		reconcile_native_upgrade(hero, "oracle_rain_of_destiny", hasShard)
-		reconcile_native_upgrade(hero, "enfos_oracle_diviners_deck", hasScepter)
+		reconcile_native_upgrade(hero, "oracle_rain_of_destiny", hasShard, function()return scope.admit("shard",hasShard)end)
+		reconcile_native_upgrade(hero, "enfos_oracle_diviners_deck", hasScepter, function()return scope.admit("scepter",hasScepter)end)
 	end
 	if owns_native_expansion_kit(hero) and hero:GetUnitName() == "npc_dota_hero_gyrocopter" and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
-		reconcile_native_upgrade(hero, "gyrocopter_side_gunner_spawn_ability", hasScepter)
+		reconcile_native_upgrade(hero, "gyrocopter_side_gunner_spawn_ability", hasScepter, function()return scope.admit("scepter",hasScepter)end)
 	end
 	if owns_native_expansion_kit(hero) and hero:GetUnitName() == "npc_dota_hero_kunkka" and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
-		reconcile_native_upgrade(hero, "kunkka_tidal_wave", hasShard)
+		reconcile_native_upgrade(hero, "kunkka_tidal_wave", hasShard, function()return scope.admit("shard",hasShard)end)
 	end
 	if owns_native_expansion_kit(hero) and hero:GetUnitName() == "npc_dota_hero_magnataur" and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
-		reconcile_native_upgrade(hero, "magnataur_horn_toss", hasScepter)
+		reconcile_native_upgrade(hero, "magnataur_horn_toss", hasScepter, function()return scope.admit("scepter",hasScepter)end)
 	end
 	if owns_native_expansion_kit(hero) and hero:GetUnitName() == "npc_dota_hero_disruptor" and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
-		reconcile_native_upgrade(hero, "disruptor_kinetic_fence", hasShard)
+		reconcile_native_upgrade(hero, "disruptor_kinetic_fence", hasShard, function()return scope.admit("shard",hasShard)end)
 	end
-	if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(hero) then
+	if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(hero) and scope.owns() then
 		require('abilities/heroes/dragon_knight/integration').ReconcileFireball(hero,hasShard)
 	end
-	if hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_jakiro" then
+	if hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_jakiro" and scope.owns() then
 		require('abilities/heroes/jakiro/e_pair').Reconcile(hero)
 	end
-	if hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_vengefulspirit" then
+	if hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_vengefulspirit" and scope.owns() then
 		require('abilities/heroes/vengefulspirit/upgrades').Reconcile(hero, hasScepter)
 	end
 
@@ -680,50 +697,88 @@ local function updateHero(self,hero,role,entIndex,scope)
 	if not shardAttempted and hasShard and hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_lich" then
 		-- Existing periodic reconciliation also restores a missing/hidden extra slot
 		-- after reload/reconnect without duplicating the ability or restarting casts.
-		self:EnsureLichShardAbility(hero)
+		self:EnsureLichShardAbility(hero,scope)
 	end
 end
 
 function AghanimManager:UpdateHeroAghanimState(hero,role)
-	if Boons:StopIfFinished() then return end
-	if not hero or (hero.IsNull and hero:IsNull()) or hero.enfosBlessingTransaction then return end
-	local key=hero.GetEntityIndex and hero:GetEntityIndex() or tostring(hero)
-	self.upgradeInFlight=self.upgradeInFlight or {}
-	if self.upgradeInFlight[key] then return end
-	local scope={scepters=self.activeScepters,shards=self.activeShards}
-	self.upgradeInFlight[key]=scope
-	scope.owns=function()
-		return self.upgradeInFlight[key]==scope and self.activeScepters==scope.scepters and self.activeShards==scope.shards
-			and (not hero.IsNull or hero:IsNull()==false) and not hero.enfosBlessingTransaction
-			and (hero.GetEntityIndex and hero:GetEntityIndex() or tostring(hero))==key and not Boons:StopIfFinished()
+	if type(hero)~="table" and type(hero)~="userdata" then return end
+	local preparing=self.upgradePreparing or {}
+	self.upgradePreparing=preparing
+	if preparing[hero] then return end
+	local token={}
+	preparing[hero]=token
+	local players,scepters,shards=PlayerResource,self.activeScepters,self.activeShards
+	local flights,key,scope=self.upgradeInFlight or {},nil,nil
+	self.upgradeInFlight=flights
+	local function context()
+		return self.upgradePreparing==preparing and preparing[hero]==token and PlayerResource==players
+			and self.upgradeInFlight==flights and self.activeScepters==scepters and self.activeShards==shards
+			and not hero.enfosBlessingTransaction
 	end
-	local ran,reason=pcall(updateHero,self,hero,role,key,scope)
-	if self.upgradeInFlight[key]==scope then self.upgradeInFlight[key]=nil end
+	local ran,reason=pcall(function()
+		if not context() or not Validation.CanMutateMatch(Boons:StopIfFinished()) then return end
+		local selected,id=Validation.SelectedHero(nil,hero,players,true)
+		if selected~=hero or not context() then return end
+		key=hero.GetEntityIndex and hero:GetEntityIndex() or tostring(hero)
+		if not context() or flights[key] then return end
+		scope={scepters=scepters,shards=shards}
+		flights[key]=scope
+		scope.owns=function()
+			return context() and flights[key]==scope
+				and (hero.GetEntityIndex and hero:GetEntityIndex() or tostring(hero))==key
+				and Validation.CanMutateMatch(Boons:StopIfFinished())
+				and Validation.SelectedHero(id,hero,players,true)==hero
+				and Validation.CanMutateMatch(Boons:StopIfFinished()) and context() and flights[key]==scope
+		end
+		scope.admit=function(kind,desired)
+			if not scope.owns() then return false end
+			local ownsUpgrade=kind=="scepter" and self.HasScepter or self.HasShard
+			local value=ownsUpgrade(self,hero)
+			return type(value)=="boolean" and value==desired and scope.owns()
+		end
+		if scope.owns() then updateHero(self,hero,role,key,scope) end
+	end)
+	if key and scope and flights[key]==scope then flights[key]=nil end
+	if preparing[hero]==token then preparing[hero]=nil end
 	if not ran then error(reason) end
 end
 
-function AghanimManager:EnsureLichShardAbility(hero)
+function AghanimManager:EnsureLichShardAbility(hero,scope)
 	if not IsServer() or not hero or hero:IsNull() or not self:HasShard(hero) then return end
-	local ability = hero:FindAbilityByName("enfos_lich_ice_spire")
+	local function admitted()return not scope or scope.admit("shard",true)end
+	if not admitted() then return end
+	local ability=hero:FindAbilityByName("enfos_lich_ice_spire")
+	if not admitted() then return end
 	if ability and ability:IsNull() then ability=nil end
+	if not admitted() then return end
 	if not ability then ability=hero:AddAbility("enfos_lich_ice_spire") end
+	if not admitted() then return end
 	if not ability or ability:IsNull() then
 		HeroTrace:Log('LICH','D','shard_ability_missing retry=existing_periodic_reconcile')
 		return
 	end
 	local changed=false
-	if ability:GetLevel()~=1 then ability:SetLevel(1);changed=true end
-	if ability:IsHidden() then ability:SetHidden(false);changed=true end
-	if not ability:IsActivated() then ability:SetActivated(true);changed=true end
+	for _,property in ipairs({{"GetLevel","SetLevel",1},{"IsHidden","SetHidden",false},{"IsActivated","SetActivated",true}}) do
+		local value=ability[property[1]](ability)
+		if not admitted() then return end
+		requireUpgradeProperty(property[1],value)
+		if value~=property[3] then
+			ability[property[2]](ability,property[3]);changed=true
+			if not admitted() then return end
+		end
+	end
 	if changed then HeroTrace:Log('LICH','D','shard_ability_restored rank=1 visible=true activated=true') end
 	return ability
 end
 
-function AghanimManager:OnScepterAcquired(hero, role)
+function AghanimManager:OnScepterAcquired(hero, role, scope)
+	if scope and not scope.owns() then return end
 	pcall(function() Log:Info("aghanim_manager", "Aghanim's Scepter activated on hero (Role: %s)", tostring(role)) end)
 
 	if hero.AddNewModifier and hero.HasModifier and hero:HasModifier("modifier_enfos_scepter_upgrade")==false then
 		pcall(function()
+			if scope and not scope.admit("scepter",true) then return end
 			hero:AddNewModifier(hero, nil, "modifier_enfos_scepter_upgrade", {
 				ult_amp = self.SCEPTER_BONUSES.ult_damage_amp_pct,
 				ult_cdr = self.SCEPTER_BONUSES.ult_cdr_pct,
@@ -732,24 +787,29 @@ function AghanimManager:OnScepterAcquired(hero, role)
 	end
 end
 
-function AghanimManager:OnScepterLost(hero)
+function AghanimManager:OnScepterLost(hero, role, scope)
+	if scope and not scope.owns() then return end
 	pcall(function() Log:Info("aghanim_manager", "Aghanim's Scepter removed from hero.") end)
 	if hero.RemoveModifierByName and hero.HasModifier and hero:HasModifier("modifier_enfos_scepter_upgrade")==true then
+		if scope and not scope.admit("scepter",false) then return end
 		hero:RemoveModifierByName("modifier_enfos_scepter_upgrade")
 	end
 end
 
 function AghanimManager:OnShardAcquired(hero, role, scope)
+	if scope and not scope.owns() then return end
 	local roleData = self.SHARD_ROLE_BUFFS[role] or self.SHARD_ROLE_BUFFS.Tank
 	pcall(function() Log:Info("aghanim_manager", "Aghanim's Shard activated on hero (Role: %s - %s)", tostring(role), roleData.name) end)
 
 	if hero.AddNewModifier and hero.HasModifier and hero:HasModifier("modifier_enfos_shard_upgrade")==false then
 		pcall(function()
+			if scope and not scope.admit("shard",true) then return end
 			hero:AddNewModifier(hero, nil, "modifier_enfos_shard_upgrade", {
 				role = role,
 			})
 		end)
 	end
+	if scope and not scope.admit("shard",true) then return end
 	-- Periodic scoped updates reconcile WD once, independently, after the hook.
 	-- Preserve direct hook compatibility for existing Tools/test callers.
 	if not scope and hero.GetUnitName and hero:GetUnitName() == "npc_dota_hero_witch_doctor" then
@@ -762,26 +822,37 @@ function AghanimManager:OnShardAcquired(hero, role, scope)
 		end
 	end
 	if hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_lich" then
-		self:EnsureLichShardAbility(hero)
+		self:EnsureLichShardAbility(hero,scope)
 	end
 end
 
 function AghanimManager:OnShardLost(hero, role, scope)
+	if scope and not scope.owns() then return end
 	pcall(function() Log:Info("aghanim_manager", "Aghanim's Shard removed from hero.") end)
 	if hero.RemoveModifierByName and hero.HasModifier and hero:HasModifier("modifier_enfos_shard_upgrade")==true then
+		if scope and not scope.admit("shard",false) then return end
 		hero:RemoveModifierByName("modifier_enfos_shard_upgrade")
 	end
+	if scope and not scope.admit("shard",false) then return end
 	if not scope and hero.GetUnitName and hero:GetUnitName() == "npc_dota_hero_witch_doctor" then
 		local ability=hero.FindAbilityByName and hero:FindAbilityByName("enfos_wd_voodoo_switcheroo")
 		if ability and (not ability.IsNull or ability:IsNull()==false) and hero.RemoveAbility then hero:RemoveAbility("enfos_wd_voodoo_switcheroo") end
 	end
 	if hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_lich" then
+		local function admitted()return not scope or scope.admit("shard",false)end
+		if not admitted() then return end
 		require('abilities/heroes/lich/spire').Retire(hero, 'shard_lost')
+		if not admitted() then return end
 		local ability=hero:FindAbilityByName("enfos_lich_ice_spire")
+		if not admitted() then return end
 		if ability and not ability:IsNull() then
-			if ability:IsActivated()~=false then ability:SetActivated(false) end
-			if ability:IsHidden()~=true then ability:SetHidden(true) end
-			if ability:GetLevel()~=0 then ability:SetLevel(0) end
+			for _,property in ipairs({{"IsActivated","SetActivated",false},{"IsHidden","SetHidden",true},{"GetLevel","SetLevel",0}}) do
+				local value=ability[property[1]](ability)
+				if not admitted() then return end
+				requireUpgradeProperty(property[1],value)
+				if value~=property[3] then ability[property[2]](ability,property[3]) end
+				if not admitted() then return end
+			end
 		end
 	end
 end

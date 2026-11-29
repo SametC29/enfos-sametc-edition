@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -39,6 +40,7 @@ for _,n in ipairs({'modifier_item_ultimate_scepter_consumed','modifier_item_asce
  c.mods[n]=true;assert(manager:HasScepter(c));c.mods={};assert(not manager:HasScepter(c))
 end
 c.items.item_ultimate_scepter=true;assert(manager:HasScepter(c))
+${primaryHeroFixture('c')}
 manager:UpdateHeroAghanimState(c,'Support');for i=1,100 do manager:UpdateHeroAghanimState(c,'Support')end;assert(c.adds==1)
 c.items={};manager:UpdateHeroAghanimState(c,'Support');assert(c.removes==1)
 c.mods.modifier_item_ultimate_scepter_consumed=true;manager:UpdateHeroAghanimState(c,'Support');assert(c.adds==2)

@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -83,6 +84,7 @@ manager.OnScepterAcquired=function() genericMods.modifier_enfos_scepter_upgrade=
 manager.OnScepterLost=function() genericMods.modifier_enfos_scepter_upgrade=nil end
 manager.OnShardAcquired=function() genericMods.modifier_enfos_shard_upgrade=true end
 manager.OnShardLost=function() genericMods.modifier_enfos_shard_upgrade=nil end
+${primaryHeroFixture('hero')}
 local function update() manager:UpdateHeroAghanimState(hero,'Tank') end
 update();assert(helper.level==0 and helper.hidden and not helper.active and not manager:HasScepter(hero))
 hero.shard=true;update();assert(helper.level==0,'Shard must not activate Scepter Horn Toss')

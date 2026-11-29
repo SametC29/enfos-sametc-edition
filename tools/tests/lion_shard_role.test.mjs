@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -38,6 +39,7 @@ for _,isServer in ipairs({true,false})do
 end
 server=true;c.name='npc_dota_hero_lion';m:OnCreated({role='Support'})
 c.mods.modifier_item_aghanims_shard_permanent_buff=true
+${primaryHeroFixture('c')}
 manager:UpdateHeroAghanimState(c,'Support');for i=1,100 do manager:UpdateHeroAghanimState(c,'Support')end
 assert(c.adds==1 and manager.activeShards[876]);c.alive=false;assert(m:GetModifierHealAmplify_PercentageSource()==0 and not m:RemoveOnDeath());c.alive=true
 c.mods.modifier_item_aghanims_shard_permanent_buff=nil;manager:UpdateHeroAghanimState(c,'Support');assert(c.removes==1 and not manager.activeShards[876])

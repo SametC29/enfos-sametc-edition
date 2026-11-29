@@ -9206,7 +9206,7 @@ cost remain PENDING. Generic upgrade reconciliation retains separate gates.
 No Dota control, real map/release rebuild, remote Git push or Workshop upload;
 whole-code goal remains active, not certified by these source/mock cases.
 
-## A107 — P2 OPEN: generic Aghanim reconciliation grants after inner pause or selected-actor loss
+## A107 — P2 generic controller source repaired, owner runtime PENDING: Aghanim actor/lifecycle and entitlement admission
 
 **Source-positive evidence.** Actual UpdateHeroAghanimState, generic acquire hooks,
 tracking maps and explicit native hero adapters from the existing reconciliation
@@ -9223,7 +9223,7 @@ SOURCE_PROBE_GENERIC_AGHANIM_GRANTS_AFTER_ACTOR_LOSS respectively:
 timing is modeled, not an owner-observed engine exploit. A106's outer periodic
 checks cannot authorize native writes inside this later shared reconciliation.
 
-**Required continuation.** Trace all production direct/spawn/periodic/item callers,
+**Original continuation, repaired below.** Trace all production direct/spawn/periodic/item callers,
 shared upgrade admission and ownership observations, generic grant/loss hooks,
 role dispatch/native kit exceptions and bounded auxiliary reconciliation. Repair
 shared actor/lifecycle authority at actual native mutation boundaries, preserving
@@ -9233,3 +9233,133 @@ rewrite hero kits. Read affected pilot dossiers and shared guidance if a skill/
 upgrade behavior is changed; preserve current IDs and all56 kit distinctions.
 Use source-positive probes, representative pilots and required owner-native/
 VConsole/VFX/audio/reconnect/performance evidence before acceptance.
+
+**Research/scope.** Trace the actual managed callers: periodic reconciliation,
+Shop/consumable Blessing completion and Tools arena preparation. Respawn restores
+through the periodic path; no new root-spawn manager is added. Read shared hero
+guidance/reference, pilot instructions/dossiers for Sven, Witch Doctor, Oracle,
+Necrophos and the current contributor Lich context. Preserve all existing skill
+classifications and IDs; this is controller admission, not a kit conversion.
+Installed build6997/SourceRevision11278692 (Nov25) remains current. Fresh MCP
+HasScepter is Boolean, AddNewModifier returns a buff and SetActivated is void;
+current primary API corroborates the existing calls:
+https://docs.moddota.com/lua_server/ . Reference-only native item/modifier patterns
+and exact Roshan Defense VPK hash are recorded in A106. No external code/assets
+imported or rights inferred. Native engine callback/field behavior is not proven
+by these signatures or by the archived hero dossiers.
+
+**Root repair.** Reserve per-actor preparation before native queries/entity-key
+lookup. Capture player service, selected living primary hero/ID, entity key and
+in-flight/tracking maps; recheck lifecycle, all identities and pending Blessing
+around the managed continuation. Nested entry before the old key latch cannot
+start a second update. Preserve same-object Init and newer ownership on release.
+Managed gain/loss hooks re-read the specific native upgrade entitlement before
+their exact modifier addition/removal, including changes inside presence reads.
+Retain actual observed modifier acknowledgement, separate Scepter/Shard retries,
+after-effect errors, role/native-kit exceptions and no duplicate setters/grants.
+
+Local native-slot presentation uses current actor and entitlement admission
+before every existing rank/hidden/activation setter. Existing Witch Doctor
+auxiliary reconciliation inherits the strengthened scope. Shared Lich creation,
+presentation and retirement dispatch receive it too; each subsequent shared
+setter is gated. Preserve one-rank slots/IDs and contributor hero files. Delegate
+entry is guarded for Necrophos/DK/Jakiro/Vengeful, but their internal native steps
+are not certified by this outer check; A108 proves a separate continuation gap.
+Unscoped low-level hooks retain their preexisting trusted local Tools/test
+contract; production event paths enter through the managed controller. No new
+timer/service, upgrade numbers, level/point/rank curve, KV/asset/locale or profile
+change. Snapshot aghanimAuthorityVersion independently as
+aghanim-authority-2026-11-29-1. No blanket hero rewrite or new gameplay decision.
+
+**Regression/review.** New65 cases require empty stderr/exit0 and
+AGHANIM_AUTHORITY_PASS. Final fixture against exact ee955d3 manager gives13
+controls/51 failures/one metadata skip:
+%TEMP%/enfos-aghanim-authority-historical-reviewed-2026-11-29.log. First59 cases
+gave13 controls/45 failures/one skip in the earlier historical-final log. Four initial
+generated ownership assertions lacked whitespace before then; discard those
+parse failures as production evidence and use the corrected historical rerun.
+Add Oracle getter/setter lifecycle/actor cases and shared Lich presentation
+boundaries. Core ownership, class, reentry and generic mutation cases preserve
+the existing numeric effect and once-only assertions.
+
+First three related suites give76/105:28 older reconciliation cases omit primary
+class/player-service methods; one actual periodic case assumes the previous total
+number of native selection queries. Complete intended real actors, select the
+same-index second actor before its later eligible update, and assert actual24-
+slot visitation with exact once-only effects for the real periodic controller.
+Keep exact cold/stubbed paused/dead timing controls. Four suites then give114/158:
+44 Witch Doctor auxiliary cases need the same primary metadata. With it and new
+pilot cases,168/168 pass:
+%TEMP%/enfos-aghanim-authority-pilots-2026-11-29.log.
+
+Broader managed-caller integration initially gives539/551, twelve standalone
+native-kit cases lacking complete match/primary context:
+%TEMP%/enfos-aghanim-authority-integrations-2026-11-29.log. Use a shared test-only
+primaryHeroFixture for Disruptor, DK, Gyrocopter, Kunkka, Lich, three Lion cases,
+Magnus, Necrophos, Oracle and Vengeful Spirit. It fills only missing native
+methods/context; preserve existing class/death/item/ownership behavior and every
+numeric/slot/once-only assertion. DK's server case replaces its synthetic
+client-only IsAlive trap with the real server API; separate client tests keep
+their traps. The shared Lua selected Sven fixture receives complete metadata
+too. Final integration batch passes551:
+%TEMP%/enfos-aghanim-authority-integrations-2-2026-11-29.log. All46 shared Lua cases
+pass with explicit marker/empty stderr:
+%TEMP%/enfos-aghanim-authority-shared-lua-2026-11-29.log.
+
+**Final native-property review.** The first full run passes, but review exposes
+six Oracle/Lich unknown-property cases in the shared presentation loops. A nil
+level/hidden/activation observation could still authorize setters. All six fail
+before the typed observation repair:
+%TEMP%/enfos-aghanim-authority-property-review-before-2026-11-29.log. Current MCP
+GetLevel returns int and IsHidden returns server-side bool. Require finite
+nonnegative integer levels and Boolean presentation state before writes; required
+failures stay visible after releasing matching preparation/in-flight ownership.
+Keep acknowledged prior writes, never turn an unknown value into a requested
+state. All six pass; final managed-caller integration now passes557:
+%TEMP%/enfos-aghanim-authority-integrations-final-2026-11-29.log. The earlier full
+run is not final-source evidence; rerun all checks after this source change.
+
+**Final validation.** Final full npm run check exits0, zero failed checks, all194
+Node files invoked (not semantic/engine coverage),46 shared Lua/23 audit cases
+and existing wave-pressure/native-Boss source/mock gates pass:
+%TEMP%/enfos-all-code-audit-2026-11-29-aghanim-authority-final-2.log. Read-only
+resources pass303 icons/318 literal paths:
+%TEMP%/enfos-model-check-2026-11-29-aghanim-authority-final.log. All7 protected
+contributor sentinels (A019-only normalization),5 release artifact hashes and
+all17 map records match after this final run. No source/test edits follow the
+second full run's start; only evidence documents are finalized for local commit.
+Four representative source pilots do not establish owner6997 native timing,
+upgrade behavior, wrapper lifetime, VConsole/VFX/audio/reconnect or dense-wave
+performance acceptance. Delegated helper continuations remain open, including
+A108. No Dota control, map/release rebuild, remote Git push or Workshop upload;
+whole-code goal stays active.
+
+## A108 — P2 OPEN: Necrophos Shard helper creates its provider after an inner result
+
+**Source-positive evidence.** Actual managed UpdateHeroAghanimState with A107
+entry admission delegates to actual necrolyte/shard.Reconcile. Start a current
+primary Necrophos with consumed Shard, trained Q rank1 and no native Pulse
+provider/bridge. End Boons inside Q:GetLevel while returning its captured1, or
+pause there. The delegated helper has no fresh lifecycle/actor check: it creates
+the native Pulse provider, trains/hides/deactivates it, adds the provider bridge
+and exposes/trains Death Seeker after the inner result. Observe three total
+AddAbility calls (two original aliases plus this new provider), one bridge,
+provider rank1/hidden/inactive and seeker rank1/visible/active. The outer managed
+scope later retires without generic tracking, but cannot authorize those earlier
+internal writes. Require empty stderr/exit0 and
+SOURCE_PROBE_NECRO_SHARD_PROVIDER_CREATED_AFTER_INNER_END or
+SOURCE_PROBE_NECRO_SHARD_PROVIDER_CREATED_AFTER_INNER_PAUSE respectively:
+%TEMP%/enfos-necro-shard-provider-end-open-2026-11-29.log and
+%TEMP%/enfos-necro-shard-provider-pause-open-2026-11-29.log. An initial generated
+pause callback missed whitespace before end; correct it and rerun both probes.
+Do not count that parse failure as native/source evidence.
+
+**Required continuation.** Read the Necrophos dossier/current native source and
+bridge/query contracts. Trace all direct and managed helper callers, preparation,
+exact ability/caster identity, current actor/consumed entitlement and each native
+creation/modifier/setter boundary. Preserve KEEP Death Seeker/native presentation,
+trained-Q requirement, capped native provider rank, one bridge and current Q
+special routing; no duplicate innate/provider, damage/regen rebalance or guessed
+C++ behavior. Review the analogous DK/Jakiro/Vengeful/Lich delegate internals
+contextually, not by blanket rewrite. Prove representative source regressions and
+retain owner-native6997/VConsole/impact/VFX/audio/reconnect/performance gates.

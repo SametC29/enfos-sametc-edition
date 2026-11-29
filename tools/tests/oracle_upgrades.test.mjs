@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -36,6 +37,7 @@ function hero:HasModifier(name)
     return (self.shard and name=='modifier_item_aghanims_shard_permanent_buff')
         or (self.blessing and name=='modifier_item_ultimate_scepter_consumed') or false
 end
+${primaryHeroFixture('hero')}
 local function update() manager:UpdateHeroAghanimState(hero,'Support') end
 update()
 assert(rain.hidden and not rain.active and rain.level==0,'Unconsumed Shard must not enable Rain')

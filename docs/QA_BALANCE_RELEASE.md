@@ -423,6 +423,36 @@ pending boundaries are in A106 of the central audit. These checks cannot certify
 engine atomicity, native deletion/cleanup reentry, all30 items/all56 kits or whole-
 code completion; retain owner Dota/VConsole/reconnect/VFX/audio/performance gates.
 
+Generic Aghanim authority (A107,tools/tests/aghanim_authority.test.mjs) adds65
+cases. Exact ee955d3 manager gives13 controls/51 failures/one metadata skip.
+Cover pre-query preparation/reentry, current primary class/player/service,
+end/pause/death/selection loss, pending Blessing isolation, changed upgrade
+entitlement during presence queries, generic gain/loss boundary continuation,
+same-match Init, independently gated Oracle native presentation and shared Lich
+presentation. Require empty stderr and AGHANIM_AUTHORITY_PASS. Pilot fixtures
+exercise generic Sven, Oracle, Witch Doctor and shared Lich paths; actual engine
+mechanics and visual/audio acceptance remain separate.
+
+Complete intended native match/primary metadata in older fixtures without
+changing their ability/item/death/ownership assertions. Reuse the test-only
+primary_hero_fixture helper for twelve standalone native-kit cases, filling only
+missing methods. The DK server case supplies its real living-actor API separately;
+client-only getter traps remain in other cases. The same-index actor control
+selects its second actor before the later eligible update. For actual periodic
+reconciliation, assert all24 native slots were visited and exact once-only writes,
+instead of a total query count that now includes authority rechecks. Stubbed
+periodic timing/paused/dead controls retain their existing exact counts.
+
+Six final review cases expose untyped native presentation observations: require
+integer rank and Boolean hidden/active values before setters. All six fail before
+repair, then pass. The first full run predates that repair and does not validate
+the final source; rerun all checks. Final integration batch passes557 cases;
+shared46 Lua cases pass too. Full,
+resource and protected-work outcomes are in A107 of the central audit. Discard
+initial generated missing-whitespace failures and use the corrected exact-source
+comparison. No all56-kit/runtime certification or delegated-helper safety is
+inferred; A108 records the separate Necrophos internal continuation gap.
+
 Ascended sale credit regressions (A084) add18 cases using actual Shop/economy
 receipts and real ledgers. Exact55e67b5 modules give five controls/13 failures;
 the data-only metadata control uses current config. Related eight suites give141

@@ -1,5 +1,12 @@
 # Oracle
 
+Shared controller note,2026-11-29: Oracle is a source pilot for
+[A107](../../audit/ALL_CODE_REVIEW_2026-11-24.md). The existing Rain/Deck helper
+rechecks current actor/lifecycle and actual item entitlement before each native
+rank/visibility/activation write. Existing classifications remain: Rain KEEP,
+Deck PVE-CONVERT, ordinary skills TUNE. No numeric/ID/resource changes; native
+card/rain behavior and all owner Dota/VFX/SFX/reconnect gates remain PENDING.
+
 Fourth owner-approved expansion hero. Support, focused on dispels, magic protection and rescue. Valve hero ID 111. [Installed hero file](../../audit/sources/oracle_native_hero_6975.txt), build 6975, revision 11236380. The installed file supplies the current ability keys and values. [Valve’s 2026 update](https://www.dota2.com/summerscrub2026) confirms enemy dispel behavior for allied Fate’s Edict and False Promise's 800–900 cast range.
 
 | Slot | Native ability | Classification | Decision |

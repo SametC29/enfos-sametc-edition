@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -62,6 +63,7 @@ end
 function caster:AddAbility(id) assert(id=='enfos_lich_ice_spire');adds=adds+1;if not failAdd then ability=extra();return ability end end
 function CreateUnitByName() spawns=spawns+1;return nil end
 manager.activeShards={};manager.activeScepters={}
+${primaryHeroFixture('caster')}
 ability=extra();manager:UpdateHeroAghanimState(caster,'Support')
 assert(ability.rank==0 and ability.hidden and updates==0,'No Shard remains hidden with zero paid/free extra rank')
 local base=16+32+64+134217728;assert(ability:GetBehavior()==base+1)

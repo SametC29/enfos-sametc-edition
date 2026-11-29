@@ -852,6 +852,39 @@ independently. No timer/service, upgrade ID, KV/asset, price, locale or progress
 change. Native cleanup/receipt callback timing, reconnect and VFX/audio/performance
 acceptance remain owner pending; generic upgrade reconciliation has its own gates.
 
+Generic Aghanim authority (A107,2026-11-29): reserve a synchronous per-actor
+preparation token before any native lifecycle/actor/entity-index query. Then
+capture the native player service, current living primary actor/ID, entity key,
+in-flight map and Scepter/Shard tracking maps. Require these identities, live/
+unpaused state and absence of a pending Blessing around the managed continuation.
+Release only the captured preparation/in-flight ownership; Init and callback
+reentry cannot start a second update or clear a newer record.
+
+The shared managed gain/loss hooks re-observe the appropriate native upgrade
+ownership immediately before AddNewModifier/RemoveModifierByName. A changed
+physical/consumed entitlement cannot apply or remove a stale generic modifier.
+Keep observation-based acknowledgement, independent Scepter/Shard retries,
+accepted-then-thrown postconditions and existing role/native-kit exceptions.
+All production reconciliation routes use this managed scope. The existing
+unscoped low-level hook contract remains for trusted local Tools/test callers;
+it is not a player-event entry point or a runtime acceptance claim.
+
+The local native-slot presentation helper checks captured actor and current
+upgrade admission before each rank/visibility/activation write. Require finite
+nonnegative integer rank observations and Boolean hidden/active observations;
+unknown values cannot authorize setters. Required observation failures remain
+visible after matching preparation/in-flight release. Existing Witch
+Doctor reconciliation inherits the stronger managed scope. Shared Lich gain/loss
+presentation receives it too, checking before creation/retirement dispatch and
+each native setter. Preserve exact IDs, one-rank slots, non-repeated setters and
+all56 kit distinctions. Check managed admission before entering the separate
+Necrophos/DK/Jakiro/Vengeful delegates. Their internal native continuations and
+Lich retirement remain separate review; an outer check cannot certify them.
+Snapshot aghanimAuthorityVersion=aghanim-authority-2026-11-29-1 independently.
+No new timer/service, numeric upgrade/rank/balance change, assets/locales or
+progression. Existing ability classifications remain unchanged. Representative
+source pilots and owner-native acceptance are recorded separately in A107.
+
 Ascended sale credit boundary (A084,2026-11-28): prepare a captured refund receipt
 through EconomyManager before deleting the item. Validate ledger readiness,
 match-slot shape and finite whole total/restricted amounts; no native/UI/log call

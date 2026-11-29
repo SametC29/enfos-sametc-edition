@@ -1,5 +1,11 @@
 # Sven: ability evidence dossier
 
+Shared controller note,2026-11-29: Sven's existing generic Tank acquisition is
+a source pilot for [A107](../../audit/ALL_CODE_REVIEW_2026-11-24.md). Current actor,
+match lifecycle, native entitlement and once-only modifier acknowledgement are
+mock-checked. Skill classifications/numbers/resources and all owner engine,
+VFX/SFX/upgrade/reconnect acceptance states remain unchanged.
+
 Shared acquisition note,2026-11-24: Sven is a source pilot for the [A010 Blessing
 transaction repair](../../audit/ALL_CODE_REVIEW_2026-11-24.md). Physical and consumed
 Scepter recognition/Tank routing are mock-checked; hero upgrade execution is not

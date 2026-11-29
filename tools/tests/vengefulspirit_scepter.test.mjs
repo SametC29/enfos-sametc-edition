@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -50,6 +51,7 @@ aura.removed=true;assert(U.Reconcile(hero,true)==false);aura.removed=false
 hero.bridge=nil;hero.fail=true;assert(U.Reconcile(hero,true)==false);hero.fail=false
 server=false;assert(U.Reconcile(hero,true)==false);server=true
 hero.bridge=bridge;hero.scepter=true
+${primaryHeroFixture('hero')}
 A:UpdateHeroAghanimState(hero,'Support');assert(bridge.rank==1 and hero.mods==1)
 bridge.rank=0;bridge.hidden=false
 A:UpdateHeroAghanimState(hero,'Support');assert(bridge.rank==1 and bridge.hidden and hero.mods==1,'Active state must repair a lost bridge without duplicate modifier')

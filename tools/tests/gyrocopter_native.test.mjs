@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -94,6 +95,7 @@ manager.OnScepterAcquired=function() hero.mods.modifier_enfos_scepter_upgrade=tr
 manager.OnScepterLost=function() hero.mods.modifier_enfos_scepter_upgrade=nil;lost=lost+1 end
 manager.OnShardAcquired=function() hero.mods.modifier_enfos_shard_upgrade=true end
 manager.OnShardLost=function() hero.mods.modifier_enfos_shard_upgrade=nil end
+${primaryHeroFixture('hero')}
 local function update() manager:UpdateHeroAghanimState(hero,'Carry') end
 hero.stored=true
 update()

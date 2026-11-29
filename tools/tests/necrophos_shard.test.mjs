@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -54,6 +55,7 @@ function pulse:GetSpecialValueFor(key)
     return self.level==10 and 238 or 70
 end
 local seeker=hero:AddAbility('necrolyte_death_seeker')
+${primaryHeroFixture('hero')}
 local function update() Aghanim:UpdateHeroAghanimState(hero,'Mage') end
 hero.storedShard=true
 update()

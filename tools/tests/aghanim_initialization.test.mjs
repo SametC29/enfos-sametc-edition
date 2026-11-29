@@ -12,7 +12,7 @@ package.path='game/scripts/vscripts/?.lua;'..package.path
 function class(t)t.__index=t;return t end
 DOTA_MAX_TEAM_PLAYERS=24;DOTA_GAMERULES_STATE_POST_GAME=11
 local A;local phase,paused=10,false;local modeAvailable=true;local timerMode='ok';local timerHook
-local frames={};local sets,updates,queries,grants,removed=0,0,0,0,0;local infoThrows=false
+local queriedSlots={};local frames={};local sets,updates,queries,grants,removed=0,0,0,0,0;local infoThrows=false
 local mode={SetContextThink=function(_,name,fn,delay)
  assert(name=='AghanimManagerPeriodicThink'and delay==1);sets=sets+1;if timerHook then timerHook()end
  if timerMode=='throw'then error('timer rejected')end;frames[#frames+1]=fn
@@ -31,8 +31,9 @@ local hero={mods={},items={},scepter=false,shard=false,
  AddNewModifier=function(self,_,_,name)grants=grants+1;self.mods[name]=true;return {}end,
  RemoveModifierByName=function(self,name)removed=removed+1;if not self.rejectCleanup then self.mods[name]=nil end end,
  GetItemInSlot=function(self,slot)return self.items[slot]end,RemoveItem=function()end}
-PlayerResource={IsValidPlayerID=function(_,id)return id==0 end,GetTeam=function()return 2 end,GetSelectedHeroEntity=function(_,id)queries=queries+1;return id==0 and hero or nil end}
+PlayerResource={IsValidPlayerID=function(_,id)return id==0 end,GetTeam=function()return 2 end,GetSelectedHeroEntity=function(_,id)queries=queries+1;queriedSlots[id]=true;return id==0 and hero or nil end}
 require('lib/log');Log.Info=function()if infoThrows then error('diagnostic failed')end end;Log.Warn=function()end;Log.Error=function()end
+local function scannedAllSlots()for id=0,23 do if not queriedSlots[id]then return false end end;queriedSlots={};return true end
 A=require('heroes/aghanim_manager');local productionUpdate=A.UpdateHeroAghanimState
 A.UpdateHeroAghanimState=function()updates=updates+1 end
 `;
@@ -186,8 +187,8 @@ infoThrows=false;productionUpdate(A,hero,'Tank');assert(removed==2 and grants==2
 
 test('actual periodic acquisition and loss survive logging failure without retiring context or repeating effects',()=>lua(`
 A.UpdateHeroAghanimState=productionUpdate;A:Init();infoThrows=true;hero.scepter=true;hero.shard=true
-assert(frames[1]()==1 and A.thinkerRunning and grants==2 and queries==26)
-assert(frames[1]()==1 and grants==2 and removed==0 and queries==52)
+assert(frames[1]()==1 and A.thinkerRunning and grants==2 and scannedAllSlots())
+assert(frames[1]()==1 and grants==2 and removed==0 and scannedAllSlots())
 hero.scepter=false;hero.shard=false
 assert(frames[1]()==1 and removed==2 and not next(hero.mods)and A.thinkerRunning)
 assert(frames[1]()==1 and grants==2 and removed==2 and sets==1)

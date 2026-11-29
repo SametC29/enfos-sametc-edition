@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -105,6 +106,8 @@ local manager=require('heroes/aghanim_manager');local has=false;local genericMod
 hero.HasModifier=function(_,name)return has and name=='modifier_item_aghanims_shard_permanent_buff'or genericMods[name]==true end;hero.HasScepter=function()return false end
 manager.OnShardAcquired=function()genericMods.modifier_enfos_shard_upgrade=true end;manager.OnShardLost=function()genericMods.modifier_enfos_shard_upgrade=nil end
 assert(not manager:HasShard(hero));has=true;assert(manager:HasShard(hero))
+hero.IsAlive=function()return true end -- Native server actor; client-only getter traps remain in their own cases.
+${primaryHeroFixture('hero')}
 manager:UpdateHeroAghanimState(hero,'Tank');assert(fireball and fireball.active and grants==1)
 manager:UpdateHeroAghanimState(hero,'Tank');assert(grants==1 and writes==1)
 has=false;manager:UpdateHeroAghanimState(hero,'Tank');assert(fireball.hidden and not fireball.active)

@@ -1475,6 +1475,13 @@ test("aghanim manager tracks shard, scepter, and blessing states accurately", fu
 
     local dummyHero = {
         IsNull = function() return false end,
+        IsAlive = function() return true end,
+        IsRealHero = function() return true end,
+        IsIllusion = function() return false end,
+        IsClone = function() return false end,
+        IsTempestDouble = function() return false end,
+        GetPlayerID = function() return 0 end,
+        GetTeamNumber = function() return 2 end,
         modifiers = {},
         inventory = {},
         GetEntityIndex = function() return 101 end,
@@ -1485,6 +1492,8 @@ test("aghanim manager tracks shard, scepter, and blessing states accurately", fu
         RemoveModifierByName = function(self, modName) self.modifiers[modName] = nil end,
         HasItemInInventory = function(self, itemName) return self.inventory[itemName] == true end,
     }
+
+    PlayerResource.heroes[0] = dummyHero
 
     -- 1. Initially no scepter or shard
     assert(AghanimManager:HasScepter(dummyHero) == false)

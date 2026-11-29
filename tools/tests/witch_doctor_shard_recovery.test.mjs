@@ -23,6 +23,12 @@ local addMode,removeMode,setMode=nil,nil,{}
 local hero={mods={},shard=true,index=902}
 function hero:IsNull()return self.deleted==true end
 function hero:IsAlive()return true end
+function hero:IsRealHero()return true end
+function hero:IsIllusion()return false end
+function hero:IsClone()return false end
+function hero:IsTempestDouble()return false end
+function hero:GetPlayerID()return 0 end
+function hero:GetTeamNumber()return 2 end
 function hero:GetEntityIndex()return self.index end
 function hero:GetUnitName()return 'npc_dota_hero_witch_doctor'end
 function hero:HasScepter()return false end
@@ -70,7 +76,7 @@ function hero:RemoveAbility(n)
  if self.onRemove then self:onRemove()end
  if removeMode=='after'then error('removal raised after effect')end
 end
-PlayerResource={GetSelectedHeroEntity=function(_,id)return id==0 and hero or nil end}
+PlayerResource={IsValidPlayerID=function(_,id)return id==0 end,GetTeam=function()return 2 end,GetSelectedHeroEntity=function(_,id)return id==0 and hero or nil end}
 local A=require('heroes/aghanim_manager')
 local function update()A:UpdateHeroAghanimState(hero,'Support')end
 local function ready()assert(extra and extra.rank==1 and extra.hidden==false and extra.active==true)end

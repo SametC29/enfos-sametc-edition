@@ -1,5 +1,12 @@
 # Witch Doctor: ability evidence dossier
 
+Shared controller note,2026-11-29: existing generic acquisition and bounded
+Switcheroo reconciliation are source pilots for [A107](../../audit/ALL_CODE_REVIEW_2026-11-24.md).
+Complete primary-actor fixtures preserve the existing creation/setter/refusal/
+ownership/once-only regressions under stronger controller admission. Skill
+classifications, numeric curves and owner engine/VFX/SFX/reconnect gates remain
+unchanged; this is not native upgrade acceptance.
+
 This dossier starts UNASSESSED/PENDING. It is a work reference, not proof that the kit works. The existing [structural inventory](../../audit/HERO_ABILITY_CONTRACTS.json) remains the source for static audit candidates.
 
 <!-- BEGIN GENERATED INVENTORY -->

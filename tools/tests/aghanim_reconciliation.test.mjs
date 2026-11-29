@@ -44,7 +44,15 @@ function hero:RemoveModifierByName(name)
  if self.onRemove then self:onRemove(name)end
  if removeMode[name]=='after'then error('remove raised after effect')end
 end
-PlayerResource={GetSelectedHeroEntity=function(_,id)return id==0 and hero or nil end}
+function hero:IsRealHero()return true end
+function hero:IsIllusion()return false end
+function hero:IsClone()return false end
+function hero:IsTempestDouble()return false end
+function hero:GetPlayerID()return 0 end
+function hero:GetTeamNumber()return 2 end
+local selected=hero
+PlayerResource={IsValidPlayerID=function(_,id)return id==0 end,GetTeam=function()return 2 end,
+ GetSelectedHeroEntity=function(_,id)return id==0 and selected or nil end}
 local A=require('heroes/aghanim_manager')
 local function update(h)A:UpdateHeroAghanimState(h or hero,'Tank')end
 `;
@@ -143,7 +151,7 @@ test('a same-index different actor cannot reenter the active update and later re
 local other=setmetatable({mods={},scepter=true,shard=true,index=901},{__index=hero});local nested=false
 hero.onAdd=function(self,name)if name==s then update(other);nested=not next(other.mods)end end
 update();assert(nested and hero.mods[s]and hero.mods[d]and adds==2)
-other.onAdd=false;update(other);assert(other.mods[s]and other.mods[d]and adds==4)
+other.onAdd=false;selected=other;update(other);assert(other.mods[s]and other.mods[d]and adds==4)
 `));
 
 test('optional diagnostics remain bounded during refused effects and cannot strand retry recovery',()=>lua(`
