@@ -7,6 +7,7 @@ function Visuals.ProjectileTarget(m)
     local c,a=m:GetParent(),m:GetAbility()
     if not valid(c) or not valid(a) or not c:IsAlive() or c:IsIllusion() or a:GetLevel()<1 then return end
     if (c.IsSilenced and c:IsSilenced()) or (c.IsDisarmed and c:IsDisarmed()) then return end
+    if m.HasPaidRank and m:HasPaidRank()~=true then return end
     local t=a.manual_target or (c.GetAggroTarget and c:GetAggroTarget())
     if not valid(t) or not t:IsAlive() or t:GetTeamNumber()==c:GetTeamNumber() then return end
     if a.manual_target==t or (a:GetAutoCastState() and a.IsFullyCastable and a:IsFullyCastable()) then return t end
@@ -27,6 +28,7 @@ function Visuals.Update(m)
     local ready=not m.closed and valid(c) and valid(a) and c:IsAlive() and not c:IsIllusion()
         and a:GetLevel()>0 and a.IsFullyCastable and a:IsFullyCastable()
         and not (c.IsSilenced and c:IsSilenced()) and not (c.IsDisarmed and c:IsDisarmed())
+    if ready and m.HasPaidRank then ready=m:HasPaidRank()==true end
     local path,attachment=m:GetReadyEffect()
     if not ready or not c.ScriptLookupAttachment or c:ScriptLookupAttachment(attachment)<=0 then
         Visuals.Clear(m);return

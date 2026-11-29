@@ -16,6 +16,26 @@ local function failure(owner,key,reason)
     end
     owner[key]=text
 end
+-- Read-only on both realms: Frost derives its rank from this exact paid E slot.
+function Pair.PaidFire(c)
+    local ran,a,rank=pcall(function()
+        if not valid(c) or c:GetUnitName()~='npc_dota_hero_jakiro' then return end
+        local fire=c:FindAbilityByName(fireName)
+        if not valid(fire) or fire:GetCaster()~=c or fire:GetAbilityName()~=fireName then return end
+        local level=fire:GetLevel()
+        if not rankValue(level) or level<1 or c:FindAbilityByName(fireName)~=fire then return end
+        return fire,level
+    end)
+    if not ran then
+        if IsServer() and (type(c)=='table' or type(c)=='userdata') then failure(c,'enfosJakiroPaidFireFailure',a) end
+        return
+    end
+    return a,rank
+end
+function Pair.MatchesPaidFire(c,fire,rank,frostRank)
+    local current,currentRank=Pair.PaidFire(c)
+    return fire~=nil and current==fire and currentRank==rank and math.min(rank,10)==frostRank
+end
 -- The two entry points share actor/slot observation, without adding a manager,
 -- timer or a retained native-effect journal. Each synchronous owner releases only
 -- its own token; partial effects remain in their exact native slots for retry.
@@ -152,6 +172,13 @@ function Pair.MirrorCooldown(a,parentAdmit)
             local rank;known,rank=scope.value(a,id,'GetLevel')
             if not known or rank<1 then return false end
             scope.bind(a,id,rank)
+            if id==Pair.frost then
+                local paid;known,paid=scope.read(fireName)
+                if not known or not paid then return false end
+                local paidRank;known,paidRank=scope.value(paid,fireName,'GetLevel')
+                if not known or paidRank<1 or math.min(paidRank,10)~=rank then return false end
+                scope.bind(paid,fireName,paidRank)
+            end
             local manager=require('heroes/aghanim_manager')
             local shard=manager:HasShard(c)
             if type(shard)~='boolean' then error('jakiro_pair_entitlement_unavailable') end

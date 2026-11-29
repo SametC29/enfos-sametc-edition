@@ -9847,7 +9847,7 @@ multiplayer/reconnect and dense-wave profiling remain owner PENDING. Preserve th
 older basic gameplay smoke without upgrading it to these new gates. A112 below
 records separate policy/derived-rank source gaps. Whole-code goal stays active.
 
-## A112 — P2 OPEN: stored Jakiro Shard and direct Frost paid-rank integration
+## A112 — P2 source implemented; owner runtime PENDING: Jakiro Shard and paid Frost authority
 
 Current actual GetManaCost/HasShard plus direct MirrorCooldown treat a stored,
 unconsumed inventory Shard as an upgrade. With no consumed permanent marker,
@@ -9876,3 +9876,126 @@ item compatibility; reconcile that old expectation from native source evidence,
 not by disabling its native/other-hero/client/cost assertions. Keep engine/HUD/
 purchase/reconnect/transition/performance gates owner PENDING; no A112 source fix
 or whole-hero/whole-code acceptance is claimed in A111.
+
+
+**2026-11-30 implementation and research.** Follow-up to the two source-positive
+probes above, with Fire/Frost classified TUNE before edits in the hero dossier.
+Re-read installed scripts/npc/heroes/npc_dota_hero_jakiro.txt: reciprocal
+LinkedAbility Fire/ice; both live mana20 with special_bonus_shard=0 and
+shares_cooldown1 with special_bonus_shard=0. Fresh item_aghanims_shard KV is
+passive/nonpermanent; use installed timing, not historical announcement timing.
+[Valve's consumable announcement](https://www.dota2.com/mistwoods?l=english)
+supports permanent upgrade on consumption. SDK FindAbilityByName/GetLevel exist;
+HasShard method entry is absent, so do not invent an engine predicate. Read-only
+WORLD OF DOTA2880603428 heroes/npc_dota_hero_jakiro_custom/jakiro_liquid_fire_custom.lua
+is a reference comparison: its talent14 cost/clock exception and duplicate fire
+callback are not native entitlement or this project's paid-rank contract. Unknown
+license/revision: no source or assets imported.
+
+Jakiro-only HasShard now accepts Boolean-true consumed/permanent markers and
+both supported consumed aliases; stored inventory alone no longer grants free
+mana or independent clocks. Other heroes keep their existing compatibility.
+Existing pair helper exposes a bounded read-only paid Fire identity/rank query;
+new Frost manual/automatic preparation captures that exact handle and rank and
+checks derived min(paidRank,10) before dispatch/charge. Same-rank replacement
+cannot be adopted mid-preparation. Direct Frost cooldown acknowledgement also
+binds paid Fire before its genuine-Shard fast path. Frost ready/projectile
+presentation follows the same paid-rank dependency; loss retires its existing
+ready root, restoration can recreate one. Query exceptions fail closed with a
+bounded existing log path. Do not apply the new gate to already-funded impact
+records or change Fire's independent Shard launch policy.
+
+No KV/damage/rank/points/CP/asset/SFX/precache/localization change, native attack
+flag/funding rewrite, new manager/timer/global scan, profile or talent. Snapshot
+jakiroUpgradeOwnershipVersion=jakiro-upgrade-ownership-2026-11-30-1 separately.
+
+**Regression review.** Extract the unchanged A111 native-adapter fixture into
+lib/jakiro_orb_fixture.mjs to reuse actual manager/E/Frost/pair/visual integration;
+retain all55 A111 assertions and strict exit0/empty-stderr/success-marker gates.
+Update the old inventory-mana expectation from native consumption evidence,
+keeping all native base-cost/ten-rank/client/consumed-alias/other-hero assertions.
+The standalone ready-effect fixture supplies exact owned paid Fire/Frost APIs
+and Boolean IsNull without loosening effects/mouth/index0/cleanup/client checks.
+First82-case run passes81 but its new mana assertion mistakenly names A instead
+of existing manager; fix that test identifier before further validation. All170
+Jakiro cases then pass in %TEMP%/enfos-jakiro-upgrade-related-2026-11-30.log.
+Expanded28 new cases pass:
+%TEMP%/enfos-jakiro-upgrade-expanded-2026-11-30.log. Same new suite with all five
+relevant modules loaded from exact9f8ee3e gives7 controls/20 failures/one new
+snapshot skip: %TEMP%/enfos-jakiro-upgrade-historical-2026-11-30.log. The native
+error/presentation and same-rank-replacement cases are included, not only rank0.
+The first full run exits1 with one documentation-format check failure despite
+all invoked Node suites passing (199 files). Rewriting the Jakiro dossier on
+Windows introduced CRLF in its generated inventory, whose validator compares LF
+literally. Normalize only that owned dossier to LF; do not regenerate any hero
+or touch protected Lich work. Direct hero_reference_docs.mjs --check then passes
+56 hero instructions/280 evidence ledgers. No production/test change follows
+the first full start. Final full rerun is pending; append confirmed result below.
+First full log: %TEMP%/enfos-all-code-audit-2026-11-30-jakiro-upgrade-final.log.
+
+Actual engine consumption timing, manual engine debit/automatic funding,
+transition/event/projectile-property order, rank-up HUD/49 points, VFX/audio,
+multiplayer/reconnect and dense-wave profiling remain owner PENDING. Earlier
+basic owner gameplay smoke is preserved, not promoted to acceptance of this
+change. No Dota control, real release rebuild, remote push or publication.
+Detailed source results: JAKIRO_UPGRADE_OWNERSHIP_2026-11-30.json. Whole-code goal
+remains active; this unit is not whole-kit/whole-code runtime certification.
+
+
+**Confirmed A112 full validation.** Final npm run check exits0 with zero failed
+checks and all199 Node files invoked (not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-upgrade-confirmed-final.log.
+Shared46 Lua behavior, ten-rank all-roster smoke, reference/audit,48 normal-wave
+pressure and all12 installed-data native Boss preparation/toggle mocks pass.
+No production/test edits followed the final full start; later changes only
+record evidence. Direct comparison with9f8ee3e confirms extracted A111 fixture
+body and every prior test case body unchanged. Post-run all7 contributor hashes
+match (prior A019 constant normalization only for hero_kit_regressions.lua), all5
+real release artifacts match, and read-only map integrity confirms all17 files.
+No assets changed; this is not a render or native acceptance pass. Engine/HUD/
+VFX/SFX/reconnect/performance remain owner PENDING. A113 is a separately proven
+open source boundary and has no repair in this unit. Whole-code goal stays active.
+
+
+## A113 — P2 OPEN: Frost attack wrapper queries target before common reservation
+
+Read actual e_frost.lua modifier_enfos_jakiro_liquid_frost_orb:OnAttack: it reads
+params.target and calls target:IsNull/IsBuilding before delegating to the A111
+common admission. The common routine already reserves before target queries and
+owns the same Frost building exclusion. The extra wrapper therefore bypasses
+that common reservation/error containment for its first native target read.
+
+Four source/control probes reuse actual current E/Frost/manager/pair and A111
+native adapters without editing source/tests during the A112 full check.
+A target:IsBuilding callback invokes automatic('frost',2) once while the
+original record1 is entering. Actual wrapper funds record2, leaving record1
+unfunded; invoking the common handler directly with the same Frost modifier and
+record1 instead funds record1 and rejects nested record2. Both spend exactly
+once: this is record ownership/admission evidence, not a claim of double spend.
+Separately, a target:IsBuilding exception escapes actual Frost OnAttack's caller;
+the direct common-handler control contains it with no resource charge. Each
+probe requires strict zero process status, empty Lua stderr and success marker;
+all four complete with FROST_WRAPPER_OPEN_PROBES_PASS in
+%TEMP%/enfos-jakiro-frost-entry-wrapper-open-2026-11-30.log. These inject native
+callback/query failures into actual Lua; no actual Dota timing claim is made.
+
+Next review the native event/callback and existing Frost building/flight tests,
+classify this narrowly before any edit, and route new Frost entry through the
+existing reservation/error containment. Preserve building exclusion, flags,
+manual funding receipts, no second resource debit and funded-flight cleanup.
+Add durable entry/exception regressions before repair. A112 changes stay frozen
+through their full checks; no A113 source change is included in that unit.
+Owner native order/VConsole/VFX/SFX/reconnect/profiling remain PENDING. Whole-code
+goal remains active, and independent source work remains available.
+
+A113 contextual read-only follow-up: current SDK CDOTA_BaseNPC:IsBuilding is a
+Boolean query on both realms. MODIFIER_EVENT_ON_ATTACK is the modifierfunction
+enum member mapped to OnAttack (direct lookup of the standalone member is not
+an API method; resolve through the enum). This establishes the interface, not
+native callback/reentry timing. Re-read reference-only WORLD OF DOTA2880603428
+scripts/vscripts/modifiers/modifier_generic_orb_effect_lua_jakiro.lua (5986 chars,
+not truncated): attacker and no_attack_cooldown checks precede ShouldLaunch;
+its order/cast flags and proc-feedback protocol are different and do not supply
+this project's paid-rank/funding/reentry proof. Unknown license/revision; no
+code/assets copied. Project search finds only Fire's common OnAttack and this
+Frost override, so no blanket hero rewrite is justified.

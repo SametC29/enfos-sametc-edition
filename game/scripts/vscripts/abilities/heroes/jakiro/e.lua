@@ -3,6 +3,7 @@ local Helpers = require('abilities/shared/pve_helpers')
 local value, get_int, damage = Helpers.value, Helpers.get_int, Helpers.damage
 local HeroTrace = require('lib/hero_trace')
 local Validation = require('lib/validation')
+local Pair = require('abilities/heroes/jakiro/e_pair')
 LinkLuaModifier('modifier_enfos_jakiro_liquid_fire_slow', 'abilities/heroes/jakiro/e', LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier('modifier_enfos_jakiro_liquid_fire_passive', 'abilities/heroes/jakiro/e', LUA_MODIFIER_MOTION_NONE)
 local function valid(entity) return entity and not (entity.IsNull and entity:IsNull()) end
@@ -18,13 +19,14 @@ end
 local function learnedRank(rank)
     return type(rank)=='number' and rank>0 and rank==rank and rank<math.huge and rank%1==0
 end
-local function launchReady(a,c,target,id,rank,players,rules,cursor)
+local function launchReady(a,c,target,id,rank,players,rules,cursor,paid,paidRank)
     if PlayerResource~=players or GameRules~=rules
         or not Validation.CanMutateMatch(require('boons/boon_manager'):StopIfFinished())
         or Validation.SelectedHero(nil,c,players,true)~=c or c:GetUnitName()~='npc_dota_hero_jakiro'
         or not launchValid(a) or not launchValid(target) or target:IsAlive()~=true then return false end
     if (id~=fireId and id~=frostId) or not learnedRank(rank) or a:GetCaster()~=c
         or a:GetAbilityName()~=id or c:FindAbilityByName(id)~=a or a:GetLevel()~=rank then return false end
+    if id==frostId and not Pair.MatchesPaidFire(c,paid,paidRank,rank) then return false end
     local team=target:GetTeamNumber()
     if type(team)~='number' or team~=team or team%1~=0 or team==c:GetTeamNumber()
         or c:IsSilenced()~=false or c:IsDisarmed()~=false then return false end
@@ -73,10 +75,12 @@ function enfos_jakiro_liquid_fire:OnSpellStart()
         local target=self:GetCursorTarget()
         if self.enfosJakiroManualLaunch~=token or not launchValid(self) then return false end
         local id,rank=self:GetAbilityName(),self:GetLevel()
+        local paid,paidRank
+        if id==frostId then paid,paidRank=Pair.PaidFire(c) end
         token.caster,token.target,token.phase=c,target,'preparing'
         local function admitted()
             return self.enfosJakiroManualLaunch==token
-                and launchReady(self,c,target,id,rank,players,rules,true) and self.enfosJakiroManualLaunch==token
+                and launchReady(self,c,target,id,rank,players,rules,true,paid,paidRank) and self.enfosJakiroManualLaunch==token
         end
         if not admitted() or self:SyncLinkedCooldown(admitted)~=true or not admitted() then return false end
         -- Native already funded this cast. Only its synchronous attack may claim
@@ -247,9 +251,11 @@ function modifier_enfos_jakiro_liquid_fire_passive:OnAttack(params)
         a=self:GetAbility()
         if not owned() or not launchValid(a) or attacker~=c then return false end
         local id,rank=a:GetAbilityName(),a:GetLevel()
+        local paid,paidRank
+        if id==frostId then paid,paidRank=Pair.PaidFire(c) end
         local function admitted()
             return owned() and self:GetParent()==c and self:GetAbility()==a
-                and launchReady(a,c,target,id,rank,players,rules,false) and owned()
+                and launchReady(a,c,target,id,rank,players,rules,false,paid,paidRank) and owned()
         end
         if not admitted() or records[record] then return false end
         manual=a.enfosJakiroManualLaunch

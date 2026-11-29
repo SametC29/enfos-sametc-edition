@@ -16,7 +16,7 @@ c.mods.modifier_item_aghanims_shard_permanent_buff=true;assert(manager:HasShard(
 function IsServer()return false end;assert(a:GetManaCost(0)==0,'Client must show same live Shard mana');function IsServer()return true end
 c.mods={};assert(a:GetManaCost(-1)==20,'Loss restores native base cost without stale cache')
 for _,id in ipairs({'modifier_item_aghanims_shard_consumed','modifier_aghanims_shard_consumed'})do c.mods[id]=true;assert(a:GetManaCost(0)==0);c.mods={}end
-c.items.item_aghanims_shard=true;assert(a:GetManaCost(0)==0);c.items={}
+c.items.item_aghanims_shard=true;assert(not manager:HasShard(c) and a:GetManaCost(0)==20);c.items={}
 c.removed=true;assert(not manager:HasShard(c));assert(a:GetManaCost(0)==20);c.removed=false
 c.name='npc_dota_hero_lina';c.mods.modifier_item_aghanims_shard_permanent_buff=true;assert(not manager:HasShard(c),'Do not migrate unreviewed hero permanent-buff policy')
 c.name='npc_dota_hero_jakiro';c.mods.modifier_item_aghanims_shard_permanent_buff=true;c.mana=0

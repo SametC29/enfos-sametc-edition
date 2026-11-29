@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-30",
+  "auditId": "A112",
+  "baselineCommit": "9f8ee3e",
+  "severity": "P2",
+  "scope": "Jakiro consumed Shard entitlement and paid Fire ownership of new Frost work",
+  "classification": {
+    "liquidFire": "TUNE",
+    "liquidFrost": "TUNE"
+  },
+  "status": {
+    "source": "IMPLEMENTED",
+    "runtime": "OWNER_PENDING",
+    "fullCheck": {
+      "exit": 0,
+      "failedChecks": 0,
+      "nodeTestFilesInvoked": 199,
+      "luaBehaviorTests": 46,
+      "normalWavesMeasured": 48,
+      "nativeBossPreparationFixtures": 12,
+      "nativeBossToggleFixtures": "PASS",
+      "log": "%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-upgrade-confirmed-final.log",
+      "productionOrTestChangedAfterStart": false
+    },
+    "published": false
+  },
+  "policyVersion": "jakiro-upgrade-ownership-2026-11-30-1",
+  "findings": [
+    {
+      "id": "stored_shard",
+      "effect": "Inventory-only Shard waived mana and split clocks without consumption",
+      "proof": "%TEMP%/enfos-jakiro-stored_shard-open-2026-11-30.log",
+      "marker": "SOURCE_PROBE_STORED_JAKIRO_SHARD_WAIVES_MANA_AND_UNLINKS_CLOCKS",
+      "repair": "Jakiro-only true consumed/permanent markers; preserve two consumed aliases and all other hero policies"
+    },
+    {
+      "id": "unpaid_frost",
+      "effect": "Retained rank1 Frost with paid E0 and genuine Shard could launch and impact",
+      "proof": "%TEMP%/enfos-jakiro-unpaid_frost-open-2026-11-30.log",
+      "marker": "SOURCE_PROBE_UNTRAINED_PAID_E_STILL_LAUNCHES_FROST_WITH_SHARD",
+      "repair": "Capture exact paid Fire handle/rank for new Frost work; validate derived rank before dispatch/charge, direct cooldown acknowledgement and ready/projectile presentation; keep funded flights"
+    }
+  ],
+  "nativeEvidence": {
+    "readDate": "2026-11-30",
+    "heroKV": "scripts/npc/heroes/npc_dota_hero_jakiro.txt",
+    "linkedAbilities": [
+      "jakiro_liquid_fire",
+      "jakiro_liquid_ice"
+    ],
+    "ordinaryMana": 20,
+    "shardManaOverride": 0,
+    "ordinarySharedClock": 1,
+    "shardSharedClockOverride": 0,
+    "itemKV": "item_aghanims_shard",
+    "itemPermanent": 0,
+    "valveConsumptionReference": "https://www.dota2.com/mistwoods?l=english",
+    "historicalTimingUsed": false,
+    "sdk": [
+      "FindAbilityByName exists",
+      "GetLevel exists",
+      "HasShard entry not found"
+    ],
+    "referenceOnlyWorkshop": {
+      "id": "2880603428",
+      "path": "scripts/vscripts/heroes/npc_dota_hero_jakiro_custom/jakiro_liquid_fire_custom.lua",
+      "licenseAndRevisionVerified": false,
+      "copiedCodeOrAssets": false
+    }
+  },
+  "regression": {
+    "suite": "tools/tests/jakiro_upgrade_ownership.test.mjs",
+    "expanded": {
+      "tests": 28,
+      "passed": 28,
+      "failed": 0,
+      "log": "%TEMP%/enfos-jakiro-upgrade-expanded-2026-11-30.log"
+    },
+    "historical": {
+      "revision": "9f8ee3e",
+      "tests": 28,
+      "controls": 7,
+      "failed": 20,
+      "metadataSkipped": 1,
+      "log": "%TEMP%/enfos-jakiro-upgrade-historical-2026-11-30.log"
+    },
+    "relatedBeforeExpansion": {
+      "tests": 170,
+      "passed": 170,
+      "failed": 0,
+      "log": "%TEMP%/enfos-jakiro-upgrade-related-2026-11-30.log"
+    },
+    "fixtureChanges": [
+      "Extract unchanged A111 common setup with strict stderr/status/success marker",
+      "Replace stored-item mana grant expectation from native consumption evidence",
+      "Supply exact paid-slot API and Boolean liveness in standalone visual fixture"
+    ],
+    "initialFullCheck": {
+      "exit": 1,
+      "failedChecks": 1,
+      "nodeTestFilesInvoked": 199,
+      "reason": "Owned Jakiro generated dossier inventory rewritten with CRLF; strict generated-text comparison requires LF",
+      "repair": "Normalize only owned Jakiro dossier line endings to LF",
+      "directReferenceDocsCheck": "PASS: 56 heroes / 280 ledgers",
+      "productionOrTestChangedAfterStart": false,
+      "log": "%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-upgrade-final.log"
+    },
+    "extractedFixtureAndPriorCaseBodiesComparedToBaseline": "IDENTICAL"
+  },
+  "unchanged": [
+    "native assets/CP/SFX/precache/localization",
+    "damage/cost/rank curves",
+    "49 ordinary points and separate free passive rank",
+    "funded flight lifetime",
+    "other hero inventory policy",
+    "56 roster and match-only level50"
+  ],
+  "runtimePending": [
+    "Shard consumption and purchase transition",
+    "manual engine debit and automatic resource acknowledgement",
+    "native cast/attack/projectile event order",
+    "rank-up HUD and point allocation",
+    "VFX and SFX",
+    "multiplayer and reconnect",
+    "dense-wave profiling"
+  ],
+  "boundary": {
+    "dotaControlled": false,
+    "releaseRebuilt": false,
+    "remoteGitPushed": false,
+    "workshopUploaded": false
+  },
+  "preservation": {
+    "protectedContributorSentinelsMatch": 7,
+    "heroKitPriorA019ConstantsNormalizedForComparison": true,
+    "realReleaseArtifactSentinelsUnchanged": 5,
+    "mapFilesMatch": 17
+  }
+}

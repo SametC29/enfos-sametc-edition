@@ -498,6 +498,13 @@ end
 function AghanimManager:HasShard(hero)
 	if not hero or (hero.IsNull and hero:IsNull()) then return false end
 
+	-- Jakiro's native upgrade is granted on consumption, never by a stored item.
+	if hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_jakiro" then
+		return type(hero.HasModifier)=="function" and (hero:HasModifier("modifier_item_aghanims_shard_permanent_buff")==true
+			or hero:HasModifier("modifier_item_aghanims_shard_consumed")==true
+			or hero:HasModifier("modifier_aghanims_shard_consumed")==true)
+	end
+
 	if hero.HasModifier then
 		if NecrophosShard.OwnsKit(hero) and hero:HasModifier("modifier_item_aghanims_shard_permanent_buff") then return true end
 		if owns_oracle_kit(hero) and hero:HasModifier("modifier_item_aghanims_shard_permanent_buff") then return true end

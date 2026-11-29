@@ -14,9 +14,15 @@ ParticleManager={CreateParticle=function(_,path,attach,c)assert(attach==8);local
  ReleaseParticleIndex=function(_,id)assert(entries[id].destroyed and not entries[id].released);entries[id].released=true;released=released+1 end}
 local function owner(proto,head,root)
  local c={alive=true,origin={},attachments={attach_attack1=1,attach_attack2=2}}
- function c:IsNull()return self.removed end;function c:IsAlive()return self.alive end;function c:IsIllusion()return self.illusion end;function c:IsSilenced()return self.silenced end;function c:IsDisarmed()return self.disarmed end;function c:GetAbsOrigin()return self.origin end
+ function c:IsNull()return self.removed==true end;function c:IsAlive()return self.alive end;function c:IsIllusion()return self.illusion end;function c:IsSilenced()return self.silenced end;function c:IsDisarmed()return self.disarmed end;function c:GetAbsOrigin()return self.origin end
  function c:ScriptLookupAttachment(n)assert(server);return self.attachments[n] or 0 end
- local a={rank=1,ready=true};function a:IsNull()return self.removed end;function a:GetLevel()return self.rank end;function a:IsFullyCastable()assert(server);return self.ready end
+ local a={rank=1,ready=true};function a:IsNull()return self.removed==true end;function a:GetLevel()return self.rank end;function a:IsFullyCastable()assert(server);return self.ready end
+ function c:GetUnitName()return 'npc_dota_hero_jakiro'end
+ local fireId,frostId='enfos_jakiro_liquid_fire','enfos_jakiro_liquid_frost'
+ local isFrost=proto==modifier_enfos_jakiro_liquid_frost_orb
+ function a:GetCaster()return c end;function a:GetAbilityName()return isFrost and frostId or fireId end
+ local paid=isFrost and {IsNull=function()return false end,GetCaster=function()return c end,GetAbilityName=function()return fireId end,GetLevel=function()return 1 end} or a
+ function c:FindAbilityByName(id)if id==fireId then return paid elseif id==frostId and isFrost then return a end end
  function a:UseResources()error('Visual query cannot spend mana/cooldown')end
  local m=setmetatable({GetParent=function()return c end,GetAbility=function()return a end,StartIntervalThink=function(self,n)self.interval=n end},proto)
  m:OnCreated();assert(m.interval==0.1 and m.ready_particle~=nil,'Native ready effect missing')
@@ -40,7 +46,7 @@ assert(fire.ready_particle==nil and fire.interval==-1);local before=created;fire
 ice:OnDestroy();assert(ice.ready_particle==nil and destroyed==created and released==created)
 -- Particle creation/binding callbacks can remove the ability before further entity access.
 local c2={origin={},IsNull=function()return false end,IsAlive=function()return true end,IsIllusion=function()return false end,ScriptLookupAttachment=function()return 1 end,GetAbsOrigin=function(self)return self.origin end}
-local a2={removed=false,IsNull=function(self)return self.removed end,GetLevel=function()return 1 end,IsFullyCastable=function()return true end}
+local a2={removed=false,IsNull=function(self)return self.removed==true end,GetLevel=function()return 1 end,IsFullyCastable=function()return true end}
 local m=setmetatable({GetParent=function()return c2 end,GetAbility=function()return a2 end,StartIntervalThink=function()end},modifier_enfos_jakiro_liquid_fire_passive)
 local oldBindings=bindings;onCreate=function()a2.removed=true end;m:OnCreated();onCreate=nil;assert(m.ready_particle==nil and bindings==oldBindings and released==created)
 a2.removed=false;onBind=function()m:OnDestroy()end;m:OnCreated();onBind=nil;assert(m.ready_particle==nil and released==created)

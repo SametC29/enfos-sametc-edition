@@ -444,3 +444,42 @@ Final55 new cases pass in831 related integrations; A111 records historical/full
 evidence. Native event/debit/flight-property order, FX/audio, HUD/reconnect and
 profiling remain PENDING. A112 separately records stored Shard and stale Frost
 paid-rank gaps; this source unit does not certify the full kit or those policies.
+
+2026-11-30 A112 pre-implementation: Fire/Frost remain **TUNE**. Current native
+hero KV keeps reciprocal linkage and Shard mana/shared-clock overrides; installed
+item_aghanims_shard is nonpermanent. Valve's original consumable announcement
+supports consumption, not an inventory-only permanent grant; current stock timing
+comes from installed data, not that old announcement. The SDK has no HasShard
+method entry, so keep the verified consumed-marker bridge and legacy consumed
+aliases. Remove only Jakiro's old inventory-only compatibility. Preserve genuine
+Shard0mana/independent clocks and ordinary live base cost/maximum-clock sharing.
+Require exact trained paid Fire and its derived Frost rank before new Frost
+launch/CD/ready presentation, capturing the paid source across preparation.
+Already-funded flight/DoT snapshots must survive later paid-rank changes. Reuse
+the existing pair helper; no new manager, ability/rank/point/stat/asset or other
+hero migration. Engine consumption/order/HUD, FX/audio, reconnect and profiling
+remain owner PENDING; A112 tracks source evidence and acceptance separately.
+
+
+2026-11-30 A112 source implementation: only consumed Boolean-true Jakiro Shard
+markers grant free mana/independent clocks, preserving both consumed aliases and
+other heroes' policies. Frost direct launch captures exact trained paid Fire and
+its derived rank; direct clock acknowledgement and existing ready/projectile
+presentation share that dependency. Paid-slot replacement/rank loss stops new
+work, but already-funded flight snapshots keep their values. No ability ID,
+rank/point curve, damage, native flag, asset/CP/SFX/precache or tooltip change.
+Standalone inventory expectation follows the verified native consumable rule;
+ready-effect fixture gains exact paid-slot APIs while keeping cleanup/effect
+assertions. Expanded28 source regressions pass; old9f8ee3e gives7 controls/
+20 failures/one metadata skip. A112 records final full-check evidence separately.
+Engine consumption/ordering/debit, HUD, effects/audio, reconnect and profiling
+remain owner PENDING; prior basic gameplay smoke does not certify this policy.
+
+A112 confirmed full npm run check exits0:199 Node files invoked,46 shared Lua
+behavior tests, ten-rank roster smoke, reference/audit,48 normal-wave pressure
+and12 native Boss preparation/toggle fixtures pass. Initial full failure was
+only dossier CRLF generated-inventory formatting, corrected to LF. Production/
+tests stayed frozen throughout the final run. All7 contributor and5 real release
+hashes match; map17 unchanged. A113 separately records the remaining Frost
+pre-delegation attack-wrapper reservation/error gap; no A113 repair or full-kit
+runtime acceptance is included. No Dota control, push, release rebuild or upload.

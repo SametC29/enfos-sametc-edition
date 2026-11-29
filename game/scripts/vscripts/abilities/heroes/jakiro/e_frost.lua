@@ -50,6 +50,12 @@ for _,method in ipairs({'IsHidden','IsPurgable','IsPurgeException','RemoveOnDeat
     'OnAttack','OnAttackLanded','ForgetRecord','OnAttackFail','OnAttackRecordDestroy','OnDestroy','OnIntervalThink'}) do
     modifier_enfos_jakiro_liquid_frost_orb[method]=modifier_enfos_jakiro_liquid_fire_passive[method]
 end
+function modifier_enfos_jakiro_liquid_frost_orb:HasPaidRank()
+    local pair=require('abilities/heroes/jakiro/e_pair')
+    local c,a=self:GetParent(),self:GetAbility()
+    local paid,rank=pair.PaidFire(c)
+    return valid(a) and pair.MatchesPaidFire(c,paid,rank,a:GetLevel())
+end
 function modifier_enfos_jakiro_liquid_frost_orb:GetReadyEffect()
     return 'particles/units/heroes/hero_jakiro/jakiro_liquid_ice_ready.vpcf','attach_attack2'
 end
