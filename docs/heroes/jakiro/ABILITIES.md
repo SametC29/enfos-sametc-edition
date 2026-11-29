@@ -516,3 +516,40 @@ files match. No code/test edits during the final run. A114 separately records a
 confirmed remaining Frost bonus proc-latch exception gap; no A114 repair or
 whole-kit runtime acceptance is included. Engine order/HUD/VConsole/FX/audio/
 reconnect/profiling remain owner PENDING; no push, release rebuild or upload.
+
+
+2026-11-30 A114 pre-implementation: Fire/Frost remain **TUNE**. Actual bonus
+proc latches after native damage exceptions before or after effect, including
+later refresh. Keep ordinary native per-instance bonus and all existing native
+status/recipient/caster/self-inflictor/reflection rules. Reserve this local bonus
+entry before native queries, capture its event/owner/bonus and release only its
+own operation on every protected exit. Cancel stale pre-application work, contain
+native/query/optional trace errors and bound failure diagnostics. Do not retry
+an uncertain damage call or invent an engine event ID. Submit the same explicit
+native damage tuple from the admitted modifier handles; shared H.damage remains
+unchanged for other callers. Already-applied debuff values may survive caster
+death/paid-rank loss; do not add new-launch paid-E/primary-hero/match gates here.
+No damage/rank/point/asset/CP/SFX/precache/tooltip retune or other-hero migration.
+Engine timing/acknowledgement/VConsole/HUD/FX/audio/reconnect/profiling remain
+owner PENDING; A114 records source/control and regression evidence separately.
+
+A114 source implementation reserves the local Frost bonus before getters,
+captures exact applied-modifier/event/bonus state and submits the unchanged
+native tuple once. Native/query failures release only this entry; no uncertain
+damage replay, timer or event-ID cache is added. Stale pre-application state is
+canceled; existing dead-caster/paid-E-loss snapshot lifetime stays valid. Optional
+trace/warning failures cannot strand the bonus. Ordinary exclusions/curves/
+assets/points/localization and shared H.damage/other callers stay unchanged.
+Final41 cases on exact61eed7f give16 controls/24 failures/one metadata skip; all
+232 related Jakiro cases pass. A114 records full validation separately. Actual
+engine callback/acknowledgement/error timing, VConsole/HUD/FX/audio/reconnect/
+profiling remain owner PENDING. No whole-kit runtime acceptance or publication.
+
+A114 confirmed full npm run check exits0:201 Node files,46 shared Lua behavior
+tests, ten-rank roster smoke, reference/audit,48 normal-wave pressure and12 native
+Boss preparation/toggle fixtures pass. Four changed source/test hashes stay
+frozen;7 contributor/5 real release sentinels and17 map files match. No code/test
+edit during the final run. A115 separately records funded Frost impact loss and
+known-particle cleanup skipped on presentation failure; no A115 repair or whole-
+kit runtime acceptance is included. Engine/VConsole/FX/audio/HUD/reconnect/
+profiling remain owner PENDING; no Dota control, push, release rebuild or upload.

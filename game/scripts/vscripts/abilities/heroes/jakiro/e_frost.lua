@@ -98,15 +98,46 @@ function modifier_enfos_jakiro_liquid_frost_debuff:GetModifierMoveSpeedBonus_Per
     return not self.closed and valid(c) and valid(a) and valid(t) and t:IsAlive() and not immune(t) and -(self.slow or 0) or 0
 end
 function modifier_enfos_jakiro_liquid_frost_debuff:OnTooltip() return self.bonus or 0 end
+local function finite(n)return type(n)=='number' and n==n and n>-math.huge and n<math.huge end
+local function bonusFailure(m,reason)
+    local known,text=pcall(tostring,reason)
+    text=known and text:sub(1,512) or 'unprintable_error'
+    local first=m.enfosFrostBonusFailure==nil
+    m.enfosFrostBonusFailure=text
+    if first then pcall(function()require('lib/log'):Warn('hero_ability','jakiro_frost_bonus_pending reason=%s',text)end) end
+end
 function modifier_enfos_jakiro_liquid_frost_debuff:OnTakeDamage(keys)
-    if not IsServer() or self.closed or self.proccing or not keys or (keys.damage or 0)<=0 then return end
-    local c,a,t=self:GetCaster(),self:GetAbility(),self:GetParent()
-    if not valid(a) or not eligible(c,t) or keys.unit~=t or keys.attacker~=c or keys.inflictor==a then return end
-    if bit.band(keys.damage_flags or 0,DOTA_DAMAGE_FLAG_REFLECTION)~=0 then return end
-    self.proccing=true
-    local actual=H.damage(a,t,self.bonus,DAMAGE_TYPE_MAGICAL) or 0
-    self.proccing=false
-    Trace:Log('JAKIRO','E','frost_bonus target=%s requested=%s actual=%s',Trace:Name(t),tostring(self.bonus),tostring(actual))
+    if not IsServer() or self.closed or self.proccing or self.enfosFrostBonusToken or type(keys)~='table' then return end
+    local token={};self.enfosFrostBonusToken=token;self.proccing=true
+    local ran,completed=pcall(function()
+        local unit,attacker,inflictor,received,flags=keys.unit,keys.attacker,keys.inflictor,keys.damage,keys.damage_flags or 0
+        local bonus=self.bonus
+        if not finite(received) or received<=0 or not finite(bonus) or bonus<=0
+            or not finite(flags) or flags%1~=0 then return false end
+        local c,a,t=self:GetCaster(),self:GetAbility(),self:GetParent()
+        if unit~=t or attacker~=c or inflictor==a or bit.band(flags,DOTA_DAMAGE_FLAG_REFLECTION)~=0 then return false end
+        local function same()
+            return self.enfosFrostBonusToken==token and not self.closed
+                and self:GetCaster()==c and self:GetAbility()==a and self:GetParent()==t and self.bonus==bonus
+                and keys.unit==unit and keys.attacker==attacker and keys.inflictor==inflictor
+                and keys.damage==received and (keys.damage_flags or 0)==flags
+                and self.enfosFrostBonusToken==token and not self.closed
+        end
+        if not same() or not valid(a) or not eligible(c,t) or a:GetCaster()~=c or not same() then return false end
+        -- Existing debuff, not a new orb: use its captured caster/bonus even after
+        -- paid E loss or caster death. No helper re-query may adopt another source.
+        local actual=ApplyDamage({victim=t,attacker=c,ability=a,damage=bonus,
+            damage_type=DAMAGE_TYPE_MAGICAL,damage_flags=0}) or 0
+        pcall(function()Trace:Log('JAKIRO','E','frost_bonus target=%s requested=%s actual=%s',
+            Trace:Name(t),tostring(bonus),tostring(actual))end)
+        return true
+    end)
+    if self.enfosFrostBonusToken==token then
+        if not ran then bonusFailure(self,completed)
+        elseif completed==true then self.enfosFrostBonusFailure=nil end
+        -- Diagnostics and native calls may reenter; retire only this operation.
+        if self.enfosFrostBonusToken==token then self.enfosFrostBonusToken=nil;self.proccing=false end
+    end
 end
 function modifier_enfos_jakiro_liquid_frost_debuff:OnDestroy()
     if not IsServer() or self.closed then return end

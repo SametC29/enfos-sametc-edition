@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-30",
+  "auditId": "A114",
+  "baselineCommit": "61eed7f",
+  "severity": "P2",
+  "scope": "Applied Frost per-instance bonus native failure, reservation and cleanup",
+  "classification": {
+    "liquidFire": "TUNE",
+    "liquidFrost": "TUNE"
+  },
+  "status": {
+    "source": "IMPLEMENTED",
+    "runtime": "OWNER_PENDING",
+    "fullCheck": {
+      "exit": 0,
+      "failedChecks": 0,
+      "nodeTestFilesInvoked": 201,
+      "luaBehaviorTests": 46,
+      "tenRankRosterSmoke": "PASS",
+      "normalWavesMeasured": 48,
+      "nativeBossPreparationFixtures": 12,
+      "nativeBossToggleFixtures": "PASS",
+      "productionOrTestChangedAfterStart": false,
+      "changedSourceAndTestFrozenHashesMatch": 4,
+      "log": "%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-frost-bonus-final.log"
+    },
+    "published": false
+  },
+  "policyVersion": "jakiro-frost-bonus-2026-11-30-1",
+  "cause": "Frost set proccing only after native queries and released it only after normal native damage return",
+  "effects": [
+    "Before/after native damage exception left the bonus disabled through later refresh",
+    "Native query reentry could pay the nested event too",
+    "Optional query/trace exceptions escaped the caller"
+  ],
+  "proof": {
+    "log": "%TEMP%/enfos-jakiro-frost-bonus-latch-open-2026-11-30.log",
+    "strictMarkers": [
+      "SOURCE_PROBE_FROST_BONUS_LATCH_SURVIVES_REFRESH_BEFORE_PASS",
+      "SOURCE_PROBE_FROST_BONUS_LATCH_SURVIVES_REFRESH_AFTER_PASS"
+    ],
+    "nativeOccurrenceVerified": false
+  },
+  "repair": "Reserve before queries, capture and admit exact current applied-modifier/event/bonus tuple, contain calls and release only owning operation; never automatically replay native damage",
+  "research": {
+    "nativeKV": "scripts/npc/heroes/npc_dota_hero_jakiro.txt",
+    "reusedObservationDate": "2026-11-30",
+    "nativeMagicImpactAndBonus": [
+      8,
+      16,
+      24,
+      32
+    ],
+    "nativeMovementSlow": [
+      15,
+      20,
+      25,
+      30
+    ],
+    "nativeDuration": 5,
+    "sdk": "ApplyDamage(options): float, server; modifierfunction maps MODIFIER_EVENT_ON_TAKEDAMAGE to OnTakeDamage",
+    "damageTuple": "Identical fields/default flags/type to existing pve_helpers.damage, using admitted handles instead of a later caster query",
+    "sharedHelperChanged": false,
+    "valvePage": "https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Scripting/API/Global.ApplyDamage",
+    "valvePageAccess": "403; not evidence of callback behavior",
+    "referenceOnly": {
+      "workshop": "2880603428",
+      "path": "scripts/vscripts/heroes/npc_dota_hero_jakiro_custom/jakiro_liquid_ice_custom.lua",
+      "completeChars": 4832,
+      "licenseAndRevisionVerified": false,
+      "sourceOrAssetsImported": false
+    }
+  },
+  "regression": {
+    "suite": "tools/tests/jakiro_frost_bonus.test.mjs",
+    "initialBefore": {
+      "tests": 36,
+      "controls": 15,
+      "failed": 20,
+      "metadataSkipped": 1,
+      "log": "%TEMP%/enfos-jakiro-frost-bonus-before-2026-11-30.log"
+    },
+    "historicalFinal": {
+      "revision": "61eed7f",
+      "preloadedModules": 6,
+      "tests": 41,
+      "controls": 16,
+      "failed": 24,
+      "metadataSkipped": 1,
+      "log": "%TEMP%/enfos-jakiro-frost-bonus-historical-final-2026-11-30.log"
+    },
+    "related": {
+      "tests": 232,
+      "passed": 232,
+      "failed": 0,
+      "log": "%TEMP%/enfos-jakiro-frost-bonus-final-related-2026-11-30.log"
+    },
+    "existingFixturesOrAssertionsLoosened": false
+  },
+  "unchanged": [
+    "native magical bonus formula and flags",
+    "shared damage helper and other heroes",
+    "self-inflictor/reflection/foreign/zero/status exclusions",
+    "dead-caster and paid-E-loss applied-debuff lifetime",
+    "damage/rank/point/KV/asset/CP/SFX/precache/localization",
+    "56 roster, level50, separate free passive and49 paid points"
+  ],
+  "runtimePending": [
+    "native error occurrence/frequency and callback order",
+    "actual native damage acknowledgement",
+    "VConsole",
+    "FX and audio",
+    "HUD",
+    "multiplayer/reconnect",
+    "dense-wave profiling"
+  ],
+  "boundary": {
+    "dotaControlled": false,
+    "releaseRebuilt": false,
+    "remoteGitPushed": false,
+    "workshopUploaded": false
+  },
+  "preservation": {
+    "protectedContributorSentinelsMatch": 7,
+    "heroKitPriorA019ConstantsNormalizedForComparison": true,
+    "realReleaseArtifactSentinelsUnchanged": 5,
+    "mapFilesMatch": 17
+  }
+}

@@ -10051,7 +10051,7 @@ source gap; its repair is not included. Owner runtime gates and whole-code goal
 remain open. No Dota control, actual release rebuild, push or publication.
 
 
-## A114 — P2 OPEN: Frost bonus native failure leaves its proc latch set
+## A114 — P2 source implemented; owner runtime PENDING: Frost bonus proc lifetime
 
 Actual modifier_enfos_jakiro_liquid_frost_debuff:OnTakeDamage sets
 self.proccing=true before H.damage and resets it only after normal return.
@@ -10104,3 +10104,118 @@ License/revision remain unverified; no source/assets copied. Existing project
 per-instance tests cover recursion/self-inflictor, foreign/zero/reflection,
 Boss parity, immunity, refresh, removed source and client/teardown, but not the
 confirmed before/after native-error latch. Continue this as a separate unit.
+
+
+**2026-11-30 A114 implementation/review.** Fire/Frost classified TUNE before
+editing. Reuse the unchanged current-day native KV observation: Frost magical
+impact/instance bonus8,16,24,32, movement15,20,25,30 and duration5. Current SDK
+ApplyDamage is server-only and returns float; the existing shared helper's
+victim/attacker/ability/damage/type/flags tuple supplies the established call
+shape. Direct Valve-domain search returned no indexed result and the official
+Global.ApplyDamage page returned403; neither establishes callback behavior.
+Reuse the preceding complete reference-only Frost comparison, without importing
+its talent system or unverified code/assets.
+
+Reserve a private modifier-local operation before native getters. Capture event,
+bonus and exact modifier handles; check finite positive incoming/bonus values,
+integer flags, current owner/event/bonus agreement and existing native eligibility
+before one ApplyDamage submission with the same damage tuple. Use captured
+caster directly here so shared H.damage cannot re-query/adopt another provider;
+H.damage and all unreviewed callers stay unchanged. The whole operation is
+protected, diagnostics bounded/optional and only the owning operation clears its
+entry/latch. Before/after native errors are contained, not automatically replayed;
+fresh later incoming damage events may work again, including after refresh.
+Native/query reentry cannot pay twice; stale refresh/rebound/event mutation or
+closure before submission cancels the old preparation. Optional trace failures
+do not escape an already accepted native call. No new native damage-event ID,
+retry/refund/timer/manager/global scan or new-launch primary/paid-rank gate for an
+already-applied debuff. Keep ordinary exclusions, dead caster/paid-E loss
+snapshot lifetime, curves/points, assets/CP/SFX/precache/KV/localization unchanged.
+Snapshot jakiroFrostBonusVersion=jakiro-frost-bonus-2026-11-30-1 independently.
+
+New actual-source suite uses the unchanged strict orb fixture and native damage
+endpoint (status0/empty stderr/marker required); six exact baseline modules can
+be preloaded. Initial36 cases on61eed7f yield15 controls/20 failures/one metadata
+skip: %TEMP%/enfos-jakiro-frost-bonus-before-2026-11-30.log. They also expose
+pre-getter reentry paying twice and optional trace/query exceptions escaping,
+not only the original latch. First all-Jakiro227 cases pass. Add exact modifier
+caster/ability/recipient rebind, foreign ability provider and native nested-call
+controls; final41 cases on exact61eed7f yield16 controls/24 failures/one metadata
+skip: %TEMP%/enfos-jakiro-frost-bonus-historical-final-2026-11-30.log. All232
+related Jakiro cases pass after repair:
+%TEMP%/enfos-jakiro-frost-bonus-final-related-2026-11-30.log. No old fixture or
+assertion is loosened. Confirmed full results follow below.
+
+Native failure/callback occurrence and frequency, engine acknowledgement/order,
+VConsole, FX/audio/HUD, multiplayer/reconnect and dense-wave profiling remain
+owner PENDING. Preserve earlier basic gameplay smoke without extending it to
+these new gates. No Dota control, actual release rebuild, remote Git push or
+publication. Whole-code goal stays active; this is not full-kit certification.
+
+
+**A114 confirmed full validation.** npm run check exits0, zero failed checks,
+all201 Node files invoked (inventory, not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-frost-bonus-final.log. Shared46 Lua
+behavior, ten-rank all-roster smoke, reference/audit,48 normal-wave pressure and
+all12 installed-data native Boss preparation/toggle fixtures pass. Four changed
+production/test inputs match final-run frozen hashes; no source/test edit
+occurred during that run. Post-run all7 contributor hashes match (prior A019
+constant normalization only for hero_kit_regressions.lua), all5 real release
+hashes match and read-only map integrity confirms all17 files unchanged. Later
+changes only record evidence; no assets changed. This is not an engine/render/
+audio/performance acceptance pass. A115 separately proves a presentation-first
+funded-impact gap and is not repaired in this unit. Owner gates and whole-code
+goal remain open. No Dota control, release rebuild, remote push or publication.
+
+
+## A115 — P2 OPEN: funded Frost impact is lost on presentation failure
+
+Actual common OnAttackLanded consumes a known funded record before FireAt, which
+is necessary to prevent repeated gameplay. Actual Frost FireAt then creates and
+controls its finite particle and emits sound before H.damage/AddNewModifier.
+A native presentation exception therefore escapes the landing callback, leaves
+the paid record consumed and prevents both impact damage and the debuff. Repeat
+landing cannot restore it. A control-write failure after a known allocation also
+skips ReleaseParticleIndex, even for valid particle index0. Do not undo the
+record-consumption rule or replay a possibly applied damage call to fix this.
+
+Four strict actual-source probes reuse the current orb/manager/pair and restore
+Frost's actual class FireAt instead of its test flight endpoint. They provide the
+existing native target/particle/sound/damage/modifier interfaces and inject only
+presentation failure. Actual automatic funding spends once and records1; landing
+consumes it. Create/control/sound failures leave damage calls0/debuffs0 and
+escape; the normal control yields one impact8/debuff bonus8 and one release.
+Control failure with known index0 leaves release calls0; sound failure happens
+after a successful release. Repeated landing creates no extra particle or hit.
+Empty stderr/exit0 and strict fixture success are required; host markers
+SOURCE_PROBE_FUNDED_FROST_PRESENTATION_CREATE_PASS,
+SOURCE_PROBE_FUNDED_FROST_PRESENTATION_CONTROL_PASS,
+SOURCE_PROBE_FUNDED_FROST_PRESENTATION_SOUND_PASS and
+SOURCE_PROBE_FUNDED_FROST_PRESENTATION_NONE_PASS appear in
+%TEMP%/enfos-jakiro-frost-impact-presentation-open-2026-11-30.log. This proves
+modeled actual-Lua continuation/known-handle cleanup, not native failure frequency
+or an engine rendering pass. No source/test edits occurred during A114 full run.
+
+Inspect Fire's analogous literal impact calls and existing ready/projectile
+visual owner before adding a helper. Current lib inventory has no safe-particle
+service; shared H.effect is a simple followed one-shot without control callbacks,
+and economy/portal audio guards are contextual examples, not an impact owner.
+Keep finite one-shot and persistent ready-root lifecycles distinct. Assess the
+shared presentation cause and repair only reviewed components with exact native
+asset/CP/sound evidence, independent cleanup attempts for known handles and
+optional diagnostics. Never replay an ambiguous native allocation/release/sound
+or gameplay call; do not invent a native acknowledgement or particle discovery
+API. Preserve native path/CP/position/radius, cold resources, ordinary hit and
+applied-debuff rules, funding, snapshots and terminal cleanup. Add durable
+failure/control regressions before implementation and classify contextually.
+No A115 repair is included in A114; owner FX/audio/VConsole/event order/reconnect/
+profiling and whole-code acceptance remain PENDING.
+
+A115 current SDK follow-up: CreateParticle returns ParticleID on both realms;
+SetParticleControl takes ParticleID/int/Vector and returns nil; ReleaseParticleIndex
+also returns nil. EmitSound belongs to CBaseEntity, is server-only and returns
+nil. Normal nil from these void APIs is not a Boolean rejection/acknowledgement.
+No native particle discovery, release-readback, allocation atomicity or failed-call
+occurrence has been established. Reuse the current exact asset/CP/sound evidence
+and existing local e_visuals owner where appropriate; its persistent ready-root
+cleanup remains a separate ownership contract from finite impact release.
