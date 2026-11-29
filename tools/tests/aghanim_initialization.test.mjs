@@ -22,13 +22,16 @@ GameRules={State_Get=function()return phase end,IsGamePaused=function()return pa
  GetGameModeEntity=function()return modeAvailable and mode or nil end}
 local hero={mods={},items={},scepter=false,shard=false,
  IsNull=function()return false end,IsAlive=function(self)return not self.dead end,
+ IsRealHero=function()return true end,IsIllusion=function()return false end,
+ IsClone=function()return false end,IsTempestDouble=function()return false end,
+ GetPlayerID=function()return 0 end,GetTeamNumber=function()return 2 end,
  GetUnitName=function()return 'fixture_hero'end,GetEntityIndex=function()return 901 end,
  HasScepter=function(self)return self.scepter end,HasItemInInventory=function(self,name)return name=='item_aghanims_shard'and self.shard end,
  HasModifier=function(self,name)return self.mods[name]or false end,
  AddNewModifier=function(self,_,_,name)grants=grants+1;self.mods[name]=true;return {}end,
  RemoveModifierByName=function(self,name)removed=removed+1;if not self.rejectCleanup then self.mods[name]=nil end end,
  GetItemInSlot=function(self,slot)return self.items[slot]end,RemoveItem=function()end}
-PlayerResource={GetSelectedHeroEntity=function(_,id)queries=queries+1;return id==0 and hero or nil end}
+PlayerResource={IsValidPlayerID=function(_,id)return id==0 end,GetTeam=function()return 2 end,GetSelectedHeroEntity=function(_,id)queries=queries+1;return id==0 and hero or nil end}
 require('lib/log');Log.Info=function()if infoThrows then error('diagnostic failed')end end;Log.Warn=function()end;Log.Error=function()end
 A=require('heroes/aghanim_manager');local productionUpdate=A.UpdateHeroAghanimState
 A.UpdateHeroAghanimState=function()updates=updates+1 end

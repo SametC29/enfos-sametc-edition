@@ -377,6 +377,29 @@ Do not infer native atomicity, combat balance, all30 item acceptance or complete
 all-code coverage from these adapters. Direct consumable preparation and current
 actor continuity are separate follow-up review, not certified by parent tests.
 
+Blessing entry authority (A105,tools/tests/blessing_entry_authority.test.mjs)
+adds71 actual item/manager/economy/Boons cases with explicit native adapters.
+Exact a859800 item/manager yields32 controls/38 failures/one new-version skip.
+Cover caster/item/slot/modifier/grant boundaries with authoritative/native end,
+pause, death, actor/service/input loss; nonprimary classes; same-input and shared
+manager reentry before the old journal point; throwing admission/optional
+observers; newer journal ownership; preexisting/unknown/externally introduced
+modifier provenance; accepted-then-thrown native grants; and delayed exact-input
+observation with independent current-actor cues. Every direct-route case keeps
+its original40 total/20 restricted Lumber: no second purchase charge or refund.
+Require empty stderr and BLESSING_ENTRY_PASS, not Fengari exit status alone.
+
+First four related suites give246/248. Complete the old initialization fixture's
+intended primary actor/player-service metadata. Its original context/timer/grant/
+rollback assertions remain. The explicit synthetic ApplyBlessing override must
+register its deliberately injected fresh modifier in the supplied attempted list
+before throwing; retain the existing unprintable-error/funding/cleanup assertions.
+Final eight related suites pass397 cases. Full/resource/protected-work results
+are recorded in A105 of the central audit. These are source/mock results; they
+cannot prove native callback timing, wrapper-field behavior after deletion,
+reconnect, visual/audio acceptance, all30 Ascended effects or whole-code coverage.
+Deferred recovery mutation boundaries remain a separate review gate.
+
 Ascended sale credit regressions (A084) add18 cases using actual Shop/economy
 receipts and real ledgers. Exact55e67b5 modules give five controls/13 failures;
 the data-only metadata control uses current config. Related eight suites give141

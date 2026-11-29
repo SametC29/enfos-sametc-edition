@@ -181,14 +181,14 @@ function AghanimManager:OnThink()
 end
 
 -- Both Blessing entry points must install the permanent state before consuming anything.
-function AghanimManager:ApplyBlessing(hero,admit)
+function AghanimManager:ApplyBlessing(hero,admit,attempted)
 	if not hero or not hero.HasModifier or not hero.AddNewModifier or not hero.RemoveModifierByName then
 		return false
 	end
-	local added = {}
+	local added = attempted or {}
 	for _, name in ipairs(BLESSING_MODIFIERS) do
 		local present=hero:HasModifier(name)
-		if admit and not admit() then return false end
+		if admit and (not admit() or present~=false) then return false end
 		if not present then
 			added[#added + 1] = name
 			local ok = pcall(hero.AddNewModifier, hero, hero, nil, name, {})
@@ -319,51 +319,88 @@ end
 
 -- Shared by the Shop's Scepter conversion and the consumable item callback.
 -- A void RemoveItem call is committed only after exact-item deletion is observed.
+
 function AghanimManager:ConsumeBlessing(hero,item,options)
-	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
-	if not hero or hero:IsNull() or not item or item:IsNull() or hero.enfosBlessingTransaction then return false end
-	local name=item:GetAbilityName()
-	if name~="item_ultimate_scepter" and name~="item_ascended_aghanims_blessing" then return false end
-	if not owns_blessing_item(hero,item) then return false end
-	for _, modifier in ipairs(BLESSING_MODIFIERS) do if hero:HasModifier(modifier) then return false end end
-	local transaction={phase="granting",modifiers=BLESSING_MODIFIERS,item=item,options=options or {},busy=true}
+	if (type(hero)~="table" and type(hero)~="userdata")
+		or (type(item)~="table" and type(item)~="userdata")
+		or (options~=nil and type(options)~="table") or hero.enfosBlessingTransaction then return false end
+	local players=PlayerResource
+	local callbacks,attempted=options or {},{}
+	-- Reserve before the first native query, including IsNull/selection/modifier
+	-- reads. Recovery never treats this preparation as an already submitted grant.
+	local transaction={phase="preparing",modifiers=attempted,item=item,options=callbacks,busy=true}
 	hero.enfosBlessingTransaction=transaction
-	local function admitted()
-		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="granting"
-			or not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
-		if transaction.options.authorize then
-			local ran,allowed=pcall(transaction.options.authorize)
+	local playerId,name,reservationAttempted
+	local function owns(phase)
+		return hero.enfosBlessingTransaction==transaction and transaction.phase==phase
+			and transaction.item==item and transaction.options==callbacks and transaction.modifiers==attempted
+	end
+	local function admitted(phase)
+		if not owns(phase) or not transaction.busy or not Validation.CanMutateMatch(Boons:StopIfFinished())
+			or Validation.SelectedHero(playerId,hero,players,true)~=hero then return false end
+		if item:IsNull()~=false or (name and item:GetAbilityName()~=name) or not owns_blessing_item(hero,item) then return false end
+		if phase=="granting" and callbacks.authorize then
+			local ran,allowed=pcall(callbacks.authorize)
 			if not ran or allowed~=true then return false end
 		end
-		return hero.enfosBlessingTransaction==transaction and transaction.phase=="granting"
-			and Validation.CanMutateMatch(Boons:StopIfFinished())
+		return Validation.CanMutateMatch(Boons:StopIfFinished())
+			and Validation.SelectedHero(playerId,hero,players,true)==hero
+			and Validation.CanMutateMatch(Boons:StopIfFinished()) and owns(phase) and transaction.busy==true
 	end
 	local function reject(reason)
-		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="granting" then transaction.busy=false;return false end
-		transaction.phase,transaction.consumed,transaction.busy="settling",false,false
+		if not owns("preparing") and not owns("granting") then return false end
 		transaction.reason=reason
+		if not reservationAttempted and #attempted==0 then
+			transaction.busy=false
+			hero.enfosBlessingTransaction=nil
+			return false
+		end
+		transaction.phase,transaction.consumed,transaction.busy="settling",false,false
 		self:RecoverBlessingTransaction(hero,true)
 		return false
 	end
-	if not admitted() then return reject("admission_changed") end
-	if transaction.options.reserve then
-		local ran,reserved=pcall(transaction.options.reserve)
-		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="granting" then transaction.busy=false;return false end
-		if not ran or reserved~=true then return reject("reservation_rejected") end
-	end
-	if not admitted() then return reject("admission_changed") end
-	local ok,granted=pcall(self.ApplyBlessing,self,hero,admitted)
-	if hero.enfosBlessingTransaction~=transaction or transaction.phase~="granting" then transaction.busy=false;return false end
-	if ok and granted and admitted() then
+	local ran,result=pcall(function()
+		local current,id=Validation.SelectedHero(nil,hero,players,true)
+		if current~=hero or not owns("preparing") then return reject("actor_unavailable") end
+		playerId=id
+		if item:IsNull()~=false then return reject("item_unavailable") end
+		name=item:GetAbilityName()
+		if name~="item_ultimate_scepter" and name~="item_ascended_aghanims_blessing" then return reject("invalid_item") end
+		if not admitted("preparing") then return reject("admission_changed") end
+		for _, modifier in ipairs(BLESSING_MODIFIERS) do
+			local present=hero:HasModifier(modifier)
+			if present~=false or not admitted("preparing") then return reject("existing_or_unknown_modifier") end
+		end
+		if not owns("preparing") then return false end
+		transaction.phase="granting"
+		if not admitted("granting") then return reject("admission_changed") end
+		if callbacks.reserve then
+			reservationAttempted=true
+			local ok,reserved=pcall(callbacks.reserve)
+			if not owns("granting") then return false end
+			if not ok or reserved~=true then return reject("reservation_rejected") end
+		end
+		if not admitted("granting") then return reject("admission_changed") end
+		local ok,granted=pcall(self.ApplyBlessing,self,hero,function()return admitted("granting")end,attempted)
+		if not owns("granting") then return false end
+		if not ok or granted~=true or not admitted("granting") then
+			return reject(ok and "grant_rejected" or blessingReason(granted))
+		end
 		transaction.phase="consuming"
 		local removed,err=pcall(hero.RemoveItem,hero,item)
 		transaction.busy=false
-		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="consuming" then return false end
+		if not owns("consuming") then return false end
 		transaction.reason=removed and "item_retained" or blessingReason(err)
 		self:RecoverBlessingTransaction(hero,true)
 		return transaction.phase=="committed"
+	end)
+	if not ran then
+		pcall(reject,blessingReason(result))
+		pcall(Log.Warn,Log,"aghanim_manager","Blessing entry rejected: reason=%s",blessingReason(result))
 	end
-	return reject(ok and "grant_rejected" or blessingReason(granted))
+	-- Release only this transaction's busy latch, never a replacement record's.
+	transaction.busy=false
+	return ran and result==true
 end
 
 function AghanimManager:HasScepter(hero)

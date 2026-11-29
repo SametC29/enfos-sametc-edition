@@ -792,6 +792,35 @@ asset, locale or progression rule. Direct consumable entry preparation/actor
 continuity still requires its own review; native allocation/deletion/reentry,
 combination, reconnect, VFX/audio and performance acceptance remain owner pending.
 
+Blessing entry authority (A105,2026-11-29): the consumable item takes a per-item
+cast token before IsNull/GetCaster, and shared ConsumeBlessing installs a busy
+preparing transaction before any native actor/item/modifier query. Capture player
+service, actor, input, callbacks and attempted-modifier list. Reuse SelectedHero
+for the current living primary actor, reject unknown/preexisting modifier presence
+without cleanup, and recheck lifecycle, journal phase/identity and exact owned
+input around preparation, optional reservation, grants and consumption. Both
+entry points use this shared admission. Nested calls cannot replace preparation
+or submit a second native consumption; a newer transaction is never cleared.
+
+ApplyBlessing records each newly attempted modifier before AddNewModifier, using
+the retained transaction's own list. Rejection before any grant/reservation can
+retire data-only; rejection after a grant/reservation uses existing compensation
+and captured payment settlement. A modifier that appears before this attempt's
+first grant is not ours to remove. An accepted-then-thrown grant remains in the
+attempt list for observed rollback. Native input deletion/unknown consumption
+and idempotent receipt settlement retain their previous journal semantics.
+
+Direct onConsumed sound and particle each need fresh primary/lifecycle admission,
+independent of the expired cast token. Known-consumption data can still settle
+without new native cues after end/pause/death/selection loss. Protect direct
+post-return role reconciliation and optional diagnostics; an observer error cannot
+reopen consumption/payment or pin preparation. Snapshot
+blessingEntryAuthorityVersion=blessing-entry-authority-2026-11-29-1 independently
+of A104 and earlier versions. No new manager/timer, charge, modifier ID, ability
+conversion, asset/locale or progression change. Native wrapper-field lifetime,
+deletion/reentry, rollback, reconnect/VFX/audio and dense-wave performance remain
+owner pending. Deferred recovery boundaries require separate semantic review.
+
 Ascended sale credit boundary (A084,2026-11-28): prepare a captured refund receipt
 through EconomyManager before deleting the item. Validate ledger readiness,
 match-slot shape and finite whole total/restricted amounts; no native/UI/log call

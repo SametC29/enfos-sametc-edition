@@ -8975,7 +8975,7 @@ compensation, multiplayer/reconnect/VConsole/VFX/audio and dense-wave cost remai
 PENDING. No Dota control, real map/release rebuild, remote Git push or Workshop
 upload. Whole-code goal remains active.
 
-## A105 — P2 OPEN: direct Blessing consumption continues after selected-actor loss
+## A105 — P2 source repaired, owner runtime PENDING: direct Blessing preparation, actor and modifier provenance
 
 **Source-positive evidence.** Actual item_ascended_aghanims_blessing:OnSpellStart
 calls actual AghanimManager:ConsumeBlessing with its own optional cues, outside
@@ -9006,7 +9006,7 @@ source behavior under modeled callback/reentry, not native exactly-once or an
 owner-observed engine exploit. Preserve the legitimate already-consumed receipt
 completion while preventing a second unsubmitted consumption/native cue.
 
-**Required continuation.** Trace initial direct caster/item inspection and
+**Original continuation, repaired below.** Trace initial direct caster/item inspection and
 preparation reentry, shared per-hero journal ownership, current primary/alive
 actor and exact input ownership around modifier/consumption boundaries, then
 direct post-consumption cues/role reconciliation. Do not merely add another
@@ -9017,3 +9017,106 @@ transaction ownership without deleting another owner's state or replaying
 unknown native effects. Read shared hero guidance/current native API before
 implementation; keep engine, multiplayer/VFX/audio acceptance pending. A104's
 parent tests do not certify this distinct entry point.
+
+**Research and scope.** Re-read shared hero guidelines, architecture/QA and
+research/reference rules; trace both production ConsumeBlessing callers, actual
+item class, ApplyBlessing, the existing thinker and rollback/settlement journal,
+plus direct/Shop/initialization fixtures. Current installed steam.inf still gives
+client/server6997. Fresh MCP API confirms GetCaster returns the owning NPC,
+RemoveItem is void and deletes the exact input, HasModifier is Boolean, and
+AddNewModifier returns a buff. Valve's RemoveItem page returns403; current primary
+ModDota server API corroborates deletion semantics:
+https://docs.moddota.com/lua_server/#CDOTA_BaseNPC . The installed/reference-only
+native-item patterns already recorded in A104 remain context, not imported code.
+No external code/assets imported or rights inferred. No hero skill, upgrade
+mechanic, modifier ID, KV, particle or sound is replaced; no individual kit is
+certified by this item transaction repair.
+
+**Root repair.** Item cast token precedes IsNull/GetCaster; shared per-hero busy
+preparing record precedes all native actor/item/modifier queries. Capture player
+service, actor/input/options and attempted-modifier list. Validate the current
+living primary hero and exact owned live input around preparation, reservation,
+grant and one consumption submission. Check phase/identity after callbacks;
+recursive direct/shared calls cannot overwrite preparation, and older callers
+cannot clear newer ownership. Unknown native admission fails closed and releases
+the matching preparation for independent retry. Shared admission covers the Shop
+route too, preserving A104's paid receipt and no-duplicate-debit policy.
+
+Track newly attempted modifiers before their native grant. Unknown/preexisting
+presence and effects introduced before our first grant cause rejection without
+removing them. An accepted-then-thrown grant remains recoverable from our own
+attempt list. Side-effect-free preparation can retire data-only; funded or
+partially granted work goes through the existing compensation/receipt journal.
+Retain exact-input deletion observation and unknown-consumption reservations.
+Direct native cues independently recheck current actor/live admission; delayed
+completion does not depend on the expired cast token. Known consumption may
+settle data after an inline result, but cannot emit new cues or reconcile roles
+after losing admission. Optional query/observer/diagnostic errors cannot escape
+or reopen a consumed item. Snapshot blessingEntryAuthorityVersion independently
+as blessing-entry-authority-2026-11-29-1; all earlier versions unchanged. No new
+manager/timer, price/cost, ability/modifier ID, resource/locale or progression.
+
+**Reproduction/regression.** New71 cases use actual item, Aghanim manager,
+Economy/Boons and explicit native adapters, requiring empty stderr/exit0 and
+BLESSING_ENTRY_PASS. Initial67 cases against unmodified source give31 controls/
+36 failures: %TEMP%/enfos-blessing-entry-before-2026-11-29.log. Add native grant
+after-effect, unknown initial presence, externally introduced modifier and
+deferred consumed-old-actor cases. Final fixture against exact a859800 item/
+manager yields32 controls/38 failures/one new-version skip:
+%TEMP%/enfos-blessing-entry-historical-final-2026-11-29.log. Preserve direct-route
+40 total/20 protected funding in healthy, rejected and pending paths; it must
+never charge/refund the already paid item again.
+
+First four related suites give246/248:
+%TEMP%/enfos-blessing-entry-first-2026-11-29.log. One older initialization fixture
+lacks full primary actor/player-service methods. Complete its intended real hero;
+preserve original timer/once-only grant/rollback assertions. The other failure's
+explicit synthetic ApplyBlessing override adds a custom modifier then throws
+without participating in the new ownership list. Have it record that deliberate
+native-attempt substitute before injecting its unprintable error; preserve the
+same no-lost-funding/owned-cleanup expectations. No production fallback guesses
+ownership of preexisting effects to satisfy a thin mock. Final eight related
+suites pass397 cases:
+%TEMP%/enfos-blessing-entry-reviewed-2026-11-29.log.
+
+**Final validation.** Full npm run check exits0 with zero failed checks; all192
+Node files invoked (not semantic/engine coverage),46 shared Lua/23 audit cases
+and existing wave-pressure/native-Boss source/mock gates pass:
+%TEMP%/enfos-all-code-audit-2026-11-29-blessing-entry-final.log. Read-only resources
+pass303 icons/318 literal paths:
+%TEMP%/enfos-model-check-2026-11-29-blessing-entry.log. All7 protected contributor
+sentinels (A019-only normalization),5 release artifact hashes and all17 map
+records match after the final run. No source/test edits after that run starts;
+only evidence documents are finalized for the atomic local commit.
+Native6997 wrapper-field lifetime after
+deletion, grant/removal/reentry timing, compensation, multiplayer/reconnect,
+VConsole/VFX/audio and dense-wave cost remain owner PENDING. Deferred recovery
+mutation boundaries still require separate review. No Dota control, real map/
+release rebuild, remote Git push or Workshop upload. Whole-code goal stays active;
+automated checks do not close all30 items, all56 kits or remaining system gates.
+
+## A106 — P2 OPEN: deferred Blessing rollback mutates after an inner authoritative result
+
+**Source-positive evidence.** Use actual direct item/manager/Economy/Boons with
+explicit native adapters. Refuse input consumption and modifier cleanup to
+obtain an actual rollback journal containing this attempt's two fresh modifiers;
+release its busy latch normally. Permit cleanup, then end Boons inside the first
+HasModifier read of a later RecoverBlessingTransaction(hero) call. The function
+checked lifecycle only before this read, so it still submits both native
+RemoveModifierByName calls and clears the pending journal after the result.
+Observe two additional cleanup submissions, both fresh modifiers absent and
+original40 total/20 protected Lumber unchanged. Require empty stderr/exit0 and
+SOURCE_PROBE_DEFERRED_BLESSING_CLEANUP_CONTINUES_AFTER_END:
+%TEMP%/enfos-blessing-recovery-lifecycle-open-2026-11-29.log. Native callback timing
+is modeled, not owner engine evidence. A105 entry admission does not guard this
+separate deferred continuation.
+
+**Required continuation.** Trace recovery admission before native actor queries,
+busy/record/item/options/modifier-list ownership, consumption observations,
+receipt-only settlement and each rollback read/removal. Prevent a new deferred
+native mutation after end/pause/actor loss, including native query and cleanup
+reentry; preserve captured identities/context, existing pacing and newer ownership. Keep the
+already-authorized immediate compensating path and observed-consumption data
+settlement distinct. Never guess deletion, refund or repeat original consumption
+to recover uncertain results. Reproduce actual thinker/parent integrations and
+failures; retain owner-native6997 cleanup/reconnect/VFX/audio/performance gates.

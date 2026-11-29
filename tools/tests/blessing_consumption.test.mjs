@@ -301,7 +301,7 @@ assert(ok and not result and hero.items[0]==base and E:GetLumber(0)==40 and not 
 assert(not hero:HasModifier(custom)and not hero:HasModifier(native))
 `));
 test('unprintable grant error still reaches owned rollback without losing funding',()=>lua(`
-A.ApplyBlessing=function(_,h)h.modifiers[custom]=true;error(setmetatable({},{__tostring=function()error('conversion failed')end}))end
+A.ApplyBlessing=function(_,h,admit,attempted)assert(admit());attempted[#attempted+1]=custom;h.modifiers[custom]=true;error(setmetatable({},{__tostring=function()error('conversion failed')end}))end
 local base=item('item_ultimate_scepter');local ok,result=pcall(purchase)
 assert(ok and not result and hero.items[0]==base and E:GetLumber(0)==40 and not hero.enfosBlessingTransaction and not hero.modifiers[custom])
 `));
