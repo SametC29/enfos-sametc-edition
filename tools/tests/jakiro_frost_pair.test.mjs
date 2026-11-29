@@ -34,6 +34,7 @@ end
 local fire=ability('enfos_jakiro_liquid_fire',enfos_jakiro_liquid_fire);c.abilities[fire.id]=fire
 local added=0;function c:AddAbility(id)assert(id==pair.frost);added=added+1;local a=ability(id,enfos_jakiro_liquid_frost);self.abilities[id]=a;return a end
 ${primaryHeroFixture('c')}
+function c:IsSilenced()return false end;function c:IsDisarmed()return false end
 assert(pair.Reconcile(c));local frost=c.abilities[pair.frost];assert(added==1 and frost.rank==0 and frost.hidden and not frost.activated)
 for rank=1,10 do fire.rank=rank;assert(pair.Reconcile(c));assert(frost.rank==rank and not frost.hidden and frost.activated)end
 for i=1,100 do pair.Reconcile(c)end;assert(added==1)
@@ -47,10 +48,10 @@ fire.StartCooldown=ordinaryStart;frost.removed=false
 c.mods.modifier_item_aghanims_shard_permanent_buff=true;fire.cd=2;frost.cd=9;pair.Reconcile(c);assert(fire.cd==2 and frost.cd==9)
 fire.cd=12;pair.MirrorCooldown(fire);assert(frost.cd==9);frost.cd=4;pair.MirrorCooldown(frost);assert(fire.cd==12)
 c.mods={};pair.Reconcile(c);assert(fire.cd==12 and frost.cd==12)
-local t={alive=true,team=3,origin={x=55,y=6,z=0}};function t:IsNull()return self.removed end;function t:IsAlive()return self.alive end;function t:GetTeamNumber()return self.team end;function t:IsBuilding()return self.building end;function t:IsDebuffImmune()return self.immune end;function t:GetAbsOrigin()return self.origin end;function t:EmitSound(n)assert(n=='Hero_Jakiro.LiquidFire')end
+local t={alive=true,team=3,origin={x=55,y=6,z=0}};function t:IsNull()return self.removed==true end;function t:IsAlive()return self.alive end;function t:GetTeamNumber()return self.team end;function t:IsBuilding()return self.building==true end;function t:IsDebuffImmune()return self.immune end;function t:GetAbsOrigin()return self.origin end;function t:EmitSound(n)assert(n=='Hero_Jakiro.LiquidFire')end
 local fm=setmetatable({GetParent=function()return c end,GetAbility=function()return fire end},modifier_enfos_jakiro_liquid_fire_passive);fm:OnCreated()
 local im=setmetatable({GetParent=function()return c end,GetAbility=function()return frost end},modifier_enfos_jakiro_liquid_frost_orb);im:OnCreated()
-function fire:SnapshotImpact()return {}end
+function fire:SnapshotImpact()return {radius=300,total=120,slow=60,duration=5,tick=.5,building_pct=75}end
 fire.cd=0;frost.cd=0;fire.auto=true;frost.auto=true
 fm:OnAttack({attacker=c,target=t,record=11});im:OnAttack({attacker=c,target=t,record=11});assert(fire.spent==1 and frost.spent==0 and fm.records[11] and not im.records[11]);fm:OnAttackFail({attacker=c,record=11})
 c.mods.modifier_item_aghanims_shard_permanent_buff=true;fire.cd=0;frost.cd=0

@@ -885,6 +885,32 @@ No new timer/service, numeric upgrade/rank/balance change, assets/locales or
 progression. Existing ability classifications remain unchanged. Representative
 source pilots and owner-native acceptance are recorded separately in A107.
 
+Jakiro new orb admission (A111,2026-11-29/30): TUNE retains the ordinary native
+attack/projectile/proc flags and existing funded-flight/DoT owners. The common
+manual path reserves an ability receipt before native getters, captures services,
+actor/target/ID/rank and checks current living primary/live-unpaused state before
+linkage and PerformAttack. Frost delegates before its cursor query; shared
+admission retains its building rejection. Propagate linked cooldown readiness.
+Only the synchronous dispatch receipt may authorize free manual record funding;
+the visual manual_target pointer alone cannot. Release only the owned receipt
+even after a native error; no automatic attack retry, second manual charge or
+guessed refund.
+
+Automatic record preparation reserves modifier ownership before getters and
+snapshots, captures service/record-table/event identities and rechecks eligibility
+before UseResources. Silence/disarm must be known false; saved numeric fields
+must be finite, with positive duration/tick. Successful synchronous automatic
+submission marks the record funded; an exception holds it uncertain until an
+engine terminal event, with no replay/refund/impact. A landing inside submission
+is deferred until known funding; known funded flights retain saved values and
+survive later valid caster death. Existing miss/record-destroy/modifier teardown
+clears ownership. Optional trace failures cannot reject accepted work; genuine
+errors are bounded. No timer/service/asset/damage/rank/profile change. Snapshot
+jakiroOrbAdmissionVersion from data-only config. Native payment/event ordering,
+flight visuals/audio, multiplayer/reconnect and dense-wave acceptance remain
+owner PENDING. A112 separately records stored-Shard and paid-E/Frost integration
+gaps; new-entry admission does not certify those policies or the whole kit.
+
 Jakiro paired E (A110,2026-11-29): TUNE retains baseline Frost derived from paid
 Fire0–10 and its existing orb/record/resource/visual owners. The actual managed
 caller propagates captured actor admission. Module-private actor/slot observation

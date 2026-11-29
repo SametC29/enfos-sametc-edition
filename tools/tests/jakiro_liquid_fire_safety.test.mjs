@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -31,7 +32,7 @@ for _,mode in ipairs({'normal','poor','cooldown','client','nil_event','removed_c
   function u:AddNewModifier(caster,ability,name,p)assert(not self.removed and not caster.removed and not ability.removed);mods[#mods+1]=p;if mode=='modifier_removes_ability' then a.removed=true end end
   return u
  end
- c=unit('jakiro',2);target=unit('target',3);normal=unit('normal',3);boss=unit('enfos_boss_test',3);boss.isBoss=true
+ c=unit('npc_dota_hero_jakiro',2);target=unit('target',3);normal=unit('normal',3);boss=unit('enfos_boss_test',3);boss.isBoss=true
  a=setmetatable({removed=false,ready=mode~='cooldown',mana=mode=='poor' and 0 or 40},enfos_jakiro_liquid_fire)
  function a:IsNull()return self.removed end
  function a:GetCaster()assert(not self.removed);return c end
@@ -47,6 +48,13 @@ for _,mode in ipairs({'normal','poor','cooldown','client','nil_event','removed_c
   modifier:OnAttack({attacker=c,target=target,record=99})
   if mode=='resource_removes_ability' then self.removed=true end
  end
+ function c:IsDisarmed()return false end
+ function c:FindAbilityByName(id)if id=='enfos_jakiro_liquid_fire'then return a end end
+ function a:GetAbilityName()return 'enfos_jakiro_liquid_fire'end
+ -- Resource/callback unit: pair synchronization has its own actual integration suite.
+ function a:SyncLinkedCooldown(admit)return not admit or admit()==true end
+ PlayerResource=nil
+ ${primaryHeroFixture('c')}
  modifier=setmetatable({GetParent=function()return c end,GetAbility=function()return a end},modifier_enfos_jakiro_liquid_fire_passive)
  function c:PerformAttack(t,orb,procs,skip,invis,projectile,fake,neverMiss)
   assert(t==target and orb and procs and not skip and not invis and projectile and not fake and not neverMiss)

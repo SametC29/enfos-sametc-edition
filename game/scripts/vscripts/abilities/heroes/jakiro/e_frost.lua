@@ -14,9 +14,7 @@ enfos_jakiro_liquid_frost=class({})
 enfos_jakiro_liquid_frost.GetManaCost=enfos_jakiro_liquid_fire.GetManaCost
 enfos_jakiro_liquid_frost.SyncLinkedCooldown=enfos_jakiro_liquid_fire.SyncLinkedCooldown
 function enfos_jakiro_liquid_frost:OnSpellStart()
-    if not IsServer() or not valid(self) then return end
-    local t=self:GetCursorTarget()
-    if not valid(t) or (t.IsBuilding and t:IsBuilding()) then return end
+    -- Common admission reserves before cursor queries and enforces Frost's building rule.
     return enfos_jakiro_liquid_fire.OnSpellStart(self)
 end
 function enfos_jakiro_liquid_frost:GetIntrinsicModifierName() return 'modifier_enfos_jakiro_liquid_frost_orb' end

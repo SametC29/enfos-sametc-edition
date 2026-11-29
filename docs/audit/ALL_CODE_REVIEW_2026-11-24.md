@@ -9700,7 +9700,7 @@ acceptance. Owner's older basic gameplay smoke stays recorded; new acceptance
 remains PENDING. No Dota control, release/map rebuild, remote push or Workshop
 upload. Whole-code goal remains active.
 
-## A111 — P2 OPEN: Jakiro manual orb still launches after linked synchronization stops
+## A111 — P2 source repaired, owner runtime PENDING: Jakiro new manual/autocast orb admission
 
 Actual current E OnSpellStart calls SyncLinkedCooldown but ignores its result,
 then checks only live handles/teams before PerformAttack. With actual repaired
@@ -9736,3 +9736,143 @@ launch values, one resource spend, exact target/record, miss/terminal cleanup,
 no duplicate impact and valid caster death preserving an already-funded flight.
 These are required invariants for the next repair, not engine acceptance or a
 new policy to discard already-launched attacks. No A111 source edit yet.
+
+**A111 implementation,2026-11-29/30.** Prior goal turn is progress: fa81e8c
+records A110 plus source-positive A111. Reinspect Git/current source and actual
+manual/Frost/modifier/visual/funding/record callers. Read shared/Jakiro/technical
+reference/research contracts and preserve contributor work. Record TUNE before
+code. Fresh installed Jakiro hero file remains build6997/revision11278692; current
+SDK confirms PerformAttack target/seven Booleans and four-Boolean UseResources,
+both server-only/nil-return. Fresh https://docs.moddota.com/lua_server/ corroborates
+API shape. Reference-only Boss Survival Adventure1571786267,
+heroes/generic/modifier_generic_orb_effect_lua.lua inserts records after resource
+submission and comments out its server guard. It illustrates terminal record
+ownership but does not establish safe Enfos admission/payment/ordering. Exact
+revision/license unavailable; no code/assets imported and no reference game run.
+
+**Root repair.** Common manual admission reserves before getters, captures exact
+services/actor/source/target/rank and rechecks current living primary, exact held
+Fire/Frost, hostile live target, known silence/disarm and live-unpaused phase
+before linked synchronization and native attack. Return the linkage result.
+A synchronous dispatch receipt, not a loose visual pointer, owns one free manual
+record claim. Keep existing seven native attack flags and ordinary projectile/
+proc/cooldown behavior. Native already paid manual casts; do not call UseResources,
+automatically retry or guess a refund. Owned receipt cleanup survives native
+before/after-effect errors and cannot clear a replacement owner's receipt.
+
+Frost's wrapper had an earlier cursor query before common reservation. A new
+focused case fails before removing that query:
+%TEMP%/enfos-jakiro-frost-manual-reentry-review-before-2026-11-29.log. Delegate
+straight to common admission, which still rejects Frost buildings.
+
+Automatic entry reserves modifier ownership before parent/ability/snapshot reads,
+captures services, exact event fields and record-table identity, and rechecks
+eligibility before a new native payment. Reserve the record before snapshot
+callbacks, preventing nested second spends. A known successful synchronous
+UseResources call marks funded; thrown calls hold an uncertain record until native
+terminal cleanup, with no impact/replay/refund. A landing during submission is
+queued until funding succeeds. Keep one normal automatic debit, saved launch
+values, valid caster death preserving known funded flights, and existing miss/
+record-destroy/modifier teardown cleanup. Optional trace errors cannot roll back
+accepted work; genuine required failures are bounded and release owned locks.
+
+Three observation review cases fail before requiring known-false silence/disarm
+and finite numeric snapshot fields/positive durations and tick:
+%TEMP%/enfos-jakiro-orb-observation-review-before-2026-11-29.log. Native getters
+with unknown/nonfinite data cannot authorize a charge. Two further review cases
+replace a fully valid player/rules service in the first modifier query:
+%TEMP%/enfos-jakiro-orb-service-capture-review-before-2026-11-30.log. Capture both
+services before that query and include them in entry ownership, rather than
+adopting a new context after an old event has begun.
+
+No cast replacement, asset/precache/animation/SFX/damage/rank/point or
+localization change, new service/timer/scan/profile/talent, manual second spend or
+new automatic recovery path. Snapshot independent data-only
+jakiroOrbAdmissionVersion=jakiro-orb-admission-2026-11-29-1. No Dota control,
+actual map/release rebuild, remote push or Workshop upload.
+
+**Regression/fixture review.** Initial49 cases against old source give8 controls/
+41 failures: %TEMP%/enfos-jakiro-orb-admission-before-2026-11-29.log. First seven
+suites give118/123, all49 new cases pass:
+%TEMP%/enfos-jakiro-orb-admission-first-2026-11-29.log. Five old standalone
+fixtures omit native selected-hero/class/slot methods, use an arbitrary 'jakiro'
+unit ID, return nil for live target/building state or isolate manual funding
+without a successful linked component. Complete missing APIs using existing
+primaryHeroFixture, canonical IDs and explicit dependency stubs in isolated
+manual/resource units; actual linkage stays covered by real integration. Keep all
+resource/attack-flag/rank/damage/flight/miss/client assertions. Finite schema
+review replaces two irrelevant empty snapshot placeholders with explicit valid
+fields, preserving cost assertions. Do not weaken production admission to fit
+incomplete mocks. Add the separately failing Frost reentry and observation/service
+cases before their source repairs. Broad Jakiro batch first passes140, then143;
+final actual shared/hero integration passes831:
+%TEMP%/enfos-jakiro-orb-admission-final-related-2026-11-30.log. Final55 new cases
+loading both old E/Frost files from exactfa81e8c give8 controls/46 failures/one
+new-version skip:
+%TEMP%/enfos-jakiro-orb-admission-historical-final-2026-11-30.log.
+
+The first full run invokes198 Node files but exits1 for the all-roster smoke's
+old manual/autocast block:
+%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-orb-final.log. That block reuses the
+preceding Medusa hero for Jakiro's Fire, creates a fresh ability on every name
+lookup, omits current-player/rules APIs and has no native IsNull on the fresh
+ability. Do not loosen production authority or its burn/resource assertions.
+Use a scoped selected Jakiro, stable exact Fire/Frost slots and native actor/
+phase/liveness APIs, restoring global fixtures afterwards. Preserve all attack
+flags, cooldown, mana, no-instant-hit, burn slices, slow and later Medusa/Chrono
+assertions. Initial fixture completion still omits Fire:IsNull and fails; complete
+that native method too. Corrected tools/test_real_abilities.mjs passes all ten
+rank invocations,177 Lua abilities/103 native owner-pending entries and179 modifier
+mocks (inventory, not engine acceptance):
+%TEMP%/enfos-jakiro-orb-all-roster-fixture-final-2026-11-30.log. No production
+change after the initial full run; the final repeat includes this fixture repair.
+**Final validation.** Confirmed npm run check exits0, zero failed checks and
+all198 Node test files invoked (inventory, not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-orb-confirmed-final.log. Shared46 Lua
+behavior, audit,48 normal-wave pressure and all12 installed-data native Boss
+preparation/toggle fixtures pass. No source/test edit followed the confirmed
+run's start; subsequent changes only record evidence. Post-run all7 contributor
+hashes match (retain prior A019 constant normalization for hero_kit_regressions.lua),
+all5 real release artifact hashes match, and node tools/check_map.mjs confirms
+all17 recorded files unchanged. No resource/precache/asset change; reuse A108's
+same-build read-only303-icon/318-literal-path evidence, not a rendering pass.
+Automatic success is source/mock
+acceptance only; nil native return does not independently prove engine charge,
+constructor/record event order or rendering.
+
+**Acceptance boundary.** Actual current-build manual engine debit, automatic
+resource acknowledgement, synchronous/late/secondary attack/record and projectile
+property order, interrupted/native exception cases, Cold VFX/audio, client HUD,
+multiplayer/reconnect and dense-wave profiling remain owner PENDING. Preserve the
+older basic gameplay smoke without upgrading it to these new gates. A112 below
+records separate policy/derived-rank source gaps. Whole-code goal stays active.
+
+## A112 — P2 OPEN: stored Jakiro Shard and direct Frost paid-rank integration
+
+Current actual GetManaCost/HasShard plus direct MirrorCooldown treat a stored,
+unconsumed inventory Shard as an upgrade. With no consumed permanent marker,
+stored item makes both Fire/Frost Lua mana queries0 (native base fixture20) and
+keeps Fire3/Frost0 clocks independent. Require empty stderr/exit0 and
+SOURCE_PROBE_STORED_JAKIRO_SHARD_WAIVES_MANA_AND_UNLINKS_CLOCKS:
+%TEMP%/enfos-jakiro-stored_shard-open-2026-11-30.log.
+
+A second source-positive path starts with paid Fire rank0 but retained auxiliary
+Frost rank1, genuine Shard, current living primary and valid target. Actual Frost
+manual entry dispatches one native attack and its free manual record impacts,
+although the paid E is untrained. Shard synchronization skips the peer, while
+current direct launch checks only Frost's own rank. Require empty stderr/exit0
+and SOURCE_PROBE_UNTRAINED_PAID_E_STILL_LAUNCHES_FROST_WITH_SHARD:
+%TEMP%/enfos-jakiro-unpaid_frost-open-2026-11-30.log. Periodic reconciliation
+normally restores derivation; that does not prove direct admission is safe while
+auxiliary state is stale. These are modeled source states, not native timing proof.
+
+Next read current native consumed-grant/LinkedAbility rules and existing
+compatibility decisions/tests. Repair only Jakiro's consumed entitlement and
+paid-E/Frost authority contextually, without migrating other heroes or silently
+changing cost/CD/rank curves. Preserve baseline Frost, genuine Shard's0mana/
+independent clocks, legacy consumed aliases,49 paid points and actual funding/
+flight cleanup. Existing standalone mana fixture intentionally expects stored
+item compatibility; reconcile that old expectation from native source evidence,
+not by disabling its native/other-hero/client/cost assertions. Keep engine/HUD/
+purchase/reconnect/transition/performance gates owner PENDING; no A112 source fix
+or whole-hero/whole-code acceptance is claimed in A111.

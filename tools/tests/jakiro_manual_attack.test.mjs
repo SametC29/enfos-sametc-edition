@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';
 test('Manual Liquid Fire launches one ordinary funded attack and burns only on its hit',()=>{
 const script=`
@@ -14,6 +15,13 @@ for _,mode in ipairs({'hit','miss','no_event','removed_ability','launch_removes_
  function a:GetSpecialValueFor(k)return ({bonus_damage=90,slow_as=60,radius=300,duration=5,tick_rate=0.5,building_dmg_pct=75})[k] or 0 end
  function a:UseResources()error('Manual engine funding must not be repeated')end
  function a:FireAt(target,snapshot)assert(target==t and snapshot.total==120);burns=burns+1 end
+ function c:GetUnitName()return 'npc_dota_hero_jakiro'end
+ function c:FindAbilityByName(id)if id=='enfos_jakiro_liquid_fire'then return a end end
+ function a:GetAbilityName()return 'enfos_jakiro_liquid_fire'end
+ -- This unit isolates native manual funding; actual paired linkage is covered separately.
+ function a:SyncLinkedCooldown(admit)return not admit or admit()==true end
+ PlayerResource=nil
+ ${primaryHeroFixture('c')}
  m=setmetatable({GetParent=function()return c end,GetAbility=function()return a end},modifier_enfos_jakiro_liquid_fire_passive);server=true;m:OnCreated()
  function c:PerformAttack(target,orb,procs,skip,invis,projectile,fake,neverMiss)
   assert(target==t and orb and procs and not skip and not invis and projectile and not fake and not neverMiss)

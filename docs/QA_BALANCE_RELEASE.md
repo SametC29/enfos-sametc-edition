@@ -453,6 +453,21 @@ initial generated missing-whitespace failures and use the corrected exact-source
 comparison. No all56-kit/runtime certification or delegated-helper safety is
 inferred; A108 records the separate Necrophos internal continuation gap.
 
+Jakiro orb admission (A111,tools/tests/jakiro_orb_admission.test.mjs) executes real
+Fire/Frost entry, modifiers and paired linkage. Require empty stderr/exit0 and
+JAKIRO_ORB_ADMISSION_PASS. Cover stopped/foreign/stale manual and automatic
+entry, getter/snapshot reentry, one manual/automatic funding owner, uncertain
+native calls, record/receipt release, premature landing, saved flight values,
+miss/terminal cleanup, independent Shard records and typed/native data failures.
+Historical override loads both old E and Frost handlers, skipping only new config
+metadata. Existing standalone bridge/resource tests stub linkage explicitly;
+actual linkage is exercised by the new suite and paired integration. Preserve
+all cost/record/damage/target/attack-flag expectations while supplying missing
+native actor APIs and finite snapshot fields. A111 records exact counts/logs.
+Native funding/event order, C++ acknowledgement, actual projectile/VFX/audio,
+HUD/reconnect and profiling remain owner PENDING. A112's integration gaps remain
+open; these tests are not whole-Jakiro or whole-code runtime acceptance.
+
 Jakiro pair lifecycle (A110,tools/tests/jakiro_pair_lifecycle.test.mjs) executes
 actual managed reconciliation, direct MirrorCooldown and real E OnUpgrade. It
 requires empty Lua stderr, exit0 and JAKIRO_PAIR_LIFECYCLE_PASS. Cover stopped

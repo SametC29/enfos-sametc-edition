@@ -413,3 +413,34 @@ reconnect and performance remain PENDING. A111 separately proves an unchanged
 manual cast continuation; paired-helper validation is not whole-kit acceptance.
 
 Owner reports: "jakiro testide tamma çalışıyor" (Jakiro test complete, works). Record OWNER_GAMEPLAY_SMOKE PASS from direct owner evidence. Test environment/version and individual Q/W/E/R/D, Shard/Scepter, cosmetic/flight property order, purge/immunity/status resistance, ranks/points, stress/reconnect and VConsole outcomes were not individually specified. Do not infer detailed ENGINE/VCONSOLE/VFX/SFX acceptance or client-delivery hash confirmation from this general report. Earlier NOT TESTED applies to the source checkpoint; current basic owner gameplay report supersedes that general state, while listed detailed gates remain pending.
+
+2026-11-29 A111 pre-implementation: Liquid Fire and baseline paired Frost remain
+**TUNE**. Current6997 native identities, reciprocal linkage and Shard resource
+rules match A110. Repair new manual/autocast admission, synchronous funding claim
+and record preparation only; preserve the seven PerformAttack flags, ordinary
+attack projectile/procs/cooldown, engine-owned manual cost, one automatic
+UseResources(true,false,false,true), saved flight values and miss/terminal cleanup.
+Reserve before getters/snapshot callbacks; recheck exact source/target/current
+primary/rank and live-unpaused match before PerformAttack or a new resource spend.
+Do not automatically replay/refund an uncertain native call or discard a known
+funded flight because its caster subsequently dies. Keep already-launched impact/
+burn lifetime distinct. No native asset, damage/rank/point/Shard balance or
+profile/talent change. Actual engine funding/event order, VFX/audio, HUD and dense
+wave/reconnect acceptance remain owner PENDING; A111 tracks source evidence.
+
+2026-11-30 A111 source implementation: common Fire/Frost manual entry reserves
+before cursor/caster getters and propagates linkage readiness. Current-primary,
+exact source/target/rank/services and live-unpaused admission precede a new native
+attack; only its synchronous dispatch receipt authorizes the one-use manual
+funding claim. Automatic entry reserves before getters/snapshot callbacks,
+captures event/record/service identity and validates known status/finite launch
+data before one resource submission. Failed native submissions remain uncertain
+without impact/replay/refund; queued landing waits for known funding. Accepted
+flight values survive later valid caster death; existing miss/terminal/modifier
+cleanup remains. Optional trace errors do not roll back accepted work. Five old
+fixtures receive missing native metadata/explicit isolated-link stubs and two
+valid snapshot payloads without weakening cost/damage/record/flag assertions.
+Final55 new cases pass in831 related integrations; A111 records historical/full
+evidence. Native event/debit/flight-property order, FX/audio, HUD/reconnect and
+profiling remain PENDING. A112 separately records stored Shard and stale Frost
+paid-rank gaps; this source unit does not certify the full kit or those policies.

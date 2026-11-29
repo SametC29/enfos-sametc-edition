@@ -832,7 +832,20 @@ do
     ProjectileManager.CreateTrackingProjectile=oldProjectile
     mock_world_units={hero,enemy,other}
 
+    do -- The orb belongs to a selected Jakiro, not the preceding Medusa fixture.
+    local hero=create_mock_unit('npc_dota_hero_jakiro',2,Vector(0,0,0),2000)
+    mock_world_units={hero,enemy,other}
+    local oldPlayers,oldPostGame=PlayerResource,DOTA_GAMERULES_STATE_POST_GAME
+    local oldState,oldPause=GameRules.State_Get,GameRules.IsGamePaused
+    DOTA_GAMERULES_STATE_POST_GAME=DOTA_GAMERULES_STATE_POST_GAME or 11
+    GameRules.State_Get=function()return 10 end;GameRules.IsGamePaused=function()return false end
+    hero.GetPlayerID=function()return 0 end;hero.IsClone=function()return false end
+    hero.IsTempestDouble=function()return false end;hero.IsSilenced=function()return false end
+    hero.IsDisarmed=function()return false end
+    PlayerResource={IsValidPlayerID=function(_,id)return id==0 end,GetTeam=function()return 2 end,
+        GetSelectedHeroEntity=function(_,id)if id==0 then return hero end end}
     local fire=enfos_jakiro_liquid_fire();local automatic,ready=false,true;local fireMana=40
+    fire.IsNull=function()return false end
     fire.GetAbilityName=function() return "enfos_jakiro_liquid_fire" end
     fire.GetCooldownTimeRemaining=function() return ready and 0 or 12 end
     fire.StartCooldown=function(_,duration) ready=duration<=0 end
@@ -844,6 +857,15 @@ do
     fire.IsCooldownReady=function() return ready end
     fire.IsFullyCastable=function() return ready and fireMana>=20 end
     fire.UseResources=function(_,mana,health,gold,cooldown) assert(mana and not health and not gold and cooldown);fireMana=fireMana-20;ready=false end
+    local frost=enfos_jakiro_liquid_frost();local frostCooldown=0
+    frost.IsNull=function()return false end;frost.GetCaster=function()return hero end
+    frost.GetAbilityName=function()return 'enfos_jakiro_liquid_frost'end
+    frost.GetLevel=function()return 4 end
+    frost.GetCooldownTimeRemaining=function()return frostCooldown end
+    frost.StartCooldown=function(_,duration)frostCooldown=duration end
+    hero.FindAbilityByName=function(_,id)
+        if id=='enfos_jakiro_liquid_fire'then return fire elseif id=='enfos_jakiro_liquid_frost'then return frost end
+    end
     local passive=hero:AddNewModifier(hero,fire,'modifier_enfos_jakiro_liquid_fire_passive',{})
     hits=0;passive:OnAttack({attacker=hero,target=enemy,record=1});passive:OnAttackLanded({attacker=hero,target=enemy,record=1});assert(hits==0)
     automatic=true;passive:OnAttack({attacker=hero,target=enemy,record=2});passive:OnAttackLanded({attacker=hero,target=enemy,record=2});assert(hits==0 and not ready,'Impact applies burn, no instant burst')
@@ -864,6 +886,9 @@ do
     assert(manualBurn~=firstBurn);manualBurn.GetElapsedTime=function()return 0.5 end
     manualBurn:OnIntervalThink();assert(hits==3,'Manual burn begins at interval')
     assert(enemy:FindModifierByName('modifier_enfos_jakiro_liquid_fire_slow'):GetModifierAttackSpeedBonus_Constant()==-75)
+    PlayerResource,DOTA_GAMERULES_STATE_POST_GAME=oldPlayers,oldPostGame
+    GameRules.State_Get,GameRules.IsGamePaused=oldState,oldPause
+    end
     ApplyDamage=oldDamage
 
     local boss=create_mock_unit('enfos_boss_test',4,Vector(100,0,0),10000)

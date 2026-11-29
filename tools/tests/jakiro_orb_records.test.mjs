@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';
 test('Liquid Fire funds attack records at launch and never reuses misses or stale records',()=>{
 const script=`
@@ -17,6 +18,10 @@ function a:UseResources(mana,health,gold,cd)assert(mana and not health and not g
 function a:GetCaster()return c end
 function a:SnapshotImpact()return enfos_jakiro_liquid_fire.SnapshotImpact(self)end
 function a:FireAt(target,snapshot)self.hits=self.hits+1;assert(target==t and snapshot.total==120);m:OnAttackLanded({attacker=c,target=t,record=1})end
+function c:GetUnitName()return 'npc_dota_hero_jakiro'end;function c:IsDisarmed()return false end
+function c:FindAbilityByName(id)if id=='enfos_jakiro_liquid_fire'then return a end end
+function a:GetAbilityName()return 'enfos_jakiro_liquid_fire'end
+${primaryHeroFixture('c')}
 m:OnCreated();m:OnAttack({attacker=c,target=t,record=1});assert(a.spent==1 and a.hits==0,'Spend on launch, not impact')
 a.on=false;a.base=900;c.int=1000;c.broken=true
 m:OnAttackLanded({attacker=c,target=wrong,record=1});assert(a.hits==0,'Exact launched target required')

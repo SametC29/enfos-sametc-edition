@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';
 test('Jakiro Shard mana uses authoritative acquisition and live engine base cost',()=>{
 const script=`
@@ -22,8 +23,12 @@ c.name='npc_dota_hero_jakiro';c.mods.modifier_item_aghanims_shard_permanent_buff
 function c:GetTeamNumber()return 2 end;function c:IsAlive()return true end;function c:IsIllusion()return false end
 function a:GetLevel()return 1 end;function a:GetAutoCastState()return true end
 function a:IsNull()return false end;function a:IsFullyCastable()return not self.cd and c.mana>=self:GetManaCost(-1)end
-function a:SnapshotImpact()return {}end
+function a:SnapshotImpact()return {radius=300,total=120,slow=60,duration=5,tick=.5,building_pct=75}end
 local funded=0;function a:UseResources(mana,health,gold,cd)assert(mana and not health and not gold and cd);funded=funded+1;c.mana=c.mana-self:GetManaCost(-1);self.cd=true end
+function c:IsSilenced()return false end;function c:IsDisarmed()return false end
+function c:FindAbilityByName(id)if id=='enfos_jakiro_liquid_fire'then return a end end
+function a:GetAbilityName()return 'enfos_jakiro_liquid_fire'end
+${primaryHeroFixture('c')}
 local orb=setmetatable({GetParent=function()return c end,GetAbility=function()return a end},modifier_enfos_jakiro_liquid_fire_passive);orb:OnCreated()
 local target={IsNull=function()return false end,IsAlive=function()return true end,GetTeamNumber=function()return 3 end}
 orb:OnAttack({attacker=c,target=target,record=1});assert(c.mana==0 and funded==1 and a.cd and orb.records[1],'Shard zero mana still funds one real cooldown launch')

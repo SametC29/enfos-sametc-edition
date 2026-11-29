@@ -2,6 +2,7 @@
 local Helpers = require('abilities/shared/pve_helpers')
 local value, get_int, damage = Helpers.value, Helpers.get_int, Helpers.damage
 local HeroTrace = require('lib/hero_trace')
+local Validation = require('lib/validation')
 LinkLuaModifier('modifier_enfos_jakiro_liquid_fire_slow', 'abilities/heroes/jakiro/e', LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier('modifier_enfos_jakiro_liquid_fire_passive', 'abilities/heroes/jakiro/e', LUA_MODIFIER_MOTION_NONE)
 local function valid(entity) return entity and not (entity.IsNull and entity:IsNull()) end
@@ -9,12 +10,51 @@ local function enemy(c,target) return valid(c) and valid(target) and target:GetT
 local function positive(a,key,fallback) local n=value(a,key);return n>0 and n or fallback end
 local function immune(target) return (target.IsDebuffImmune and target:IsDebuffImmune()) or (target.IsMagicImmune and target:IsMagicImmune()) end
 
+-- New launch authority is separate from already-funded projectile/DoT lifetime.
+local fireId,frostId='enfos_jakiro_liquid_fire','enfos_jakiro_liquid_frost'
+local function launchValid(x)
+    return (type(x)=='table' or type(x)=='userdata') and type(x.IsNull)=='function' and x:IsNull()==false
+end
+local function learnedRank(rank)
+    return type(rank)=='number' and rank>0 and rank==rank and rank<math.huge and rank%1==0
+end
+local function launchReady(a,c,target,id,rank,players,rules,cursor)
+    if PlayerResource~=players or GameRules~=rules
+        or not Validation.CanMutateMatch(require('boons/boon_manager'):StopIfFinished())
+        or Validation.SelectedHero(nil,c,players,true)~=c or c:GetUnitName()~='npc_dota_hero_jakiro'
+        or not launchValid(a) or not launchValid(target) or target:IsAlive()~=true then return false end
+    if (id~=fireId and id~=frostId) or not learnedRank(rank) or a:GetCaster()~=c
+        or a:GetAbilityName()~=id or c:FindAbilityByName(id)~=a or a:GetLevel()~=rank then return false end
+    local team=target:GetTeamNumber()
+    if type(team)~='number' or team~=team or team%1~=0 or team==c:GetTeamNumber()
+        or c:IsSilenced()~=false or c:IsDisarmed()~=false then return false end
+    if id==frostId and (type(target.IsBuilding)~='function' or target:IsBuilding()~=false) then return false end
+    if cursor and a:GetCursorTarget()~=target then return false end
+    return PlayerResource==players and GameRules==rules and launchValid(a) and launchValid(c)
+        and launchValid(target) and Validation.CanMutateMatch(require('boons/boon_manager'):StopIfFinished())
+end
+local function snapshotReady(data,id)
+    if type(data)~='table' then return false end
+    local keys=id==fireId and {'radius','total','slow','duration','tick','building_pct'} or {'impact','bonus','slow','duration'}
+    for _,key in ipairs(keys)do
+        local n=data[key]
+        if type(n)~='number' or n~=n or n==math.huge or n==-math.huge then return false end
+    end
+    return data.duration>0 and (id~=fireId or data.tick>0)
+end
+local function orbFailure(owner,key,reason)
+    local converted,text=pcall(tostring,reason)
+    text=converted and text:sub(1,512) or 'unprintable_error'
+    if not owner[key] then pcall(function()require('lib/log'):Warn('hero_ability','jakiro_orb_pending component=%s reason=%s',key,text)end) end
+    owner[key]=text
+end
+
 enfos_jakiro_liquid_fire=class({})
 function enfos_jakiro_liquid_fire:OnUpgrade()
     require('abilities/heroes/jakiro/e_pair').Reconcile(self:GetCaster())
 end
-function enfos_jakiro_liquid_fire:SyncLinkedCooldown()
-    require('abilities/heroes/jakiro/e_pair').MirrorCooldown(self)
+function enfos_jakiro_liquid_fire:SyncLinkedCooldown(admit)
+    return require('abilities/heroes/jakiro/e_pair').MirrorCooldown(self,admit)
 end
 function enfos_jakiro_liquid_fire:GetManaCost(level)
     if require('heroes/aghanim_manager'):HasShard(self:GetCaster()) then return 0 end
@@ -22,19 +62,36 @@ function enfos_jakiro_liquid_fire:GetManaCost(level)
 end
 function enfos_jakiro_liquid_fire:GetIntrinsicModifierName() return 'modifier_enfos_jakiro_liquid_fire_passive' end
 function enfos_jakiro_liquid_fire:OnSpellStart()
-    if not IsServer() or not valid(self) or (self.GetLevel and self:GetLevel()<1) then return end
-    local c,target=self:GetCaster(),self:GetCursorTarget()
-    if not enemy(c,target) or not c:IsAlive() or not target:IsAlive() then return end
-    if c:IsIllusion() or (c.IsSilenced and c:IsSilenced()) or (c.IsDisarmed and c:IsDisarmed()) or not c.PerformAttack then return end
-    self:SyncLinkedCooldown()
-    if not valid(self) or not enemy(c,target) then return end
-    -- The engine already paid the manual spell. Only this synchronous launch may
-    -- claim its funding; a later unrelated attack cannot inherit it.
-    self.manual_target=target
-    c:PerformAttack(target,true,true,false,false,true,false,false)
-    local unclaimed=self.manual_target~=nil
+    if self.enfosJakiroManualLaunch then return end
+    local token,players,rules={},PlayerResource,GameRules
+    self.enfosJakiroManualLaunch=token
     self.manual_target=nil
-    HeroTrace:Log('JAKIRO','E',unclaimed and 'manual_cancelled reason=missing_attack_record' or 'manual_attack_launched')
+    local ran,result=pcall(function()
+        if not IsServer() or not launchValid(self) then return false end
+        local c=self:GetCaster()
+        if self.enfosJakiroManualLaunch~=token or not launchValid(self) or not launchValid(c) then return false end
+        local target=self:GetCursorTarget()
+        if self.enfosJakiroManualLaunch~=token or not launchValid(self) then return false end
+        local id,rank=self:GetAbilityName(),self:GetLevel()
+        token.caster,token.target,token.phase=c,target,'preparing'
+        local function admitted()
+            return self.enfosJakiroManualLaunch==token
+                and launchReady(self,c,target,id,rank,players,rules,true) and self.enfosJakiroManualLaunch==token
+        end
+        if not admitted() or self:SyncLinkedCooldown(admitted)~=true or not admitted() then return false end
+        -- Native already funded this cast. Only its synchronous attack may claim
+        -- the receipt; no second UseResources, guessed refund or automatic retry.
+        token.phase='dispatching';self.manual_target=target
+        c:PerformAttack(target,true,true,false,false,true,false,false)
+        local unclaimed=token.phase~='claimed'
+        pcall(HeroTrace.Log,HeroTrace,'JAKIRO','E',unclaimed and 'manual_cancelled reason=missing_attack_record' or 'manual_attack_launched')
+        return true
+    end)
+    if self.enfosJakiroManualLaunch==token then
+        token.phase='retired';self.manual_target=nil;self.enfosJakiroManualLaunch=nil
+        if not ran then orbFailure(self,'enfosJakiroManualFailure',result)
+        elseif result==true then self.enfosJakiroManualFailure=nil end
+    end
 end
 function enfos_jakiro_liquid_fire:SnapshotImpact()
     local c=self:GetCaster()
@@ -170,26 +227,80 @@ function modifier_enfos_jakiro_liquid_fire_passive:GetModifierProjectileName()
     end
 end
 function modifier_enfos_jakiro_liquid_fire_passive:OnAttack(params)
-    if not IsServer() or self.closed or not params or params.record==nil or self.proccing then return end
-    local c,a=self:GetParent(),self:GetAbility()
-    if not valid(c) or not valid(a) or params.attacker~=c or not enemy(c,params.target) then return end
-    if not c:IsAlive() or not params.target:IsAlive() or c:IsIllusion() or (c.IsSilenced and c:IsSilenced()) or (c.IsDisarmed and c:IsDisarmed()) or a:GetLevel()<1 then return end
-    local manual=a.manual_target==params.target
-    if not manual and (not a:GetAutoCastState() or not a.IsFullyCastable or not a:IsFullyCastable()) then return end
-    self.records=self.records or {}
-    if self.records[params.record] then return end
-    local entry={target=params.target,snapshot=a:SnapshotImpact()}
-    self.records[params.record]=entry
-    if manual then
-        a.manual_target=nil -- Claim before any nested attack callbacks.
-    else
-        self.proccing=true
-        a:UseResources(true,false,false,true)
-        self.proccing=false
-        if valid(a) and a.SyncLinkedCooldown then a:SyncLinkedCooldown() end
+    if self.closed or self.proccing or self.enfosJakiroOrbEntryToken or type(params)~='table'
+        or params.record==nil or params.record~=params.record then return end
+    local token,records,players,rules={},self.records,PlayerResource,GameRules
+    if records==nil then records={};self.records=records end
+    if type(records)~='table' then return end
+    local record,target,attacker=params.record,params.target,params.attacker
+    self.enfosJakiroOrbEntryToken=token;self.proccing=true
+    local c,a,entry,manual
+    local function owned()
+        return self.enfosJakiroOrbEntryToken==token and PlayerResource==players and GameRules==rules
+            and not self.closed and self.records==records
+            and params.record==record and params.target==target and params.attacker==attacker
     end
-    if self.closed or not valid(a) or not enemy(c,params.target) then self.records[params.record]=nil;return end
-    HeroTrace:Log('JAKIRO','E','orb_launched record=%s funding=%s target=%s',tostring(params.record),manual and 'manual_engine' or 'autocast_resources',HeroTrace:Name(params.target))
+    local ran,result=pcall(function()
+        if not IsServer() or not owned() then return false end
+        c=self:GetParent()
+        if not owned() or not launchValid(c) then return false end
+        a=self:GetAbility()
+        if not owned() or not launchValid(a) or attacker~=c then return false end
+        local id,rank=a:GetAbilityName(),a:GetLevel()
+        local function admitted()
+            return owned() and self:GetParent()==c and self:GetAbility()==a
+                and launchReady(a,c,target,id,rank,players,rules,false) and owned()
+        end
+        if not admitted() or records[record] then return false end
+        manual=a.enfosJakiroManualLaunch
+        local function hasManualGrant()
+            return type(manual)=='table' and a.enfosJakiroManualLaunch==manual
+                and manual.phase=='dispatching' and manual.caster==c and manual.target==target and a.manual_target==target
+        end
+        local manualGrant=hasManualGrant()
+        if not manualGrant and (a:GetAutoCastState()~=true or a:IsFullyCastable()~=true) then return false end
+        entry={target=target,funding='preparing'};records[record]=entry
+        entry.snapshot=a:SnapshotImpact()
+        if not snapshotReady(entry.snapshot,id) then error('orb_snapshot_unavailable') end
+        if not admitted() or records[record]~=entry then return false end
+        if manualGrant then
+            if not hasManualGrant() then return false end
+            manual.phase='claimed';a.manual_target=nil;entry.funding='funded'
+        else
+            if a:GetAutoCastState()~=true or a:IsFullyCastable()~=true or not admitted() then return false end
+            entry.funding='submitting'
+            local submitted,reason=pcall(a.UseResources,a,true,false,false,true)
+            if not submitted then
+                entry.funding='uncertain'
+                orbFailure(self,'enfosJakiroFundingFailure',reason)
+                return false -- Hold until the engine terminal event; never debit this record twice.
+            end
+            entry.funding='funded'
+            if not owned() or records[record]~=entry then return false end
+            -- Already paid/launched: linkage failure cannot charge again or erase
+            -- a known funded flight. The existing periodic pair reconciliation retries it.
+            if launchValid(a) and a.SyncLinkedCooldown then
+                local linked,ready=pcall(a.SyncLinkedCooldown,a)
+                if not linked then orbFailure(self,'enfosJakiroLinkFailure',ready)
+                elseif ready==true then self.enfosJakiroLinkFailure=nil end
+            end
+            self.enfosJakiroFundingFailure=nil
+        end
+        if not owned() or records[record]~=entry then return false end
+        pcall(function()HeroTrace:Log('JAKIRO','E','orb_launched record=%s funding=%s target=%s',tostring(record),manualGrant and 'manual_engine' or 'autocast_resources',HeroTrace:Name(target))end)
+        return true
+    end)
+    if records[record]==entry and entry and entry.funding=='preparing' then records[record]=nil end
+    if self.enfosJakiroOrbEntryToken==token then
+        self.enfosJakiroOrbEntryToken=nil;self.proccing=false
+        if not ran then
+            if entry and entry.funding=='submitting' then entry.funding='uncertain' end
+            orbFailure(self,'enfosJakiroOrbEntryFailure',result)
+        elseif result==true then self.enfosJakiroOrbEntryFailure=nil end
+    end
+    if ran and result==true and entry and entry.landed and self.records==records and records[record]==entry then
+        self:OnAttackLanded({attacker=c,target=target,record=record})
+    end
 end
 function modifier_enfos_jakiro_liquid_fire_passive:OnAttackLanded(params)
     if not IsServer() or self.closed or not params or params.record==nil then return end
@@ -197,6 +308,8 @@ function modifier_enfos_jakiro_liquid_fire_passive:OnAttackLanded(params)
     if not valid(c) or params.attacker~=c then return end
     local entry=self.records and self.records[params.record]
     if not entry or entry.target~=params.target then return end
+    if entry.funding=='submitting' then entry.landed=true;return end
+    if entry.funding~='funded' then return end
     self.records[params.record]=nil -- Before callbacks: one impact at most for this funded record.
     if not valid(a) or not enemy(c,params.target) then return end
     a:FireAt(params.target,entry.snapshot)
