@@ -9095,7 +9095,7 @@ mutation boundaries still require separate review. No Dota control, real map/
 release rebuild, remote Git push or Workshop upload. Whole-code goal stays active;
 automated checks do not close all30 items, all56 kits or remaining system gates.
 
-## A106 — P2 OPEN: deferred Blessing rollback mutates after an inner authoritative result
+## A106 — P2 source repaired, owner runtime PENDING: deferred Blessing cleanup lifecycle and recovery ownership
 
 **Source-positive evidence.** Use actual direct item/manager/Economy/Boons with
 explicit native adapters. Refuse input consumption and modifier cleanup to
@@ -9111,7 +9111,7 @@ SOURCE_PROBE_DEFERRED_BLESSING_CLEANUP_CONTINUES_AFTER_END:
 is modeled, not owner engine evidence. A105 entry admission does not guard this
 separate deferred continuation.
 
-**Required continuation.** Trace recovery admission before native actor queries,
+**Original continuation, repaired below.** Trace recovery admission before native actor queries,
 busy/record/item/options/modifier-list ownership, consumption observations,
 receipt-only settlement and each rollback read/removal. Prevent a new deferred
 native mutation after end/pause/actor loss, including native query and cleanup
@@ -9120,3 +9120,116 @@ already-authorized immediate compensating path and observed-consumption data
 settlement distinct. Never guess deletion, refund or repeat original consumption
 to recover uncertain results. Reproduce actual thinker/parent integrations and
 failures; retain owner-native6997 cleanup/reconnect/VFX/audio/performance gates.
+
+**Research and scope.** Re-read actual item/Shop parents, manager entry, all
+recovery phases, periodic caller and primary-selector contract; shared hero and
+research/reference guidance applies. Current installed steam.inf still gives
+client/server6997. Fresh MCP HasModifier is Boolean; RemoveModifierByName is void.
+Current primary server API corroborates both:
+https://docs.moddota.com/lua_server/#CDOTA_BaseNPC . Reference-only local Roshan
+Defense2468947502 VPK SHA256
+2030f46297d8d25c93fe1cf48b77a382d73aeaa1d2166c05771c81722cf42e2c:
+ui/debug_panel.lua:382 toggles the native consumed-Scepter modifier using native
+item creation/removal. It does not prove transactional rollback or reentry safety.
+The earlier modifier_elite_creep/player-resource files have no modifier-removal
+pattern applicable to this issue. No reference code/assets imported or rights
+inferred. No hero skill, modifier ID, KV, precache, effect or sound changed.
+
+**Root repair.** Acquire retained busy/token before native queries. Capture the
+phase, exact input/options, settlement/success callbacks, consumed flag, player
+service and attempted-modifier list identity/values. Bound recognized cleanup
+names to the two existing grant IDs; invalid or injected names cannot authorize
+arbitrary removal. Capture callback identity too: replacing the options object
+or its callable fields during admission retires the old continuation. Matching
+token release cannot clear newer ownership. Native/query errors retain recoverable
+context without escaping through optional diagnostics.
+
+Require live/unpaused/current living primary actor before each deferred native
+cleanup. End/pause/death/actor/provider loss in a presence read blocks removal;
+loss in a submitted removal permits observation but blocks the next mutation.
+Unknown custom inspection still allows an independently admitted healthy peer
+cleanup. Boolean global deletion/absence, observed-after-error removal and existing
+one-second pacing remain; no native exactly-once cleanup claim. Immediate=true
+retains the old exact-actor compensating allowances. A missing/unknown modifier
+cannot be cleared merely because the native void call returned.
+
+Preserve the distinction between native cleanup and data-only exact-input/
+receipt observation: initial end/pause/death still defers, but an old living
+actor can finish captured consuming/settling data in an active unpaused match.
+Admitted deletion observation that itself raises the result can finish known
+consumption without new native cues. A retained-input refund preserves exact
+ordinary/protected funding and idempotence; no grant/input-consumption/payment
+replay. Real OnThink rechecks lifecycle/provider after recovery and current actor
+before/after role lookup; it cannot dispatch role/later-player writes after an
+inner result. Snapshot blessingRecoveryLifecycleVersion independently as
+blessing-recovery-lifecycle-2026-11-29-1; prior versions unchanged. No new timer/
+manager, upgrade ID, asset/locale, price or progression rule.
+
+**Reproduction/review.** New68 cases use actual direct/paid Shop/manager/Economy/
+Boons and explicit native adapters. Require empty stderr/exit0 and
+BLESSING_RECOVERY_PASS. Final fixture with exact b9f77de manager yields20 controls/
+47 failures/one new-version skip:
+%TEMP%/enfos-blessing-recovery-historical-final-2026-11-29.log. Initial generated
+record assertions lacked whitespace before and; a forward-local funding helper
+also resolved to a nonexistent global. Discard those fixture failures as source
+evidence; move the helper after its local declaration and rerun the final exact
+prior revision. The selected-player adapter also returns the primary only for
+slot0, so actual periodic tests do not fabricate24 copies of the same hero.
+
+First four related suites give179/224, including the fixture-local failures,
+five prior native-query-count expectations and one real first-repair regression:
+data-only old-living-actor completion was incorrectly gated as a new native
+cleanup. Restore the established completion path, retaining strict current actor
+admission for native rollback. Periodic healthy cases now observe24 slot visits
+plus two actor-continuity checks; cold dead next tick adds24, a second healthy
+tick adds26. Preserve same-context/grant/removal/once-only assertions and paused/
+dead/end policy. Corrected four suites pass224:
+%TEMP%/enfos-blessing-recovery-reviewed-2026-11-29.log. Two additional callback-
+substitution probes fail before their source fix:
+%TEMP%/enfos-blessing-recovery-callback-review-before-2026-11-29.log. Add actual
+paid Shop known-consumption end and protected-refund pause integrations. Final
+nine related suites pass465:
+%TEMP%/enfos-blessing-recovery-related-final-2026-11-29.log.
+
+**Final validation.** Full npm run check exits0, zero failed checks, all193 Node
+files invoked (not semantic/engine coverage),46 shared Lua/23 audit cases and
+existing wave-pressure/native-Boss source/mock gates pass:
+%TEMP%/enfos-all-code-audit-2026-11-29-blessing-recovery-final.log. Read-only
+resources pass303 icons/318 literal paths:
+%TEMP%/enfos-model-check-2026-11-29-blessing-recovery.log. All7 protected contributor
+sentinels (A019-only normalization),5 release artifact hashes and all17 map records
+match after the final run. No source/test edits follow that run's start; only
+evidence documents are finalized before the atomic local commit.
+Owner6997 native deletion/removal/query/callback timing,
+wrapper-field lifetime, multiplayer/reconnect/VConsole/VFX/audio and dense-wave
+cost remain PENDING. Generic upgrade reconciliation retains separate gates.
+No Dota control, real map/release rebuild, remote Git push or Workshop upload;
+whole-code goal remains active, not certified by these source/mock cases.
+
+## A107 — P2 OPEN: generic Aghanim reconciliation grants after inner pause or selected-actor loss
+
+**Source-positive evidence.** Actual UpdateHeroAghanimState, generic acquire hooks,
+tracking maps and explicit native hero adapters from the existing reconciliation
+suite. Hero initially owns Scepter and Shard; during HasScepter return its captured
+true result while pausing, or make GetSelectedHeroEntity return nil. The existing
+scope checks entity identity, tracking maps, pending Blessing and authoritative
+end, but neither pause nor current primary actor. Both native AddNewModifier
+submissions still occur, both generic modifiers become present and both tracking
+rows become true for that actor. Require empty stderr/exit0 and
+SOURCE_PROBE_GENERIC_AGHANIM_GRANTS_AFTER_INNER_PAUSE or
+SOURCE_PROBE_GENERIC_AGHANIM_GRANTS_AFTER_ACTOR_LOSS respectively:
+%TEMP%/enfos-aghanim-generic-pause-open-2026-11-29.log and
+%TEMP%/enfos-aghanim-generic-actor-loss-open-2026-11-29.log. Native getter/reentry
+timing is modeled, not an owner-observed engine exploit. A106's outer periodic
+checks cannot authorize native writes inside this later shared reconciliation.
+
+**Required continuation.** Trace all production direct/spawn/periodic/item callers,
+shared upgrade admission and ownership observations, generic grant/loss hooks,
+role dispatch/native kit exceptions and bounded auxiliary reconciliation. Repair
+shared actor/lifecycle authority at actual native mutation boundaries, preserving
+acknowledged modifier ownership, pending Blessing isolation and same-object Init.
+Do not merely rely on the periodic wrapper, erase newer ownership or blanket
+rewrite hero kits. Read affected pilot dossiers and shared guidance if a skill/
+upgrade behavior is changed; preserve current IDs and all56 kit distinctions.
+Use source-positive probes, representative pilots and required owner-native/
+VConsole/VFX/audio/reconnect/performance evidence before acceptance.

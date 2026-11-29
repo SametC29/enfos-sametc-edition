@@ -400,6 +400,29 @@ cannot prove native callback timing, wrapper-field behavior after deletion,
 reconnect, visual/audio acceptance, all30 Ascended effects or whole-code coverage.
 Deferred recovery mutation boundaries remain a separate review gate.
 
+Blessing recovery lifecycle (A106,tools/tests/blessing_recovery_lifecycle.test.mjs)
+adds68 cases with actual direct/Shop/manager/economy/Boons and explicit native
+adapters. Exact b9f77de manager yields20 controls/47 failures/one metadata skip.
+Cover native actor/selection/modifier/cleanup boundaries with authoritative/native
+end, pause, death, actor/provider loss; partial cleanup/resume without repeating
+observed absence; preparation/observation/settlement reentry; replaced record,
+phase, item, options/callbacks and modifier list/content; immediate compensation
+allowances; unknown/throwing queries and independent peer cleanup; known-consumed
+data completion; actual paid/refunded Shop provenance; and periodic caller end/
+actor continuity. Require empty stderr and BLESSING_RECOVERY_PASS.
+
+Discard initial generated whitespace and forward-local fixture errors as source
+evidence; fix them and rerun the exact prior source. The first repair also blocked
+the established data-only old-living-actor settlement case; restore that behavior
+without granting native cleanup admission. Two final callback-substitution cases
+fail before repair, then pass with captured callback identity. Periodic fixtures
+now count24 slot visits plus two current-actor checks per healthy eligible hero;
+dead/paused/terminal behavior and exact once-only update/grant assertions remain.
+Final nine related suites pass465 cases. Full/resource/sentinel logs and native
+pending boundaries are in A106 of the central audit. These checks cannot certify
+engine atomicity, native deletion/cleanup reentry, all30 items/all56 kits or whole-
+code completion; retain owner Dota/VConsole/reconnect/VFX/audio/performance gates.
+
 Ascended sale credit regressions (A084) add18 cases using actual Shop/economy
 receipts and real ledgers. Exact55e67b5 modules give five controls/13 failures;
 the data-only metadata control uses current config. Related eight suites give141

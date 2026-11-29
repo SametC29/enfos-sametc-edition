@@ -821,6 +821,37 @@ conversion, asset/locale or progression change. Native wrapper-field lifetime,
 deletion/reentry, rollback, reconnect/VFX/audio and dense-wave performance remain
 owner pending. Deferred recovery boundaries require separate semantic review.
 
+Blessing deferred recovery (A106,2026-11-29): take the existing transaction's
+busy/token before native actor/lifecycle queries. Capture phase, exact input,
+options and settlement/success callbacks, consumed flag, player service and the
+attempted-modifier list's identity/values. Snapshot at most two recognized grant
+names; unknown/injected cleanup names remain pending. Recheck this context after
+callbacks; an old continuation cannot settle/clear replacement ownership or use
+a callback substituted during admission. Release only the matching recovery token.
+
+Deferred native cleanup requires a living current primary hero and live/unpaused
+match immediately before each removal. A result during HasModifier blocks the
+next removal; a result inside a submitted removal permits its absence observation
+but prevents the next modifier mutation. Preserve independent healthy-peer cleanup
+after an unknown modifier read, typed Boolean absence acknowledgement, accepted-
+then-thrown removal observations and the existing one-second retry scheduling.
+The explicit immediate path retains death/pause/end/selection-loss compensation
+for the exact old actor, subject to unchanged record/context ownership.
+
+Exact-input deletion and receipt settlement are data-only. A deferred consuming/
+settling record can finish for an old living actor during an active unpaused
+match; it does not authorize cleanup on an unselected actor. Initial pause/death/
+end still defers, and an admitted deletion observation may complete its known
+consumption data after an inner result. Native cues retain A104/A105's independent
+current-actor gates. Retained-input refunds keep their original ordinary/protected
+split and idempotence; no grant, original consumption or new payment is replayed.
+The actual periodic caller rechecks lifecycle/provider after recovery and current
+actor before/after role lookup, stopping later player work when the match ends.
+Snapshot blessingRecoveryLifecycleVersion=blessing-recovery-lifecycle-2026-11-29-1
+independently. No timer/service, upgrade ID, KV/asset, price, locale or progression
+change. Native cleanup/receipt callback timing, reconnect and VFX/audio/performance
+acceptance remain owner pending; generic upgrade reconciliation has its own gates.
+
 Ascended sale credit boundary (A084,2026-11-28): prepare a captured refund receipt
 through EconomyManager before deleting the item. Validate ledger readiness,
 match-slot shape and finite whole total/restricted amounts; no native/UI/log call

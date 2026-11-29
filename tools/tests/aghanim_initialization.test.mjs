@@ -40,10 +40,10 @@ A.UpdateHeroAghanimState=function()updates=updates+1 end
   assert.equal(r.status,0,r.stdout+r.stderr);assert.equal(r.stderr,'',r.stdout+r.stderr);assert.match(r.stdout,/AGHANIM_INITIALIZATION_PASS/);
 }
 test('cold healthy initialization keeps one second update and original pause/dead/post-game behavior',()=>lua(`
-A:Init();A:Init();assert(sets==1 and frames[1]()==1 and updates==1 and queries==24)
-paused=true;assert(frames[1]()==1 and updates==1 and queries==24)
-paused=false;hero.dead=true;assert(frames[1]()==1 and updates==1 and queries==48)
-phase=11;assert(frames[1]()==nil and updates==1 and queries==48)
+A:Init();A:Init();assert(sets==1 and frames[1]()==1 and updates==1 and queries==26)
+paused=true;assert(frames[1]()==1 and updates==1 and queries==26)
+paused=false;hero.dead=true;assert(frames[1]()==1 and updates==1 and queries==50)
+phase=11;assert(frames[1]()==nil and updates==1 and queries==50)
 `));
 test('first Init preserves upgrades applied earlier in partial bootstrap without repeating acquisition',()=>lua(`
 hero.scepter=true;hero.shard=true;A.activeScepters[901]=true;A.activeShards[901]=true
@@ -55,7 +55,7 @@ for(const failure of ['throw','accept_throw'])test(`timer ${failure} remains ret
 timerMode='${failure}';local scepters,shards=A.activeScepters,A.activeShards;A.activeScepters[901]=true
 assert(not pcall(function()A:Init()end));local old=frames[1];timerMode='ok';assert(A:Init()==true)
 assert(A.activeScepters==scepters and A.activeShards==shards and scepters[901]and sets==2)
-if old then assert(old()==nil and queries==0)end;assert(frames[#frames]()==1 and updates==1 and queries==24)
+if old then assert(old()==nil and queries==0)end;assert(frames[#frames]()==1 and updates==1 and queries==26)
 `));
 test('a missing mode entity is visible and a later Init can install the required update',()=>lua(`
 modeAvailable=false;assert(not pcall(function()A:Init()end));modeAvailable=true
@@ -128,7 +128,7 @@ for _,missing in ipairs({'rules','state','pause','enum'})do
  local ran,interval=pcall(frames[1]);assert(ran and interval==1 and queries==0 and updates==0 and A.thinkerRunning and A.activeScepters[901])
 end
 GameRules=rule;rule.State_Get=state;rule.IsGamePaused=pause;DOTA_GAMERULES_STATE_POST_GAME=terminal
-assert(frames[1]()==1 and queries==24 and updates==1 and sets==1)
+assert(frames[1]()==1 and queries==26 and updates==1 and sets==1)
 `));
 
 test('direct upgrade reconciliation cannot acquire or erase tracking after authoritative end',()=>lua(`
@@ -186,8 +186,8 @@ infoThrows=false;productionUpdate(A,hero,'Tank');assert(removed==2 and grants==2
 
 test('actual periodic acquisition and loss survive logging failure without retiring context or repeating effects',()=>lua(`
 A.UpdateHeroAghanimState=productionUpdate;A:Init();infoThrows=true;hero.scepter=true;hero.shard=true
-assert(frames[1]()==1 and A.thinkerRunning and grants==2 and queries==24)
-assert(frames[1]()==1 and grants==2 and removed==0 and queries==48)
+assert(frames[1]()==1 and A.thinkerRunning and grants==2 and queries==26)
+assert(frames[1]()==1 and grants==2 and removed==0 and queries==52)
 hero.scepter=false;hero.shard=false
 assert(frames[1]()==1 and removed==2 and not next(hero.mods)and A.thinkerRunning)
 assert(frames[1]()==1 and grants==2 and removed==2 and sets==1)

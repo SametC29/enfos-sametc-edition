@@ -163,20 +163,30 @@ end
 function AghanimManager:OnThink()
 	if Boons:StopIfFinished() then return nil end
 	if not Validation.CanMutateMatch(false) then return 1.0 end
-	if PlayerResource then
-		for playerId = 0, (DOTA_MAX_TEAM_PLAYERS or 24)-1 do
-			local hero = PlayerResource:GetSelectedHeroEntity(playerId)
+	local players=PlayerResource
+	local function current(playerId,hero)
+		return PlayerResource==players and Validation.CanMutateMatch(Boons:StopIfFinished())
+			and players:GetSelectedHeroEntity(playerId)==hero and hero:IsNull()==false and hero:IsAlive()==true
+			and PlayerResource==players and Validation.CanMutateMatch(Boons:StopIfFinished())
+	end
+	if players then
+		for playerId=0,(DOTA_MAX_TEAM_PLAYERS or 24)-1 do
+			if Boons:StopIfFinished() then return nil end
+			if PlayerResource~=players or not Validation.CanMutateMatch(false) then return 1.0 end
+			local hero=players:GetSelectedHeroEntity(playerId)
 			if hero and not hero:IsNull() and hero:IsAlive() then
 				self:RecoverBlessingTransaction(hero)
-				-- A pending grant/rollback is not committed upgrade ownership yet.
-				if not hero.enfosBlessingTransaction then
-					local heroName = hero.GetUnitName and hero:GetUnitName() or ""
-					local role = hero.heroRole or self:DetectHeroRole(heroName)
-					self:UpdateHeroAghanimState(hero, role)
+				if Boons:StopIfFinished() then return nil end
+				if not Validation.CanMutateMatch(false) then return 1.0 end
+				if not hero.enfosBlessingTransaction and current(playerId,hero) then
+					local heroName=hero.GetUnitName and hero:GetUnitName() or ""
+					local role=hero.heroRole or self:DetectHeroRole(heroName)
+					if current(playerId,hero) then self:UpdateHeroAghanimState(hero,role) end
 				end
 			end
 		end
 	end
+	if Boons:StopIfFinished() then return nil end
 	return 1.0
 end
 
@@ -218,103 +228,145 @@ local function owns_blessing_item(hero,item)
 	return false
 end
 function AghanimManager:RecoverBlessingTransaction(hero,immediate)
-	-- Only the already-authorized ConsumeBlessing call completes inline. Deferred
-	-- observation/payment/rollback cannot revive paused or ended match work.
-	if not immediate and not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
-	if not hero or hero:IsNull() then return false end
+	if type(hero)~="table" and type(hero)~="userdata" then return false end
 	local transaction=hero.enfosBlessingTransaction
 	if not transaction or transaction.busy then return false end
-	if transaction.phase=="consuming" then
-		-- Older interrupted records contain no item/payment identity. Retain them
-		-- visibly rather than guessing a debit, deletion or refund after reload.
-		if not transaction.item or not transaction.options then
-			if not transaction.consumptionLogged then
-				transaction.consumptionLogged=true
-				pcall(Log.Error,Log,"aghanim_manager","Blessing consumption pending: transaction context unavailable")
-			end
-			return false
+	local phase=transaction.phase
+	if phase~="consuming" and phase~="settling" and phase~="rollback" then return false end
+	local item,options,modifiers,consumed=transaction.item,transaction.options,transaction.modifiers,transaction.consumed
+	local players,token=PlayerResource,{}
+	transaction.busy,transaction.recoveryToken=true,token
+	local settleCallback,consumedCallback
+	if type(options)=="table" then settleCallback,consumedCallback=rawget(options,"settle"),rawget(options,"onConsumed") end
+	immediate=immediate==true
+	-- Internal journals contain at most the two known grant attempts. Snapshot
+	-- their values as well as the list identity; never clean an injected name.
+	local names,validNames={},type(modifiers)=="table"
+	if validNames then
+		for index=1,3 do
+			local name=rawget(modifiers,index)
+			if index==3 then if name~=nil then validNames=false end
+			elseif name~=nil then
+				if (name~=BLESSING_MODIFIERS[1] and name~=BLESSING_MODIFIERS[2]) or (index==2 and name==names[1]) then validNames=false end
+				names[index]=name
+			elseif index==1 and rawget(modifiers,2)~=nil then validNames=false end
 		end
-		transaction.busy=true
-		local inspected,consumed=pcall(function()
-			local deleted=transaction.item:IsNull()
-			if hero.enfosBlessingTransaction~=transaction or transaction.phase~="consuming" then return nil end
-			if deleted==true then return true end
-			if deleted==false and owns_blessing_item(hero,transaction.item) then return false end
-			-- Absence from this hero does not prove global deletion: the item may
-			-- still exist on the ground or another unit. Keep its reservation.
-			return nil
-		end)
-		transaction.busy=false
-		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="consuming" then return false end
-		if not inspected or type(consumed)~="boolean" then
-			transaction.reason=inspected and "item_deletion_unconfirmed" or blessingReason(consumed)
-			if not transaction.consumptionLogged then
-				transaction.consumptionLogged=true
-				pcall(Log.Warn,Log,"aghanim_manager","Blessing consumption observation pending: reason=%s",transaction.reason)
-			end
-			return false
-		end
-		transaction.consumed=consumed
-		transaction.phase="settling"
 	end
-	if transaction.phase=="settling" then
-		transaction.busy=true
-		local settled,result=true,true
-		if transaction.options.settle then settled,result=pcall(transaction.options.settle,transaction.consumed) end
-		transaction.busy=false
-		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="settling" then return false end
-		if not settled or result~=true then
-			transaction.reason=settled and "payment_not_settled" or blessingReason(result)
-			if not transaction.settlementLogged then
-				transaction.settlementLogged=true
-				pcall(Log.Error,Log,"aghanim_manager","Blessing settlement pending: reason=%s",transaction.reason)
-			end
-			return false
+	local function owns()
+		if hero.enfosBlessingTransaction~=transaction or transaction.phase~=phase
+			or transaction.item~=item or transaction.options~=options or transaction.modifiers~=modifiers
+			or transaction.consumed~=consumed or transaction.recoveryToken~=token or transaction.busy~=true
+			or PlayerResource~=players then return false end
+		if type(options)=="table" and (rawget(options,"settle")~=settleCallback or rawget(options,"onConsumed")~=consumedCallback) then return false end
+		if validNames then
+			for index=1,3 do if rawget(modifiers,index)~=names[index] then return false end end
 		end
-		if transaction.consumed then
-			transaction.phase="committed"
-			hero.enfosBlessingTransaction=nil
-			if transaction.options.onConsumed then pcall(transaction.options.onConsumed) end
-			return true
-		end
-		transaction.phase="rollback"
+		return true
 	end
-	if transaction.phase~="rollback" then return false end
-	transaction.busy=true
-	local complete=true
-	local function owns()return hero.enfosBlessingTransaction==transaction and transaction.phase=="rollback"end
-	local function uncertain(reason)complete=false;transaction.reason=blessingReason(reason)end
-	local ran,err=pcall(function()
-		for _, name in ipairs(transaction.modifiers) do
-			if not owns() then complete=false;return end
+	local function ready()
+		if not owns() or hero:IsNull()~=false or not owns() then return false end
+		if not immediate then
+			if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
+			-- Captured receipt/deletion observation is data-only and can finish
+			-- for an old living actor. New rollback mutations need current authority.
+			if phase=="rollback" then
+				if Validation.SelectedHero(nil,hero,players,true)~=hero then return false end
+			elseif hero:IsAlive()~=true then return false end
+			if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
+		end
+		return owns()
+	end
+	local function uncertain(reason)transaction.reason=blessingReason(reason)end
+	local ran,result=pcall(function()
+		if not ready() then return false end
+		if phase=="consuming" then
+			if not item or type(options)~="table" then
+				if not transaction.consumptionLogged then
+					transaction.consumptionLogged=true
+					pcall(Log.Error,Log,"aghanim_manager","Blessing consumption pending: transaction context unavailable")
+				end
+				return false
+			end
+			local inspected,observed=pcall(function()
+				local deleted=item:IsNull()
+				if not owns() then return nil end
+				if deleted==true then return true end
+				if deleted==false then
+					for slot=0,14 do
+						if hero:IsNull()~=false or not owns() then return nil end
+						local held=hero:GetItemInSlot(slot)
+						if not owns() then return nil end
+						if held==item then return false end
+					end
+				end
+				return nil -- absence is not global deletion
+			end)
+			if not owns() then return false end
+			if not inspected or type(observed)~="boolean" then
+				uncertain(inspected and "item_deletion_unconfirmed" or observed)
+				if not transaction.consumptionLogged then
+					transaction.consumptionLogged=true
+					pcall(Log.Warn,Log,"aghanim_manager","Blessing consumption observation pending: reason=%s",transaction.reason)
+				end
+				return false
+			end
+			consumed,phase=observed,"settling"
+			transaction.consumed,transaction.phase=consumed,phase
+		end
+		if phase=="settling" then
+			if type(options)~="table" or type(consumed)~="boolean" then return false end
+			local settled,ack=true,true
+			if settleCallback then settled,ack=pcall(settleCallback,consumed) end
+			if not owns() then return false end
+			if not settled or ack~=true then
+				uncertain(settled and "payment_not_settled" or ack)
+				if not transaction.settlementLogged then
+					transaction.settlementLogged=true
+					pcall(Log.Error,Log,"aghanim_manager","Blessing settlement pending: reason=%s",transaction.reason)
+				end
+				return false
+			end
+			if consumed then
+				transaction.phase="committed"
+				hero.enfosBlessingTransaction=nil
+				if consumedCallback then pcall(consumedCallback) end
+				return true
+			end
+			phase="rollback";transaction.phase=phase
+		end
+		if phase~="rollback" or not validNames then return false end
+		local complete=true
+		for _,name in ipairs(names) do
+			if not ready() then return false end
 			local inspected,present=pcall(hero.HasModifier,hero,name)
-			if not owns() then complete=false;return end
-			if not inspected then uncertain(present)
-			elseif type(present)~="boolean" then uncertain("modifier presence unavailable")
+			if not owns() then return false end
+			if not inspected then complete=false;uncertain(present)
+			elseif type(present)~="boolean" then complete=false;uncertain("modifier presence unavailable")
 			elseif present then
+				if not ready() then return false end
 				local removed,reason=pcall(hero.RemoveModifierByName,hero,name)
-				if not owns() then complete=false;return end
-				if not removed then transaction.reason=blessingReason(reason) end
+				if not owns() then return false end
+				if not removed then uncertain(reason) end
+				-- Observe the already submitted removal even after an inner result;
+				-- the next native mutation needs a fresh ready() admission.
 				local checked,remaining=pcall(hero.HasModifier,hero,name)
-				if not owns() then complete=false;return end
-				if not checked then uncertain(remaining)
-				elseif type(remaining)~="boolean" then uncertain("modifier removal observation unavailable")
+				if not owns() then return false end
+				if not checked then complete=false;uncertain(remaining)
+				elseif type(remaining)~="boolean" then complete=false;uncertain("modifier removal observation unavailable")
 				elseif remaining then complete=false end
 			end
 		end
+		if not owns() then return false end
+		if complete then hero.enfosBlessingTransaction=nil;return true end
+		if not transaction.logged then
+			transaction.logged=true
+			pcall(Log.Error,Log,"aghanim_manager","Blessing rollback pending: reason=%s",blessingReason(transaction.reason or "modifier_retained"))
+		end
+		return false
 	end)
-	transaction.busy=false
-	if not ran then uncertain(err) end
-	if not owns() then return false end
-	if complete then
-		hero.enfosBlessingTransaction=nil
-		return true
-	end
-	if not transaction.logged then
-		transaction.logged=true
-		pcall(function()Log:Error("aghanim_manager","Blessing rollback pending: reason=%s",blessingReason(transaction.reason or "modifier_retained"))end)
-	end
-	return false
+	if not ran and owns() then uncertain(result) end
+	if transaction.recoveryToken==token then transaction.recoveryToken=nil;transaction.busy=false end
+	return ran and result==true
 end
 
 -- Shared by the Shop's Scepter conversion and the consumable item callback.
