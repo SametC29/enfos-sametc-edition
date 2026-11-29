@@ -657,7 +657,7 @@ local function updateHero(self,hero,role,entIndex,scope)
 	if not scope.owns() or type(hasScepter)~="boolean" or type(hasShard)~="boolean" then return end
 	local assignedRole = role or (hero.GetUnitName and self:DetectHeroRole(hero:GetUnitName())) or "Tank"
 	if not scope.owns() then return end
-	if NecrophosShard.OwnsKit(hero) and scope.owns() then NecrophosShard.Reconcile(hero, hasShard) end
+	if NecrophosShard.OwnsKit(hero) and scope.owns() then NecrophosShard.Reconcile(hero,hasShard,function()return scope.admit("shard",hasShard)end) end
 	if owns_oracle_kit(hero) and IsServer() and hero:IsRealHero() and not hero:IsIllusion() then
 		reconcile_native_upgrade(hero, "oracle_rain_of_destiny", hasShard, function()return scope.admit("shard",hasShard)end)
 		reconcile_native_upgrade(hero, "enfos_oracle_diviners_deck", hasScepter, function()return scope.admit("scepter",hasScepter)end)

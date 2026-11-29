@@ -17,16 +17,17 @@ function hero:GetUnitName() return self.name end
 function hero:IsNull() return false end
 function hero:IsRealHero() return true end
 function hero:IsIllusion() return self.illusion==true end
-function hero:HasModifier(id) return self.shard and id=='modifier_item_aghanims_shard_permanent_buff' end
+function hero:HasModifier(id) return self.shard==true and id=='modifier_item_aghanims_shard_permanent_buff' end
 function hero:HasItemInInventory(id) return self.storedShard and id=='item_aghanims_shard' end
 function hero:FindAbilityByName(id) return self.abilities[id] end
 function hero:FindModifierByName() return self.bridge end
-function hero:AddNewModifier(_,ability,id)
+function hero:AddNewModifier(caster,ability,id)
     if id~='modifier_enfos_necro_death_pulse_provider' then return end
     self.modifierAdds=self.modifierAdds+1
     self.bridge=setmetatable({GetParent=function() return hero end,GetAbility=function() return ability end},
         modifier_enfos_necro_death_pulse_provider)
     function self.bridge:IsNull() return false end
+    function self.bridge:GetCaster() return caster end
     return self.bridge
 end
 function hero:AddAbility(id)

@@ -885,6 +885,38 @@ No new timer/service, numeric upgrade/rank/balance change, assets/locales or
 progression. Existing ability classifications remain unchanged. Representative
 source pilots and owner-native acceptance are recorded separately in A107.
 
+Necrophos Shard reconciliation (A108,2026-11-29): KEEP native Death Seeker and
+the exact native Pulse subability binding. The helper takes a synchronous hero
+token before native queries and accepts the managed controller's optional
+admission callback. Independently require current living primary actor, captured
+player service, live/unpaused match, Boolean consumed-Shard evidence matching the
+snapshot, current Enfos Q identity/rank and unchanged helper ownership. No native
+creation/modifier/setter proceeds after losing that admission.
+
+Observe exact named ability/caster/held-slot identity and Boolean liveness. An
+unknown/foreign lookup is not an empty slot. Create each needed alias only from
+confirmed absence, ignore a factory's return as success evidence and re-observe
+the actual owned slot. Reuse accepted-then-thrown/nil-return slots and the exact
+bridge parent/caster/Q binding; never refresh or replace foreign/unknown effects.
+Hide/deactivate the private provider before training its existing capped native
+rank, verify observed setter postconditions, and enable Death Seeker only after
+the provider/bridge group is observed ready. Shard loss/untrained Q disables the
+seeker without deleting its alias or replaying already accepted setters. Re-read
+the complete presentation group before reporting success, including after loss.
+
+The bridge remains read-only and client-safe: match current exact Q/provider,
+parent/caster and query identity/rank around native getters. Stale/foreign/unknown
+queries return0; valid finite values route from current Q. Preserve the server-
+only AbilityDamage getter and client-supported heal/radius/speed queries. Genuine
+server query errors log once per outage; normal foreign queries do not clear the
+outage, valid value recovery does, and client failures never invoke server logs.
+Existing readiness tracing is optional after observed preparation. No cast,
+projectile/ethereal logic, numbers, rank/point curve, native modifier ID or assets
+change; no duplicate Sadist, provider or bridge. Snapshot
+necroShardReconciliationVersion=necro-shard-reconciliation-2026-11-29-1 from data-
+only config. Native binding/impact/partial-state timing, VConsole/VFX/audio,
+reconnect and profiling remain owner pending. Other delegates need separate audit.
+
 Ascended sale credit boundary (A084,2026-11-28): prepare a captured refund receipt
 through EconomyManager before deleting the item. Validate ledger readiness,
 match-slot shape and finite whole total/restricted amounts; no native/UI/log call

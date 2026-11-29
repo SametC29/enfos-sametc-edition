@@ -9334,7 +9334,7 @@ performance acceptance. Delegated helper continuations remain open, including
 A108. No Dota control, map/release rebuild, remote Git push or Workshop upload;
 whole-code goal stays active.
 
-## A108 — P2 OPEN: Necrophos Shard helper creates its provider after an inner result
+## A108 — P2 source repaired, owner runtime PENDING: Necrophos Shard acquisition and exact bridge binding
 
 **Source-positive evidence.** Actual managed UpdateHeroAghanimState with A107
 entry admission delegates to actual necrolyte/shard.Reconcile. Start a current
@@ -9354,7 +9354,7 @@ SOURCE_PROBE_NECRO_SHARD_PROVIDER_CREATED_AFTER_INNER_PAUSE respectively:
 pause callback missed whitespace before end; correct it and rerun both probes.
 Do not count that parse failure as native/source evidence.
 
-**Required continuation.** Read the Necrophos dossier/current native source and
+**Original continuation, repaired below.** Read the Necrophos dossier/current native source and
 bridge/query contracts. Trace all direct and managed helper callers, preparation,
 exact ability/caster identity, current actor/consumed entitlement and each native
 creation/modifier/setter boundary. Preserve KEEP Death Seeker/native presentation,
@@ -9363,3 +9363,97 @@ special routing; no duplicate innate/provider, damage/regen rebalance or guessed
 C++ behavior. Review the analogous DK/Jakiro/Vengeful/Lich delegate internals
 contextually, not by blanket rewrite. Prove representative source regressions and
 retain owner-native6997/VConsole/impact/VFX/audio/reconnect/performance gates.
+
+**Research/classification.** Read the Necrophos instructions/dossier, shared
+hero contract/reference and research protocol before implementation. Record KEEP
+before code: native Death Seeker owns casts, targeting, projectile, ethereal,
+VFX/audio and cleanup. Re-read installed scripts/npc/heroes/npc_dota_hero_necrolyte.txt
+through MCP on build6997/SourceRevision11278692. It still declares MaxLevel1,
+IsGrantedByShard1 and SubAbilityNames=necrolyte_death_pulse; native Pulse retains
+four damage/heal ranks, radius500 and projectile speed400. No KV, numerical or
+asset change. Fresh MCP AddAbility returns a handle, FindAbilityByName returns
+handle|nil on both realms, Buff:GetCaster/GetAbility are nullable on both realms
+and GetAbilityDamage is server-only. Current primary API corroborates the calls:
+https://docs.moddota.com/lua_server/ . Reference-only WORLD OF DOTA2880603428,
+heroes/npc_dota_hero_necrolyte_custom/necrolyte_death_seeker_custom.lua changes
+talent-driven costs/targeting and implements a custom active. It is not proof of
+the native bridge; no code/assets imported and permission/revision is not inferred.
+
+**Root repair.** The existing helper takes a synchronous per-hero token before
+native queries. Independently validate server execution, current living primary
+actor/player service, exact hero kit, Boolean consumed flags matching the supplied
+snapshot, current Q/owned-alias/caster identity and Q-rank snapshot. The managed
+caller passes its own admission too. Check again before every native allocation,
+bridge grant or setter; old/new helper ownership and nested entry cannot race or
+clear one another. Native result/phase regression never resumes an ended match.
+
+Unknown/deleted/nonboolean/foreign alias observations cannot authorize creation
+or writes. Known absence permits one allocation; ignore the factory return for
+acknowledgement and inspect its actual owned slot. Accepted-then-thrown/nil-return
+slots or bridge effects are reused; late failed lookup holds observed work until
+fresh evidence, without blind duplicate allocation. Require exact bridge parent,
+caster and current Enfos Q; do not refresh/delete a foreign or uncertain bridge.
+Preserve one provider/bridge, trained Q and capped native rank4. Hide/deactivate
+the private provider before training; verify typed postconditions and complete
+readiness before enabling the seeker. Untrained Q/lost Shard disables it while
+keeping aliases; later retry skips accepted setters. Validate complete retirement
+state too, since a later native setter can disturb an earlier presentation field.
+
+Read-only override context captures exact current Q/provider/parent/caster,
+input key and rank; recheck after the value getter. Unknown/stale/foreign or
+nonfinite observations return0, never an invented value. Preserve current Q1/Q10
+inputs (100/550 damage,70/238 heal in these fixtures), four allowed keys and
+server-only damage access; client heal queries still work. No new primary/server
+gameplay lookup is introduced into client property queries. Genuine server errors
+are bounded per outage and protected against failed/unprintable diagnostics;
+normal foreign queries cannot reset the warning latch, a verified healthy value
+can. Client failures never call server diagnostics. Retain existing readiness
+tracing as an optional post-confirmation observer. No new service/timer, cast
+implementation, regen/damage/rank/point balance, talent/profile, KV/resource or
+localization change. Config snapshots the independent data-only
+necroShardReconciliationVersion=necro-shard-reconciliation-2026-11-29-1.
+
+**Regression/review.** New88 cases require empty stderr/exit0 and
+NECRO_SHARD_LIFECYCLE_PASS. Final fixture against exact e2293a9 helper gives14
+controls/73 failures/one metadata skip:
+%TEMP%/enfos-necro-shard-lifecycle-historical-final-2026-11-29.log. An initial
+detached-provider case used a top-level return before the finish marker; discard
+that parse failure, fix the target handle and use the corrected final historical
+rerun. Before source edits, corrected74 cases give14 controls/60 failures:
+%TEMP%/enfos-necro-shard-lifecycle-before-corrected-2026-11-29.log.
+
+First four related suites give168/169, with all74 new cases passing:
+%TEMP%/enfos-necro-shard-lifecycle-first-2026-11-29.log. The legacy fixture omitted
+native Buff:GetCaster and produced nil instead of Boolean absent HasModifier.
+Complete those APIs using the actual captured caster and explicit Boolean state;
+preserve every numeric/slot/provider/bridge/client assertion. Initial broader
+batch gives640/641 before the Boolean correction. Five review cases expose old
+truthy liveness acceptance of nil IsNull, including read-only routing:
+%TEMP%/enfos-necro-shard-liveness-review-before-2026-11-29.log. Require Boolean
+false for a live handle. Server-query error reporting also fails its before-fix
+probe: %TEMP%/enfos-necro-shard-query-review-before-2026-11-29.log. Add bounded
+server-only outage reporting, preserving safe client/foreign-query behavior and
+optional existing trace calls. A final native-loss setter probe fails before
+complete retirement-state observation:
+%TEMP%/enfos-necro-shard-loss-review-before-2026-11-29.log. Final managed/native
+integration passes645:
+%TEMP%/enfos-necro-shard-lifecycle-related-reviewed-final-2026-11-29.log.
+
+**Final validation.** npm run check exits0 with zero failed checks and all195
+Node test files invoked (invocation inventory, not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-29-necro-shard-final.log. The shared Lua/audit,
+wave-pressure and installed-data native Boss preparation/toggle regressions also
+pass. Read-only model/resource check passes303 ability icons/318 literal paths:
+%TEMP%/enfos-model-check-2026-11-29-necro-shard.log. After the full run, all7
+protected contributor hashes match (the prior committed A019 constant-normalizing
+comparison is retained for hero_kit_regressions.lua), all5 real release artifact
+hashes match and node tools/check_map.mjs confirms all17 recorded files unchanged.
+No source/test edit occurred after the final full run started; subsequent edits
+only record evidence.
+
+**Validation boundary.** Owner6997 native provider/bridge constructor and partial
+state behavior, actual C++ query/impact damage and healing, root/death/target loss,
+cold VFX/audio, selection/reconnect and dense-wave profiling remain PENDING.
+Source/mocks do not establish impact damage or engine atomicity. No Dota control,
+real map/release rebuild, remote Git push or Workshop upload. Other delegated
+helpers still need contextual review; whole-code goal stays active.

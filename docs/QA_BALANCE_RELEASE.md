@@ -453,6 +453,28 @@ initial generated missing-whitespace failures and use the corrected exact-source
 comparison. No all56-kit/runtime certification or delegated-helper safety is
 inferred; A108 records the separate Necrophos internal continuation gap.
 
+Necrophos Shard lifecycle (A108,tools/tests/necrophos_shard_lifecycle.test.mjs)
+adds88 direct/actual-managed helper and read-only bridge cases using explicit
+native adapters. Exact e2293a9 helper gives14 controls/73 failures/one new-version
+skip. Cover native lookup/Q-rank, creation/modifier/setter boundaries with end,
+pause, death, selection/service/entitlement/rank loss; nonprimary actors and
+reentry; after-effect/nil-return creation; refused/disturbed preparation and
+resume; foreign/unknown alias/bridge identity; exact Q1/Q10 value routing, client
+damage isolation, stale/nonfinite values, bounded broken diagnostics and optional
+readiness tracing. Require empty stderr and NECRO_SHARD_LIFECYCLE_PASS.
+
+One initial detached-provider fixture returned before the required finish marker;
+fix its target selection and rerun the exact old helper. First implementation
+passes all74 new cases; the older legacy fixture lacks native modifier GetCaster
+and returns nil instead of Boolean absence. Complete those two APIs while keeping
+all original rank1/10, damage/heal, cap4, single-provider/bridge, stored-item,
+Shard-loss/reacquisition and client assertions. Five added strict-liveness cases,
+one server-query observability case and one disturbed-loss case fail before their
+corresponding fixes. Final related integration passes645 cases. Full/resource/
+protected-work results are recorded in A108 of the central audit. Mocks do not
+prove native impact damage, alias default/partial states, VFX/audio, reconnect or
+dense-wave cost. Required owner checks remain in the Necrophos dossier.
+
 Ascended sale credit regressions (A084) add18 cases using actual Shop/economy
 receipts and real ledgers. Exact55e67b5 modules give five controls/13 failures;
 the data-only metadata control uses current config. Related eight suites give141

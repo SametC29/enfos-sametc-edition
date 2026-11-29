@@ -343,7 +343,7 @@ check('approved map/theme configuration and complete compiled dependencies', () 
   console.log(result.stdout.trim());
 });
 check('Expansion hero upgrade ownership and lifecycle', () => {
-  const result = nodeTests.run(['tools/tests/necrophos_shard.test.mjs', 'tools/tests/oracle_upgrades.test.mjs', 'tools/tests/gyrocopter_native.test.mjs', 'tools/tests/lifestealer_native.test.mjs', 'tools/tests/mars_native.test.mjs', 'tools/tests/kunkka_native.test.mjs', 'tools/tests/death_prophet_native.test.mjs', 'tools/tests/abaddon_native.test.mjs', 'tools/tests/magnus_native.test.mjs', 'tools/tests/bloodseeker_native.test.mjs', 'tools/tests/queenofpain_native.test.mjs', 'tools/tests/disruptor_native.test.mjs', 'tools/tests/spectre_native.test.mjs', 'tools/tests/winter_wyvern.test.mjs'], { encoding: 'utf8' });
+  const result = nodeTests.run(['tools/tests/necrophos_shard.test.mjs','tools/tests/necrophos_shard_lifecycle.test.mjs', 'tools/tests/oracle_upgrades.test.mjs', 'tools/tests/gyrocopter_native.test.mjs', 'tools/tests/lifestealer_native.test.mjs', 'tools/tests/mars_native.test.mjs', 'tools/tests/kunkka_native.test.mjs', 'tools/tests/death_prophet_native.test.mjs', 'tools/tests/abaddon_native.test.mjs', 'tools/tests/magnus_native.test.mjs', 'tools/tests/bloodseeker_native.test.mjs', 'tools/tests/queenofpain_native.test.mjs', 'tools/tests/disruptor_native.test.mjs', 'tools/tests/spectre_native.test.mjs', 'tools/tests/winter_wyvern.test.mjs'], { encoding: 'utf8' });
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 });
 check('installed map/theme matches recorded playable version', () => {

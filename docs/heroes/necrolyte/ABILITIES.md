@@ -185,6 +185,30 @@ R uses a native alias with HERO and BASIC as target types. The authored missing-
 
 ## Dependencies to resolve before enabling
 
+2026-11-29 A108 pre-implementation classification: Death Seeker remains **KEEP**.
+Installed build6997/SourceRevision11278692 still declares one Shard-granted rank
+and SubAbilityNames=necrolyte_death_pulse. Repair only acquisition/reconciliation
+authority, exact native alias/modifier binding and read-only value routing. Keep
+trained Q, the four-rank native provider cap, one bridge, existing numbers and
+native cast/target/projectile/ethereal/VFX/audio behavior. Do not infer native
+impact damage from a KV/API/mock result; all owner engine acceptance stays pending.
+
+2026-11-29 A108 source repair: the actual managed Shard path now passes its
+admission into reconciliation. The helper reserves an actor token before native
+queries, checks current living primary/consumed entitlement/Q identity and rank
+before each write, and observes exact owned aliases/bridge after native effects.
+Unknown/foreign state cannot grant a replacement; accepted partial allocation is
+reused. The private provider is hidden/inactive before training, with its native
+four-rank cap. Death Seeker is enabled only after the complete provider/bridge
+state is observed; loss/untrained Q verifies hidden/inactive retirement. Read-only
+override queries verify exact Q/provider/parent/caster and captured rank after
+the value getter; damage remains server-only. Bounded server diagnostics and
+existing optional readiness tracing remain; no numbers, native cast behavior,
+assets, localization, innate, points or paid ranks changed. New88 cases pass in
+645 related integrations; exact e2293a9 helper gives14 controls/73 failures/one
+metadata skip. This is source/mock evidence, not native impact certification.
+See A108 in the central audit for full-check evidence and pending owner gates.
+
 - Death Seeker is KEEP. Installed KV grants the native ability with Shard and points its subability to the exact `necrolyte_death_pulse` name. The native ability occupies slot 6. The existing Aghanim manager reconciles visibility and activation after obtaining or losing Shard and while the selected hero is alive. It requires trained Q, adds a hidden, inactive native Pulse provider when needed, and reuses it and its modifier on subsequent reconciliations. The native provider rank is capped at four. The modifier routes supported Pulse special queries to the current Enfos Q rank.
 - Native Death Seeker still owns targeting, travel, ethereal behavior, presentation and cleanup. Build 6975 API documentation lists `GetAbilityDamage` as server-only, so the bridge handles that key on the server. The server requires a consumed Shard modifier before enabling Death Seeker. The mock checks that an inventory item alone leaves it disabled. Exact C++ queries (especially whether Death Seeker reads damage through the override), actual activation and projectile values require Dota testing. In the Tools arena, compare Q rank 1 and 10 for both hostile and friendly targets, check root/death/target loss, and verify only one visible Q and one Shard ability after respawn. Check that normal Necrophos and any native Boss remain isolated.
 - E Scepter `heal_regen_to_damage` adds50; native owns this interaction. Generic Mage/ultimate upgrades must not silently stack as a substitute for native Scepter/Shard.
