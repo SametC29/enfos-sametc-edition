@@ -1529,6 +1529,12 @@ test("ascended shop converts scepter to aghanims blessing and frees slot", funct
     local hero = {
         IsNull = function() return false end,
         IsAlive = function() return true end,
+        IsRealHero = function() return true end,
+        IsIllusion = function() return false end,
+        IsClone = function() return false end,
+        IsTempestDouble = function() return false end,
+        GetPlayerID = function() return 0 end,
+        GetTeamNumber = function() return 2 end,
         items = {},
         modifiers = {},
         GetUnitName = function() return "npc_dota_hero_sven" end,

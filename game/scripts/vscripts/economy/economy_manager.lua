@@ -13,6 +13,7 @@ local Boons = require("boons/boon_manager")
 
 local EconomyManager = {}
 EconomyManager.__index = EconomyManager
+EconomyManager.ASCENDED_RESERVATION_VERSION = "ascended-reservation-2026-11-29-1"
 EconomyManager.PUBLICATION_VERSION = "economy-publication-2026-11-26-1"
 EconomyManager.INITIALIZATION_VERSION = "economy-initialization-2026-11-26-1"
 EconomyManager.LUMBER_TRANSFER_VERSION = "lumber-transfer-settlement-2026-11-28-1"
@@ -161,30 +162,46 @@ function EconomyManager:GetConvertibleLumber(playerId)
 	return self:GetLumber(playerId) - self:GetBonusLumber(playerId)
 end
 
--- Pure match-ledger reservation: no native/log/UI callbacks may split payment
--- ownership from the debit. The caller retains this receipt until inventory is
--- observed, and publishes the resulting balance separately.
-function EconomyManager:ReserveAscendedLumber(playerId, amount)
+-- Permission callbacks precede fresh raw ledger reads. The paired writes and
+-- receipt transition contain no native, logger, UI or metatable callbacks.
+local function ascendedPair(total,bonus)
+	return type(total)=="number" and total>=0 and total<=100000000 and total%1==0
+		and type(bonus)=="number" and bonus>=0 and bonus<=total and bonus%1==0
+end
+function EconomyManager:ReserveAscendedLumber(playerId,amount,approve)
 	amount=Validation.Amount(amount)
-	if not amount or amount<1 or not Validation.PlayerID(playerId) then return nil end
-	local current,bonus=self:GetLumber(playerId),self:GetBonusLumber(playerId)
-	if current<amount then return nil end
+	local totals,bonuses=self.playerLumber,self.playerBonusLumber
+	if not amount or amount<1 or type(totals)~="table" or type(bonuses)~="table"
+		or not Validation.PlayerID(playerId) then return nil end
+	if approve~=nil and (type(approve)~="function" or approve()~=true) then return nil end
+	if self.playerLumber~=totals or self.playerBonusLumber~=bonuses then return nil end
+	local current,bonus=rawget(totals,playerId),rawget(bonuses,playerId)
+	if current==nil then current=0 end
+	if bonus==nil then bonus=0 end
+	if not ascendedPair(current,bonus) or current<amount then return nil end
 	local receipt={economy=self,playerId=playerId,amount=amount,bonus=math.min(bonus,amount),phase="reserved"}
-	self.playerLumber[playerId]=current-amount
-	self.playerBonusLumber[playerId]=bonus-receipt.bonus
+	rawset(totals,playerId,current-amount)
+	rawset(bonuses,playerId,bonus-receipt.bonus)
 	return receipt
 end
 
-function EconomyManager:SettleAscendedLumber(receipt, consumed)
-	if not receipt or receipt.economy~=self or type(consumed)~="boolean" then return false end
+function EconomyManager:SettleAscendedLumber(receipt,consumed)
+	if type(receipt)~="table" or receipt.economy~=self or type(consumed)~="boolean" then return false end
 	local phase=consumed and "committed" or "refunded"
 	if receipt.phase~="reserved" then return receipt.phase==phase end
-	receipt.phase=phase
 	if not consumed then
-		local id=receipt.playerId
-		self.playerLumber[id]=self:GetLumber(id)+receipt.amount
-		self.playerBonusLumber[id]=self:GetBonusLumber(id)+receipt.bonus
+		local id,amount,bonus=receipt.playerId,receipt.amount,receipt.bonus
+		local totals,bonuses=self.playerLumber,self.playerBonusLumber
+		if not matchSlot(id) or type(totals)~="table" or type(bonuses)~="table"
+			or not ascendedPair(amount,bonus) or amount<=0 then return false end
+		local current,protected=rawget(totals,id),rawget(bonuses,id)
+		if current==nil then current=0 end
+		if protected==nil then protected=0 end
+		if not ascendedPair(current,protected) or not ascendedPair(current+amount,protected+bonus) then return false end
+		rawset(totals,id,current+amount)
+		rawset(bonuses,id,protected+bonus)
 	end
+	rawset(receipt,"phase",phase)
 	return true
 end
 

@@ -80,6 +80,7 @@ function AscendedShop:Init(economyManager)
 	self.economyManager = economyManager
 	-- One in-flight original/replacement pair per player, match-local only.
 	-- Reinitializing this service must not forget a detached original item.
+	self.preparingUpgrades = self.preparingUpgrades or {}
 	self.pendingRestorations = self.pendingRestorations or {}
 	self.pendingSales = self.pendingSales or {}
 	self.saleCreditFailures = self.saleCreditFailures or {}
@@ -344,8 +345,11 @@ local function finishPendingUpgrade(self,playerId,hero,pending,owns,players)
 	-- Receipt completion is data-only, including a result during observation of
 	-- already submitted deletion. New native success cues need a current actor.
 	local function feedbackReady()
-		return not Boons:StopIfFinished() and Validation.SelectedHero(playerId,hero,players)==hero
-			and not Boons:StopIfFinished()
+		local ok,allowed=pcall(function()
+			return not Boons:StopIfFinished() and Validation.SelectedHero(playerId,hero,players)==hero
+				and not Boons:StopIfFinished()
+		end)
+		return ok and allowed==true
 	end
 	publishPayment(pending.economy,playerId)
 	if feedbackReady() and hero.EmitSound then pcall(hero.EmitSound,hero,"Item.PickUpGemWorld") end
@@ -370,8 +374,14 @@ function AscendedShop:RecoverPendingItem(playerId,hero,immediate)
 	local phase=pending.phase
 	if phase~="restoring" and phase~="committing" and phase~="settling" then return false end
 	local item,slot,replacement=pending.item,pending.slot,pending.replacement
+	local allocationOnly=pending.restoreOriginal==false
+	if allocationOnly then
+		if pending.payment~=nil then return false end
+		hero=pending.hero
+	end
 	if not hero or pending.hero~=hero or type(slot)~="number" or slot<0 or slot>14 or slot%1~=0 then return false end
-	local players,economy,payment=PlayerResource,pending.economy,pending.payment
+	local recordedPlayers=pending.players
+	local players,economy,payment=recordedPlayers or PlayerResource,pending.economy,pending.payment
 	local token={}
 	pending.busy,pending.recoveryToken=true,token
 	immediate=immediate==true
@@ -390,15 +400,16 @@ function AscendedShop:RecoverPendingItem(playerId,hero,immediate)
 			and pending.recoveryToken==token and pending.busy==true and PlayerResource==players
 			and pending.hero==hero and pending.item==item and pending.slot==slot
 			and pending.replacement==replacement and pending.economy==economy and pending.payment==payment
+			and pending.players==recordedPlayers and (pending.restoreOriginal==false)==allocationOnly
 			and (phase=="restoring" and pending.phase=="restoring"
 				or phase~="restoring" and (pending.phase=="committing" or pending.phase=="settling"))
 	end
 	local function current()
-		return owns() and Validation.SelectedHero(playerId,hero,players)==hero and owns()
+		return owns() and (allocationOnly or Validation.SelectedHero(playerId,hero,players)==hero) and owns()
 	end
 	local function ready()
 		if not immediate and not Validation.CanMutateMatch(Boons:StopIfFinished()) then blocked=true;return false end
-		if not owns() or Validation.SelectedHero(playerId,hero,players,not immediate)~=hero or not owns() then
+		if not owns() or (not allocationOnly and Validation.SelectedHero(playerId,hero,players,not immediate)~=hero) or not owns() then
 			blocked=true;return false
 		end
 		if not immediate and not Validation.CanMutateMatch(Boons:StopIfFinished()) then blocked=true;return false end
@@ -406,6 +417,7 @@ function AscendedShop:RecoverPendingItem(playerId,hero,immediate)
 	end
 	local function slotOf(handle)
 		if not current() then return nil end
+		if allocationOnly and hero:IsNull()==true then return -1 end
 		for index=0,14 do
 			if hero:IsNull()~=false then return nil end
 			if hero:GetItemInSlot(index)==handle then
@@ -420,7 +432,8 @@ function AscendedShop:RecoverPendingItem(playerId,hero,immediate)
 		if not ready() then return false end
 		if not immediate and clock()<(pending.nextRetryAt or 0) then
 			deferred=true
-			if phase~="restoring" or replacement then return false end
+			if phase~="restoring" or replacement or payment then return false end
+			if allocationOnly then return owns() end
 			local actual=slotOf(item)
 			return actual==slot and item:IsNull()==false and current()
 		end
@@ -442,6 +455,7 @@ function AscendedShop:RecoverPendingItem(playerId,hero,immediate)
 			if actual~= -1 or not owns() then return false end
 			pending.replacement,replacement=nil,nil
 		end
+		if allocationOnly then return owns() end
 		if not current() or item:IsNull()~=false or not current() then return false end
 		local actual=slotOf(item)
 		if actual==nil or not owns() then return false end
@@ -465,9 +479,22 @@ function AscendedShop:RecoverPendingItem(playerId,hero,immediate)
 	local finalized,finalError=pcall(function()
 		if clockFailed or (ok and result and phase~="restoring") then return end
 		if not owns() then return end
+		if ok and result==true and payment then
+			local settled,ack=pcall(economy.SettleAscendedLumber,economy,payment,false)
+			if not owns() then result=false;return end
+			publishPayment(economy,playerId)
+			if not owns() then result=false;return end
+			if not settled or ack~=true then
+				ok,result=false,settled and "refund_not_acknowledged" or ack
+			end
+		end
 		if ok and result==true then
 			records[playerId]=nil
-			pcall(Log.Info,Log,"ascended_shop","Original item recovered: player=%d slot=%d",playerId,slot)
+			if allocationOnly then
+				pcall(Log.Info,Log,"ascended_shop","Unsubmitted upgrade allocation retired: player=%d",playerId)
+			else
+				pcall(Log.Info,Log,"ascended_shop","Original item recovered: player=%d slot=%d",playerId,slot)
+			end
 			return
 		end
 		if not deferred and (attempted or not blocked) then
@@ -495,150 +522,242 @@ end
 --------------------------------------------------------------------------------
 -- Upgrade Eligibility Check
 --------------------------------------------------------------------------------
-function AscendedShop:CanUpgrade(playerId, ascendedId)
-	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false, "not_available" end
-	local entry = self.LOOKUP[ascendedId]
-	if not entry then return false, "unknown_item" end
-	if not entry.available then return false, "not_available" end
-
-	if not Validation.PlayerID(playerId) then
-		return false, "invalid_player"
+function AscendedShop:CanUpgrade(playerId,ascendedId,preparation)
+	if not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false,"not_available" end
+	local entry=self.LOOKUP[ascendedId]
+	if not entry then return false,"unknown_item" end
+	if not entry.available then return false,"not_available" end
+	if not Validation.PlayerID(playerId) then return false,"invalid_player" end
+	if self.preparingUpgrades and self.preparingUpgrades[playerId] and self.preparingUpgrades[playerId]~=preparation then
+		return false,"item_creation_failed"
 	end
-
-	local hero = PlayerResource:GetSelectedHeroEntity(playerId)
-	if not hero or hero:IsNull() or not hero:IsAlive() then
-		return false, "hero_unavailable"
-	end
+	local players,economy=PlayerResource,self.economyManager
+	local cost,baseName=entry.lumber,entry.baseItem
+	local hero=Validation.SelectedHero(playerId,nil,players,true)
+	if not hero then return false,"hero_unavailable" end
 	if hero.enfosBlessingTransaction then return false,"item_creation_failed" end
 	if self.pendingRestorations and self.pendingRestorations[playerId] then
 		self:RecoverPendingItem(playerId,hero)
 		if self.pendingRestorations[playerId] then return false,"item_creation_failed" end
 	end
-
-	-- 1. Restriction: One identical Ascended copy per hero
-	if self:HasAscendedCopy(hero, ascendedId) then
-		return false, "already_owned"
-	end
-
-	-- 2. Base item check
-	local baseItem, slot = self:FindItemInHero(hero, entry.baseItem)
-	if not baseItem then
-		return false, "missing_base_item"
-	end
-
-	-- 3. Lumber balance check
-	local currentLumber = self.economyManager:GetLumber(playerId)
-	if currentLumber < entry.lumber then
-		return false, "insufficient_lumber"
-	end
-
-	return true, "ok", baseItem, slot
+	if self:HasAscendedCopy(hero,ascendedId) then return false,"already_owned" end
+	local baseItem,slot=self:FindItemInHero(hero,baseName)
+	if not baseItem then return false,"missing_base_item" end
+	if not economy or type(economy.GetLumber)~="function" then return false,"not_available" end
+	if economy:GetLumber(playerId)<cost then return false,"insufficient_lumber" end
+	if self.economyManager~=economy or self.LOOKUP[ascendedId]~=entry or entry.lumber~=cost or entry.baseItem~=baseName
+		or not Validation.CanMutateMatch(Boons:StopIfFinished())
+		or Validation.SelectedHero(playerId,hero,players,true)~=hero
+		or hero:GetItemInSlot(slot)~=baseItem or baseItem:IsNull()~=false
+		or not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false,"hero_unavailable" end
+	return true,"ok",baseItem,slot,hero
 end
 
 --------------------------------------------------------------------------------
 -- Transactional Purchase / Upgrade
 --------------------------------------------------------------------------------
-function AscendedShop:PurchaseUpgrade(playerId, ascendedId)
-	local canUpgrade, reason, baseItem, slot = self:CanUpgrade(playerId, ascendedId)
-	if not canUpgrade then
-		Log:Warn("ascended_shop", "Player %s cannot upgrade to %s: %s", tostring(playerId), tostring(ascendedId), reason)
-		return false, reason
+function AscendedShop:PurchaseUpgrade(playerId,ascendedId)
+	if type(playerId)~="number" or playerId<0 or playerId>=(DOTA_MAX_TEAM_PLAYERS or 24)
+		or playerId~=math.floor(playerId) then return false,"invalid_player" end
+	local preparing=self.preparingUpgrades or {}
+	self.preparingUpgrades=preparing
+	if preparing[playerId] then return false,"item_creation_failed" end
+	local token={}
+	preparing[playerId]=token
+	local players,economy,lookup=PlayerResource,self.economyManager,self.LOOKUP
+	local entry=lookup and lookup[ascendedId]
+	local cost,baseName=entry and entry.lumber,entry and entry.baseItem
+	local records,pending,hero,baseItem,slot,newItem,payment
+	local function context()
+		return self.preparingUpgrades==preparing and preparing[playerId]==token and PlayerResource==players
+			and self.economyManager==economy and self.LOOKUP==lookup and lookup[ascendedId]==entry
+			and entry and entry.available==true and entry.lumber==cost and entry.baseItem==baseName
 	end
+	local function owns()
+		return pending and self.pendingRestorations==records and records[playerId]==pending
+			and pending.purchaseToken==token and pending.hero==hero and pending.item==baseItem
+			and pending.slot==slot and pending.replacement==newItem and pending.payment==payment
+			and pending.economy==economy and pending.players==players and pending.id==ascendedId
+			and pending.cost==cost and pending.baseName==baseName
+	end
+	local function actorReady()
+		return context() and Validation.CanMutateMatch(Boons:StopIfFinished())
+			and Validation.SelectedHero(playerId,hero,players,true)==hero
+			and Validation.CanMutateMatch(Boons:StopIfFinished()) and context()
+	end
+	local function feedbackReady()
+		local ok,allowed=pcall(function()
+			return Validation.CanMutateMatch(Boons:StopIfFinished())
+				and Validation.SelectedHero(playerId,hero,players,true)==hero
+				and Validation.CanMutateMatch(Boons:StopIfFinished())
+		end)
+		return ok and allowed==true
+	end
+	local function ready(stage)
+		if not actorReady() or (pending and (not owns() or pending.phase~="upgrading" or pending.busy~=true)) then return false end
+		if baseItem:IsNull()~=false or baseItem:GetAbilityName()~=baseName then return false end
+		if newItem and (newItem:IsNull()~=false or newItem:GetAbilityName()~=ascendedId) then return false end
+		local originalSlot=itemSlot(hero,baseItem)
+		if stage=="original" then
+			if originalSlot~=slot then return false end
+		else
+			if originalSlot~=-1 or not newItem or newItem:IsNull()~=false then return false end
+			if stage=="delivered" and itemSlot(hero,newItem)~=slot then return false end
+		end
+		if ascendedId~="item_ascended_aghanims_blessing" then
+			for index=0,14 do
+				if hero:IsNull()~=false then return false end
+				local it=hero:GetItemInSlot(index)
+				if it and it~=newItem and it:IsNull()==false and it:GetAbilityName()==ascendedId then return false end
+			end
+		end
+		return actorReady() and (not pending or (owns() and pending.phase=="upgrading" and pending.busy==true))
+	end
+	local function rollback(reason)
+		if not owns() or (pending.phase~="upgrading" and pending.phase~="allocating") then return false,"item_creation_failed" end
+		pending.phase,pending.busy="restoring",true
+		pending.reason=transactionReason(reason or "admission_changed")
+		pcall(Log.Warn,Log,"ascended_shop","Upgrade rollback: player=%d item=%s reason=%s",playerId,ascendedId,pending.reason)
+		pending.busy=false
+		self:RecoverPendingItem(playerId,hero,true)
+		return false,"item_creation_failed"
+	end
+	local ran,accepted,reason,replacement=pcall(function()
+		if not entry then return false,"unknown_item" end
+		if type(cost)~="number" or cost<1 or cost>100000000 or cost%1~=0 or type(baseName)~="string" then return false,"not_available" end
+		local allowed,why,original,index,selected=self:CanUpgrade(playerId,ascendedId,token)
+		if not allowed then return false,why end
+		hero,baseItem,slot=selected,original,index
+		if not hero or type(slot)~="number" or slot<0 or slot>14 or slot%1~=0 or not ready("original") then return false,"hero_unavailable" end
 
-	local entry = self.LOOKUP[ascendedId]
-	local hero = PlayerResource:GetSelectedHeroEntity(playerId)
-
-	-- Preserve the original handle until the replacement is confirmed in inventory.
-
-	-- Special handling for Aghanim's Blessing: immediately consume to free slot
-	if ascendedId == "item_ascended_aghanims_blessing" then
-		local AghanimManager = require("heroes/aghanim_manager")
-		local economy,receipt=self.economyManager,nil
-		if not AghanimManager:ConsumeBlessing(hero,baseItem,{
-			reserve=function()
-				receipt=economy:ReserveAscendedLumber(playerId,entry.lumber)
-				if receipt then
-					publishPayment(economy,playerId)
-					pcall(Log.Info,Log,"ascended_shop","Blessing payment reserved: player=%d lumber=%d bonus=%d",playerId,receipt.amount,receipt.bonus)
-				end
-				return receipt~=nil
-			end,
-			settle=function(consumed)
+		if ascendedId=="item_ascended_aghanims_blessing" then
+			local AghanimManager=require("heroes/aghanim_manager")
+			local receipt
+			local options={}
+			options.authorize=function()
+				local active=hero.enfosBlessingTransaction
+				return active and active.options==options and active.item==baseItem and active.phase=="granting" and ready("original")
+			end
+			options.reserve=function()
+				receipt=economy:ReserveAscendedLumber(playerId,cost,options.authorize)
+				if receipt then publishPayment(economy,playerId) end
+				return receipt~=nil and options.authorize()==true
+			end
+			options.settle=function(consumed)
 				if not receipt then return not consumed end
-				local pending=receipt.phase=="reserved"
 				if not economy:SettleAscendedLumber(receipt,consumed) then return false end
 				publishPayment(economy,playerId)
-				if pending then pcall(Log.Info,Log,"ascended_shop","Blessing payment settled: player=%d consumed=%s lumber=%d bonus=%d",playerId,tostring(consumed),receipt.amount,receipt.bonus) end
 				return true
-			end,
-			onConsumed=function()
-				if hero.EmitSound then pcall(hero.EmitSound,hero,"DOTA_Item.Refresher.Activate") end
-				if ParticleManager then pcall(function()
+			end
+			options.onConsumed=function()
+				if feedbackReady() and hero.EmitSound then pcall(hero.EmitSound,hero,"DOTA_Item.Refresher.Activate") end
+				if feedbackReady() and ParticleManager then pcall(function()
 					local fx=ParticleManager:CreateParticle("particles/items_fx/aegis_respawn_spotlight.vpcf",PATTACH_ABSORIGIN_FOLLOW,hero)
 					ParticleManager:ReleaseParticleIndex(fx)
 				end) end
 				pcall(Log.Info,Log,"ascended_shop","Player %d upgraded Scepter -> Aghanim's Blessing (slot freed).",playerId)
 				pcall(function()require("stats/match_report"):AscendedPurchased(playerId,ascendedId)end)
-			end,
-		}) then
-			return false, "item_creation_failed"
+			end
+			if not AghanimManager:ConsumeBlessing(hero,baseItem,options) then return false,"item_creation_failed" end
+			pcall(function()
+				if actorReady() then
+					local name=hero.GetUnitName and hero:GetUnitName() or ""
+					local role=hero.heroRole or AghanimManager:DetectHeroRole(name)
+					if actorReady() then AghanimManager:UpdateHeroAghanimState(hero,role) end
+				end
+			end)
+			return true,"ok",nil
 		end
-		local heroName = hero.GetUnitName and hero:GetUnitName() or ""
-		local role = hero.heroRole or AghanimManager:DetectHeroRole(heroName)
-		AghanimManager:UpdateHeroAghanimState(hero, role)
-		return true, "ok", nil
-	end
 
-	local newItem=CreateItem(ascendedId,hero,hero)
-	if not newItem then return false,"item_creation_failed" end
-	self.pendingRestorations=self.pendingRestorations or {}
-	local pending={hero=hero,item=baseItem,slot=slot,replacement=newItem,phase="upgrading",
-		economy=self.economyManager,id=ascendedId,cost=entry.lumber,baseName=entry.baseItem}
-	self.pendingRestorations[playerId]=pending
-	local function ownsUpgrade()return self.pendingRestorations[playerId]==pending and pending.phase=="upgrading"end
-	local stage="detach"
-	local ok, delivered=pcall(function()
+		local state={}
+		for _,field in ipairs({{"GetCooldownTimeRemaining","StartCooldown",false},{"GetCurrentCharges","SetCurrentCharges",true},{"GetSecondaryCharges","SetSecondaryCharges",true}}) do
+			if type(baseItem[field[1]])=="function" then
+				local value=baseItem[field[1]](baseItem)
+				if type(value)~="number" or value~=value or value==math.huge or value==-math.huge
+					or (field[3] and (value%1~=0 or value< -2147483648 or value>2147483647)) then return false,"item_creation_failed" end
+				state[#state+1]={setter=field[2],value=value}
+				if not ready("original") then return false,"item_creation_failed" end
+			end
+		end
+		self.pendingRestorations=self.pendingRestorations or {}
+		records=self.pendingRestorations
+		if records[playerId] then return false,"item_creation_failed" end
+		pending={hero=hero,item=baseItem,slot=slot,phase="allocating",busy=true,purchaseToken=token,
+			economy=economy,players=players,id=ascendedId,cost=cost,baseName=baseName,restoreOriginal=false}
+		records[playerId]=pending
+		local created,value=pcall(CreateItem,ascendedId,hero,hero)
+		if not created then
+			if owns() and pending.phase=="allocating" then
+				pending.phase="allocation_unknown";pending.reason=transactionReason(value)
+				pcall(Log.Error,Log,"ascended_shop","Upgrade allocation pending: player=%d item=%s reason=%s",playerId,ascendedId,pending.reason)
+			end
+			return false,"item_creation_failed"
+		end
+		if not value then
+			if owns() and pending.phase=="allocating" then records[playerId]=nil end
+			return false,"item_creation_failed"
+		end
+		-- Retain a returned native handle in its original journal, never in a
+		-- replacement map/transaction installed by a callback.
+		if pending.purchaseToken==token and pending.replacement==nil then pending.replacement=value;newItem=value end
+		if not owns() or pending.phase~="allocating" then return false,"item_creation_failed" end
+		local identified,validReplacement=pcall(function()
+			return newItem~=baseItem and newItem:IsNull()==false and newItem:GetAbilityName()==ascendedId
+		end)
+		if not owns() or pending.phase~="allocating" then return false,"item_creation_failed" end
+		if not identified or validReplacement~=true then
+			pending.phase="allocation_unknown"
+			pending.reason=identified and "replacement_identity_unconfirmed" or transactionReason(validReplacement)
+			pcall(Log.Error,Log,"ascended_shop","Upgrade allocation pending: player=%d item=%s reason=%s",playerId,ascendedId,pending.reason)
+			return false,"item_creation_failed"
+		end
+		pending.phase="upgrading"
+		if not ready("original") then return rollback("allocation_admission_changed") end
+		pending.restoreOriginal=true
 		hero:TakeItem(baseItem)
-		if not ownsUpgrade() then return false end
-		if itemSlot(hero,baseItem)>=0 then return false end
-		stage="add"
-		if not ownsUpgrade() then return false end
+		if not ready("detached") then return rollback("detachment_not_admitted") end
 		hero:AddItem(newItem)
-		if not ownsUpgrade() then return false end
+		if not actorReady() or not owns() then return rollback("delivery_admission_changed") end
 		local actualSlot=itemSlot(hero,newItem)
-		if actualSlot<0 then return false end
-		stage="slot_and_state"
-		if actualSlot~=slot then hero:SwapItems(actualSlot,slot) end
-		if baseItem.GetCooldownTimeRemaining then newItem:StartCooldown(baseItem:GetCooldownTimeRemaining()) end
-		if baseItem.GetCurrentCharges and newItem.SetCurrentCharges then newItem:SetCurrentCharges(baseItem:GetCurrentCharges()) end
-		if baseItem.GetSecondaryCharges and newItem.SetSecondaryCharges then newItem:SetSecondaryCharges(baseItem:GetSecondaryCharges()) end
-		return true
+		if actualSlot<0 then return rollback("replacement_not_owned") end
+		if actualSlot~=slot then
+			if not ready("detached") then return rollback("positioning_not_admitted") end
+			hero:SwapItems(actualSlot,slot)
+		end
+		if not ready("delivered") then return rollback("replacement_slot_unconfirmed") end
+		for _,field in ipairs(state) do
+			if not ready("delivered") then return rollback("state_transfer_not_admitted") end
+			newItem[field.setter](newItem,field.value)
+		end
+		if not ready("delivered") then return rollback("payment_not_admitted") end
+		local reserved,receipt=pcall(economy.ReserveAscendedLumber,economy,playerId,cost,function()return ready("delivered")end)
+		if reserved and receipt then payment=receipt;pending.payment=receipt end
+		if not owns() then return false,"item_creation_failed" end
+		if not reserved or not receipt then return rollback("payment_not_reserved") end
+		publishPayment(economy,playerId)
+		if not ready("delivered") then return rollback("original_deletion_not_admitted") end
+		pending.phase,pending.busy="committing",true
+		local removed,removeError=pcall(UTIL_Remove,baseItem)
+		if not owns() or pending.phase~="committing" then return false,"item_creation_failed" end
+		if not removed then pending.reason=transactionReason(removeError) end
+		pending.busy=false
+		if self:RecoverPendingItem(playerId,hero,true) then return true,"success",newItem end
+		return false,"item_creation_failed"
 	end)
-	if not ownsUpgrade() then return false,"item_creation_failed" end
-	if not ok or not delivered then
-		pending.phase="restoring"
-		pcall(Log.Warn,Log,"ascended_shop","Upgrade rollback: player=%d item=%s stage=%s reason=%s",
-			playerId,ascendedId,stage,transactionReason(ok and "not_delivered" or delivered))
-		self:RecoverPendingItem(playerId,hero,true)
+	if not ran and owns() and (pending.phase=="allocating" or pending.phase=="upgrading") then
+		local repaired=pcall(rollback,accepted)
+		if not repaired then pending.reason=transactionReason(accepted) end
+	end
+	if pending and pending.purchaseToken==token then
+		pending.purchaseToken=nil
+		if pending.recoveryToken==nil then pending.busy=false end
+	end
+	if preparing[playerId]==token then preparing[playerId]=nil end
+	if not ran then
+		pcall(Log.Warn,Log,"ascended_shop","Upgrade interrupted: player=%d reason=%s",playerId,transactionReason(accepted))
 		return false,"item_creation_failed"
 	end
-	local reserved,receipt=pcall(pending.economy.ReserveAscendedLumber,pending.economy,playerId,pending.cost)
-	if receipt and reserved then pending.payment=receipt end
-	if not ownsUpgrade() then return false,"item_creation_failed" end
-	if not reserved or not receipt then
-		pending.phase="restoring"
-		self:RecoverPendingItem(playerId,hero,true)
-		return false,"item_creation_failed"
-	end
-	pending.phase,pending.busy="committing",true
-	local removed,reason=pcall(UTIL_Remove,baseItem)
-	if self.pendingRestorations[playerId]~=pending or pending.phase~="committing" then pending.busy=false;return false,"item_creation_failed" end
-	if not removed then pending.reason=transactionReason(reason) end
-	publishPayment(pending.economy,playerId)
-	pending.busy=false
-	if self.pendingRestorations[playerId]~=pending or pending.phase~="committing" then return false,"item_creation_failed" end
-	if self:RecoverPendingItem(playerId,hero,true) then return true,"success",newItem end
-	return false,"item_creation_failed"
+	return accepted,reason,replacement
 end
 
 --------------------------------------------------------------------------------

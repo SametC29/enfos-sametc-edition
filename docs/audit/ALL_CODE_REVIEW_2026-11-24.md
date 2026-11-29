@@ -8831,7 +8831,7 @@ acceptance or whole-goal completion. No Dota control, real map/release rebuild,
 remote Git push or Workshop upload. Goal remains active; A104 and other required
 semantic/runtime gates remain open.
 
-## A104 — P2 OPEN: parent Ascended upgrade continues after a result inside native allocation
+## A104 — P2 source repaired, owner runtime PENDING: parent Ascended upgrade admission and paired funding
 
 **Source-positive evidence.** Actual normal PurchaseUpgrade + real Shop/Economy/
 Boons: start with one item_blade_mail and55 Lumber (25 ordinary/30 protected),
@@ -8846,7 +8846,7 @@ SOURCE_PROBE_ASCENDED_UPGRADE_CONTINUES_AFTER_ALLOCATION_END, empty stderr/exit0
 %TEMP%/enfos-ascended-upgrade-allocation-end-open-2026-11-29.log. Engine allocation/
 result timing is modeled, not owner Dota evidence.
 
-**Required continuation.** Trace normal eligibility/current actor/base,
+**Original continuation, repaired below.** Trace normal eligibility/current actor/base,
 allocation, detachment, delivery, slot/state transfer, price reservation and
 original-deletion admission, plus Aghanim-special routing. Fence parent identity/
 phase/lifecycle at native callback boundaries, not only deferred recovery. Retain
@@ -8854,5 +8854,166 @@ allocated/partially delivered handles and captured payment obligations; compensa
 from proven observations without duplicate deletion/payment/refund or recreation.
 Preserve A103's immediate-compensation/known-consumption settlement policy.
 Reproduce actual entry/child integrations and exceptions, verify current native
-APIs and keep owner-native/FX/audio acceptance separate. OPEN; A103 is not parent
+APIs and keep owner-native/FX/audio acceptance separate. A103 alone is not parent
 transaction completion evidence.
+
+**Additional funding evidence.** Before this repair, actual EconomyManager with
+55 total/30 protected Lumber and an unavailable protected ledger first debits
+the total, then throws in ReserveAscendedLumber. Conversely, reserve normally,
+remove the protected ledger, then refund: the old implementation marks refunded
+and credits total before throwing. Restoring the old ledger and retrying reports
+success without restoring the30 protected component. This can lose the owner's
+Ascended-only restriction. Require empty stderr and explicit source-probe markers:
+%TEMP%/enfos-ascended-reserve-atomicity-open-2026-11-29.log and
+%TEMP%/enfos-ascended-refund-atomicity-open-2026-11-29.log. These model missing
+required data; they are not evidence of a reachable client exploit.
+
+**Current native research.** Re-read installed build6997/SourceRevision11278692.
+MCP API gives TakeItem(item):CDOTA_Item, AddItem/SwapItems/GetItemInSlot and
+UTIL_Remove contracts; CreateItem takes three arguments and can return nil.
+Generated owner typing says CDOTAPlayerController|nil while ModDota's current
+server docs list handle/CDOTAPlayer forms. Preserve the established explicit
+CreateItem(id,hero,hero) invocation; typing disagreement is not permission to
+invent another ABI. Primary reference: https://docs.moddota.com/lua_server/ .
+Reference-only Roshan Defense2468947502 uses the same hero/hero shape in
+override/cdota_playerresource.lua:310, modifiers/modifier_elite_creep.lua:380 and
+libraries/quests.lua:748. No code/assets imported and no rights inferred. Shared
+hero guidelines read; no hero ability, modifier ID, KV, precache or native kit
+conversion in this repair. Existing dossier/runtime limitations remain.
+
+**Root repair.** Preserve a per-player preparation token before eligibility
+queries; capture selected primary actor, original/slot, quote/catalog and native
+providers. Read state before detachment. Install allocating journal before
+CreateItem, retain returned identity, verify distinct/live/correct replacement.
+Nil can retire an untouched attempt; thrown, alias or unidentifiable allocation
+stays allocation_unknown with a bounded protected diagnostic, no blind retry or
+unsafe cleanup. Journal/phase/actor/live admission gates guard detachment,
+delivery, positioning, state transfer, final reservation and original deletion.
+Changed journal phases cannot be revived/overwritten by an old continuation,
+including a change in the final actor read. Keep busy through external calls.
+
+An allocation never submitted to TakeItem uses cleanup-only recovery; do not
+move/reinsert the untouched original, even if its old hero disappears. Submitted
+detachment uses A103's exact-handle immediate compensation policy. Reserve once
+with fresh parent approval. Refund after observed original restoration, retaining
+payment/journal through missing/thrown acknowledgement; later settlement-only
+retry cannot repeat AddItem. Publish only latest balances while holding ownership.
+Submit original deletion once; A082/A103 observe and complete its captured receipt.
+Optional state queries/role reconciliation cannot reject an already committed
+purchase. Success sound/particle independently need current actor/lifecycle;
+balance publication/log/reporting are optional data observers.
+
+Validate both raw ledgers and fresh values before callback-free paired reserve
+or refund writes. Optional parent approval precedes these reads. Missing data
+cannot partially debit, credit or mark a refund complete. Validate bounded whole
+values and refund headroom; preserve provenance and idempotent receipt phases.
+No new default lifecycle gate on pure primitive callers. Blessing passes parent
+authorization through actual grant/consume/reserve; shared grant admission stops
+new modifier/consumption work after lifecycle/transaction loss and leaves owned
+cleanup to the retained journal. Delayed cues are independent of the expired
+preparation token. Snapshot three independent versions:
+ascendedUpgradeLifecycleVersion=ascended-upgrade-lifecycle-2026-11-29-1,
+ascendedReservationVersion=ascended-reservation-2026-11-29-1 and
+blessingAdmissionVersion=blessing-admission-2026-11-29-1. Prior versions preserved.
+No new timer/manager, price, resource/locale, hero kit or progression change.
+
+**Regression and repair review.** New92 cases use actual Shop/Economy/Boons,
+actual Aghanim consumption and explicit native adapters. Empty stderr/exit0 and
+UPGRADE_LIFECYCLE_PASS required. Final fixture against exact b4afaf2's three
+modules yields13 controls/78 failures/one new-version skip:
+%TEMP%/enfos-upgrade-lifecycle-historical-final-2026-11-29.log. Controls verify
+healthy exact-slot/state/price/protected provenance and existing refused/unknown
+outcomes; failures include lifecycle/actor admission and split-ledger evidence.
+Initial81 cases pass after first repair. Review then produces81/86: returned
+alias/wrong ID, optional post-commit state/role query errors and result during
+returned-identity query. Repair all five. Next86/91 exposes four changed phases
+and delayed Blessing feedback tied to the expired preparation token. A final
+single-case probe exposes a phase change during the last actor read. Logs:
+%TEMP%/enfos-upgrade-lifecycle-first-2026-11-29.log,
+%TEMP%/enfos-upgrade-lifecycle-review-before-2026-11-29.log,
+%TEMP%/enfos-upgrade-phase-review-before-2026-11-29.log and
+%TEMP%/enfos-upgrade-last-phase-review-before-2026-11-29.log.
+
+**Fixture fidelity.** Native UTIL_Remove/RemoveItem adapters remove slot refs
+directly; invoking scripted TakeItem inside them falsely counted cleanup as
+parent detachment. The final historical rerun uses corrected adapters. Initial
+six-suite run gives234/277; after primary metadata correction and two liveness
+injection timing corrections,270/277. Two older recovery cases now inject
+unknown liveness only after TakeItem so they still exercise rollback, rather
+than being rejected by the new early identity validation. Complete the existing
+Blessing hero's IsIllusion/IsClone/IsTempestDouble/GetPlayerID/GetTeamNumber
+methods. Preserve exact funding/rollback/once-only assertions. Five remaining
+failures expose delayed feedback blocked by a stale parent token, fixed in source;
+two known-consumption end/pause cases retain successful data settlement and now
+require zero native cues. Final six suites pass283 cases:
+%TEMP%/enfos-upgrade-lifecycle-related-final-2026-11-29.log.
+
+**Broader validation review.** First full check invokes all191 Node files but
+fails two groups: the final shared Lua Blessing actor and economy_player_ids'
+first/final-slot control lack primary class/player/team metadata. Complete those
+intended real actors; preserve all original40-Lumber, slot-freeing, native/custom
+modifier, duplicate, native-int, last-slot and funding assertions. Shared Lua then
+passes46 cases with empty stderr and its explicit finish marker; player-ID suite
+passes6. Logs: %TEMP%/enfos-all-code-audit-2026-11-29-upgrade-lifecycle-final.log,
+%TEMP%/enfos-upgrade-lifecycle-shared-lua-final-2026-11-29.log and
+%TEMP%/enfos-upgrade-lifecycle-player-ids-final-2026-11-29.log. Production source
+remains unchanged after the first full run; only fixture-contract corrections.
+
+**Final validation.** Full npm run check exits0, zero failed checks; all191 Node
+files are invoked (not semantic/engine coverage), all46 shared Lua cases and
+existing wave-pressure/native-Boss source/mock gates pass:
+%TEMP%/enfos-all-code-audit-2026-11-29-upgrade-lifecycle-final-2.log. Read-only
+resources pass303 icons/318 literal paths:
+%TEMP%/enfos-model-check-2026-11-29-upgrade-lifecycle.log. All7 protected contributor
+sentinels (A019-only normalization),5 unchanged release hashes and all17 map
+records match after validation. No source/test edits follow the final run's
+start; only evidence documents are finalized before the atomic local commit.
+No engine atomicity, all30 Ascended effects,
+direct consumable preparation/current-actor continuity or whole-goal completion
+is certified. Owner-native6997 allocation/slot/combination/deletion/reentry,
+compensation, multiplayer/reconnect/VConsole/VFX/audio and dense-wave cost remain
+PENDING. No Dota control, real map/release rebuild, remote Git push or Workshop
+upload. Whole-code goal remains active.
+
+## A105 — P2 OPEN: direct Blessing consumption continues after selected-actor loss
+
+**Source-positive evidence.** Actual item_ascended_aghanims_blessing:OnSpellStart
+calls actual AghanimManager:ConsumeBlessing with its own optional cues, outside
+the Shop parent's preparation/actor approval. In the existing completed primary
+hero fixture, start direct consumption with the owned Blessing, then make native
+GetSelectedHeroEntity return nil in the first AddNewModifier callback. The shared
+A104 lifecycle/transaction gate remains true; the direct route installs both
+modifiers, deletes the input and emits success sound on the no-longer-selected
+actor. Actual result: one removal, both modifiers present, feedback1; original
+40 total/20 protected funding unchanged, as required for the direct item route.
+Require empty stderr/exit0 and
+SOURCE_PROBE_DIRECT_BLESSING_CONTINUES_AFTER_ACTOR_LOSS:
+%TEMP%/enfos-direct-blessing-actor-loss-open-2026-11-29.log. Native callback timing
+is an explicit adapter, not an observed engine exploit or owner acceptance.
+
+Two additional actual-entry probes confirm distinct direct-route gaps. Return a
+captured false HasModifier result while recursively invoking the same direct
+item at the last pre-journal native modifier query: the nested call consumes it,
+then the original call installs a new journal and submits RemoveItem again.
+Observe two submissions for the same input. Separately, end Boons inside the
+one native removal; known-consumption data settles, but direct onConsumed still
+emits native sound and post-return role reconciliation. Require empty stderr,
+exit0 and explicit SOURCE_PROBE_DIRECT_BLESSING_REPLAYS_CONSUMPTION_DURING_PREPARATION
+or SOURCE_PROBE_DIRECT_BLESSING_NATIVE_FEEDBACK_AFTER_END respectively:
+%TEMP%/enfos-direct-blessing-reentry-open-2026-11-29.log and
+%TEMP%/enfos-direct-blessing-terminal-feedback-open-2026-11-29.log. These verify
+source behavior under modeled callback/reentry, not native exactly-once or an
+owner-observed engine exploit. Preserve the legitimate already-consumed receipt
+completion while preventing a second unsubmitted consumption/native cue.
+
+**Required continuation.** Trace initial direct caster/item inspection and
+preparation reentry, shared per-hero journal ownership, current primary/alive
+actor and exact input ownership around modifier/consumption boundaries, then
+direct post-consumption cues/role reconciliation. Do not merely add another
+Shop-only guard. Preserve the direct route's no-second-charge rule, original
+modifier provenance, retained consumption/refund journal, observed-consumption
+data settlement and safe cleanup. Reproduce native/query exceptions and changed
+transaction ownership without deleting another owner's state or replaying
+unknown native effects. Read shared hero guidance/current native API before
+implementation; keep engine, multiplayer/VFX/audio acceptance pending. A104's
+parent tests do not certify this distinct entry point.

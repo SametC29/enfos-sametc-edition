@@ -343,10 +343,39 @@ the final run. Source remains unchanged after the first full run; only the
 documented fixture corrections follow it. Logs and exact scope are in A103.
 
 Immediate compensation and completion of already submitted consumption remain
-distinct from a new parent upgrade, whose stale post-allocation admission is
-OPEN A104. Native exact-slot/deletion/combination timing, cleanup exceptions,
+distinct from a new parent upgrade. A104 below repairs its stale post-allocation
+admission. Native exact-slot/deletion/combination timing, cleanup exceptions,
 multiplayer/reconnect/VConsole/VFX/audio and performance remain owner PENDING.
 No source/mock test establishes native atomicity or whole-code acceptance.
+
+Ascended parent admission (A104,tools/tests/ascended_upgrade_lifecycle.test.mjs)
+adds92 cases using real Shop/Economy/Boons and actual Blessing consumption, with
+explicit native item/actor adapters. Exact b4afaf2 modules produce13 controls,
+78 failures and one new-version skip. Cover authoritative/native end, pause,
+death/selection changes before detachment and after submitted inventory/state
+steps; nested purchase and Init; quote changes; refusal/nil/throw/wrong-ID/alias
+allocation; allocation-only cleanup on actor removal; superseding journal phases;
+final actor-read phase changes; atomic paired reserve/refund and after-effect
+refund acknowledgements; generic Blessing admission; and independent delayed
+success cues/reporting. Require empty stderr and UPGRADE_LIFECYCLE_PASS.
+
+Review found five initial repair failures (wrong/alias allocation, post-commit
+state/role query errors and returned-identity end), then five more (four changed
+phases and delayed Blessing feedback), plus a final phase change during the last
+actor read. Repair each against the reproducer. Native deletion adapters must
+remove inventory references directly, rather than invoke scripted TakeItem and
+falsely count cleanup as a parent detachment. Two older cleanup tests now inject
+unknown liveness after TakeItem, so they still reach and verify their intended
+restoration path under earlier allocation identity validation. Complete the old
+Blessing fixture's intended primary hero metadata without weakening payment,
+once-only consumption or rollback assertions. Two known-consumption end/pause
+tests keep successful data settlement but now require zero new native cues.
+
+Final six related suites pass283 cases. Logs, full-check/resource/sentinel
+results and owner-native pending gates are tracked in A104 of the central audit.
+Do not infer native atomicity, combat balance, all30 item acceptance or complete
+all-code coverage from these adapters. Direct consumable preparation and current
+actor continuity are separate follow-up review, not certified by parent tests.
 
 Ascended sale credit regressions (A084) add18 cases using actual Shop/economy
 receipts and real ledgers. Exact55e67b5 modules give five controls/13 failures;

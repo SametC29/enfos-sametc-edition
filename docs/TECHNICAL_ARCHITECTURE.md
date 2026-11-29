@@ -749,6 +749,49 @@ of prior commit/restoration versions. No new timer/manager, price/resource/local
 or hero ability change. Owner engine/reconnect/VFX/audio/performance acceptance
 and A104's parent upgrade admission remain separate.
 
+Ascended parent admission (A104,2026-11-29): acquire a preserved per-player
+preparation token before native eligibility queries. Capture the exact selected
+primary hero, original slot/item, catalog entry/price, player service and economy.
+Read transferable state before detachment. Journal allocating ownership before
+CreateItem, retain its returned handle before any follow-up query, and require a
+distinct, live replacement with the requested ID. Nil allocation can retire an
+untouched attempt; thrown or unidentifiable allocation remains allocation_unknown
+with a bounded diagnostic and no blind allocation replay or speculative cleanup.
+Keep the established three explicit CreateItem arguments; generated owner types
+disagree and do not justify guessing a replacement ABI.
+
+Recheck actor, live/unpaused/alive admission, exact journal phase/token and item
+identity around allocation, TakeItem, AddItem, positioning, state transfer,
+reservation and original deletion. A changed phase cannot be overwritten by the
+old parent. Before submitting TakeItem, rollback is allocation-only: clean up the
+known replacement without restoring/moving an original the parent never detached.
+After submission, preserve A103's immediate compensating policy, exact original
+and slot. Refund only after acknowledged restoration, retain the journal through
+unknown refund acknowledgement, and retry only idempotent settlement once the
+original is already present. Original deletion is still submitted once; A082/A103
+observe its outcome and settle the captured receipt without new native payment.
+
+ReserveAscendedLumber optionally runs parent approval before fresh raw ledger
+reads. Validate both ordinary/protected totals and ledger identities, then debit
+both without intervening callbacks. Refund validates both latest totals/headroom
+before either write; mark the receipt refunded only after both writes succeed.
+Missing protected data cannot split a debit or poison refund provenance. Pure
+committed-receipt settlement keeps its existing data-only idempotence. No new
+default pause/end policy is imposed on unrelated primitive callers.
+
+The special Blessing route passes the same parent approval into reservation and
+the existing granting transaction. Check shared lifecycle/transaction admission
+before and between modifier grants and before consumption; owned cleanup remains
+the existing rollback journal. Delayed success cues use current actor/lifecycle
+admission independently of the expired parent preparation token. Protect optional
+post-commit queries/role reconciliation so they cannot turn acknowledged payment
+and consumption into a rejected purchase. Match snapshots independently include
+ascendedUpgradeLifecycleVersion, ascendedReservationVersion and
+blessingAdmissionVersion. No new service/timer, item price, ability/modifier ID,
+asset, locale or progression rule. Direct consumable entry preparation/actor
+continuity still requires its own review; native allocation/deletion/reentry,
+combination, reconnect, VFX/audio and performance acceptance remain owner pending.
+
 Ascended sale credit boundary (A084,2026-11-28): prepare a captured refund receipt
 through EconomyManager before deleting the item. Validate ledger readiness,
 match-slot shape and finite whole total/restricted amounts; no native/UI/log call

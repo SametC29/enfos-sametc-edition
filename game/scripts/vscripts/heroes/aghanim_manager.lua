@@ -181,18 +181,24 @@ function AghanimManager:OnThink()
 end
 
 -- Both Blessing entry points must install the permanent state before consuming anything.
-function AghanimManager:ApplyBlessing(hero)
+function AghanimManager:ApplyBlessing(hero,admit)
 	if not hero or not hero.HasModifier or not hero.AddNewModifier or not hero.RemoveModifierByName then
 		return false
 	end
 	local added = {}
 	for _, name in ipairs(BLESSING_MODIFIERS) do
-		if not hero:HasModifier(name) then
+		local present=hero:HasModifier(name)
+		if admit and not admit() then return false end
+		if not present then
 			added[#added + 1] = name
 			local ok = pcall(hero.AddNewModifier, hero, hero, nil, name, {})
 			if not ok or not hero:HasModifier(name) then
-				for _, created in ipairs(added) do
-					if hero:HasModifier(created) then hero:RemoveModifierByName(created) end
+				-- An admitted transaction owns compensating cleanup. Do not remove
+				-- another transaction's state after losing the hero reservation.
+				if not admit then
+					for _, created in ipairs(added) do
+						if hero:HasModifier(created) then hero:RemoveModifierByName(created) end
+					end
 				end
 				return false
 			end
@@ -319,23 +325,36 @@ function AghanimManager:ConsumeBlessing(hero,item,options)
 	local name=item:GetAbilityName()
 	if name~="item_ultimate_scepter" and name~="item_ascended_aghanims_blessing" then return false end
 	if not owns_blessing_item(hero,item) then return false end
-	for _, modifier in ipairs(BLESSING_MODIFIERS) do
-		if hero:HasModifier(modifier) then return false end
-	end
+	for _, modifier in ipairs(BLESSING_MODIFIERS) do if hero:HasModifier(modifier) then return false end end
 	local transaction={phase="granting",modifiers=BLESSING_MODIFIERS,item=item,options=options or {},busy=true}
 	hero.enfosBlessingTransaction=transaction
+	local function admitted()
+		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="granting"
+			or not Validation.CanMutateMatch(Boons:StopIfFinished()) then return false end
+		if transaction.options.authorize then
+			local ran,allowed=pcall(transaction.options.authorize)
+			if not ran or allowed~=true then return false end
+		end
+		return hero.enfosBlessingTransaction==transaction and transaction.phase=="granting"
+			and Validation.CanMutateMatch(Boons:StopIfFinished())
+	end
+	local function reject(reason)
+		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="granting" then transaction.busy=false;return false end
+		transaction.phase,transaction.consumed,transaction.busy="settling",false,false
+		transaction.reason=reason
+		self:RecoverBlessingTransaction(hero,true)
+		return false
+	end
+	if not admitted() then return reject("admission_changed") end
 	if transaction.options.reserve then
 		local ran,reserved=pcall(transaction.options.reserve)
 		if hero.enfosBlessingTransaction~=transaction or transaction.phase~="granting" then transaction.busy=false;return false end
-		if not ran or reserved~=true then
-			transaction.phase,transaction.consumed,transaction.busy="settling",false,false
-			self:RecoverBlessingTransaction(hero,true)
-			return false
-		end
+		if not ran or reserved~=true then return reject("reservation_rejected") end
 	end
-	local ok,granted=pcall(self.ApplyBlessing,self,hero)
+	if not admitted() then return reject("admission_changed") end
+	local ok,granted=pcall(self.ApplyBlessing,self,hero,admitted)
 	if hero.enfosBlessingTransaction~=transaction or transaction.phase~="granting" then transaction.busy=false;return false end
-	if ok and granted then
+	if ok and granted and admitted() then
 		transaction.phase="consuming"
 		local removed,err=pcall(hero.RemoveItem,hero,item)
 		transaction.busy=false
@@ -343,13 +362,8 @@ function AghanimManager:ConsumeBlessing(hero,item,options)
 		transaction.reason=removed and "item_retained" or blessingReason(err)
 		self:RecoverBlessingTransaction(hero,true)
 		return transaction.phase=="committed"
-	else
-		transaction.reason=ok and "grant_rejected" or blessingReason(granted)
 	end
-	transaction.phase,transaction.consumed,transaction.busy="settling",false,false
-	pcall(Log.Warn,Log,"aghanim_manager","Blessing transaction rejected: item=%s reason=%s",name,transaction.reason)
-	self:RecoverBlessingTransaction(hero,true)
-	return false
+	return reject(ok and "grant_rejected" or blessingReason(granted))
 end
 
 function AghanimManager:HasScepter(hero)

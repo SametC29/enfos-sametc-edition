@@ -30,6 +30,11 @@ local hero={items={},modifiers={},name='npc_dota_hero_sven',rejectRemove=true}
 function hero:IsNull() return false end
 function hero:IsAlive() return not self.dead end
 function hero:IsRealHero() return true end
+function hero:IsIllusion() return false end
+function hero:IsClone() return false end
+function hero:IsTempestDouble() return false end
+function hero:GetPlayerID() return 0 end
+function hero:GetTeamNumber() return 2 end
 function hero:GetUnitName() return self.name end
 function hero:GetItemInSlot(slot) return self.items[slot] end
 function hero:HasModifier(name) return self.modifiers[name]==true end
@@ -658,14 +663,14 @@ assert(not A:RecoverBlessingTransaction(hero)and hero.enfosBlessingTransaction==
 test('an already-authorized inline consumption finishes its captured payment once if native removal ends the match',()=>lua(`
 hero.rejectRemove=false;item('item_ultimate_scepter');local remove=hero.RemoveItem
 hero.RemoveItem=function(self,handle)remove(self,handle);require('boons/boon_manager'):EndMatch()end
-assert(purchase()and not hero.enfosBlessingTransaction and E:GetLumber(0)==0 and E:GetBonusLumber(0)==0 and removals==1 and feedback==1)
-assert(thinker()==nil and removals==1 and feedback==1)
+assert(purchase()and not hero.enfosBlessingTransaction and E:GetLumber(0)==0 and E:GetBonusLumber(0)==0 and removals==1 and feedback==0)
+assert(thinker()==nil and removals==1 and feedback==0)
 `));
 
 test('an already-authorized inline consumption may finish its captured payment when native removal pauses the match',()=>lua(`
 hero.rejectRemove=false;item('item_ultimate_scepter');local remove=hero.RemoveItem
 hero.RemoveItem=function(self,handle)remove(self,handle);paused=true end
-assert(purchase()and not hero.enfosBlessingTransaction and E:GetLumber(0)==0 and E:GetBonusLumber(0)==0 and removals==1 and feedback==1)
-local count=updates;assert(thinker()==1 and updates==count and removals==1 and feedback==1)
-paused=false;assert(thinker()==1 and removals==1 and feedback==1)
+assert(purchase()and not hero.enfosBlessingTransaction and E:GetLumber(0)==0 and E:GetBonusLumber(0)==0 and removals==1 and feedback==0)
+local count=updates;assert(thinker()==1 and updates==count and removals==1 and feedback==0)
+paused=false;assert(thinker()==1 and removals==1 and feedback==0)
 `));

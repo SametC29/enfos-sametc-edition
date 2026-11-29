@@ -256,8 +256,9 @@ assert(S:RecoverPendingItem(0,hero)and hero.items[12]==base and requests==1 and 
 
 test('nonboolean replacement liveness cannot authorize deletion or restoration',()=>lua(`
 hero.rejectBase=false;local create=CreateItem;local remove=UTIL_Remove;local requests=0;local read
-local observed
-CreateItem=function(name)local it=create(name);read=it.IsNull;it.IsNull=function()return observed end;return it end
+local observed,detached
+local take=hero.TakeItem;hero.TakeItem=function(self,it)detached=true;return take(self,it)end
+CreateItem=function(name)local it=create(name);read=it.IsNull;it.IsNull=function()if not detached then return false end;return observed end;return it end
 UTIL_Remove=function(it)requests=requests+1;remove(it)end
 assert(not purchase());local pending=S.pendingRestorations[0];assert(pending and pending.replacement and requests==0 and hero.items[12]~=base)
 for _,entry in ipairs({{}, {value=1},{value='false'},{value={}}})do
@@ -378,8 +379,9 @@ assert(not package.loaded['economy/ascended_shop'])
 `));
 
 test('unprintable native cleanup observation errors retain recoverable ownership without escaping diagnostics',()=>lua(`
-local create=CreateItem;local read
-CreateItem=function(name)local it=create(name);read=it.IsNull;it.IsNull=function()error(setmetatable({},{__tostring=function()error('error formatting failed')end}))end;return it end
+local create=CreateItem;local read;local detached
+local take=hero.TakeItem;hero.TakeItem=function(self,it)detached=true;return take(self,it)end
+CreateItem=function(name)local it=create(name);read=it.IsNull;it.IsNull=function()if not detached then return false end;error(setmetatable({},{__tostring=function()error('error formatting failed')end}))end;return it end
 local ran,result=pcall(purchase);local pending=S.pendingRestorations[0]
 assert(ran and not result and pending and pending.replacement and not pending.busy and charged==0)
 pending.replacement.IsNull=read;hero.rejectBase=false;now=102

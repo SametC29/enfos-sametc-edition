@@ -24,7 +24,10 @@ local function item(name) return {IsNull=function(self) return self.removed==tru
  GetAbilityName=function() return name end} end
 for id=0,63 do
  gold[id]=10000
- heroes[id]={items={},stats=0,IsNull=function() return false end,IsAlive=function() return true end,
+ heroes[id]={id=id,items={},stats=0,IsNull=function() return false end,IsAlive=function() return true end,
+  IsRealHero=function() return true end,IsIllusion=function() return false end,
+  IsClone=function() return false end,IsTempestDouble=function() return false end,
+  GetPlayerID=function(self) return self.id end,GetTeamNumber=function() return 2 end,
   GetItemInSlot=function(self,slot) return self.items[slot] end,
   ModifyStrength=function(self,n) mutations=mutations+1;self.stats=self.stats+n end,
   GetBaseStrength=function(self)return self.stats end,
