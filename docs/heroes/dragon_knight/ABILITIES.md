@@ -285,6 +285,30 @@ Normal creep / elite / boss, immunity / dispel / resistance rules: native magica
 Current versus target rank curve: paid ranks1–10 at levels5,10,…,50; native R1 green/R2 red/R3–10 blue, Scepter one tier higher including black at native3. No unsupported native rank10.
 Shard / Scepter / Blessing / Evolution / Ascended interactions: exact native Fireball rank1 is conditionally restored through existing upgrade reconciliation; hide/deactivate on loss without reset/removal. Generic Tank Shard and R amp/CDR suppressed only for owned Enfos DK. Native mid-form upgrades/cache remain PENDING.
 
+2026-11-29 A109 pre-implementation: classify Shard Fireball **KEEP**. Installed
+build6997/revision11278692 still declares native dragon_knight_fireball rank1,
+Shard grant, point/AoE/hidden behavior, magical nonpiercing damage, cooldown20,
+mana80, range600, radius275, damage85, duration6, interval0.5 and linger2. Repair
+only exact-slot acquisition and continuation admission in ReconcileFireball and
+its actual managed caller. Keep native casts, effects, audio, cooldowns and loss
+reuse; do not alter Restore/FormProvider/passive refresh, R rank curves or generic
+upgrade suppression. Actual manager probes reproduce three setter writes after
+AddAbility ends/pauses the match. Outer admission alone cannot stop inner writes.
+Native build/API/reference evidence and owner runtime gates are recorded in A109.
+
+2026-11-29 A109 source implementation: current-primary/lifecycle and exact
+R/Fireball slot/caster admission now surrounds every allocation/property write;
+actual managed reconciliation supplies fresh captured Shard ownership too.
+Reentry is reserved before native queries, observed partial effects are reused,
+foreign/unknown state is held, and typed postconditions include the complete
+presentation group. Loss hides/deactivates without removal or retraining.
+Owned DK no longer treats an inventory-only Shard as consumed. Existing traces
+are optional, failure warnings bounded, and no timer/service/cast wrapper or
+resource/stat/rank/point change was added. New53 source cases pass, as do885
+related cases before the final five review cases were added; the final full run
+covers those additions. Native engine/HUD/cooldown/effect/audio/reconnect and
+performance acceptance remains PENDING. A109 records the full/historical results.
+
 ### Resource and implementation evidence
 
 - Native ability data source + build + hash/revision: installed6943/revision11069754, fresh unchanged hero SHA2563dcfc11f...3b2043; [snapshot](../../audit/DRAGON_KNIGHT_NATIVE_SOURCE_2026-10-04.json) and [pre-mutation decision/references](../../audit/DRAGON_KNIGHT_NATIVE_FIRST_REVIEW_2026-10-04.md). Boss Survival old model/proc implementation REFERENCE_ONLY, no imports.

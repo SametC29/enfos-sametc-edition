@@ -11,7 +11,11 @@ const setup=`
 package.path='game/scripts/vscripts/?.lua;'..package.path
 function class(t)t.__index=t;return t end
 local server=true;function IsServer()return server end
-LUA_MODIFIER_MOTION_NONE=0;function LinkLuaModifier(n,p)assert((n=='modifier_enfos_dk_native_scaling' or n=='modifier_enfos_dk_wyrm_vigor_passive') and p=='abilities/heroes/dragon_knight/modifiers')end
+LUA_MODIFIER_MOTION_NONE=0;function LinkLuaModifier(n,p)
+ if n=='modifier_enfos_team_boons'then assert(p=='boons/hero_modifier')
+ elseif n=='modifier_enfos_battle_rhythm'then assert(p=='boons/battle_rhythm_modifier')
+ else assert((n=='modifier_enfos_dk_native_scaling' or n=='modifier_enfos_dk_wyrm_vigor_passive') and p=='abilities/heroes/dragon_knight/modifiers')end
+end
 package.loaded['lib/hero_trace']={Log=function()end}
 local hero={null=false,real=true,illusion=false,name='npc_dota_hero_dragon_knight',str=80,
 IsNull=function(self)return self.null end,IsRealHero=function(self)return self.real end,IsIllusion=function(self)return self.illusion end,
@@ -47,10 +51,12 @@ local a={rank=0,null=false,IsNull=function(self)return self.null end,GetCaster=f
 GetAbilityName=function()return id end,GetLevel=function(self)return self.rank end,
 SetLevel=function(self,rank)assert(rank>=0 and rank<=(id=='dragon_knight_fireball'and 1 or 3));writes=writes+1;self.rank=rank end,
 SetHidden=function(self,v)self.hidden=v end,SetActivated=function(self,v)self.active=v end,
+IsHidden=function(self)return self.hidden==true end,IsActivated=function(self)return self.active==true end,
 OnSpellStart=function(self)assert(server);casts=casts+1;if self.invalidate then self.null=true end end,
 StartCooldown=function(self,v)assert(v==42);cooldowns=cooldowns+1 end,
 UseResources=function()error('second resource charge')end}
 if id=='dragon_knight_elder_dragon_form'then form=a elseif id=='dragon_knight_fireball'then fireball=a else error(id)end;return a end
+${primaryHeroFixture('hero')}
 `;
 
 test('R uses a capped native form provider, preserves ten paid ranks and delegates exactly one server cast without double costs',()=>lua(formSetup+`

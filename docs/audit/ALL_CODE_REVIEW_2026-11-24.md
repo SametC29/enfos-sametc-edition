@@ -9457,3 +9457,132 @@ cold VFX/audio, selection/reconnect and dense-wave profiling remain PENDING.
 Source/mocks do not establish impact damage or engine atomicity. No Dota control,
 real map/release rebuild, remote Git push or Workshop upload. Other delegated
 helpers still need contextual review; whole-code goal stays active.
+
+## A109 — P2 source repaired, owner runtime PENDING: DK Fireball inner authority and stored Shard
+
+**Source-positive evidence.** Actual UpdateHeroAghanimState delegates to actual
+DK ReconcileFireball for a current living primary with owned Enfos R/consumed
+Shard and no Fireball. The native AddAbility adapter installs the exact slot,
+then ends Boons or pauses. Old inner code continues through all three setters:
+rank1, visible, active. Outer tracking retires but cannot stop those writes.
+Empty stderr/exit0 plus SOURCE_PROBE_DK_FIREBALL_TRAINED_AFTER_INNER_END/PAUSE:
+%TEMP%/enfos-dk-fireball-end-open-2026-11-29.log and
+%TEMP%/enfos-dk-fireball-pause-open-2026-11-29.log. Separately, actual HasShard
+falls through to stored inventory for owned DK despite the native consumed-grant
+contract. The added inventory-only regression fails before the detection repair:
+%TEMP%/enfos-dk-fireball-inventory-review-before-2026-11-29.log.
+
+**Research/classification.** Read shared/DK instructions, complete dossier and
+relevant hero reference/research/licensed-reference rules. Record Shard Fireball
+KEEP before implementation. Fresh installed scripts/npc/heroes/npc_dota_hero_dragon_knight.txt
+on build6997/revision11278692 declares native rank1, IsGrantedByShard1, hidden
+point/AoE, magical/nonpiercing, cooldown20/mana80/range600, radius275/damage85,
+duration6/interval0.5/linger2 and cast animation5. Do not change these values or
+cast/native presentation. Fresh AddAbility API is server-only and returns an
+ability; current primary API https://docs.moddota.com/lua_server/ corroborates it.
+WORLD OF DOTA2880603428, modifiers/talents/npc_dota_hero_dragon_knight/modifier_dragon_knight_4.lua
+is REFERENCE_ONLY: grants/levels via talents, swaps Wyrm's Wrath, refreshes beyond
+one native rank. Reject that mechanism here; it does not prove Enfos authority or
+current engine acceptance. Exact revision/license unavailable; no code/assets
+copied and no reference game run.
+
+**Focused repair.** The existing helper reserves its actor token before native
+queries. Actual managed caller propagates captured Shard admission. Independently
+require current living primary/service/live-unpaused phase and exact paid R,
+native slot/name/caster identities before writes. Direct Tools-only calls retain
+the explicit Boolean grant contract but also require current-actor/lifecycle
+admission; every production helper call is managed. Unknown/foreign/deleted slots
+cannot authorize replacement. Inspect the held slot after allocation, including
+throw/nil after effect; reuse known partial effects. Typed finite integer ranks
+and Boolean presentation are observed after each setter and as a complete group;
+refused/unknown work remains pending. Retry only missing state, never reset native
+cooldown/paid R or allocate again over an existing slot. Shard loss hides and
+deactivates without removal/retraining. Owned DK detection requires consumed
+Shard instead of inventory storage. Keep optional existing readiness tracing and
+bounded failure diagnostics; a healthy completion clears the warning latch.
+
+No Restore/RefreshDragonBlood/RefreshWyrmsWrath/FormProvider, native scaling,
+cast/impact/resource/KV/localization/point/balance change. The data-only snapshot
+adds dkFireballReconciliationVersion=dk-fireball-reconciliation-2026-11-29-1.
+Other delegate internals and other DK restoration/cast boundaries remain separate
+open review work; this unit does not certify them.
+
+**Regression/review.** New fixture executes actual helper and actual manager,
+requires empty stderr/exit0 plus DK_FIREBALL_LIFECYCLE_PASS. Initial47 cases
+needed two fixture corrections: snapshot must pass difficulty/team counts, and
+later-property interruption compares writes after its callback rather than
+rejecting earlier completed writes. Corrected before-fix47 gives5 controls/42
+failures: %TEMP%/enfos-dk-fireball-lifecycle-before-corrected-2026-11-29.log.
+Initial four-suite integration gives162/164 with all47 new cases passing:
+%TEMP%/enfos-dk-fireball-lifecycle-first-2026-11-29.log. Two old standalone DK
+fixtures have a strict modifier-link adapter that only accepts DK names; actual
+Boon lifecycle now links its two existing classes. Complete those exact accepted
+name/path pairs, native hidden/active getters and missing primary-hero APIs,
+retaining original DK link/numerical/provider/cast/cooldown assertions. Add the
+separately failing stored-Shard regression before its source fix. The broad related batch passes885:
+%TEMP%/enfos-dk-fireball-lifecycle-related-2026-11-29.log. Five final review cases
+cover client entry, replaced token, unknown lookup after allocation, disturbed
+loss presentation and protected bounded diagnostics. Final53/53 pass:
+%TEMP%/enfos-dk-fireball-lifecycle-reviewed-2026-11-29.log. Final fixture loading
+both helper and manager from exact86c3b36 gives6 controls/46 failures/one metadata
+skip: %TEMP%/enfos-dk-fireball-lifecycle-historical-final-2026-11-29.log. No source
+change followed the related batch; final tests add coverage.
+
+**Final validation.** npm run check exits0, zero failed checks, all196 Node test
+files invoked (inventory, not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-29-dk-fireball-final.log. Shared46 Lua behavior,
+audit,48 normal-wave pressure and all12 installed-data native Boss preparation/
+toggle fixtures pass. No source/test edit followed the final full run's start;
+subsequent edits only record evidence. Post-run all7 contributor sentinels match
+(retain the prior A019 constant-normalized hero_kit_regressions.lua comparison),
+all5 real release artifact hashes match, and node tools/check_map.mjs confirms
+all17 recorded files unchanged. No resource/precache/asset changes; reuse A108's
+same-build read-only303-icon/318-literal-path evidence, not a new rendering pass.
+
+**Acceptance boundary.** Source callbacks are modeled interruptions, not native
+C++ timing evidence. Actual Fireball grant/loss/mid-form and client/HUD behavior,
+engine allocation/partial-state observation, casts/damage/AoE, cold VFX/audio,
+reconnect and dense-wave profiling remain OWNER_RUNTIME PENDING. No Dota control,
+map/release rebuild, remote Git push or Workshop upload. Whole-code goal active.
+
+## A110 — P2 OPEN: Jakiro paired Frost reconciliation continues after native allocation stops the match
+
+**Source-positive evidence.** Actual managed UpdateHeroAghanimState delegates to
+actual jakiro/e_pair.Reconcile. A current living primary has trained Liquid Fire
+rank1, no Frost, no Shard, Fire cooldown3s/Frost0s. AddAbility installs Frost,
+then ends Boons or pauses. The helper still sets rank1/visible/active, and actual
+MirrorCooldown starts Frost's cooldown3s. Thus three native presentation/rank
+writes and one cooldown write occur after the inner result, although the outer
+managed scope later retires. Require empty stderr/exit0 and
+SOURCE_PROBE_JAKIRO_FROST_AND_COOLDOWN_WRITTEN_AFTER_INNER_END/PAUSE:
+%TEMP%/enfos-jakiro-pair-end-open-2026-11-29.log and
+%TEMP%/enfos-jakiro-pair-pause-open-2026-11-29.log. These are source interruption
+models, not native timing certification.
+
+**Next focused work.** Jakiro shared/hero instructions and complete dossier read;
+fresh build6997 hero source read through MCP. Trace both managed reconciliation
+and E OnUpgrade/direct MirrorCooldown call sites, exact Fire/Frost caster/slot and
+paid-rank ownership, complete grant/readiness and ordinary/shared versus Shard
+cooldown transitions. Research native LinkedAbility/current resource rules and
+reference implementations before code. Preserve TUNE paired baseline Frost,
+E0–10 rank derivation,49 ordinary points, native-inspired orb/record/resource/
+visual ownership and existing cooldown policy; classify before implementation.
+Do not silently recast it as a Shard-granted ability or rewrite Q/W/R/D. Check
+reentry, partial factory/setter effects, unknown observations, lost selected
+actor/phase and actual source-positive regressions. Reopen only the affected
+source boundary; owner's historical basic Jakiro gameplay smoke does not certify
+these new interruption cases. Gameplay/VFX/audio/cooldown/reconnect/performance
+acceptance remains owner PENDING. No Jakiro source edit in A109.
+
+Read-only continuation research: build6997 native Fire/Frost definitions declare
+reciprocal LinkedAbility, AbilityManaCost20 and shares_cooldown1, both overridden
+to0 by special_bonus_shard. Fresh SDK reports StartCooldown(float):nil and
+GetCooldownTimeRemaining():float as server-only; this does not prove elapsed-time
+acknowledgement semantics. Reference-only WORLD OF DOTA2880603428,
+heroes/npc_dota_hero_jakiro_custom/jakiro_liquid_fire_custom.lua explicitly spends
+its peer's cooldown unless a talent marker is present. It contains duplicate
+OnOrbFire definitions and even routes failed orbs to impact; do not import those
+policies. Exact source revision/license unavailable, no code/assets copied or
+reference game run. Current e.lua calls Reconcile from OnUpgrade and MirrorCooldown
+from SyncLinkedCooldown; direct orb callers also need contextual tracing before
+a focused repair. Retain the owner-controlled engine acceptance boundary.

@@ -453,6 +453,17 @@ initial generated missing-whitespace failures and use the corrected exact-source
 comparison. No all56-kit/runtime certification or delegated-helper safety is
 inferred; A108 records the separate Necrophos internal continuation gap.
 
+DK Fireball lifecycle (A109,tools/tests/dragon_knight_fireball_lifecycle.test.mjs)
+executes the actual helper and actual managed caller. Require empty Lua stderr,
+exit0 and DK_FIREBALL_LIFECYCLE_PASS. Cover allocation ending/pausing the match,
+lost actor/service/entitlement, exact kit/native identity, typed observations,
+partial allocation/setter effects, retry/reentry, final state disturbance, loss
+reuse and inventory-only Shard rejection. Historical override loads the exact
+old helper and manager; version metadata is skipped there. Completion evidence
+and fixture corrections are in the central A109 ledger. Native casts, VFX/audio,
+constructor side effects, cooldown preservation in Dota, reconnect and profiling
+remain owner PENDING; no source/mock claim certifies the complete DK kit.
+
 Necrophos Shard lifecycle (A108,tools/tests/necrophos_shard_lifecycle.test.mjs)
 adds88 direct/actual-managed helper and read-only bridge cases using explicit
 native adapters. Exact e2293a9 helper gives14 controls/73 failures/one new-version

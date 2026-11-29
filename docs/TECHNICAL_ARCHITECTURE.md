@@ -885,6 +885,22 @@ No new timer/service, numeric upgrade/rank/balance change, assets/locales or
 progression. Existing ability classifications remain unchanged. Representative
 source pilots and owner-native acceptance are recorded separately in A107.
 
+Dragon Knight Fireball (A109,2026-11-29): KEEP native rank1/casts/effects and
+existing loss reuse. The actual periodic caller passes its captured Shard
+admission into each internal allocation/presentation step. A synchronous actor
+token precedes native queries; current living primary, service/lifecycle, exact
+paid R and native-slot/caster identities are rechecked. Observe the actual slot
+after allocation, including nil/throw after effect; never replace uncertain or
+foreign slots. Typed property observations and final group verification permit
+retry of incomplete state without duplicate allocation, cooldown/rank resets or
+repeating accepted setters. Owned DK requires consumed Shard, not inventory-only
+storage. Direct Tools calls retain their explicit Boolean entitlement contract
+but also require current live actor/lifecycle authority. Existing trace is an
+optional completion observer; bounded warning state is diagnostic only. The
+data-only config snapshot adds dkFireballReconciliationVersion. Other DK restore,
+cast, native scaling and passive-refresh paths are separate review units. Native
+constructor/cache, impact/VFX/audio, reconnect and dense-wave acceptance PENDING.
+
 Necrophos Shard reconciliation (A108,2026-11-29): KEEP native Death Seeker and
 the exact native Pulse subability binding. The helper takes a synchronous hero
 token before native queries and accepts the managed controller's optional

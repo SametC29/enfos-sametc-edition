@@ -514,7 +514,8 @@ function AghanimManager:HasShard(hero)
 	end
 
 	-- Native-upgrade kits require consumed Shard state.
-	if NecrophosShard.OwnsKit(hero) or owns_oracle_kit(hero) or owns_native_expansion_kit(hero) then return false end
+	if NecrophosShard.OwnsKit(hero) or owns_oracle_kit(hero) or owns_native_expansion_kit(hero)
+        or require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(hero) then return false end
 	if hero.HasItemInInventory and hero:HasItemInInventory("item_aghanims_shard") then
 		return true
 	end
@@ -675,7 +676,7 @@ local function updateHero(self,hero,role,entIndex,scope)
 		reconcile_native_upgrade(hero, "disruptor_kinetic_fence", hasShard, function()return scope.admit("shard",hasShard)end)
 	end
 	if require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(hero) and scope.owns() then
-		require('abilities/heroes/dragon_knight/integration').ReconcileFireball(hero,hasShard)
+		require('abilities/heroes/dragon_knight/integration').ReconcileFireball(hero,hasShard,function()return scope.admit("shard",hasShard)end)
 	end
 	if hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_jakiro" and scope.owns() then
 		require('abilities/heroes/jakiro/e_pair').Reconcile(hero)

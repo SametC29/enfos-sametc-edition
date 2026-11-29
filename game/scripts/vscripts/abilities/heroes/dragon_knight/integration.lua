@@ -92,18 +92,106 @@ function Integration.FormProvider(ability)
     if not Integration.Restore(hero) or not hero:IsAlive() then return end
     return hero:FindAbilityByName('dragon_knight_elder_dragon_form')
 end
-function Integration.ReconcileFireball(hero,hasShard)
-    if not IsServer() or not require('abilities/heroes/dragon_knight/ownership').UsesNativeShard(hero)
-        or not hero:IsRealHero() or hero:IsIllusion() then return false end
-    local a=hero:FindAbilityByName('dragon_knight_fireball')
-    if a and a:IsNull() then a=nil end
-    if not a and hasShard then a=hero:AddAbility('dragon_knight_fireball') end
-    if not a then return not hasShard end
-    if a:IsNull() or a:GetCaster()~=hero then return false end
-    if hasShard and a:GetLevel()~=1 then a:SetLevel(1) end
-    a:SetHidden(not hasShard)
-    a:SetActivated(hasShard and true or false)
-    require('lib/hero_trace'):Log('DK','R','native_fireball_ready shard=%s rank=%s',tostring(hasShard),tostring(a:GetLevel()))
-    return true
+-- The periodic manager supplies its captured upgrade authority. Direct Tools
+-- callers retain the explicit Boolean grant contract, with current-actor gates.
+function Integration.ReconcileFireball(hero,hasShard,parentAdmit)
+    if (type(hero)~="table" and type(hero)~="userdata") or type(hasShard)~="boolean"
+        or (parentAdmit~=nil and type(parentAdmit)~="function") or hero.enfosDkFireballToken then return false end
+    local token,players={},PlayerResource
+    hero.enfosDkFireballToken=token
+    local Validation,Boons
+    local name,kitName='dragon_knight_fireball','enfos_dk_elder_dragon_form'
+    local kit,changed
+    local function valid(a)
+        return (type(a)=="table" or type(a)=="userdata") and type(a.IsNull)=="function" and a:IsNull()==false
+    end
+    local function owns()return hero.enfosDkFireballToken==token and PlayerResource==players end
+    local function actorReady()
+        if not owns() or not Validation.CanMutateMatch(Boons:StopIfFinished())
+            or Validation.SelectedHero(nil,hero,players,true)~=hero
+            or hero:GetUnitName()~='npc_dota_hero_dragon_knight' then return false end
+        if parentAdmit and parentAdmit()~=true then return false end
+        return owns() and Validation.CanMutateMatch(Boons:StopIfFinished())
+    end
+    local function held(a,id)
+        return valid(a) and a:GetCaster()==hero and a:GetAbilityName()==id and hero:FindAbilityByName(id)==a
+    end
+    local function admitted()
+        if not actorReady() or (kit and not held(kit,kitName)) then return false end
+        return actorReady()
+    end
+    local function read(id)
+        if not admitted() then return false end
+        local a=hero:FindAbilityByName(id)
+        if not admitted() then return false end
+        if a~=nil and not held(a,id) then error('dk_fireball_identity_unavailable:'..id) end
+        if not admitted() then return false end
+        return true,a
+    end
+    local function value(a,getter)
+        if not admitted() or not held(a,name) or not admitted() then return false end
+        local v=a[getter](a)
+        if not admitted() or not held(a,name) or not admitted() then return false end
+        if getter=='GetLevel' then
+            if type(v)~='number' or v<0 or v~=v or v==math.huge or v%1~=0 then error('dk_fireball_rank_unavailable') end
+        elseif type(v)~='boolean' then error('dk_fireball_state_unavailable:'..getter) end
+        return true,v
+    end
+    local function ensure(a,getter,setter,target)
+        local known,v=value(a,getter)
+        if not known then return false end
+        if v==target then return true end
+        pcall(a[setter],a,target)
+        known,v=value(a,getter)
+        if not known then return false end
+        if v~=target then error('dk_fireball_state_pending:'..getter) end
+        changed=true
+        return true
+    end
+    local ran,result=pcall(function()
+        if not IsServer() then return false end
+        Validation=require('lib/validation');Boons=require('boons/boon_manager')
+        if not admitted() then return false end
+        local known;known,kit=read(kitName)
+        if not known or not kit or not admitted() then return false end
+        local a;known,a=read(name)
+        if not known then return false end
+        if not a and hasShard then
+            if not admitted() then return false end
+            -- Native callbacks may have installed the slot before raising/returning nil.
+            pcall(hero.AddAbility,hero,name)
+            known,a=read(name)
+            if not known then return false end
+            if not a then error('dk_fireball_allocation_pending') end
+        end
+        if not a then return true end
+        if hasShard and not ensure(a,'GetLevel','SetLevel',1) then return false end
+        if not ensure(a,'IsHidden','SetHidden',not hasShard)
+            or not ensure(a,'IsActivated','SetActivated',hasShard) then return false end
+        local properties={{'IsHidden',not hasShard},{'IsActivated',hasShard}}
+        if hasShard then properties[#properties+1]={'GetLevel',1} end
+        for _,property in ipairs(properties)do
+            local ok,v=value(a,property[1])
+            if not ok then return false end
+            if v~=property[2] then error('dk_fireball_preparation_pending') end
+        end
+        if changed then
+            pcall(function()require('lib/hero_trace'):Log('DK','R','native_fireball_ready shard=%s rank=%s',tostring(hasShard),tostring(a:GetLevel()))end)
+        end
+        return true
+    end)
+    if owns() then
+        if ran and result==true then hero.enfosDkFireballFailure=nil
+        elseif not ran then
+            local converted,reason=pcall(tostring,result)
+            reason=converted and reason:sub(1,512) or 'unprintable_error'
+            if not hero.enfosDkFireballFailure then
+                pcall(function()require('lib/log'):Warn('aghanim_manager','dk_fireball_pending reason=%s',reason)end)
+            end
+            hero.enfosDkFireballFailure=reason
+        end
+    end
+    if hero.enfosDkFireballToken==token then hero.enfosDkFireballToken=nil end
+    return ran and result==true
 end
 return Integration
