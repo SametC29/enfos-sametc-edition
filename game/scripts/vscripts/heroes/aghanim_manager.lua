@@ -679,7 +679,7 @@ local function updateHero(self,hero,role,entIndex,scope)
 		require('abilities/heroes/dragon_knight/integration').ReconcileFireball(hero,hasShard,function()return scope.admit("shard",hasShard)end)
 	end
 	if hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_jakiro" and scope.owns() then
-		require('abilities/heroes/jakiro/e_pair').Reconcile(hero)
+		require('abilities/heroes/jakiro/e_pair').Reconcile(hero,scope.owns)
 	end
 	if hero.GetUnitName and hero:GetUnitName()=="npc_dota_hero_vengefulspirit" and scope.owns() then
 		require('abilities/heroes/vengefulspirit/upgrades').Reconcile(hero, hasScepter)

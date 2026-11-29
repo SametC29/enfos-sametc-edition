@@ -885,6 +885,29 @@ No new timer/service, numeric upgrade/rank/balance change, assets/locales or
 progression. Existing ability classifications remain unchanged. Representative
 source pilots and owner-native acceptance are recorded separately in A107.
 
+Jakiro paired E (A110,2026-11-29): TUNE retains baseline Frost derived from paid
+Fire0–10 and its existing orb/record/resource/visual owners. The actual managed
+caller propagates captured actor admission. Module-private actor/slot observation
+is shared by reconciliation and direct cooldown synchronization; synchronous hero
+tokens precede actor queries, and an ability token precedes the caster query for
+direct synchronization. Require current living primary/service/live-unpaused
+phase, exact Fire/Frost name/caster/held slots and captured ranks before writes.
+Inspect actual slots after allocation, including nil/throw after effect; foreign
+or unknown state cannot authorize a replacement. Typed property postconditions
+and a final group read preserve accepted partial work and avoid duplicate slots.
+
+Ordinary cooldown synchronization only raises the shorter current clock to the
+longer one. Require fresh no-Shard state before submission and observe native
+effect/complete pair afterwards; rejected or uncertain work remains pending.
+Each later attempt reads current clocks rather than replaying a saved duration.
+Shard keeps independent clocks; losing it preserves the longer clock. Rank0
+hides/deactivates Frost. Bounded diagnostic latches and optional existing trace
+observers add no timer/service/scan or gameplay journal. The data-only match
+snapshot adds jakiroPairReconciliationVersion. Actual engine clock observation,
+client/HUD, native upgrade transitions, VFX/audio, reconnect and dense-wave
+acceptance remain owner PENDING. Orb cast/funding/impact continuations are
+separate review units; paired-helper acceptance does not certify the whole kit.
+
 Dragon Knight Fireball (A109,2026-11-29): KEEP native rank1/casts/effects and
 existing loss reuse. The actual periodic caller passes its captured Shard
 admission into each internal allocation/presentation step. A synchronous actor

@@ -380,4 +380,36 @@ Source checkpoint: all Q/W/E/R/D reviewed individually and feasible identified d
 
 ## Owner gameplay result,2026-10-03
 
+2026-11-29 A110 pre-implementation classification: paired Liquid Fire/Frost
+remains **TUNE**. Fresh installed build6997/revision11278692 still has reciprocal
+LinkedAbility, ordinary mana20/shares_cooldown1 and Shard overrides0 for both.
+Repair only current actor/slot/rank/lifecycle authority of e_pair reconciliation
+and direct MirrorCooldown, including the actual managed caller. Preserve baseline
+Frost/E0–10 derivation,49 paid points, ordinary maximum-clock sharing, independent
+Shard cooldowns, funded attack records, effects/audio and authored damage values.
+Actual managed allocation probes already reproduce three native setters plus a
+cooldown write after inner end/pause. SDK cooldown methods are server-only;
+GetGameTime is pause-aware. No engine acceptance is inferred from those APIs.
+Other cast/record/impact paths remain distinct review work; this repair must not
+turn Frost into a Shard grant or replace D. Detailed A110 evidence is in the
+central audit; historical owner smoke below is not acceptance of this change.
+
+2026-11-29 A110 source implementation: actual managed reconciliation propagates
+current actor admission into the existing paired helper. Both direct cooldown
+and E OnUpgrade paths reserve synchronous ownership, observe exact Fire/Frost
+identity and ranks, and require current living primary/live-unpaused phase
+before native writes and final acknowledgement. Read-only field observation
+uses bounded local identity/rank/lifecycle checks to avoid recursively repeating
+full player lookup; this preserves full write authority. Observe installed slots
+after nil/throw factory results, reuse accepted effects, and defer unknown or
+foreign state. Native property/CD postconditions are checked; retry reads current
+clocks rather than replaying saved duration. Shard policy is rechecked in both
+directions; rank0 hides/deactivates the retained baseline auxiliary. Existing
+trace is optional and genuine failures are bounded. No asset/KV/localization,
+cast/funding/impact/damage/point or progression change. Final67 new source cases
+pass in163 related integrations; A110 records full/historical/source-cost evidence.
+Actual clock precision, engine orb/cast/funding order, effects/audio, HUD,
+reconnect and performance remain PENDING. A111 separately proves an unchanged
+manual cast continuation; paired-helper validation is not whole-kit acceptance.
+
 Owner reports: "jakiro testide tamma çalışıyor" (Jakiro test complete, works). Record OWNER_GAMEPLAY_SMOKE PASS from direct owner evidence. Test environment/version and individual Q/W/E/R/D, Shard/Scepter, cosmetic/flight property order, purge/immunity/status resistance, ranks/points, stress/reconnect and VConsole outcomes were not individually specified. Do not infer detailed ENGINE/VCONSOLE/VFX/SFX acceptance or client-delivery hash confirmation from this general report. Earlier NOT TESTED applies to the source checkpoint; current basic owner gameplay report supersedes that general state, while listed detailed gates remain pending.

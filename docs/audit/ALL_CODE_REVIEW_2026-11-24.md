@@ -9545,7 +9545,7 @@ engine allocation/partial-state observation, casts/damage/AoE, cold VFX/audio,
 reconnect and dense-wave profiling remain OWNER_RUNTIME PENDING. No Dota control,
 map/release rebuild, remote Git push or Workshop upload. Whole-code goal active.
 
-## A110 — P2 OPEN: Jakiro paired Frost reconciliation continues after native allocation stops the match
+## A110 — P2 source repaired, owner runtime PENDING: Jakiro paired Frost and direct cooldown authority
 
 **Source-positive evidence.** Actual managed UpdateHeroAghanimState delegates to
 actual jakiro/e_pair.Reconcile. A current living primary has trained Liquid Fire
@@ -9559,7 +9559,7 @@ SOURCE_PROBE_JAKIRO_FROST_AND_COOLDOWN_WRITTEN_AFTER_INNER_END/PAUSE:
 %TEMP%/enfos-jakiro-pair-pause-open-2026-11-29.log. These are source interruption
 models, not native timing certification.
 
-**Next focused work.** Jakiro shared/hero instructions and complete dossier read;
+**Initial next focused work (implemented below).** Jakiro shared/hero instructions and complete dossier read;
 fresh build6997 hero source read through MCP. Trace both managed reconciliation
 and E OnUpgrade/direct MirrorCooldown call sites, exact Fire/Frost caster/slot and
 paid-rank ownership, complete grant/readiness and ordinary/shared versus Shard
@@ -9586,3 +9586,153 @@ policies. Exact source revision/license unavailable, no code/assets copied or
 reference game run. Current e.lua calls Reconcile from OnUpgrade and MirrorCooldown
 from SyncLinkedCooldown; direct orb callers also need contextual tracing before
 a focused repair. Retain the owner-controlled engine acceptance boundary.
+
+**A110 implementation/classification.** Re-read current Git/source and relevant
+shared/hero/research contracts; prior turn is progress (two validated local commits
+plus A110 source-positive evidence), not a blocked or completed audit. Record TUNE
+paired E before implementation. Fresh native hero source still has reciprocal
+LinkedAbility, ordinary mana20/shares_cooldown1 and Shard overrides0. Fresh SDK
+confirms server-only cooldown APIs and pause-aware GetGameTime; fresh primary API
+https://docs.moddota.com/lua_server/ corroborates method availability. GameTime is
+not used for a retained duration journal or guessed timing repair. Preserve all
+native-inspired effects/orb records/resources/numbers and existing49-point budget.
+
+The existing e_pair module shares private actor/slot observation for reconciliation
+and direct synchronization. Reserve synchronous hero ownership before actor reads;
+reserve the source ability before a direct caster query, then serialize both
+cooldown directions on the captured hero. Require current living primary, exact
+services/live-unpaused phase, Fire/Frost name/caster/held slots, captured paid rank
+and parent admission before every write and before final acknowledgement. Actual
+managed caller passes scope.owns; actual E OnUpgrade uses the same direct repair.
+No blanket rewrite or extra service/timer/scan.
+
+Unknown, deleted or foreign aliases cannot authorize replacement. Observe the
+actual Frost slot after allocation even if the native return is nil or throws
+after effect; reuse accepted partial effects. Frost's stable identity is bound
+before preparation; bind its desired derived rank only after observed training.
+Typed finite integer ranks/Boolean presentation and final group reads prevent
+false acknowledgement, while retry skips accepted setters. Untrained E hides/
+deactivates baseline Frost without removing it or changing paid points.
+
+Direct cooldowns require a currently held, trained Fire/Frost and fresh physical
+Shard policy. Ordinary synchronization only raises the shorter current clock to
+the longer one, with finite nonnegative native arguments and observed postcondition.
+Nil native return is not failure evidence; throw after effect can still be
+acknowledged from actual clocks. Refused/unknown or disturbed group state remains
+pending, with no saved duration replay on later attempts. Shard keeps independent
+clocks; losing it shares the longer current clock on a fresh attempt. Optional
+existing readiness trace and bounded diagnostics cannot reject healthy state or
+strand tokens. Snapshot the independent data-only
+jakiroPairReconciliationVersion=jakiro-pair-reconciliation-2026-11-29-1.
+No cast/funding/impact/resource/KV/localization/asset/damage or progression change.
+
+**Regression/review.** Initial57 new cases against old source give6 controls/51
+failures: %TEMP%/enfos-jakiro-pair-lifecycle-before-2026-11-29.log. Actual helper/
+manager fixtures require empty stderr/exit0 and JAKIRO_PAIR_LIFECYCLE_PASS.
+First four suites give152/153, all57 new cases pass:
+%TEMP%/enfos-jakiro-pair-lifecycle-first-2026-11-29.log. The old paired-Frost fixture
+returns nil for live hero/ability IsNull and omits native primary/match APIs.
+Complete exact Boolean liveness and missing primary APIs using the existing
+fixture helper; preserve all ranks/resource/funded-record/per-instance damage/
+client/cooldown assertions and strengthen stderr checking. No numeric expectation
+is weakened. The broader batch with eight review cases passes774:
+%TEMP%/enfos-jakiro-pair-lifecycle-reviewed-2026-11-29.log.
+
+A final review reproduces false independent-clock acknowledgement when Shard is
+lost inside its native entitlement query:
+%TEMP%/enfos-jakiro-pair-shard-loss-review-before-2026-11-29.log. Recheck the true
+branch too; changed policy retires without native writes and a fresh attempt
+shares current clocks. Four related suites pass162 after that repair:
+%TEMP%/enfos-jakiro-pair-lifecycle-related-final-2026-11-29.log.
+
+**Bounded source cost review.** The first uncommitted guard draft repeats full
+primary/parent checks inside nested read helpers. Instrument the same fixed
+fixture's native adapters, excluding initial preparation: direct synchronization
+3615 calls and unchanged reconciliation9276 calls:
+%TEMP%/enfos-jakiro-pair-query-cost-before-2026-11-29.log. Replace recursively
+composed rank checks with bounded captured bindings. Field reads use local
+identity/rank/lifecycle observation; every mutation and final acknowledgement
+still executes complete current-primary/parent authority. Intermediate draft is
+2194/5346, then740/1288; final identity binding below is740/1406:
+%TEMP%/enfos-jakiro-pair-query-cost-final-2026-11-29.log. These are modeled call
+counts versus the first unpublished repair draft, not a speed/FPS claim against
+the old unguarded game. Real dense-wave/per-attack engine cost remains PENDING.
+Four-suite interruption coverage passes162 after query reduction:
+%TEMP%/enfos-jakiro-pair-lifecycle-query-reviewed-final-2026-11-29.log.
+
+A final slot-binding review initially replaces Frost in the first actor query,
+before capture; that can legitimately prepare the newly observed slot. Do not
+count the original fixture failure as a stale-setter reproduction:
+%TEMP%/enfos-jakiro-pair-slot-binding-review-before-2026-11-29.log. The first broad
+run with that case gives775/776, solely this fixture failure:
+%TEMP%/enfos-jakiro-pair-lifecycle-reviewed-final-2026-11-29.log. Correct the trigger:
+arm replacement from the captured Frost hidden getter, then replace during the
+following write admission. A source-positive preload of the uncommitted draft
+with only Frost binding removed requires empty stderr/exit0 and
+SOURCE_PROBE_STALE_FROST_SETTER_AFTER_REPLACEMENT:
+%TEMP%/enfos-jakiro-pair-slot-binding-review-corrected-before-2026-11-29.log.
+An initial preload failed to remove the CRLF text; normalize before the exact
+replacement, require the expected source line and rerun. Discard the unsuccessful
+preload as evidence. Bind exact Frost identity before preparation and its rank
+after observed training, retaining full write admission. Corrected focused test
+passes: %TEMP%/enfos-jakiro-pair-slot-binding-reviewed-2026-11-29.log. Final67 new
+cases pass in163 related integrations:
+%TEMP%/enfos-jakiro-pair-lifecycle-confirmed-final-2026-11-29.log. Final fixture loading helper and manager from exact948acdb gives6 controls/60
+failures/one new-version skip:
+%TEMP%/enfos-jakiro-pair-lifecycle-historical-confirmed-2026-11-29.log.
+
+**Final validation.** npm run check exits0 with zero failed checks; all197 Node
+test files are invoked (inventory, not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-29-jakiro-pair-final.log. Shared46 Lua behavior,
+audit,48 normal-wave pressure and all12 installed-data native Boss preparation/
+toggle fixtures pass. No source/test edit followed the final full run's start;
+subsequent changes only record evidence. Post-run all7 contributor sentinels
+match (retain prior A019 constant normalization for hero_kit_regressions.lua),
+all5 actual release artifact hashes match, and node tools/check_map.mjs confirms
+all17 recorded files unchanged. No resource/precache/asset changes; reuse A108's
+same-build read-only303-icon/318-literal-path evidence, not a new rendering pass.
+Re-run both A111 probes against this final source after the full run: the paired
+helper submits no late cooldown, but unchanged manual OnSpellStart still attacks.
+
+Source-positive tests do not prove native clock precision, C++ atomicity,
+engine orb/cast/funding order, VFX/audio, client HUD, reconnect or dense-wave
+acceptance. Owner's older basic gameplay smoke stays recorded; new acceptance
+remains PENDING. No Dota control, release/map rebuild, remote push or Workshop
+upload. Whole-code goal remains active.
+
+## A111 — P2 OPEN: Jakiro manual orb still launches after linked synchronization stops
+
+Actual current E OnSpellStart calls SyncLinkedCooldown but ignores its result,
+then checks only live handles/teams before PerformAttack. With actual repaired
+A110 MirrorCooldown, pause or EndMatch inside Fire's native remaining-cooldown
+read. The helper submits no cooldown write, but actual OnSpellStart still invokes
+one PerformAttack afterwards. The test's exact target remains alive/hostile and
+manual_target is cleared afterwards; require empty stderr/exit0 plus
+SOURCE_PROBE_JAKIRO_MANUAL_ATTACK_AFTER_LINKED_END/PAUSE:
+%TEMP%/enfos-jakiro-manual-end-open-2026-11-29.log and
+%TEMP%/enfos-jakiro-manual-pause-open-2026-11-29.log. These are source interruption
+models, not owner engine evidence. A110 does not change e.lua or e_frost.lua.
+
+Next trace complete manual/autocast entry, actual engine funding/record ownership,
+UseResources/PerformAttack callbacks, existing projectile/landed/dead-caster rules,
+source/target/rank/selected-primary authority and bounded manual token cleanup.
+Research native attack/resource APIs and meaningful representative source
+regressions before a focused repair. Preserve paid E/Frost rank derivation,
+ordinary/shared versus Shard cooldown policy, one native resource owner and
+funded flight snapshots; do not silently refund unknown engine payment, duplicate
+charges/attacks, discard valid already-fired records or replace orb identity.
+Keep manual/automatic admissions distinct from already-launched impact/burn
+lifetime. No source fix or new engine/whole-Jakiro certification is claimed here.
+
+A111 read-only continuation research: fresh SDK confirms PerformAttack's target
+plus seven Boolean arguments (orb/procs/skip cooldown/ignore invis/projectile/fake/
+never miss) and four-Boolean UseResources, both server-only and returning nil.
+Current E SyncLinkedCooldown itself discards MirrorCooldown's new Boolean result;
+therefore merely branching on the old wrapper's return would reject healthy
+casts. Existing manual regression requires one engine-funded ordinary projectile
+attack, no second UseResources, no impact on miss/missing event/deleted ability or
+target, and a cleared one-use token. Existing record regression requires saved
+launch values, one resource spend, exact target/record, miss/terminal cleanup,
+no duplicate impact and valid caster death preserving an already-funded flight.
+These are required invariants for the next repair, not engine acceptance or a
+new policy to discard already-launched attacks. No A111 source edit yet.

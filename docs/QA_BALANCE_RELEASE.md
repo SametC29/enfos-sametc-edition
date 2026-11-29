@@ -453,6 +453,19 @@ initial generated missing-whitespace failures and use the corrected exact-source
 comparison. No all56-kit/runtime certification or delegated-helper safety is
 inferred; A108 records the separate Necrophos internal continuation gap.
 
+Jakiro pair lifecycle (A110,tools/tests/jakiro_pair_lifecycle.test.mjs) executes
+actual managed reconciliation, direct MirrorCooldown and real E OnUpgrade. It
+requires empty Lua stderr, exit0 and JAKIRO_PAIR_LIFECYCLE_PASS. Cover stopped
+allocation/observations, exact actor/slot/rank identity, partial native effects,
+known versus unknown state, reentry/token replacement, complete presentation and
+cooldown postconditions, ordinary maximum-clock sharing, independent Shard clocks,
+loss/retry and bounded optional diagnostics. Historical override loads the exact
+old helper and manager; skip new version metadata. Preserve the original Frost
+damage/resource/record/client assertions while completing omitted native actor
+APIs in its fixture. A110 records counts/logs/full/sentinel evidence. Native
+clock precision, actual casts/records, visuals/audio, HUD/reconnect and dense-wave
+profiling remain owner PENDING; a source pass is not whole-Jakiro acceptance.
+
 DK Fireball lifecycle (A109,tools/tests/dragon_knight_fireball_lifecycle.test.mjs)
 executes the actual helper and actual managed caller. Require empty Lua stderr,
 exit0 and DK_FIREBALL_LIFECYCLE_PASS. Cover allocation ending/pausing the match,

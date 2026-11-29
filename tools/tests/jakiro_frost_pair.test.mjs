@@ -1,3 +1,4 @@
+import {primaryHeroFixture} from './lib/primary_hero_fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,17 +13,17 @@ test('Frost baseline linked rank and native first four values',()=>{
  const heroes=parseKV(fs.readFileSync('game/scripts/npc/npc_heroes_custom.txt','utf8')).DOTAHeroes;assert.equal(heroes.npc_dota_hero_jakiro.Ability6,'enfos_jakiro_liquid_frost');assert.equal(heroes.npc_dota_hero_jakiro.Ability5,'enfos_jakiro_double_trouble');
 });
 test('Paired Frost ranks, resources, per-instance damage and lifecycle',()=>{
- const script=String.raw`
+ const script=`
 package.path='game/scripts/vscripts/?.lua;'..package.path
 function class(t)t.__index=t;return t end;function LinkLuaModifier()end
 local server=true;function IsServer()return server end;Convars={GetBool=function()return false end}
 DAMAGE_TYPE_MAGICAL=2;DOTA_DAMAGE_FLAG_REFLECTION=16;PATTACH_WORLDORIGIN=1;bit={band=function(a,b)return a & b end}
 require('abilities/heroes/jakiro/e_frost');local pair=require('abilities/heroes/jakiro/e_pair')
-local c={mods={},abilities={},alive=true};function c:IsNull()return self.removed end;function c:GetUnitName()return 'npc_dota_hero_jakiro' end;function c:IsAlive()return self.alive end;function c:IsIllusion()return false end;function c:GetTeamNumber()return 2 end
+local c={mods={},abilities={},alive=true};function c:IsNull()return self.removed==true end;function c:GetUnitName()return 'npc_dota_hero_jakiro' end;function c:IsAlive()return self.alive end;function c:IsIllusion()return false end;function c:GetTeamNumber()return 2 end
 function c:HasModifier(n)return self.mods[n]end;function c:FindAbilityByName(n)return self.abilities[n]end
 local function ability(id,prototype)
  local a=setmetatable({id=id,rank=0,cd=0,hidden=false,activated=true,spent=0},prototype)
- function a:IsNull()return self.removed end;function a:GetCaster()return c end;function a:GetAbilityName()return self.id end;function a:GetLevel()return self.rank end;function a:SetLevel(n)self.rank=n end
+ function a:IsNull()return self.removed==true end;function a:GetCaster()return c end;function a:GetAbilityName()return self.id end;function a:GetLevel()return self.rank end;function a:SetLevel(n)self.rank=n end
  function a:IsHidden()return self.hidden end;function a:SetHidden(b)self.hidden=b end;function a:IsActivated()return self.activated end;function a:SetActivated(b)self.activated=b end
  function a:GetCooldownTimeRemaining()return self.cd end;function a:StartCooldown(n)self.cd=n end
  function a:GetAutoCastState()return self.auto end;function a:IsFullyCastable()return self.rank>0 and self.cd==0 end
@@ -32,6 +33,7 @@ local function ability(id,prototype)
 end
 local fire=ability('enfos_jakiro_liquid_fire',enfos_jakiro_liquid_fire);c.abilities[fire.id]=fire
 local added=0;function c:AddAbility(id)assert(id==pair.frost);added=added+1;local a=ability(id,enfos_jakiro_liquid_frost);self.abilities[id]=a;return a end
+${primaryHeroFixture('c')}
 assert(pair.Reconcile(c));local frost=c.abilities[pair.frost];assert(added==1 and frost.rank==0 and frost.hidden and not frost.activated)
 for rank=1,10 do fire.rank=rank;assert(pair.Reconcile(c));assert(frost.rank==rank and not frost.hidden and frost.activated)end
 for i=1,100 do pair.Reconcile(c)end;assert(added==1)
@@ -81,5 +83,5 @@ local upgrade=setmetatable({GetParent=function()return c end,role='Support'},mod
 function c:GetUnitName()return 'npc_dota_hero_omniknight' end;assert(upgrade:GetModifierHealAmplify_PercentageSource()==25)
 print('Jakiro paired Frost PASS')
 `;
- const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','-'],{input:script,encoding:'utf8'});assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/Jakiro paired Frost PASS/,r.stderr);
+ const r=spawnSync(process.execPath,['node_modules/fengari-node-cli/src/lua-cli.js','-'],{input:script,encoding:'utf8'});assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,'');assert.match(r.stdout,/Jakiro paired Frost PASS/,r.stderr);
 });
