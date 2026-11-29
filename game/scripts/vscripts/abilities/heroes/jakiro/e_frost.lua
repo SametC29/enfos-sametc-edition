@@ -45,7 +45,8 @@ function enfos_jakiro_liquid_frost:FireAt(t,data)
     return true
 end
 modifier_enfos_jakiro_liquid_frost_orb=class({})
--- Same tested funded-record protocol; a distinct modifier keeps both owners independent.
+-- Inherit admission before target queries; the common handler also rejects Frost buildings.
+-- A distinct modifier keeps both funded-record owners independent.
 for _,method in ipairs({'IsHidden','IsPurgable','IsPurgeException','RemoveOnDeath','OnCreated',
     'OnAttack','OnAttackLanded','ForgetRecord','OnAttackFail','OnAttackRecordDestroy','OnDestroy','OnIntervalThink'}) do
     modifier_enfos_jakiro_liquid_frost_orb[method]=modifier_enfos_jakiro_liquid_fire_passive[method]
@@ -67,11 +68,6 @@ function modifier_enfos_jakiro_liquid_frost_orb:GetModifierProjectileName()
     if t and not (t.IsBuilding and t:IsBuilding()) then
         return 'particles/units/heroes/hero_jakiro/jakiro_liquid_ice_projectile_attack.vpcf'
     end
-end
-function modifier_enfos_jakiro_liquid_frost_orb:OnAttack(params)
-    local t=params and params.target
-    if not valid(t) or (t.IsBuilding and t:IsBuilding()) then return end
-    return modifier_enfos_jakiro_liquid_fire_passive.OnAttack(self,params)
 end
 modifier_enfos_jakiro_liquid_frost_debuff=class({})
 function modifier_enfos_jakiro_liquid_frost_debuff:IsDebuff() return true end

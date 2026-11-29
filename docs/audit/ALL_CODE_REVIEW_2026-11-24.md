@@ -9957,7 +9957,7 @@ VFX/SFX/reconnect/performance remain owner PENDING. A113 is a separately proven
 open source boundary and has no repair in this unit. Whole-code goal stays active.
 
 
-## A113 — P2 OPEN: Frost attack wrapper queries target before common reservation
+## A113 — P2 source implemented; owner runtime PENDING: Frost attack entry reservation
 
 Read actual e_frost.lua modifier_enfos_jakiro_liquid_frost_orb:OnAttack: it reads
 params.target and calls target:IsNull/IsBuilding before delegating to the A111
@@ -9999,3 +9999,108 @@ its order/cast flags and proc-feedback protocol are different and do not supply
 this project's paid-rank/funding/reentry proof. Unknown license/revision; no
 code/assets copied. Project search finds only Fire's common OnAttack and this
 Frost override, so no blanket hero rewrite is justified.
+
+
+**2026-11-30 A113 implementation.** Fire/Frost classified TUNE before edits in
+the hero dossier. Fresh installed Jakiro hero KV retains reciprocal native
+Fire/ice linkage; current SDK IsBuilding remains a Boolean query on both realms.
+Retain the preceding enum/reference comparison. A narrowly scoped Valve-domain
+web search returned no indexed callback page; do not invent callback timing from
+that absence. The C++ implementation/event order remains owner runtime pending.
+
+Remove only Frost's redundant OnAttack override. The existing modifier setup
+already assigns Fire's common handler, so new Frost entry now reserves before
+any native target getter and inherits its error containment, event/actor/paid-rank
+checks and building exclusion. No second wrapper/manager/service/timer, new
+funding/refund/retry path, native flag, damage/rank/point/KV/asset/precache/CP/SFX/
+localization change or other hero migration. Snapshot independent
+jakiroFrostEntryVersion=jakiro-frost-entry-2026-11-30-1.
+
+New durable18-case suite reuses the unchanged strict native-adapter fixture and
+loads all five relevant baseline modules from exact57cf621 when requested.
+Before repair:5 controls/12 failures/one new-metadata skip, no fixture/API setup
+change: %TEMP%/enfos-jakiro-frost-entry-before-2026-11-30.log. Manual/automatic
+IsNull and IsBuilding reentry preserve the original record and consume the
+manual dispatch receipt only once. Native target-query failures are contained,
+entry ownership released, diagnostics bounded and a later fresh attack recovers.
+Closed/proccing/client/foreign/missing-record/malformed entry avoids target reads;
+ordinary manual/automatic, Fire reservation, building exclusion and terminal
+cleanup controls remain. Related all-Jakiro191 tests pass:
+%TEMP%/enfos-jakiro-frost-entry-related-2026-11-30.log. Final full evidence follows below.
+
+This repairs modeled source failure/reentry behavior; it does not prove that
+Valve currently reenters those native getters. Actual Dota cast/resource/event/
+projectile order, VConsole, rank-up/points, VFX/SFX, multiplayer/reconnect and
+dense-wave profiling remain owner PENDING. Preserve prior basic gameplay smoke
+without upgrading it to these gates. No Dota control, release rebuild, remote
+Git push or publication. Whole-code goal remains active.
+
+
+**A113 confirmed full validation.** npm run check exits0, zero failed checks,
+all200 Node test files invoked (inventory, not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-frost-entry-final.log. Shared46 Lua
+behavior, ten-rank all-roster smoke, reference/audit,48 normal-wave pressure and
+all12 installed-data native Boss preparation/toggle mocks pass. The four changed
+production/test inputs match their hashes captured at final-run start; no code
+or test edit occurred during that run. Post-run all7 contributor hashes match
+(prior A019 constant normalization only for hero_kit_regressions.lua), all5 real
+release hashes match, and read-only map integrity confirms all17 files unchanged.
+Later changes only record evidence. No native resources changed, and this is not
+render/audio/native acceptance. A114 separately proves a remaining bonus-latch
+source gap; its repair is not included. Owner runtime gates and whole-code goal
+remain open. No Dota control, actual release rebuild, push or publication.
+
+
+## A114 — P2 OPEN: Frost bonus native failure leaves its proc latch set
+
+Actual modifier_enfos_jakiro_liquid_frost_debuff:OnTakeDamage sets
+self.proccing=true before H.damage and resets it only after normal return.
+Actual shared pve_helpers.damage directly invokes ApplyDamage; it does not
+contain native exceptions. With a native exception before or after the modeled
+damage effect, the caller sees an exception and this modifier retains
+proccing=true. Later distinct positive caster damage events silently return;
+OnRefresh updates bonus/slow but does not release that latch, so continued
+refresh can retain the disabled bonus for the modifier's remaining lifetime.
+A new modifier instance works normally. This is not a claim that every native
+ApplyDamage currently throws or that the owner observed it in Dota.
+
+Two actual-source probes use current E/Frost/shared H.damage and strict A111
+native adapters; only the native ApplyDamage endpoint injects a one-time error.
+Before-effect case: first call accepts0, next incoming event and refresh still
+leave native calls at1; a fresh modifier then accepts8 and reaches calls2.
+After-effect case: first call accepts8 then throws, later incoming event/refresh
+still leave calls1; a fresh modifier accepts another8 and reaches calls2.
+All require empty stderr/exit0 and strict fixture success; host markers
+SOURCE_PROBE_FROST_BONUS_LATCH_SURVIVES_REFRESH_BEFORE_PASS and
+SOURCE_PROBE_FROST_BONUS_LATCH_SURVIVES_REFRESH_AFTER_PASS are recorded in
+%TEMP%/enfos-jakiro-frost-bonus-latch-open-2026-11-30.log. No source/test edits
+were made while the A113 full check was running.
+
+Next review native ApplyDamage/current event and callback interfaces, the
+existing per-instance/exclusion/immunity/refresh/flight tests and shared damage
+callers. Classify this narrowly before editing. Contain failures and retire only
+this bonus operation's entry ownership; do not replay an uncertain native damage
+call, invent an engine damage-event ID, reset a newer operation or add paid-E
+launch gates to an already-applied debuff. Preserve ordinary per-instance bonus,
+self-inflictor/reflection/foreign/zero-damage exclusions, native status rules and
+expiry/refresh cleanup. Do not blanket-swallow all shared H.damage exceptions
+across unreviewed heroes. The exact proccing=true/false search currently finds
+Jakiro's common funded-attack protocol and this local bonus path; differently
+named guards and other shared callers still need contextual review. No A114
+repair is included in A113. Runtime/VConsole/FX/audio/reconnect/performance
+remain owner PENDING; whole-code goal remains active.
+
+A114 contextual read-only research: current SDK ApplyDamage(options) returns a
+float and is server-only; modifierfunction maps MODIFIER_EVENT_ON_TAKEDAMAGE
+to OnTakeDamage. These interface records do not promise error-free or atomic
+native application, nor establish an event identity. Locate reference-only
+WORLD OF DOTA2880603428 via actual workshop_grep jakiro_liquid_ice and read
+scripts/vscripts/heroes/npc_dota_hero_jakiro_custom/jakiro_liquid_ice_custom.lua
+(4832 chars, not truncated). Its OnTakeDamage checks server/recipient/caster/
+self-inflictor, then calls ApplyDamage; talent modifier_jakiro_11 changes its
+bonus. It has no proc-latch recovery or native failure acknowledgement and is
+not evidence for replaying a failed call or deleting this project's guard.
+License/revision remain unverified; no source/assets copied. Existing project
+per-instance tests cover recursion/self-inflictor, foreign/zero/reflection,
+Boss parity, immunity, refresh, removed source and client/teardown, but not the
+confirmed before/after native-error latch. Continue this as a separate unit.

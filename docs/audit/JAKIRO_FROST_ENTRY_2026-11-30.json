@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-30",
+  "auditId": "A113",
+  "baselineCommit": "57cf621",
+  "severity": "P2",
+  "scope": "Remove Frost target queries before common attack reservation and error containment",
+  "classification": {
+    "liquidFire": "TUNE",
+    "liquidFrost": "TUNE"
+  },
+  "status": {
+    "source": "IMPLEMENTED",
+    "runtime": "OWNER_PENDING",
+    "fullCheck": {
+      "exit": 0,
+      "failedChecks": 0,
+      "nodeTestFilesInvoked": 200,
+      "luaBehaviorTests": 46,
+      "tenRankRosterSmoke": "PASS",
+      "normalWavesMeasured": 48,
+      "nativeBossPreparationFixtures": 12,
+      "nativeBossToggleFixtures": "PASS",
+      "productionOrTestChangedAfterStart": false,
+      "changedSourceAndTestFrozenHashesMatch": 4,
+      "log": "%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-frost-entry-final.log"
+    },
+    "published": false
+  },
+  "policyVersion": "jakiro-frost-entry-2026-11-30-1",
+  "cause": "Frost overwrote its common OnAttack alias with a wrapper that queried target before reserving entry or entering the protected call",
+  "effects": [
+    "Nested target callback could fund a different record before the original attack reserves; not proof of a double spend",
+    "Target query exception escaped the native event caller"
+  ],
+  "initialProof": {
+    "log": "%TEMP%/enfos-jakiro-frost-entry-wrapper-open-2026-11-30.log",
+    "sourceAndControlCases": 4,
+    "strictMarker": "FROST_WRAPPER_OPEN_PROBES_PASS",
+    "nativeTimingVerified": false
+  },
+  "repair": "Remove redundant Frost OnAttack override and use existing common handler assignment; common handler already excludes Frost buildings",
+  "research": {
+    "installedKV": "scripts/npc/heroes/npc_dota_hero_jakiro.txt",
+    "observedDate": "2026-11-30",
+    "linkedNativeAbilities": [
+      "jakiro_liquid_fire",
+      "jakiro_liquid_ice"
+    ],
+    "sdk": "CDOTA_BaseNPC:IsBuilding(): bool, both realms; modifierfunction enum maps MODIFIER_EVENT_ON_ATTACK to OnAttack",
+    "referenceOnly": {
+      "workshop": "2880603428",
+      "path": "scripts/vscripts/modifiers/modifier_generic_orb_effect_lua_jakiro.lua",
+      "completeChars": 5986,
+      "licenseAndRevisionVerified": false,
+      "sourceOrAssetsImported": false
+    },
+    "valveDomainSearch": "No indexed result; no inference of native timing"
+  },
+  "regression": {
+    "suite": "tools/tests/jakiro_frost_entry.test.mjs",
+    "before": {
+      "revision": "57cf621",
+      "tests": 18,
+      "controls": 5,
+      "failed": 12,
+      "metadataSkipped": 1,
+      "log": "%TEMP%/enfos-jakiro-frost-entry-before-2026-11-30.log"
+    },
+    "related": {
+      "tests": 191,
+      "passed": 191,
+      "failed": 0,
+      "log": "%TEMP%/enfos-jakiro-frost-entry-related-2026-11-30.log"
+    },
+    "coverage": [
+      "manual and automatic IsNull/IsBuilding reentry",
+      "Fire original-record control",
+      "bounded native exception handling and fresh-entry recovery",
+      "client/closed/proccing target-read fences",
+      "malformed/foreign/missing-record events",
+      "ordinary manual/automatic funding and terminal cleanup",
+      "building exclusion with/without consumed Shard",
+      "independent match snapshot"
+    ]
+  },
+  "unchanged": [
+    "native attack flags and engine manual payment",
+    "one automatic resource submission",
+    "paid E and derived Frost rank",
+    "funded flight values and cleanup",
+    "damage/cost/rank/point curves",
+    "assets/CP/SFX/precache/localization",
+    "56 heroes, level50, free passive and49 paid points"
+  ],
+  "runtimePending": [
+    "actual native reentry and event order",
+    "manual engine debit and automatic funding",
+    "VConsole",
+    "HUD and ranks/points",
+    "VFX and SFX",
+    "multiplayer/reconnect",
+    "dense-wave profiling"
+  ],
+  "boundary": {
+    "dotaControlled": false,
+    "releaseRebuilt": false,
+    "remoteGitPushed": false,
+    "workshopUploaded": false
+  },
+  "preservation": {
+    "protectedContributorSentinelsMatch": 7,
+    "heroKitPriorA019ConstantsNormalizedForComparison": true,
+    "realReleaseArtifactSentinelsUnchanged": 5,
+    "mapFilesMatch": 17
+  }
+}

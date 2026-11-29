@@ -483,3 +483,36 @@ tests stayed frozen throughout the final run. All7 contributor and5 real release
 hashes match; map17 unchanged. A113 separately records the remaining Frost
 pre-delegation attack-wrapper reservation/error gap; no A113 repair or full-kit
 runtime acceptance is included. No Dota control, push, release rebuild or upload.
+
+
+2026-11-30 A113 pre-implementation: Liquid Fire and its baseline Frost component
+remain **TUNE**. Preserve native reciprocal linkage, ordinary attack/funding and
+Frost's building exclusion. Installed KV and current SDK enum/IsBuilding establish
+identity/interface only, not callback order. Actual Lua source/control probes
+show the Frost-specific pre-delegation target query admits a nested record before
+common reservation, and lets a query exception escape. Remove only this redundant
+OnAttack override so Frost uses the already assigned common handler, which owns
+both reservation/error containment and the Frost building gate. Preserve exact
+manual receipt, one automatic resource submission, paid-E dependency, saved
+flight/impact values, miss/terminal cleanup and distinct modifier identities.
+No damage/rank/point, asset/CP/SFX/precache, targeting or other-hero conversion.
+Native event order/VConsole/FX/audio/HUD/reconnect/profiling stay owner PENDING.
+
+A113 source implementation removes only the redundant Frost OnAttack override;
+the existing method assignment supplies common reservation/error containment
+before target reads and keeps its Frost building gate. Native attack flags,
+manual one-use receipt, automatic debit, paid-rank source, funded snapshots and
+miss/terminal cleanup stay covered. Independent Frost-entry snapshot added.
+New18 cases give5 controls/12 failures/one metadata skip on exact57cf621 and all
+191 related Jakiro cases pass after repair. A113 records final full results.
+No damage/rank/point/KV/asset/CP/SFX/precache/tooltip or other-hero change.
+Engine order/VConsole/HUD/VFX/SFX/reconnect/profiling remain owner PENDING.
+
+A113 confirmed full npm run check exits0 with200 Node files,46 shared Lua
+behavior tests, ten-rank roster smoke, reference/audit,48 normal-wave pressure
+and12 native Boss preparation/toggle fixtures passing. Four changed production/
+test inputs retain final-run hashes;7 contributor/5 release sentinels and17 map
+files match. No code/test edits during the final run. A114 separately records a
+confirmed remaining Frost bonus proc-latch exception gap; no A114 repair or
+whole-kit runtime acceptance is included. Engine order/HUD/VConsole/FX/audio/
+reconnect/profiling remain owner PENDING; no push, release rebuild or upload.
