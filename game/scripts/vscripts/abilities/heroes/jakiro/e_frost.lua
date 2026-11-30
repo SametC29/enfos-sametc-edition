@@ -2,6 +2,7 @@
 require('abilities/heroes/jakiro/e')
 local H = require('abilities/shared/pve_helpers')
 local Trace = require('lib/hero_trace')
+local Visuals = require('abilities/heroes/jakiro/e_visuals')
 local function valid(x) return x and not (x.IsNull and x:IsNull()) end
 local function immune(x) return (x.IsDebuffImmune and x:IsDebuffImmune()) or (x.IsMagicImmune and x:IsMagicImmune()) end
 local function eligible(c,t)
@@ -28,20 +29,20 @@ function enfos_jakiro_liquid_frost:FireAt(t,data)
     if not eligible(c,t) then return false end
     data=data or self:SnapshotImpact()
     local origin=t:GetAbsOrigin()
-    local p=ParticleManager:CreateParticle('particles/units/heroes/hero_jakiro/jakiro_base_attack_frost_explosion.vpcf',PATTACH_WORLDORIGIN,t)
-    ParticleManager:SetParticleControl(p,0,origin)
-    ParticleManager:SetParticleControl(p,1,origin) -- Smoke children attract to CP1, not world zero.
-    ParticleManager:SetParticleControl(p,3,origin)
-    ParticleManager:ReleaseParticleIndex(p) -- Installed instantaneous emitter, finite lifetime.
-    if not valid(self) or not eligible(c,t) then return false end
-    t:EmitSound('Hero_Jakiro.LiquidFire')
+    local function presentationReady()return valid(self) and eligible(c,t) end
+    Visuals.ImpactParticle(self,t,'particles/units/heroes/hero_jakiro/jakiro_base_attack_frost_explosion.vpcf',function()
+        -- Smoke children attract to CP1; the finite root also consumes CP3.
+        return {{0,origin},{1,origin},{3,origin}}
+    end,presentationReady)
+    if not presentationReady() then return false end
+    Visuals.Sound(self,t,'Hero_Jakiro.LiquidFire',presentationReady)
     if not valid(self) or not eligible(c,t) then return false end
     -- Apply damage before the new debuff; this hit cannot amplify itself.
     H.damage(self,t,data.impact,DAMAGE_TYPE_MAGICAL)
     if not valid(self) or not eligible(c,t) then return false end
     t:AddNewModifier(c,self,'modifier_enfos_jakiro_liquid_frost_debuff',{
         duration=data.duration,slow=data.slow,bonus=data.bonus})
-    Trace:Log('JAKIRO','E','frost_impact target=%s impact=%s bonus=%s',Trace:Name(t),tostring(data.impact),tostring(data.bonus))
+    pcall(function()Trace:Log('JAKIRO','E','frost_impact target=%s impact=%s bonus=%s',Trace:Name(t),tostring(data.impact),tostring(data.bonus))end)
     return true
 end
 modifier_enfos_jakiro_liquid_frost_orb=class({})

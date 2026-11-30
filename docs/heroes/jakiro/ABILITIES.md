@@ -185,15 +185,15 @@ Shard / Scepter / Blessing / Evolution / Ascended interactions: PENDING.
 
 | Area | Status | Source/build/test evidence or N/A reason |
 | --- | --- | --- |
-| Gameplay | PENDING | Independent resource/invalid-callback fixture PASS; landed-event instant impact is interim, native attack/burn conversion OPEN. |
-| Targeting | PENDING | Not evaluated in this dossier setup. |
+| Gameplay | PENDING | A110-A115 source regressions cover paired clocks/paid ranks, funded native attacks, Fire burn, Frost impact/bonus and optional presentation failure; actual current-build gameplay/order acceptance remains owner PENDING. |
+| Targeting | PENDING | Source controls preserve Fire corpse-origin AoE/building ratio and Frost living hostile nonbuilding/nonimmune exclusions; native hit/target-event order remains owner PENDING. |
 | Ranks | PENDING | Static gates put rank 10 by level 50; owner live test must confirm engine points and ability HUD. |
-| VFX | PENDING | Not evaluated in this dossier setup. |
-| SFX | PENDING | Not evaluated in this dossier setup. |
+| VFX | PENDING | Unchanged native impact roots/CPs/saved origin and native request order tested; A115 isolates recoverable setup failures and attempts known-index release once. Cold rendering/cosmetics and ambiguous native cleanup remain owner PENDING. |
+| SFX | PENDING | Hero_Jakiro.LiquidFire and Fire/Frost request order preserved; recoverable audio failure cannot cancel valid gameplay. Native bank/cold playback and actual audio remain owner PENDING. |
 | Animation | PENDING | Not evaluated in this dossier setup. |
-| Modifiers | PENDING | Independent slow snapshot/client/refresh/immune fixture PASS; hidden nonpurge/death-retained proc owner explicit. Engine lifecycle and Break/orb fidelity OPEN. |
+| Modifiers | PENDING | Source Fire slow/burn and derived Frost per-instance bonus, exclusions/refresh/snapshots and A114 failure/reentry lifecycle regressions pass; actual native modifier/status/replication acceptance remains owner PENDING. |
 | Precache | PENDING | Not evaluated in this dossier setup. |
-| Cleanup | PENDING | Not evaluated in this dossier setup. |
+| Cleanup | PENDING | A115 known finite-impact index0/original-manager cleanup and no-replay controls pass; persistent ready-root cleanup failure remains OPEN in A116. Native delivery/expiry/resource acceptance remains owner PENDING. |
 | Boss | PENDING | Ordinary/Boss equivalent fixture damage120; no authored Boss branch. Engine damage/resistance acceptance PENDING. |
 | Upgrades | PENDING | Not evaluated in this dossier setup. |
 | Localization | PENDING | Four locales and12 mirrors describe current resource/impact/slow rules and dynamic modifier tooltip. Actual rendering PENDING. |
@@ -553,3 +553,54 @@ edit during the final run. A115 separately records funded Frost impact loss and
 known-particle cleanup skipped on presentation failure; no A115 repair or whole-
 kit runtime acceptance is included. Engine/VConsole/FX/audio/HUD/reconnect/
 profiling remain owner PENDING; no Dota control, push, release rebuild or upload.
+
+
+2026-11-30 A115 pre-implementation: Fire/Frost remain **TUNE**. Actual funded
+landing loses gameplay when finite-particle/sound presentation throws; Fire has
+the same cause and optional impact trace can truncate its later AoE recipients.
+Extend the existing local e_visuals owner with bounded sound/finite-impact
+requests, preserving Fire sound-before-particle and Frost particle-before-sound.
+Keep exact native roots, saved world origin, Fire CP0/origin + CP1/radius vector,
+Frost CP0/1/3 origin and Hero_Jakiro.LiquidFire. Known returned handles, including
+index0, get one independent release attempt even after control failure; use the
+original particle manager and never invent discovery/retry/acknowledgement.
+Native void returns are normal. Presentation/optional trace failure must not
+cancel a still-valid impact or later Fire recipients. Preserve actor invalidation,
+corpse-origin Fire AoE, Frost exclusions, funded snapshots, manual/automatic
+payment, native damage/status failure semantics and record consumption before
+callbacks. Do not replay damage or add a manager/timer/global scan, new assets,
+curve/point/KV/tooltip changes or other-hero migration. Resource/CP evidence is
+reused from the unchanged current-day/individual source records, not claimed as
+a fresh renderer pass. Native occurrence/acknowledgement, VConsole, FX/audio/HUD,
+multiplayer/reconnect and profiling remain owner PENDING.
+
+A115 source implementation extends existing e_visuals with optional sound and
+finite-impact requests, preserving native assets/CPs/saved origin/order. Known
+index0 and other observed integer IDs receive one independent release attempt
+on the original manager after setup errors/cancellation; unknown or ambiguous
+native work is not replayed. Recoverable presentation/trace/diagnostic errors
+cannot cancel valid impact gameplay or later Fire recipients. Caller eligibility,
+corpse-origin Fire/building rules, Frost exclusions, funding/snapshots and curves/
+points/resources remain unchanged. Persistent ready-root cleanup is separate.
+Final61 cases on exactba1b46e give19 controls/41 failures/one metadata skip;
+all293 related Jakiro cases pass. No old assertions/fixtures were loosened.
+A115 records full validation separately. Native order/delivery/unknown cleanup,
+fatal-engine behavior, cold FX/audio/HUD/VConsole/reconnect/profiling remain
+owner PENDING. No whole-kit certification, asset change or publication.
+
+A115 first full run found one static verifier blind spot: imported Sound was
+missed although the actual request still exists. File-scoped named-module-member
+hints and a read-only JSON print mode correct verification without touching the
+protected contributor inventory.13 new tool cases and306 combined related cases
+pass; full rerun pending. E acceptance rows now reflect current source evidence
+while all affected engine/FX/audio/cleanup areas remain PENDING; A116 explicitly
+retains the persistent-ready failure gap.
+
+A115 confirmed final npm run check exits0 with203 Node files,46 shared Lua
+behavior tests, ten-rank roster smoke, reference/audit,48 normal-wave pressure
+and12 native Boss preparation/toggle fixtures passing. Nine changed source/tool/
+test hashes retain final-run values;7 contributor/5 release sentinels and17 map
+files match. No code/tool/test edit occurred during the final run. Protected
+structural inventory remains byte-identical. A116 keeps persistent-ready cleanup
+failure open; no whole-kit certification or native FX/audio/performance acceptance.
+Owner runtime gates remain PENDING; no Dota control, release rebuild/push/upload.

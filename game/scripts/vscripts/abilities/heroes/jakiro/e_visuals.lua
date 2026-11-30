@@ -1,7 +1,59 @@
--- Local ready-mouth and projectile queries. Never changes attack funding or resources.
+-- Local presentation ownership. Never changes attack funding, damage or resources.
 local Visuals = {}
 local Trace = require('lib/hero_trace')
 local function valid(x) return x and not (x.IsNull and x:IsNull()) end
+local function requestStatus(owner,key,component,ok,reason)
+    pcall(function()
+        if ok then owner[key]=nil;return end
+        local converted,text=pcall(tostring,reason)
+        text=converted and text:gsub('[\r\n]',' '):sub(1,512) or 'unprintable_error'
+        local first=owner[key]==nil;owner[key]=text
+        if first then require('lib/log'):Warn('hero_ability','jakiro_impact_visual_pending component=%s reason=%s',component,text) end
+    end)
+end
+function Visuals.Sound(owner,target,event,admit)
+    if not IsServer() then return false end
+    local ran,done=pcall(function()
+        if type(admit)~='function' or admit()~=true then return false end
+        target:EmitSound(event) -- Native void return is normal; never replay this request.
+        return true
+    end)
+    if not ran then requestStatus(owner,'enfosJakiroImpactSoundFailure','sound',false,done)
+    elseif done==true then requestStatus(owner,'enfosJakiroImpactSoundFailure','sound',true) end
+    return ran and done==true
+end
+function Visuals.ImpactParticle(owner,target,path,points,admit)
+    if not IsServer() then return false end
+    local manager,particle=ParticleManager,nil
+    local function ready()
+        return ParticleManager==manager and type(admit)=='function' and admit()==true and ParticleManager==manager
+    end
+    local ran,done=pcall(function()
+        if not ready() then return false end
+        local index=manager:CreateParticle(path,PATTACH_WORLDORIGIN,target)
+        -- No invented sentinel/range: accept an observed integer ID, including0.
+        if type(index)~='number' or index~=index or index==math.huge or index==-math.huge or index%1~=0 then
+            error('particle_index_unavailable')
+        end
+        particle=index
+        for _,point in ipairs(points())do
+            if not ready() then return false end
+            manager:SetParticleControl(particle,point[1],point[2])
+        end
+        return true
+    end)
+    local released,releaseReason=true,nil
+    if particle~=nil then
+        -- Finite native emitter owns expiry. A known index gets one independent
+        -- release attempt, even after setup/cancellation, on its original manager.
+        released,releaseReason=pcall(function()manager:ReleaseParticleIndex(particle)end)
+    end
+    if not ran then requestStatus(owner,'enfosJakiroImpactParticleFailure','particle_setup',false,done)
+    elseif done==true then requestStatus(owner,'enfosJakiroImpactParticleFailure','particle_setup',true) end
+    if not released then requestStatus(owner,'enfosJakiroImpactReleaseFailure','particle_release',false,releaseReason)
+    elseif particle~=nil then requestStatus(owner,'enfosJakiroImpactReleaseFailure','particle_release',true) end
+    return ran and done==true and released
+end
 function Visuals.ProjectileTarget(m)
     if not IsServer() or m.closed then return end
     local c,a=m:GetParent(),m:GetAbility()

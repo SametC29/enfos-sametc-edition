@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-30",
+  "auditId": "A115",
+  "baselineCommit": "ba1b46e",
+  "severity": "P2",
+  "scope": "Optional Fire/Frost impact particle, sound and trace failures blocking funded gameplay",
+  "classification": {
+    "liquidFire": "TUNE",
+    "liquidFrost": "TUNE"
+  },
+  "status": {
+    "source": "IMPLEMENTED",
+    "runtime": "OWNER_PENDING",
+    "fullCheck": {
+      "exit": 0,
+      "failedChecks": 0,
+      "nodeTestFilesInvoked": 203,
+      "luaBehaviorTests": 46,
+      "tenRankRosterSmoke": "PASS",
+      "normalWavesMeasured": 48,
+      "nativeBossPreparationFixtures": 12,
+      "nativeBossToggleFixtures": "PASS",
+      "productionToolOrTestChangedAfterStart": false,
+      "changedSourceAndTestFrozenHashesMatch": 9,
+      "log": "%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-impact-presentation-confirmed-final.log"
+    },
+    "published": false
+  },
+  "policyVersion": "jakiro-impact-presentation-2026-11-30-1",
+  "cause": "Finite presentation and optional Fire recipient trace executed without failure containment ahead of remaining gameplay; control failure skipped known-handle release",
+  "proofs": [
+    {
+      "log": "%TEMP%/enfos-jakiro-frost-impact-presentation-open-2026-11-30.log",
+      "cases": 4,
+      "markerPrefix": "SOURCE_PROBE_FUNDED_FROST_PRESENTATION_"
+    },
+    {
+      "log": "%TEMP%/enfos-jakiro-fire-impact-presentation-open-2026-11-30.log",
+      "cases": 4,
+      "markerPrefix": "SOURCE_PROBE_FUNDED_FIRE_PRESENTATION_"
+    },
+    {
+      "log": "%TEMP%/enfos-jakiro-impact-trace-open-2026-11-30.log",
+      "cases": 1,
+      "marker": "SOURCE_PROBE_FIRE_OPTIONAL_TRACE_SKIPS_LATER_BURN_PASS"
+    }
+  ],
+  "repair": "Extend existing e_visuals with optional finite impact/sound requests, independent known-handle release and isolated diagnostics; protect caller impact trace; retain gameplay eligibility and record ownership",
+  "resourceContract": {
+    "fire": {
+      "particle": "particles/units/heroes/hero_jakiro/jakiro_liquid_fire_explosion.vpcf",
+      "attachment": "PATTACH_WORLDORIGIN",
+      "controls": {
+        "0": "saved impact origin",
+        "1": "Vector(saved radius,saved radius,saved radius)"
+      },
+      "order": [
+        "sound",
+        "create",
+        "CP0",
+        "CP1",
+        "release"
+      ]
+    },
+    "frost": {
+      "particle": "particles/units/heroes/hero_jakiro/jakiro_base_attack_frost_explosion.vpcf",
+      "attachment": "PATTACH_WORLDORIGIN",
+      "controls": {
+        "0": "saved impact origin",
+        "1": "saved impact origin",
+        "3": "saved impact origin"
+      },
+      "order": [
+        "create",
+        "CP0",
+        "CP1",
+        "CP3",
+        "release",
+        "sound"
+      ]
+    },
+    "sound": "Hero_Jakiro.LiquidFire",
+    "newAssetsOrPrecacheChanges": false,
+    "renderOrAudioVerified": false,
+    "evidence": "Unchanged individual Jakiro source/CP ledger and current-day native source/SDK; no renderer pass"
+  },
+  "sdk": {
+    "CreateParticle": "ParticleID, both realms",
+    "SetParticleControl": "ParticleID/int/Vector -> nil, both realms",
+    "ReleaseParticleIndex": "ParticleID -> nil, both realms",
+    "EmitSound": "CBaseEntity soundname -> nil, server",
+    "voidNilIsRejection": false,
+    "nativeDiscoveryOrAtomicityVerified": false,
+    "fatalCrashRecoveryClaimed": false
+  },
+  "regression": {
+    "suite": "tools/tests/jakiro_impact_presentation.test.mjs",
+    "initialBefore": {
+      "tests": 57,
+      "controls": 19,
+      "failed": 37,
+      "metadataSkipped": 1,
+      "log": "%TEMP%/enfos-jakiro-impact-presentation-before-2026-11-30.log"
+    },
+    "historicalFinal": {
+      "revision": "ba1b46e",
+      "preloadedModules": 6,
+      "tests": 61,
+      "controls": 19,
+      "failed": 41,
+      "metadataSkipped": 1,
+      "log": "%TEMP%/enfos-jakiro-impact-presentation-historical-final-2026-11-30.log"
+    },
+    "related": {
+      "tests": 293,
+      "passed": 293,
+      "failed": 0,
+      "log": "%TEMP%/enfos-jakiro-impact-presentation-final-related-2026-11-30.log"
+    },
+    "existingFixturesOrAssertionsLoosened": false,
+    "firstFullCheck": {
+      "exit": 1,
+      "failedChecks": 1,
+      "nodeTestFilesInvoked": 202,
+      "log": "%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-impact-presentation-final.log",
+      "cause": "Structural hasSound hint missed literal imported Visuals.Sound; only computed difference was paid Fire true to false",
+      "protectedInventoryChanged": false
+    },
+    "moduleVerification": {
+      "suite": "tools/tests/lua_module_members.test.mjs",
+      "tests": 13,
+      "passed": 13,
+      "actualReportMatchesAllProtectedInventoryFields": true,
+      "protectedBytesPreservedEvenWithPrintAndWrite": true,
+      "readerScope": "Literal file-scoped top-level imports/named exported members; unknown/shadowed/dynamic forms unresolved; cycles bounded; static hints only",
+      "readOnlyCli": "node tools/audit_heroes_deep.mjs --print"
+    },
+    "combinedRelated": {
+      "tests": 306,
+      "passed": 306,
+      "failed": 0,
+      "log": "%TEMP%/enfos-jakiro-impact-and-inventory-final-related-2026-11-30.log"
+    }
+  },
+  "unchanged": [
+    "native paths/control points/request order/sound",
+    "gameplay actor/target exclusions and corpse-origin Fire",
+    "building ratio and Frost native status rules",
+    "funded record consumption and manual/automatic payment",
+    "caster-death/paid-rank-loss funded snapshots",
+    "damage/rank/point/KV/localization",
+    "persistent ready-root lifecycle",
+    "56 roster, level50, separate free passive and49 paid points"
+  ],
+  "runtimePending": [
+    "native failure occurrence and request order",
+    "unknown native allocation/release outcome",
+    "fatal Source2 behavior",
+    "cold VFX/audio",
+    "HUD/VConsole",
+    "multiplayer/reconnect",
+    "dense-wave profiling"
+  ],
+  "boundary": {
+    "dotaControlled": false,
+    "releaseRebuilt": false,
+    "remoteGitPushed": false,
+    "workshopUploaded": false
+  },
+  "preservation": {
+    "protectedContributorSentinelsMatch": 7,
+    "heroKitPriorA019ConstantsNormalizedForComparison": true,
+    "realReleaseArtifactSentinelsUnchanged": 5,
+    "mapFilesMatch": 17
+  }
+}

@@ -3,6 +3,7 @@ import luaparse from 'luaparse';
 import {parseKV} from './lib/kv.mjs';
 import {getAbilityValues} from './lib/ability_values.mjs';
 import {readAbilitySources} from './lib/ability_sources.mjs';
+import {createModuleMemberReader} from './lib/lua_module_members.mjs';
 import {isVerifiedNativeAbility} from './lib/native_hero_abilities.mjs';
 
 // Structural inventory is evidence of coverage, not a certificate of engine behavior.
@@ -10,8 +11,9 @@ const abilities=parseKV(fs.readFileSync('game/scripts/npc/npc_abilities_custom.t
 const sources=readAbilitySources(abilities);
 const source=[...sources.values()].join('\n');
 const heroes=parseKV(fs.readFileSync('game/scripts/npc/npc_heroes_custom.txt','utf8')).DOTAHeroes;
-const functions=new Map(), ownerSource=new Map(), classSource=new Map(), helperSource=new Map();
-for (const source of sources.values()) {
+const functions=new Map(), ownerSource=new Map(), ownerFile=new Map(), classSource=new Map(), helperSource=new Map();
+const moduleMembers=createModuleMemberReader(sources);
+for (const [file,source] of sources) {
 let owner;
 for(const n of luaparse.parse(source,{ranges:true}).body){
   if(n.type==='AssignmentStatement' && abilities[n.variables[0]?.name]) owner=n.variables[0].name;
@@ -25,7 +27,7 @@ for(const n of luaparse.parse(source,{ranges:true}).body){
   if(!functions.has(cls)) functions.set(cls,new Set());
   functions.get(cls).add(method);
   classSource.set(cls,(classSource.get(cls)||'')+'\n'+body);
-  if(owner) ownerSource.set(owner,(ownerSource.get(owner)||'')+'\n'+body);
+  if(owner){ownerSource.set(owner,(ownerSource.get(owner)||'')+'\n'+body);ownerFile.set(owner,file);}
 }
 }
 const rows=[];
@@ -68,10 +70,13 @@ for(const [id,hero] of Object.entries(heroes).filter(([,h])=>h.Role)){
     const legacyKeys=new Set(Object.values(kv.AbilitySpecial||{}).flatMap(row=>Object.keys(row||{}))
       .filter(key=>key!=='var_type'&&key!=='LinkedSpecialBonus'));
     const legacyLuaSpecials=[...read].filter(key=>legacyKeys.has(key)&&kv.AbilityValues?.[key]===undefined);
+    // Presentation may be delegated through a literal imported module member.
+    // Keep special-value analysis separate; these remain static feature hints.
+    const featureText=text+'\n'+moduleMembers(ownText,ownerFile.get(ability));
     kit.push({slot,id:ability,maxLevel:Number(kv.MaxLevel)||1,behavior,callbacks:[...methods].sort(),
       ...(native ? {implementationOwner:'NATIVE',nativeBaseClass:kv.BaseClass,engineAcceptance:'PENDING OWNER TEST'} : {}),
       specials,unreferencedSpecials:native ? [] : Object.keys(specials).filter(k=>!read.has(k)),legacyLuaSpecials,
-      hasSound:Boolean(kv.AbilitySound)||/EmitSound|StopSound/.test(text),hasParticle:/\.vpcf/.test(text)});
+      hasSound:Boolean(kv.AbilitySound)||/EmitSound|StopSound/.test(featureText),hasParticle:/\.vpcf/.test(featureText)});
   }
   rows.push({id,role:hero.Role,abilities:kit});
 }
@@ -80,6 +85,7 @@ if(/GetAverageTrueAttackDamage\s*\(\s*\)/.test(source)) throw new Error('Unsafe 
 const report={scope:'Structural inventory and follow-up candidates; see rank-matrix tests for mocked runtime coverage. Unreferenced fields may be legacy aliases or native metadata, not necessarily bugs.',heroes:rows};
 const json=JSON.stringify(report,null,2)+'\n';
 const file='docs/audit/HERO_ABILITY_CONTRACTS.json';
-if(process.argv.includes('--write'))fs.writeFileSync(file,json);
+if(process.argv.includes('--print'))process.stdout.write(json);
+else if(process.argv.includes('--write'))fs.writeFileSync(file,json);
 else if(fs.readFileSync(file,'utf8')!==json)throw new Error('Stale hero inventory: node tools/audit_heroes_deep.mjs --write');
-console.log(`PASS ${rows.length} heroes / ${rows.flatMap(h=>h.abilities).length} ability entrypoints; ${rows.flatMap(h=>h.abilities).filter(a=>a.unreferencedSpecials.length).length} abilities retain unreferenced-field review candidates (not certified bugs); ${rows.flatMap(h=>h.abilities).filter(a=>a.legacyLuaSpecials.length).length} abilities have Lua-read values only in legacy AbilitySpecial rows (static warning, verify in engine).`);
+if(!process.argv.includes('--print'))console.log(`PASS ${rows.length} heroes / ${rows.flatMap(h=>h.abilities).length} ability entrypoints; ${rows.flatMap(h=>h.abilities).filter(a=>a.unreferencedSpecials.length).length} abilities retain unreferenced-field review candidates (not certified bugs); ${rows.flatMap(h=>h.abilities).filter(a=>a.legacyLuaSpecials.length).length} abilities have Lua-read values only in legacy AbilitySpecial rows (static warning, verify in engine).`);

@@ -4,6 +4,7 @@ local value, get_int, damage = Helpers.value, Helpers.get_int, Helpers.damage
 local HeroTrace = require('lib/hero_trace')
 local Validation = require('lib/validation')
 local Pair = require('abilities/heroes/jakiro/e_pair')
+local Visuals = require('abilities/heroes/jakiro/e_visuals')
 LinkLuaModifier('modifier_enfos_jakiro_liquid_fire_slow', 'abilities/heroes/jakiro/e', LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier('modifier_enfos_jakiro_liquid_fire_passive', 'abilities/heroes/jakiro/e', LUA_MODIFIER_MOTION_NONE)
 local function valid(entity) return entity and not (entity.IsNull and entity:IsNull()) end
@@ -112,13 +113,13 @@ function enfos_jakiro_liquid_fire:FireAt(target,snapshot)
     local data=snapshot or self:SnapshotImpact()
     local radius,total,slow=data.radius,data.total,data.slow
     local duration,tick,building_pct=data.duration,data.tick,data.building_pct
-    target:EmitSound('Hero_Jakiro.LiquidFire')
-    if not valid(self) or not enemy(c,target) then return false end
+    local function presentationReady()return valid(self) and enemy(c,target) end
+    Visuals.Sound(self,target,'Hero_Jakiro.LiquidFire',presentationReady)
+    if not presentationReady() then return false end
     -- Match the saved damage origin; native RingWave needs CP1 radius/speed.
-    local particle=ParticleManager:CreateParticle('particles/units/heroes/hero_jakiro/jakiro_liquid_fire_explosion.vpcf',PATTACH_WORLDORIGIN,target)
-    ParticleManager:SetParticleControl(particle,0,origin)
-    ParticleManager:SetParticleControl(particle,1,Vector(radius,radius,radius))
-    ParticleManager:ReleaseParticleIndex(particle) -- Finite native impact owns its expiry.
+    Visuals.ImpactParticle(self,target,'particles/units/heroes/hero_jakiro/jakiro_liquid_fire_explosion.vpcf',function()
+        return {{0,origin},{1,Vector(radius,radius,radius)}}
+    end,presentationReady)
     if not valid(self) or not valid(c) then return false end
     local targets=FindUnitsInRadius(c:GetTeamNumber(),origin,nil,radius,DOTA_UNIT_TARGET_TEAM_ENEMY,
         DOTA_UNIT_TARGET_HERO+DOTA_UNIT_TARGET_BASIC+DOTA_UNIT_TARGET_BUILDING,DOTA_UNIT_TARGET_FLAG_NONE,FIND_ANY_ORDER,false)
@@ -129,8 +130,8 @@ function enfos_jakiro_liquid_fire:FireAt(target,snapshot)
             if u.IsBuilding and u:IsBuilding() then dps=dps*building_pct/100 end
             u:AddNewModifier(c,self,'modifier_enfos_jakiro_liquid_fire_slow',{
                 duration=duration,slow_as=slow,dps=dps,tick_rate=tick})
-            HeroTrace:Log('JAKIRO','E','impact target=%s burn_dps=%s duration=%s attack_slow=%s',
-                HeroTrace:Name(u),tostring(dps),tostring(duration),tostring(slow))
+            pcall(function()HeroTrace:Log('JAKIRO','E','impact target=%s burn_dps=%s duration=%s attack_slow=%s',
+                HeroTrace:Name(u),tostring(dps),tostring(duration),tostring(slow))end)
         end
     end
     return true
