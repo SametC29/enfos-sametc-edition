@@ -193,7 +193,7 @@ Shard / Scepter / Blessing / Evolution / Ascended interactions: PENDING.
 | Animation | PENDING | Not evaluated in this dossier setup. |
 | Modifiers | PENDING | Source Fire slow/burn and derived Frost per-instance bonus, exclusions/refresh/snapshots and A114 failure/reentry lifecycle regressions pass; actual native modifier/status/replication acceptance remains owner PENDING. |
 | Precache | PENDING | Not evaluated in this dossier setup. |
-| Cleanup | PENDING | A115 known finite-impact index0/original-manager cleanup and no-replay controls pass; persistent ready-root cleanup failure remains OPEN in A116. Native delivery/expiry/resource acceptance remains owner PENDING. |
+| Cleanup | PENDING | A115 finite-impact cleanup and A116 persistent-ready lease regressions pass; known normal cleanup restores art, ambiguous/unowned outcomes block replacement without replay. Actual native expiry/delivery/cleanup, including retained uncertainty, remains owner PENDING. |
 | Boss | PENDING | Ordinary/Boss equivalent fixture damage120; no authored Boss branch. Engine damage/resistance acceptance PENDING. |
 | Upgrades | PENDING | Not evaluated in this dossier setup. |
 | Localization | PENDING | Four locales and12 mirrors describe current resource/impact/slow rules and dynamic modifier tooltip. Actual rendering PENDING. |
@@ -604,3 +604,45 @@ files match. No code/tool/test edit occurred during the final run. Protected
 structural inventory remains byte-identical. A116 keeps persistent-ready cleanup
 failure open; no whole-kit certification or native FX/audio/performance acceptance.
 Owner runtime gates remain PENDING; no Dota control, release rebuild/push/upload.
+
+
+2026-11-30 A116 pre-implementation: Fire/Frost remain **TUNE**. Actual ready-root
+cleanup failures lose known ownership and allow allocation growth across later
+invoked readiness cycles. Retain one modifier-local persistent lease, reserve
+before native getters/creation, bind only current actor/ability/mouth and clean
+known handles on the original manager. Defer teardown while creation/binding is
+in flight; destroy and release are independent once-only attempts. Known normal
+cleanup permits later restoration; ambiguous allocation/cleanup stays bounded
+and prevents replacement for that modifier lifetime, without guessing native
+readback, sentinel or retry. Binding/query failure with known successful cleanup
+may recover on a later poll. Keep existing0.1s interval, native paths/mouth CP0/
+internal offsets and normal readiness/Break/autocast/client rules. Contain optional
+query/trace/interval exceptions; stop failure cannot skip known-root cleanup.
+No new manager/timer/global scan, gameplay/resource/record write, curve/point/
+asset/precache/tooltip change or other hero migration. Actual native error/
+scheduler/cleanup/delivery, FX/audio/HUD/VConsole/reconnect/profiling remain owner
+PENDING; this does not promise recovery from fatal Source2 failures.
+
+A116 source implementation retains one original-manager persistent-ready lease
+and reserves before queries/allocation. In-flight teardown defers, known cleanup
+attempts are independent, and unknown allocation/cleanup/legacy ownership blocks
+replacement without native replay. Normal cleanup/query/binding recovery and
+existing0.1s polling/paired mouths/CP0/readiness/client rules remain. Optional
+query/trace/interval failures cannot strand the Lua operation or skip known
+cleanup; no gameplay, resource, record, asset, curve or point change. Review adds
+legacy-handle controls after catching duplicate allocation in the intermediate
+lease implementation. Final60 cases oncd01d54 give10 controls/49 failures/one
+metadata skip; all366 related cases pass without changing old assertions. A116
+records full checks separately. Unknown native resources may remain until native
+lifetime ends; no engine cleanup/render guarantee or full-kit certification.
+Owner scheduler/VConsole/FX/audio/HUD/reconnect/profiling gates remain PENDING.
+
+A116 confirmed full npm run check exits0 with204 Node files,46 shared Lua
+behavior tests, ten-rank roster smoke, reference/audit,48 normal-wave pressure
+and12 native Boss preparation/toggle fixtures passing. Four changed source/test
+hashes stay frozen;7 contributor/5 real release sentinels and17 map files match.
+Two additional actual-source controls confirm quarantined ready art still allows
+ordinary funded Fire/Frost orb gameplay. No code/test edit during final run.
+A117 separately retains the Fire independent-recipient failure gap. E native
+cleanup/unknown resources/FX/HUD/audio/VConsole/reconnect/profiling stay owner
+PENDING; no whole-kit certification, Dota control, rebuild, push or upload.

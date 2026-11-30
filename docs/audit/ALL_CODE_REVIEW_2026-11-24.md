@@ -42,7 +42,7 @@ baseline, not proof that integration, engine behavior or all code paths work.
 | Spellbringer service, diagnostics, summons and manual orders | A004 mana Boons/Pact integrated; A025 terminal gate, A026 reconnect normalization, A027 Boss aura types, A028 registry cleanup, A029 partial/nil spawn handling, A057 early actor-ID/native feedback boundary, A058 optional metadata/state-delivery isolation/retry and A059 same-match state/listener/thinker lifetime repaired | True-unequal aggregate balance, whole-addon reload/native context lifetime, remaining count/ownership decisions, generic native failure recovery,8-effect/native lifetime and owner runtime |
 | Setup, teams, difficulty and hero selection | A008 native pick acknowledgement, A049 actor/host authority, A050 native start acknowledgement/UI recovery and A074 retained partial initialization, five independent input lifetimes, context rearm, Activate forwarding and latest-publication identity repaired | Remaining engine clock/native partial-failure boundaries, other action/query/log exceptions, latency/duplicate arbitration, event identity, module/map lifetime and owner reconnect tests |
 | Match level50,49 points, free passive and hidden talents | Shared XP/start/free-passive/power/respawn source read; A020 explicitly disables native death Gold loss at startup | Broader initialization/restore/point flow, live rank-up, actual death economy and owner HUD acceptance |
-| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed; A077 repairs shared Aghanim Init/context/parent-rebind lifetime; A078–A080 retain rollback/consumption/payment ownership; A089 fences terminal work; A090 isolates transition diagnostics; A091 reconciles actual generic modifier presence and legacy disagreement with scope/reentry fences; A092 independently recovers the WD auxiliary slot; A093 recognizes WD's reviewed native permanent Shard marker; A107 fences shared upgrade actor/item authority, A108/A109 repair reviewed Necrophos/DK native upgrade components, and A110–A115 repair Jakiro paired clocks, funding, paid-rank/Shard state, bonus and optional impact presentation in source | Each ability's native/resource/lifetime review, other unreviewed ownership detectors and actual native consumption/replication, buff/passive value, auxiliary/ward cleanup, broader actor/index/VM boundaries, Tools readiness and owner engine acceptance remain open; this is not full kit coverage |
+| All56 hero kits and Aghanim integrations | A019 shared ultimate-type API comparison repaired;26 fallback dossier contexts and56 ownership dispatch paths reviewed; A077 repairs shared Aghanim Init/context/parent-rebind lifetime; A078–A080 retain rollback/consumption/payment ownership; A089 fences terminal work; A090 isolates transition diagnostics; A091 reconciles actual generic modifier presence and legacy disagreement with scope/reentry fences; A092 independently recovers the WD auxiliary slot; A093 recognizes WD's reviewed native permanent Shard marker; A107 fences shared upgrade actor/item authority, A108/A109 repair reviewed Necrophos/DK native upgrade components, and A110–A116 repair Jakiro paired clocks, funding, paid-rank/Shard state, bonus, optional impact presentation and bounded ready-root ownership in source | Each ability's native/resource/lifetime review, other unreviewed ownership detectors and actual native consumption/replication, buff/passive value, auxiliary/ward cleanup, broader actor/index/VM boundaries, Tools readiness and owner engine acceptance remain open; this is not full kit coverage |
 | Shared helpers, modifiers, particles, sounds and temporary units | A067 shares bounded validated owner resolution between rewards/stats; other helpers have baseline checks only | Global causes first, representative pilots, then each affected hero |
 | Map entities, portals, arena separation and direct inventory delivery | A015 map I/O, A016 four NPC IDs and A017 seven direct particle paths repaired in source/local dependencies; all79 direct paths resolve; A081 repairs portal context lifetime/parent rebind and isolates optional audio | Native portal timing/movement/selection/terminal/VM boundaries, NPC/TP/VFX acceptance, transitive shader/material/model dependencies, navigation/arena separation and owner runtime remain open; no map rebuild |
 | Panorama, input, HUD and four locales | Active manifest plus wave/scoreboard/economy/report initial source pass; Boon vote partial review; A022 stat-name leakage, A030 passive bindings, A031 economy lifetime and A032 missing custom transfer controls repaired; A068 adds bounded final wave/Life delivery recovery; A040/A041 eight Chinese title keys restored from stale Russian | Remaining panels and full server/client transitions, remaining conversion/Tome localization, visibility/input and actual layout/native acceptance |
@@ -10324,7 +10324,7 @@ records the still-open persistent-ready cleanup gap. Whole-code source scope and
 owner gates remain open. No Dota control, real release rebuild, push or upload.
 
 
-## A116 — P2 OPEN: persistent ready cleanup failure permits later allocation growth
+## A116 — P2 source implemented; owner runtime PENDING: persistent ready ownership
 
 Actual unchanged Visuals.Clear detaches m.ready_particle before native
 DestroyParticle then ReleaseParticleIndex. Detaching before callbacks prevents
@@ -10368,3 +10368,138 @@ use another manager's index, invent discovery/acknowledgement or create a new
 service/timer/global scan. Uncertain native rendering/cleanup and scheduler/error
 behavior need owner evidence. No A116 repair is included in A115; whole-code
 source scope and runtime/performance acceptance remain open.
+
+
+**A116 research/implementation,2026-11-30.** Fire/Frost classified TUNE before
+edits. Re-read SDK DestroyParticle and the full17-method CScriptParticleManager
+index: separate destroy/release void requests exist; no state/readback/discovery
+method is exposed there. SDK CDOTA_Buff.StartIntervalThink uses float and-1 to
+stop. Direct official DestroyParticle page fetch returns403; do not infer native
+failure/scheduler/atomicity from it. Reuse unchanged native mouth/root/CP evidence
+and earlier reference-only orb comparisons; they do not supply ready-lease
+recovery, and no foreign source/assets are imported.
+
+Existing local visual owner now reserves before queries/allocation and retains
+one modifier-local persistent lease with original manager, actor/ability/path/
+mouth, known returned index and lifecycle phase. No new manager/timer/global
+scan or gameplay/resource/record write. Teardown during native creation/binding
+marks cancellation and waits for that call to return; known index0 then receives
+independent destroy(false) and release attempts on its original manager. Normal
+void returns permit retirement/restoration; ambiguous allocation/destruction/
+release stays bounded and blocks replacement for that modifier lifetime, without
+replaying a possibly accepted request. This intentionally degrades optional art
+rather than certifying unknown cleanup. Native unknown outcome may still leave
+one root/reference; no native leak-free/render claim is made. Missing allocator
+before submission is retryable; query/binding failure with known successful
+cleanup may recover on later existing polling. Optional query/trace/warning/
+interval errors are isolated; stop failure cannot skip known-root cleanup and
+interval start is not automatically replayed. Keep0.1s cadence, exact paired
+mouths/native CP0/internal offsets, Break/autocast/readiness rules, client guards,
+finite-impact path, assets/precache, curves/points/KV/localization unchanged.
+Snapshot jakiroReadyLifecycleVersion=jakiro-ready-lifecycle-2026-11-30-1.
+
+**Regression/review.** New actual Fire/Frost intrinsic suite uses strict
+status0/empty stderr/fixture markers and five optional exact baseline modules.
+Initial53 cases againstcd01d54 give8 controls/44 failures/one metadata skip:
+%TEMP%/enfos-jakiro-ready-lifecycle-before-2026-11-30.log. First54 including the
+unchanged old ready test pass. Review retains the original native error reason
+instead of a later Boolean cancellation result; add reason/allocator recovery/
+combined binding-cleanup cases. All364 related cases pass. The new lease could
+ignore a legacy ready_particle field lacking owner metadata; two newly added
+actual-state controls fail against that intermediate source:
+%TEMP%/enfos-jakiro-ready-legacy-review-before-2026-11-30.log. Quarantine that
+unowned legacy handle without guessing its manager or allocating a duplicate.
+This does not certify cleanup of preexisting unowned native art.
+
+Final60 cases on exactcd01d54 give10 controls/49 failures/one new-version skip:
+%TEMP%/enfos-jakiro-ready-lifecycle-historical-final-2026-11-30.log.
+All366 combined Jakiro/module-reader cases pass:
+%TEMP%/enfos-jakiro-ready-lifecycle-confirmed-related-2026-11-30.log. Cover both
+mouths,100 ready polls, repeated uncertainty cycles, before/after native errors,
+creation/binding/cleanup reentry, deferred teardown, original-manager release,
+query/binding recovery, stop/start failure, legacy data, diagnostic failures,
+index0 and client gates. Existing tests/assertions are unchanged. Direct inventory
+and56-hero/280-ledger reference checks pass. Confirmed full results follow below.
+
+Actual native errors/scheduler behavior, atomicity/delivery, old/unowned or
+ambiguous cleanup, cosmetics/cold rendering, VConsole/HUD/audio/reconnect and
+profiling remain owner PENDING. Pcall is not a promise of recovery from fatal
+Source2 failures. Preserve basic prior gameplay smoke without promoting it to
+these new gates. No Dota control, release rebuild, push or publication. Whole-code
+goal remains active; this unit does not certify the full kit or engine resources.
+
+
+**A116 independent gameplay control.** After unknown ready-root destruction,
+actual Fire and Frost intrinsic OnAttack/OnAttackLanded still fund/consume one
+record and dispatch one saved hit; creates/destroy/release stay at1 each and no
+replacement ready root is allocated. Strict status0/empty stderr/fixture markers
+and SOURCE_CONTROL_QUARANTINED_READY_FIRE_PRESERVES_FUNDED_ORB_PASS /
+SOURCE_CONTROL_QUARANTINED_READY_FROST_PRESERVES_FUNDED_ORB_PASS:
+%TEMP%/enfos-jakiro-ready-quarantine-gameplay-2026-11-30.log. This confirms source
+separation of optional readiness art from gameplay; it is not a native engine
+acceptance pass. No code/test edits occurred during the full run.
+
+
+**A116 confirmed full validation.** npm run check exits0, zero failed checks,
+all204 Node files invoked (inventory, not line/engine coverage):
+%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-ready-lifecycle-final.log. Shared46
+Lua behavior, ten-rank all-roster smoke, reference/audit,48 normal-wave pressure
+and all12 installed-data native Boss preparation/toggle fixtures pass. Four
+changed production/test inputs match frozen final-run hashes; no source/test
+edit occurred during that run. Post-run all7 contributor hashes match (prior
+A019 constant normalization only for hero_kit_regressions.lua), all5 real release
+hashes match and read-only map integrity confirms all17 files. Later changes
+only record evidence. E cleanup remains PENDING for native delivery/expiry and
+unknown/unowned resources; no native leak-free/render/performance guarantee is
+inferred. A117 separately proves a remaining independent-recipient gap and is
+not repaired here. Whole-code goal and owner gates stay open. No Dota control,
+real release rebuild, push or publication.
+
+## A117 — P2 OPEN: one Fire recipient failure skips later independent recipients
+
+Actual funded Fire landing consumes its record, then FireAt iterates native
+FindUnitsInRadius recipients. Each AddNewModifier is unprotected. A recoverable
+native application exception on the first recipient aborts the entire loop,
+including valid later recipients; repeating landing cannot restore them and
+must not replay the first possibly applied effect. Optional impact trace was
+isolated in A115, but required per-recipient application remains a separate gap.
+
+Three actual-source probes use two valid hostile living basic recipients, saved
+Fire snapshot120 total/5s (24dps), real funding/landing and the current optional
+presentation owner. Only the first native AddNewModifier endpoint injects a
+before/after-effect error. Both cases show first attempts1, second attempts0,
+consumed record and no replay; before-effect accepts0 and after-effect accepts1
+first modifier. Normal control applies once to each recipient and returns
+normally. Require strict status0/empty stderr/fixture marker and host markers
+SOURCE_PROBE_FIRE_RECIPIENT_FAILURE_BEFORE_PASS,
+SOURCE_PROBE_FIRE_RECIPIENT_FAILURE_AFTER_PASS and
+SOURCE_PROBE_FIRE_RECIPIENT_FAILURE_NONE_PASS in
+%TEMP%/enfos-jakiro-fire-recipient-open-2026-11-30.log. These model actual-Lua
+propagated errors, not observed native constructor/failure frequency or proof
+that all native modifier initialization errors propagate to callers.
+
+Next inspect the actual recipient/application/damage/filter call paths and
+shared target-loop helpers before editing; compare SDK/native/reference rules
+and classify contextually. Isolate independent recipients without replaying an
+uncertain recipient, adopting a new source, applying after actor invalidation or
+silently calling successful delivery an engine effect. Bound diagnostics across
+an impact/outage rather than warning for every failed unit. Preserve spatial
+query/normal target rules, saved burn/slow/building formulas, purge/immunity,
+record/funding and source lifetime. Do not blanket-rewrite all AoE heroes or
+invent retry/dedup event IDs. Add meaningful before/after/source-invalidation/
+independent-recipient controls before repair. No A117 fix is included in A116;
+actual native modifier delivery, VConsole/status/FX/audio/reconnect/performance
+and the full whole-code objective remain PENDING.
+
+A117 read-only follow-up: current SDK AddNewModifier is server-only and returns
+CDOTA_Buff, with nullable caster/ability inputs and a modifier parameter table.
+That signature alone does not establish error atomicity or successful native
+initialization. Reuse complete reference-only WORLD OF DOTA2880603428
+scripts/vscripts/heroes/npc_dota_hero_jakiro_custom/jakiro_liquid_fire_custom.lua:
+OnOrbImpact also loops unprotected AddNewModifier before particle/sound. Its
+OnOrbFail impact, resource/talent logic and explicit status-resistance scaling
+are not this project's acceptance contract or current native engine proof; do
+not copy them. Unknown license/revision; no source/assets imported. Current
+pve_helpers.enemies only queries recipients and does not own per-recipient
+application/error isolation. Related Jakiro W/R loops need contextual review,
+not automatic migration under an E repair.

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-30",
+  "auditId": "A116",
+  "baselineCommit": "cd01d54",
+  "severity": "P2",
+  "scope": "Persistent paired ready-root creation, binding, cleanup and polling ownership",
+  "classification": {
+    "liquidFire": "TUNE",
+    "liquidFrost": "TUNE"
+  },
+  "status": {
+    "source": "IMPLEMENTED",
+    "runtime": "OWNER_PENDING",
+    "fullCheck": {
+      "exit": 0,
+      "failedChecks": 0,
+      "nodeTestFilesInvoked": 204,
+      "luaBehaviorTests": 46,
+      "tenRankRosterSmoke": "PASS",
+      "normalWavesMeasured": 48,
+      "nativeBossPreparationFixtures": 12,
+      "nativeBossToggleFixtures": "PASS",
+      "productionOrTestChangedAfterStart": false,
+      "changedSourceAndTestFrozenHashesMatch": 4,
+      "log": "%TEMP%/enfos-all-code-audit-2026-11-30-jakiro-ready-lifecycle-final.log"
+    },
+    "published": false
+  },
+  "policyVersion": "jakiro-ready-lifecycle-2026-11-30-1",
+  "cause": "Ready index detached before unprotected destroy/release; later eligible polls could allocate again after losing cleanup ownership",
+  "proof": {
+    "log": "%TEMP%/enfos-jakiro-ready-cleanup-open-2026-11-30.log",
+    "strictMarkerPrefix": "SOURCE_PROBE_READY_CLEANUP_OSCILLATION_",
+    "sourceControlCases": 5,
+    "destroyBeforeAfterTwoCycles": {
+      "creates": 3,
+      "active": 3,
+      "unreleasedReferences": 3,
+      "releaseAttempts": 0
+    },
+    "nativeOccurrenceOrSchedulerVerified": false
+  },
+  "repair": "One modifier-local original-manager lease; reserve before queries, defer in-flight teardown, independent known cleanup and bounded uncertainty; no ambiguous native replay or guessed legacy owner",
+  "uncertaintyPolicy": {
+    "scope": "Modifier lifetime",
+    "replacementAllowedWhileUnknown": false,
+    "nativeCleanupGuaranteed": false,
+    "legacyUnknownManagerAdopted": false,
+    "remainingRisk": "One unobserved/ambiguous native root or reference may persist; actual owner/native lifetime evidence is required"
+  },
+  "research": {
+    "sdkParticleManagerMethodsRead": 17,
+    "DestroyParticle": "ParticleID,bool -> nil, both realms; false retains end caps",
+    "ReleaseParticleIndex": "Separate void request",
+    "StartIntervalThink": "CDOTA_Buff float -> nil; -1 stops",
+    "stateReadbackOrAtomicityEstablished": false,
+    "valvePageAccess": "403; not evidence of callback/failure behavior",
+    "resourceEvidence": "Unchanged hero dossier native mouth/ready-root/CP0/internal offset ledger and current-day SDK",
+    "foreignCodeOrAssetsImported": false
+  },
+  "regression": {
+    "suite": "tools/tests/jakiro_ready_lifecycle.test.mjs",
+    "initialBefore": {
+      "tests": 53,
+      "controls": 8,
+      "failed": 44,
+      "metadataSkipped": 1,
+      "log": "%TEMP%/enfos-jakiro-ready-lifecycle-before-2026-11-30.log"
+    },
+    "legacyIntermediateReview": {
+      "tests": 2,
+      "failedBeforeGuard": 2,
+      "log": "%TEMP%/enfos-jakiro-ready-legacy-review-before-2026-11-30.log"
+    },
+    "historicalFinal": {
+      "revision": "cd01d54",
+      "preloadedModules": 5,
+      "tests": 60,
+      "controls": 10,
+      "failed": 49,
+      "metadataSkipped": 1,
+      "log": "%TEMP%/enfos-jakiro-ready-lifecycle-historical-final-2026-11-30.log"
+    },
+    "related": {
+      "tests": 366,
+      "passed": 366,
+      "failed": 0,
+      "log": "%TEMP%/enfos-jakiro-ready-lifecycle-confirmed-related-2026-11-30.log"
+    },
+    "oldTestsOrAssertionsChanged": false,
+    "quarantineGameplayControl": {
+      "cases": 2,
+      "log": "%TEMP%/enfos-jakiro-ready-quarantine-gameplay-2026-11-30.log",
+      "result": "Ready cleanup uncertainty preserves one ordinary funded orb/impact for both Fire and Frost"
+    }
+  },
+  "unchanged": [
+    "existing local0.1s cadence; no new timer/manager/global scan",
+    "native paired roots/mouths/CP0/internal offsets",
+    "readiness/Break/autocast/client rules",
+    "finite impact presentation and sound",
+    "gameplay/resources/records",
+    "curves/points/KV/assets/precache/localization",
+    "56 roster, level50, separate free passive and49 paid points"
+  ],
+  "runtimePending": [
+    "native failure/scheduler occurrence",
+    "actual native allocation/cleanup/delivery",
+    "unknown or unowned native resources",
+    "cold rendering/cosmetics",
+    "VConsole/HUD/audio",
+    "multiplayer/reconnect",
+    "dense-wave profiling"
+  ],
+  "boundary": {
+    "dotaControlled": false,
+    "releaseRebuilt": false,
+    "remoteGitPushed": false,
+    "workshopUploaded": false
+  },
+  "preservation": {
+    "protectedContributorSentinelsMatch": 7,
+    "heroKitPriorA019ConstantsNormalizedForComparison": true,
+    "realReleaseArtifactSentinelsUnchanged": 5,
+    "mapFilesMatch": 17
+  }
+}
